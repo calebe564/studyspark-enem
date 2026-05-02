@@ -3,13 +3,18 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Brain, Trophy, Target, Zap, Flame, Star, ChevronRight, CheckCircle2, Sparkles, Users, BookOpen, Award } from "lucide-react";
+import {
+  ChevronRight, Sparkles, Star, Trophy, Flame, Zap, Target, Brain, Clock,
+  AlertCircle, Compass, TrendingDown, CheckCircle2, Rocket, Award, Users, BookOpen, ShieldCheck,
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Bom Estudo Enem — Plano de estudos personalizado e gamificado" },
-      { name: "description", content: "Faça o diagnóstico grátis e receba um plano de estudos personalizado para sua aprovação no ENEM. Gamificado, simples e eficaz." },
+      { title: "Bom Estudo Enem — Descubra o que falta para você passar no ENEM" },
+      { name: "description", content: "Faça o teste grátis e receba um plano de estudo personalizado baseado no seu nível atual. Pare de estudar no escuro." },
+      { property: "og:title", content: "Descubra o que falta para você passar no ENEM" },
+      { property: "og:description", content: "Plano de estudo personalizado, gamificado e baseado no seu nível. Comece o teste grátis agora." },
     ],
   }),
   component: Landing,
@@ -20,38 +25,42 @@ function Landing() {
     <div className="min-h-screen">
       <Navbar />
       <Hero />
-      <Stats />
-      <Features />
-      <HowItWorks />
-      <Testimonials />
+      <LiveCounter />
+      <Pain />
+      <Solution />
+      <Benefits />
+      <SocialProof />
+      <Urgency />
       <FinalCTA />
       <Footer />
     </div>
   );
 }
 
+/* ---------------- HERO ---------------- */
 function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-glow pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-24 md:pt-24 md:pb-32 grid lg:grid-cols-2 gap-12 items-center relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20 md:pt-20 md:pb-28 grid lg:grid-cols-2 gap-12 items-center relative">
         <div className="space-y-6 animate-[fade-up_0.6s_ease-out]">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent text-accent-foreground text-sm font-medium">
-            <Sparkles className="w-4 h-4" /> +50 mil estudantes preparando-se agora
+            <Sparkles className="w-4 h-4" /> Teste rápido · 5 minutos · 100% grátis
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05]">
-            Sua aprovação no <span className="text-gradient">ENEM</span> começa com o plano certo.
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] font-bold leading-[1.05]">
+            Descubra em poucos minutos <span className="text-gradient">o que falta</span> para você passar no ENEM
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl">
-            Faça um diagnóstico de 5 minutos e receba um <strong>plano de estudos personalizado</strong>, gamificado e adaptado ao seu nível. Estude menos. Acerte mais.
+            Receba um <strong>plano de estudo personalizado</strong> baseado no seu nível atual. Pare de estudar no escuro — saiba exatamente o que estudar todo dia.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <Button size="lg" className="bg-gradient-cta shadow-glow hover:opacity-90 text-base h-14 px-8 animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
-              <Link to="/diagnostico">Começar diagnóstico grátis <ChevronRight className="w-5 h-5 ml-1" /></Link>
+              <Link to="/diagnostico">Fazer teste grátis agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
             </Button>
-            <Button size="lg" variant="outline" className="h-14 px-8" asChild>
-              <Link to="/pricing">Ver planos</Link>
-            </Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão de crédito</div>
+            <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora</div>
           </div>
           <div className="flex items-center gap-4 pt-2 text-sm text-muted-foreground">
             <div className="flex -space-x-2">
@@ -61,7 +70,7 @@ function Hero() {
             </div>
             <div className="flex items-center gap-1">
               {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-warning text-warning" />)}
-              <span className="ml-1 font-medium text-foreground">4.9</span> · 12k avaliações
+              <span className="ml-1 font-medium text-foreground">4.9</span> · +12k alunos
             </div>
           </div>
         </div>
@@ -79,18 +88,18 @@ function HeroCard() {
       <Card className="p-6 shadow-glow bg-gradient-card border-2 border-primary/10">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <div className="text-xs text-muted-foreground">Seu nível</div>
-            <div className="font-display font-bold text-2xl">Nível 12 · Estudante Pro</div>
+            <div className="text-xs text-muted-foreground">Seu plano após o teste</div>
+            <div className="font-display font-bold text-2xl">Trilha personalizada</div>
           </div>
           <div className="w-14 h-14 rounded-2xl bg-gradient-cta flex items-center justify-center shadow-glow">
-            <Trophy className="w-7 h-7 text-white" />
+            <Target className="w-7 h-7 text-white" />
           </div>
         </div>
         <div className="space-y-3">
           <ProgressBar label="Matemática" value={72} color="oklch(0.52 0.24 290)" />
           <ProgressBar label="Linguagens" value={85} color="oklch(0.58 0.20 250)" />
-          <ProgressBar label="Ciências Humanas" value={48} color="oklch(0.68 0.20 285)" />
-          <ProgressBar label="Ciências da Natureza" value={61} color="oklch(0.60 0.22 270)" />
+          <ProgressBar label="Humanas" value={48} color="oklch(0.68 0.20 285)" />
+          <ProgressBar label="Natureza" value={61} color="oklch(0.60 0.22 270)" />
         </div>
         <div className="mt-5 pt-5 border-t border-border/50 flex items-center justify-between">
           <div className="flex items-center gap-2"><Flame className="w-5 h-5 text-warning" /> <span className="font-semibold">23 dias</span> de streak</div>
@@ -120,40 +129,110 @@ function ProgressBar({ label, value, color }: { label: string; value: number; co
   );
 }
 
-function Stats() {
+/* ---------------- LIVE COUNTER ---------------- */
+function LiveCounter() {
   return (
-    <section className="border-y border-border/50 bg-muted/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-        {[
-          { v: "+50k", l: "Estudantes ativos" },
-          { v: "94%", l: "Aprovação acima da média" },
-          { v: "+2M", l: "Questões resolvidas" },
-          { v: "4.9★", l: "Avaliação na app store" },
-        ].map((s) => (
-          <div key={s.l}>
-            <div className="text-3xl md:text-4xl font-display font-bold text-gradient">{s.v}</div>
-            <div className="text-sm text-muted-foreground mt-1">{s.l}</div>
-          </div>
-        ))}
+    <section className="border-y border-border/50 bg-gradient-cta text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-center gap-3 text-sm md:text-base font-medium text-center">
+        <span className="relative flex h-2.5 w-2.5">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
+        </span>
+        <span><strong>2.847 alunos</strong> começaram o teste só hoje · entre agora e descubra seu nível</span>
       </div>
     </section>
   );
 }
 
-function Features() {
+/* ---------------- PAIN ---------------- */
+function Pain() {
   const items = [
-    { icon: Brain, t: "Diagnóstico inteligente", d: "Em 5 minutos descobrimos exatamente o que você precisa estudar." },
-    { icon: Target, t: "Plano personalizado", d: "Trilha única adaptada ao seu nível, ritmo e meta de pontuação." },
-    { icon: Trophy, t: "Gamificação real", d: "Ganhe XP, suba de nível, mantenha streaks e dispute o ranking." },
-    { icon: BookOpen, t: "Banco de questões", d: "+30 mil questões oficiais do ENEM com correção comentada." },
-    { icon: Zap, t: "Revisão espaçada", d: "Algoritmo que revisa o que você esquece, na hora certa." },
-    { icon: Users, t: "Comunidade ativa", d: "Estude junto, tire dúvidas e participe de grupos por matéria." },
+    { icon: Compass, t: "Não sabe por onde começar", d: "Tanta matéria, tanto conteúdo. Você abre o caderno e trava." },
+    { icon: TrendingDown, t: "Estuda e não evolui", d: "Passa horas estudando, mas a nota nos simulados continua igual." },
+    { icon: AlertCircle, t: "Falta de organização", d: "Sem cronograma, sem foco, sem clareza. O ENEM se aproxima e a ansiedade aumenta." },
   ];
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
-      <div className="text-center max-w-2xl mx-auto mb-14">
-        <h2 className="text-3xl sm:text-4xl font-bold">Tudo que você precisa em <span className="text-gradient">um só lugar</span></h2>
-        <p className="text-muted-foreground mt-3">Pensado para a geração que cresceu jogando — porque estudar pode (e deve) ser viciante.</p>
+      <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-destructive/10 text-destructive text-xs font-semibold mb-4">
+          A REALIDADE DE QUEM ESTUDA SOZINHO
+        </div>
+        <h2 className="text-3xl sm:text-4xl font-bold">Você se reconhece em <span className="text-destructive">algum desses</span>?</h2>
+      </div>
+      <div className="grid sm:grid-cols-3 gap-5">
+        {items.map((it) => (
+          <Card key={it.t} className="p-6 border-2 border-destructive/10 hover:border-destructive/30 transition-all hover:-translate-y-1">
+            <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4">
+              <it.icon className="w-6 h-6 text-destructive" />
+            </div>
+            <h3 className="font-bold text-lg mb-1.5">{it.t}</h3>
+            <p className="text-sm text-muted-foreground">{it.d}</p>
+          </Card>
+        ))}
+      </div>
+      <div className="text-center mt-10">
+        <p className="text-lg text-muted-foreground">Calma. <strong className="text-foreground">Existe um jeito melhor.</strong></p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- SOLUTION ---------------- */
+function Solution() {
+  const steps = [
+    { n: "01", icon: Brain, t: "Faça o teste de nível", d: "5 minutos respondendo perguntas inteligentes. Mapeamos exatamente o que você sabe e o que ainda precisa aprender." },
+    { n: "02", icon: Sparkles, t: "Nossa IA monta seu plano", d: "Em segundos, criamos uma trilha 100% personalizada com foco no que mais cai no ENEM e nas suas maiores fraquezas." },
+    { n: "03", icon: Rocket, t: "Estude com clareza todo dia", d: "Missões diárias gamificadas, simulados e revisões automáticas. Você só precisa abrir e seguir o caminho." },
+  ];
+  return (
+    <section className="bg-gradient-card py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
+            COMO FUNCIONA
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold">Um plano feito <span className="text-gradient">só pra você</span> em 3 passos</h2>
+          <p className="text-muted-foreground mt-3">Chega de tentar adivinhar o que estudar. A gente te mostra o caminho exato.</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-5 mb-12">
+          {steps.map((s) => (
+            <Card key={s.n} className="p-7 relative overflow-hidden hover:shadow-glow transition-all">
+              <div className="font-display font-bold text-sm text-gradient mb-3">PASSO {s.n}</div>
+              <div className="w-14 h-14 rounded-2xl bg-gradient-cta flex items-center justify-center mb-4 shadow-glow">
+                <s.icon className="w-7 h-7 text-white" />
+              </div>
+              <h3 className="font-bold text-xl mb-2">{s.t}</h3>
+              <p className="text-sm text-muted-foreground">{s.d}</p>
+            </Card>
+          ))}
+        </div>
+        <div className="text-center">
+          <Button size="lg" className="bg-gradient-cta shadow-glow h-14 px-8" asChild>
+            <Link to="/diagnostico">Fazer teste grátis agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- BENEFITS ---------------- */
+function Benefits() {
+  const items = [
+    { icon: Target, t: "Plano 100% personalizado", d: "Seu plano é único. Adaptado ao seu nível, ao seu ritmo e à sua meta de pontuação." },
+    { icon: BookOpen, t: "Foco no que mais cai", d: "Estudamos os últimos 10 anos do ENEM pra você não perder tempo com o que quase nunca aparece." },
+    { icon: Clock, t: "Economize horas por semana", d: "Diga adeus aos cronogramas genéricos. Aproveite cada minuto de estudo no que realmente importa." },
+    { icon: Trophy, t: "Gamificação que vicia", d: "XP, níveis, conquistas e ranking. Estudar vira hábito porque vira diversão." },
+    { icon: Zap, t: "Revisão automática", d: "Algoritmo de repetição espaçada revisa o que você esquece — sem você precisar pensar." },
+    { icon: ShieldCheck, t: "Acompanhamento real", d: "Veja sua nota projetada subir semana após semana. Saiba que está no caminho certo." },
+  ];
+  return (
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+      <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success/10 text-success text-xs font-semibold mb-4">
+          O QUE VOCÊ GANHA
+        </div>
+        <h2 className="text-3xl sm:text-4xl font-bold">Tudo pensado pra <span className="text-gradient">você passar</span></h2>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {items.map((it) => (
@@ -166,32 +245,57 @@ function Features() {
           </Card>
         ))}
       </div>
+      <div className="text-center mt-10">
+        <Button size="lg" className="bg-gradient-cta shadow-glow h-14 px-8" asChild>
+          <Link to="/diagnostico">Quero meu plano personalizado <ChevronRight className="w-5 h-5 ml-1" /></Link>
+        </Button>
+      </div>
     </section>
   );
 }
 
-function HowItWorks() {
-  const steps = [
-    { n: "01", t: "Faça o diagnóstico", d: "Responda perguntas rápidas para mapear seu nível em cada área." },
-    { n: "02", t: "Receba seu plano", d: "Trilha personalizada com aulas, exercícios e simulados na medida certa." },
-    { n: "03", t: "Estude jogando", d: "Complete missões diárias, suba de nível e mantenha sua sequência viva." },
-    { n: "04", t: "Conquiste sua vaga", d: "Acompanhe sua evolução e veja sua nota projetada subir semana após semana." },
+/* ---------------- SOCIAL PROOF ---------------- */
+function SocialProof() {
+  const t = [
+    { n: "Marina, 18", c: "Em 3 meses subi 180 pontos. O plano personalizado faz toda a diferença. Eu sabia exatamente o que estudar todo dia.", a: "Aprovada em Medicina UFMG", color: 290 },
+    { n: "João, 19", c: "Nunca consegui ter constância antes. As missões diárias me viciaram (no bom sentido). Saiu da minha cabeça que estudar era chato.", a: "Aprovado em Engenharia USP", color: 250 },
+    { n: "Carla, 17", c: "Adoro o ranking, parece game. E o melhor: minha nota só sobe. Tirei 920 na redação no último simulado!", a: "1ª colocada do colégio", color: 320 },
+    { n: "Pedro, 20", c: "Tava perdido depois de tentar o ENEM duas vezes. O teste mostrou exatamente onde eu travava. Esse ano vai ser diferente.", a: "Estudante Pré-vestibular", color: 200 },
   ];
   return (
     <section className="bg-gradient-card py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold">Do diagnóstico à <span className="text-gradient">aprovação</span></h2>
-          <p className="text-muted-foreground mt-3">4 passos simples para destravar sua melhor versão de estudante.</p>
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warning/15 text-warning-foreground text-xs font-semibold mb-4">
+            <Star className="w-3 h-3 fill-current" /> +12.000 AVALIAÇÕES 5 ESTRELAS
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold">Histórias reais de quem <span className="text-gradient">passou</span></h2>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {steps.map((s) => (
-            <Card key={s.n} className="p-6 relative overflow-hidden">
-              <div className="text-5xl font-display font-bold text-gradient/20 absolute top-2 right-3 opacity-30">{s.n}</div>
-              <div className="font-display font-bold text-2xl text-gradient mb-2">{s.n}</div>
-              <h3 className="font-bold text-lg mb-1.5">{s.t}</h3>
-              <p className="text-sm text-muted-foreground">{s.d}</p>
+        <div className="grid md:grid-cols-2 gap-5 mb-10">
+          {t.map((x) => (
+            <Card key={x.n} className="p-6 hover:shadow-glow transition-all">
+              <div className="flex gap-1 mb-3">{[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-warning text-warning" />)}</div>
+              <p className="text-foreground/90 mb-4 italic">"{x.c}"</p>
+              <div className="flex items-center gap-3 pt-3 border-t border-border/50">
+                <div className="w-10 h-10 rounded-full" style={{ background: `oklch(0.65 0.18 ${x.color})` }} />
+                <div>
+                  <div className="font-semibold text-sm">{x.n}</div>
+                  <div className="text-xs text-success font-medium">{x.a}</div>
+                </div>
+              </div>
             </Card>
+          ))}
+        </div>
+        <div className="grid grid-cols-3 gap-4 max-w-3xl mx-auto text-center">
+          {[
+            { v: "+50k", l: "alunos ativos" },
+            { v: "+180", l: "pontos de média" },
+            { v: "94%", l: "de aprovação" },
+          ].map(s => (
+            <div key={s.l}>
+              <div className="text-3xl md:text-4xl font-display font-bold text-gradient">{s.v}</div>
+              <div className="text-xs md:text-sm text-muted-foreground mt-1">{s.l}</div>
+            </div>
           ))}
         </div>
       </div>
@@ -199,42 +303,65 @@ function HowItWorks() {
   );
 }
 
-function Testimonials() {
-  const t = [
-    { n: "Marina, 18", c: "Em 3 meses subi 180 pontos. O plano personalizado faz toda diferença.", a: "Aprovada em Medicina UFMG" },
-    { n: "João, 19", c: "Nunca consegui ter constância antes. As missões diárias me viciaram (no bom sentido).", a: "Aprovado em Engenharia USP" },
-    { n: "Carla, 17", c: "Adoro o ranking, parece game. E o melhor: minha nota só sobe.", a: "1ª colocada do colégio" },
-  ];
+/* ---------------- URGENCY ---------------- */
+function Urgency() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
-      <div className="text-center max-w-2xl mx-auto mb-14">
-        <h2 className="text-3xl sm:text-4xl font-bold">Histórias que <span className="text-gradient">inspiram</span></h2>
-      </div>
-      <div className="grid md:grid-cols-3 gap-5">
-        {t.map((x) => (
-          <Card key={x.n} className="p-6">
-            <div className="flex gap-1 mb-3">{[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-warning text-warning" />)}</div>
-            <p className="text-foreground/90 mb-4">"{x.c}"</p>
-            <div className="font-semibold">{x.n}</div>
-            <div className="text-sm text-muted-foreground">{x.a}</div>
-          </Card>
-        ))}
-      </div>
+    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+      <Card className="p-8 md:p-12 border-2 border-primary/30 bg-gradient-card relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-glow opacity-30" />
+        <div className="relative grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warning/15 text-warning-foreground text-xs font-semibold mb-4">
+              <Flame className="w-3 h-3" /> AGORA MESMO
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">
+              Mais de <span className="text-gradient">2.847 alunos</span> começaram o teste hoje
+            </h2>
+            <p className="text-muted-foreground">Cada dia que passa sem um plano é um dia a menos pra preparação. O ENEM não espera. <strong className="text-foreground">Comece agora.</strong></p>
+          </div>
+          <div className="space-y-3">
+            {[
+              { n: "Ana C.", a: "começou agora", t: "São Paulo" },
+              { n: "Rafael M.", a: "começou há 1 min", t: "Recife" },
+              { n: "Júlia S.", a: "começou há 2 min", t: "Curitiba" },
+              { n: "Lucas P.", a: "começou há 3 min", t: "Salvador" },
+            ].map((u, i) => (
+              <div key={i} className="flex items-center gap-3 p-3 bg-card rounded-xl border border-border shadow-card animate-[fade-up_0.6s_ease-out]">
+                <div className="w-10 h-10 rounded-full" style={{ background: `oklch(0.65 0.18 ${200 + i * 30})` }} />
+                <div className="flex-1">
+                  <div className="text-sm font-semibold">{u.n} <span className="text-muted-foreground font-normal">— {u.t}</span></div>
+                  <div className="text-xs text-success">{u.a}</div>
+                </div>
+                <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </Card>
     </section>
   );
 }
 
+/* ---------------- FINAL CTA ---------------- */
 function FinalCTA() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
       <div className="bg-gradient-cta rounded-3xl p-10 md:p-16 text-center text-white shadow-glow relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-glow opacity-50" />
         <div className="relative">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">Sua aprovação está a 5 minutos daqui.</h2>
-          <p className="text-white/90 max-w-xl mx-auto mb-8">Faça o diagnóstico agora — é grátis, rápido e o seu plano fica pronto na hora.</p>
-          <Button size="lg" className="bg-white text-primary hover:bg-white/90 h-14 px-8 text-base font-semibold" asChild>
-            <Link to="/diagnostico">Quero meu plano grátis <ChevronRight className="w-5 h-5 ml-1" /></Link>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold mb-5">
+            <Users className="w-3 h-3" /> JUNTE-SE A +50 MIL ESTUDANTES
+          </div>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span className="underline decoration-wavy decoration-white/50">5 minutos</span> daqui.</h2>
+          <p className="text-white/90 max-w-xl mx-auto mb-8 text-lg">Faça o teste agora. É grátis, não pede cartão e o seu plano fica pronto na hora.</p>
+          <Button size="lg" className="bg-white text-primary hover:bg-white/90 h-16 px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
+            <Link to="/diagnostico">Fazer teste grátis agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
           </Button>
+          <div className="mt-5 text-sm text-white/80 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> 5 minutos</span>
+            <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Sem cartão</span>
+            <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Resultado na hora</span>
+          </div>
         </div>
       </div>
     </section>
