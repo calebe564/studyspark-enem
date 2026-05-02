@@ -1,0 +1,44 @@
+import { Link } from "@tanstack/react-router";
+import { GraduationCap, Menu } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="sticky top-0 z-50 backdrop-blur-lg bg-background/70 border-b border-border/50">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2 font-display font-bold text-lg">
+          <div className="w-9 h-9 rounded-xl bg-gradient-cta flex items-center justify-center shadow-glow">
+            <GraduationCap className="w-5 h-5 text-white" />
+          </div>
+          <span>Bom Estudo <span className="text-gradient">Enem</span></span>
+        </Link>
+        <div className="hidden md:flex items-center gap-8 text-sm font-medium">
+          <Link to="/" className="hover:text-primary transition-colors">Início</Link>
+          <Link to="/pricing" className="hover:text-primary transition-colors">Planos</Link>
+          <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
+          <Link to="/diagnostico" className="hover:text-primary transition-colors">Diagnóstico</Link>
+        </div>
+        <div className="hidden md:flex items-center gap-3">
+          <Button variant="ghost" size="sm" asChild><Link to="/dashboard">Entrar</Link></Button>
+          <Button size="sm" className="bg-gradient-cta shadow-glow hover:opacity-90" asChild>
+            <Link to="/diagnostico">Começar grátis</Link>
+          </Button>
+        </div>
+        <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="menu">
+          <Menu className="w-6 h-6" />
+        </button>
+      </nav>
+      {open && (
+        <div className="md:hidden border-t border-border/50 px-4 py-4 flex flex-col gap-3 bg-background">
+          <Link to="/" onClick={() => setOpen(false)}>Início</Link>
+          <Link to="/pricing" onClick={() => setOpen(false)}>Planos</Link>
+          <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>
+          <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
+          <Button className="bg-gradient-cta w-full" asChild><Link to="/diagnostico">Começar grátis</Link></Button>
+        </div>
+      )}
+    </header>
+  );
+}
