@@ -3,7 +3,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Flame, Zap, Trophy, Target, PlayCircle, Lock, CheckCircle2, BookOpen, Calendar, Star } from "lucide-react";
+import { Flame, Zap, Trophy, Target, PlayCircle, Lock, CheckCircle2, BookOpen, Calendar, Star, Sparkles } from "lucide-react";
+import { useStudyPlan } from "@/hooks/useStudyPlan";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -16,6 +17,33 @@ export const Route = createFileRoute("/dashboard")({
 });
 
 function Dashboard() {
+  const { plan, loaded, completeMission } = useStudyPlan();
+
+  if (!loaded) return <div className="min-h-screen" />;
+
+  if (!plan) {
+    return (
+      <div className="min-h-screen bg-muted/20">
+        <Navbar />
+        <section className="max-w-2xl mx-auto px-4 py-20 text-center">
+          <Card className="p-10">
+            <Sparkles className="w-12 h-12 text-primary mx-auto mb-4" />
+            <h1 className="text-2xl font-bold mb-3">Vamos criar seu plano primeiro</h1>
+            <p className="text-muted-foreground mb-6">Faça o teste de 5 minutos para destravar seu dashboard personalizado.</p>
+            <Button size="lg" className="bg-gradient-cta shadow-glow" asChild>
+              <Link to="/diagnostico">Fazer teste grátis</Link>
+            </Button>
+          </Card>
+        </section>
+        <Footer />
+      </div>
+    );
+  }
+
+  const todayMissions = plan.missions.filter((m) => !m.premium);
+  const premiumMissions = plan.missions.filter((m) => m.premium);
+  const doneCount = plan.missions.filter((m) => m.done).length;
+
   return (
     <div className="min-h-screen bg-muted/20">
       <Navbar />
@@ -23,55 +51,74 @@ function Dashboard() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
             <h1 className="text-3xl md:text-4xl font-bold">Olá, <span className="text-gradient">Estudante</span> 👋</h1>
-            <p className="text-muted-foreground">Vamos manter o ritmo? Você está indo muito bem.</p>
+            <p className="text-muted-foreground">Nível {plan.level} · Meta: {plan.targetScore} pontos</p>
           </div>
-          <div className="flex gap-3">
-            <StatChip icon={Flame} value="23" label="dias" color="text-warning" />
-            <StatChip icon={Zap} value="2.480" label="XP" color="text-primary" />
-            <StatChip icon={Trophy} value="Nv 12" label="nível" color="text-secondary" />
+          <div className="flex gap-3 flex-wrap">
+            <StatChip icon={Flame} value={String(plan.streak)} label="dias" color="text-warning" />
+            <StatChip icon={Zap} value={plan.xp.toLocaleString("pt-BR")} label="XP" color="text-primary" />
+            <StatChip icon={Trophy} value={`Nv ${plan.userLevel}`} label="nível" color="text-secondary" />
           </div>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-5">
-            <Card className="p-6 bg-gradient-cta text-white shadow-glow relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-glow opacity-40" />
-              <div className="relative">
-                <div className="text-sm opacity-90 mb-1">Missão de hoje</div>
-                <h2 className="font-display font-bold text-2xl mb-3">Funções do 2º grau · 30 min</h2>
-                <div className="flex items-center gap-2 mb-4 text-sm opacity-90"><Target className="w-4 h-4" /> +250 XP ao completar</div>
-                <Button className="bg-white text-primary hover:bg-white/90" asChild>
-                  <Link to="/dashboard"><PlayCircle className="w-5 h-5 mr-1" /> Começar agora</Link>
-                </Button>
-              </div>
-            </Card>
+            {/* Missão de destaque = primeira missão não concluída */}
+            {(() => {
+              const featured = todayMissions.find((m) => !m.done) ?? todayMissions[0];
+              if (!featured) return null;
+              return (
+                <Card className="p-6 bg-gradient-cta text-white shadow-glow relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-glow opacity-40" />
+                  <div className="relative">
+                    <div className="text-sm opacity-90 mb-1">Missão de hoje</div>
+                    <h2 className="font-display font-bold text-2xl mb-3">{featured.title} · {featured.duration} min</h2>
+                    <div className="flex items-center gap-2 mb-4 text-sm opacity-90">
+                      <Target className="w-4 h-4" /> +{featured.xp} XP ao completar
+                    </div>
+                    <Button
+                      className="bg-white text-primary hover:bg-white/90"
+                      disabled={featured.done}
+                      onClick={() => completeMission(featured.id)}
+                    >
+                      {featured.done ? <><CheckCircle2 className="w-5 h-5 mr-1" /> Concluída</> : <><PlayCircle className="w-5 h-5 mr-1" /> Começar agora</>}
+                    </Button>
+                  </div>
+                </Card>
+              );
+            })()}
 
             <Card className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-lg flex items-center gap-2"><Calendar className="w-5 h-5 text-primary" /> Sua trilha desta semana</h3>
-                <span className="text-xs text-muted-foreground">3 de 7 concluídas</span>
+                <h3 className="font-bold text-lg flex items-center gap-2"><Calendar className="w-5 h-5 text-primary" /> Missões do dia</h3>
+                <span className="text-xs text-muted-foreground">{doneCount} de {plan.missions.length} concluídas</span>
               </div>
               <div className="space-y-2">
-                {[
-                  { t: "Geometria plana", d: "Matemática", done: true },
-                  { t: "Interpretação de texto", d: "Linguagens", done: true },
-                  { t: "Funções do 2º grau", d: "Matemática", done: true, today: true },
-                  { t: "Cinemática", d: "Física", done: false },
-                  { t: "Brasil República", d: "História", done: false, premium: true },
-                  { t: "Termoquímica", d: "Química", done: false, premium: true },
-                  { t: "Simulado semanal", d: "Geral", done: false, premium: true },
-                ].map((l) => (
-                  <div key={l.t} className={`flex items-center justify-between p-3 rounded-xl border transition-all ${l.done ? "bg-success/5 border-success/20" : "border-border hover:border-primary/30"}`}>
+                {todayMissions.map((m) => (
+                  <div key={m.id} className={`flex items-center justify-between p-3 rounded-xl border transition-all ${m.done ? "bg-success/5 border-success/20" : "border-border hover:border-primary/30"}`}>
                     <div className="flex items-center gap-3">
-                      {l.done ? <CheckCircle2 className="w-5 h-5 text-success" /> : l.premium ? <Lock className="w-5 h-5 text-muted-foreground" /> : <PlayCircle className="w-5 h-5 text-primary" />}
+                      {m.done ? <CheckCircle2 className="w-5 h-5 text-success" /> : <PlayCircle className="w-5 h-5 text-primary" />}
                       <div>
-                        <div className="font-medium text-sm">{l.t}</div>
-                        <div className="text-xs text-muted-foreground">{l.d}</div>
+                        <div className="font-medium text-sm">{m.title}</div>
+                        <div className="text-xs text-muted-foreground">{m.duration} min · +{m.xp} XP</div>
                       </div>
                     </div>
-                    {l.premium ? (
-                      <Button size="sm" variant="outline" asChild><Link to="/premium">Desbloquear</Link></Button>
-                    ) : l.done ? <span className="text-xs text-success font-medium">+150 XP</span> : <Button size="sm" variant="ghost">Iniciar</Button>}
+                    {m.done ? (
+                      <span className="text-xs text-success font-semibold">+{m.xp} XP</span>
+                    ) : (
+                      <Button size="sm" variant="ghost" onClick={() => completeMission(m.id)}>Iniciar</Button>
+                    )}
+                  </div>
+                ))}
+                {premiumMissions.map((m) => (
+                  <div key={m.id} className="flex items-center justify-between p-3 rounded-xl border border-border opacity-80">
+                    <div className="flex items-center gap-3">
+                      <Lock className="w-5 h-5 text-muted-foreground" />
+                      <div>
+                        <div className="font-medium text-sm">{m.title}</div>
+                        <div className="text-xs text-muted-foreground">{m.duration} min · +{m.xp} XP</div>
+                      </div>
+                    </div>
+                    <Button size="sm" variant="outline" asChild><Link to="/premium">Desbloquear</Link></Button>
                   </div>
                 ))}
               </div>
@@ -82,16 +129,11 @@ function Dashboard() {
             <Card className="p-6">
               <h3 className="font-bold mb-4 flex items-center gap-2"><BookOpen className="w-5 h-5 text-primary" /> Progresso por área</h3>
               <div className="space-y-3">
-                {[
-                  { n: "Matemática", v: 72, c: "oklch(0.52 0.24 290)" },
-                  { n: "Linguagens", v: 85, c: "oklch(0.58 0.20 250)" },
-                  { n: "Humanas", v: 48, c: "oklch(0.68 0.20 285)" },
-                  { n: "Natureza", v: 61, c: "oklch(0.60 0.22 270)" },
-                ].map((a) => (
-                  <div key={a.n}>
-                    <div className="flex justify-between text-sm mb-1.5"><span>{a.n}</span><span className="font-semibold">{a.v}%</span></div>
+                {plan.scores.map((a) => (
+                  <div key={a.key}>
+                    <div className="flex justify-between text-sm mb-1.5"><span>{a.name}</span><span className="font-semibold">{a.score}%</span></div>
                     <div className="h-2 rounded-full bg-muted overflow-hidden">
-                      <div className="h-full rounded-full" style={{ width: `${a.v}%`, background: a.c }} />
+                      <div className="h-full rounded-full" style={{ width: `${a.score}%`, background: a.color }} />
                     </div>
                   </div>
                 ))}
@@ -104,7 +146,7 @@ function Dashboard() {
                 {[
                   { p: 1, n: "Lucas M.", xp: "8.420", you: false },
                   { p: 2, n: "Marina S.", xp: "7.910", you: false },
-                  { p: 3, n: "Você", xp: "2.480", you: true },
+                  { p: 3, n: "Você", xp: plan.xp.toLocaleString("pt-BR"), you: true },
                 ].map((r) => (
                   <div key={r.p} className={`flex items-center justify-between p-2 rounded-lg ${r.you ? "bg-gradient-card border border-primary/30" : ""}`}>
                     <div className="flex items-center gap-3">
