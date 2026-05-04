@@ -227,26 +227,33 @@ const MISSION_BANK: Record<AreaKey, { title: string; duration: number }[]> = {
   ],
 };
 
+const DIFFICULTY_WEIGHT: Record<Difficulty, number> = { facil: 1, medio: 1.5, dificil: 2 };
+
 export function generatePlan(answers: Record<string, number>): StudyPlan {
-  // calcula score por área (0..100)
+  // calcula score por área (0..100), ponderado pela dificuldade
   const scores: AreaScore[] = AREAS.map((a) => {
     const qs = QUIZ.filter((q) => q.area === a.key);
-    const vals = qs.map((q) => answers[q.id] ?? 0.3);
-    const avg = vals.reduce((s, v) => s + v, 0) / vals.length;
-    const score = Math.round(avg * 100);
+    let total = 0;
+    let max = 0;
+    qs.forEach((q) => {
+      const w = DIFFICULTY_WEIGHT[q.difficulty];
+      const ans = answers[q.id] ?? 0;
+      total += ans * w;
+      max += w;
+    });
+    const score = Math.round((total / max) * 100);
     return { key: a.key, name: a.name, color: a.color, score, topic: topicFor(score, a.key) };
   });
 
   const overall = scores.reduce((s, x) => s + x.score, 0) / scores.length;
-  // ENEM: ~400 a 950 mapeados
   const currentScore = Math.round(420 + overall * 4.6);
   const targetScore = Math.min(980, currentScore + 168);
 
-  let level = "Iniciante";
-  if (overall >= 40) level = "Iniciante+";
-  if (overall >= 55) level = "Intermediário";
+  // 3 níveis claros
+  let level: "Iniciante" | "Intermediário" | "Avançado" = "Iniciante";
   if (overall >= 70) level = "Avançado";
-  if (overall >= 85) level = "Expert";
+  else if (overall >= 45) level = "Intermediário";
+
 
   // missões do dia: prioriza áreas mais fracas
   const ordered = [...scores].sort((a, b) => a.score - b.score);
