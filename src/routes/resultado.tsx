@@ -81,8 +81,45 @@ function Resultado() {
           </Card>
         </div>
 
-        <Card className="p-6 md:p-8 mb-8">
-          <h2 className="font-bold text-xl mb-5">Seu desempenho por área</h2>
+        {(() => {
+          const sorted = [...plan.scores].sort((a, b) => b.score - a.score);
+          const fortes = sorted.slice(0, 2);
+          const fracos = sorted.slice(-2).reverse();
+          return (
+            <div className="grid md:grid-cols-2 gap-4 mb-8">
+              <Card className="p-6 border-success/30 bg-success/5">
+                <div className="flex items-center gap-2 mb-3">
+                  <TrendingUp className="w-5 h-5 text-success" />
+                  <h3 className="font-bold">Seus pontos fortes 💪</h3>
+                </div>
+                <ul className="space-y-2">
+                  {fortes.map((a) => (
+                    <li key={a.key} className="flex justify-between text-sm">
+                      <span className="font-medium">{a.name}</span>
+                      <span className="font-bold text-success">{a.score}%</span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+              <Card className="p-6 border-destructive/30 bg-destructive/5">
+                <div className="flex items-center gap-2 mb-3">
+                  <Target className="w-5 h-5 text-destructive" />
+                  <h3 className="font-bold">Pontos a melhorar 🎯</h3>
+                </div>
+                <ul className="space-y-2">
+                  {fracos.map((a) => (
+                    <li key={a.key} className="flex justify-between text-sm">
+                      <span className="font-medium">{a.name}</span>
+                      <span className="font-bold text-destructive">{a.score}%</span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </div>
+          );
+        })()}
+
+
           <div className="space-y-5">
             {plan.scores.map((a) => {
               const Icon = AREA_ICON[a.key];
