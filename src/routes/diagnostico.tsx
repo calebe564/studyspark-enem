@@ -73,8 +73,13 @@ function Diagnostico() {
             </div>
 
             <Card className="p-6 md:p-8 animate-[fade-up_0.4s_ease-out]" key={q.id}>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-4" style={{ background: areaInfo.color.replace(")", " / 0.12)"), color: areaInfo.color }}>
-                <Sparkles className="w-3 h-3" /> {areaInfo.name}
+              <div className="flex items-center gap-2 mb-4 flex-wrap">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold" style={{ background: areaInfo.color.replace(")", " / 0.12)"), color: areaInfo.color }}>
+                  <Sparkles className="w-3 h-3" /> {areaInfo.name}
+                </div>
+                <span className={`text-xs font-semibold px-2 py-1 rounded-full ${q.difficulty === "facil" ? "bg-success/15 text-success" : q.difficulty === "medio" ? "bg-warning/15 text-warning-foreground" : "bg-destructive/15 text-destructive"}`}>
+                  {q.difficulty === "facil" ? "Fácil" : q.difficulty === "medio" ? "Médio" : "Difícil"}
+                </span>
               </div>
               <h2 className="text-2xl font-bold mb-6">{q.question}</h2>
               <div className="space-y-2">
