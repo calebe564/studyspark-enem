@@ -14,93 +14,143 @@ export const AREAS: AreaInfo[] = [
   { key: "natureza", name: "Ciências da Natureza", short: "Nat", color: "oklch(0.60 0.22 270)" },
 ];
 
+export type Difficulty = "facil" | "medio" | "dificil";
+
 export interface QuizQuestion {
   id: string;
   area: AreaKey;
+  difficulty: Difficulty;
   question: string;
-  options: { label: string; weight: number }[]; // 0..1
+  options: { label: string; weight: number }[]; // correto = 1, errado = 0
 }
 
-// 8 questões: 2 por área, auto-avaliação rápida
+// 12 questões objetivas — 3 por área, dificuldade progressiva (fácil → difícil)
 export const QUIZ: QuizQuestion[] = [
+  // ===== LINGUAGENS (mais leve para abrir) =====
   {
-    id: "m1", area: "matematica",
-    question: "Como você se sente resolvendo questões de funções e geometria?",
+    id: "l1", area: "linguagens", difficulty: "facil",
+    question: "Na frase \"O aluno estudou bastante para a prova\", a palavra \"bastante\" funciona como:",
     options: [
-      { label: "Travo já no enunciado", weight: 0.15 },
-      { label: "Acerto algumas com dificuldade", weight: 0.4 },
-      { label: "Acerto a maioria", weight: 0.7 },
-      { label: "Domino o assunto", weight: 0.95 },
+      { label: "Substantivo", weight: 0 },
+      { label: "Advérbio de intensidade", weight: 1 },
+      { label: "Adjetivo", weight: 0 },
+      { label: "Pronome", weight: 0 },
     ],
   },
   {
-    id: "m2", area: "matematica",
-    question: "Probabilidade e estatística:",
+    id: "l2", area: "linguagens", difficulty: "medio",
+    question: "Qual figura de linguagem aparece em \"Seus olhos são duas estrelas\"?",
     options: [
-      { label: "Nunca entendi direito", weight: 0.2 },
-      { label: "Sei o básico", weight: 0.45 },
-      { label: "Resolvo bem", weight: 0.75 },
-      { label: "Tranquilo", weight: 0.95 },
+      { label: "Metonímia", weight: 0 },
+      { label: "Hipérbole", weight: 0 },
+      { label: "Metáfora", weight: 1 },
+      { label: "Eufemismo", weight: 0 },
     ],
   },
   {
-    id: "l1", area: "linguagens",
-    question: "Interpretação de textos longos:",
+    id: "l3", area: "linguagens", difficulty: "dificil",
+    question: "Na redação ENEM, a competência 4 avalia principalmente:",
     options: [
-      { label: "Me perco no meio", weight: 0.2 },
-      { label: "Acerto na metade das vezes", weight: 0.5 },
-      { label: "Geralmente acerto", weight: 0.78 },
-      { label: "É meu forte", weight: 0.95 },
+      { label: "Domínio da norma culta", weight: 0 },
+      { label: "Conhecimento de mecanismos linguísticos para argumentação (coesão)", weight: 1 },
+      { label: "Proposta de intervenção", weight: 0 },
+      { label: "Compreensão do tema", weight: 0 },
+    ],
+  },
+
+  // ===== MATEMÁTICA =====
+  {
+    id: "m1", area: "matematica", difficulty: "facil",
+    question: "Quanto é 30% de 250?",
+    options: [
+      { label: "55", weight: 0 },
+      { label: "65", weight: 0 },
+      { label: "75", weight: 1 },
+      { label: "85", weight: 0 },
     ],
   },
   {
-    id: "l2", area: "linguagens",
-    question: "Redação ENEM (estrutura dissertativa-argumentativa):",
+    id: "m2", area: "matematica", difficulty: "medio",
+    question: "Se f(x) = 2x² − 3x + 1, qual o valor de f(2)?",
     options: [
-      { label: "Não sei estruturar", weight: 0.2 },
-      { label: "Sei a estrutura, mas erro", weight: 0.5 },
-      { label: "Tiro acima de 700", weight: 0.78 },
-      { label: "Tiro acima de 900", weight: 0.95 },
+      { label: "1", weight: 0 },
+      { label: "3", weight: 1 },
+      { label: "5", weight: 0 },
+      { label: "7", weight: 0 },
     ],
   },
   {
-    id: "h1", area: "humanas",
-    question: "História do Brasil (Colônia até República):",
+    id: "m3", area: "matematica", difficulty: "dificil",
+    question: "Em uma urna há 4 bolas vermelhas e 6 azuis. Tirando 2 bolas sem reposição, qual a probabilidade de ambas serem vermelhas?",
     options: [
-      { label: "Confundo períodos", weight: 0.25 },
-      { label: "Lembro de partes", weight: 0.5 },
-      { label: "Domino bem", weight: 0.78 },
-      { label: "Sei tudo de cor", weight: 0.95 },
+      { label: "2/15", weight: 1 },
+      { label: "4/25", weight: 0 },
+      { label: "1/5", weight: 0 },
+      { label: "3/10", weight: 0 },
+    ],
+  },
+
+  // ===== CIÊNCIAS HUMANAS =====
+  {
+    id: "h1", area: "humanas", difficulty: "facil",
+    question: "A Proclamação da República no Brasil ocorreu em:",
+    options: [
+      { label: "1822", weight: 0 },
+      { label: "1888", weight: 0 },
+      { label: "1889", weight: 1 },
+      { label: "1930", weight: 0 },
     ],
   },
   {
-    id: "h2", area: "humanas",
-    question: "Geografia (clima, geopolítica, urbanização):",
+    id: "h2", area: "humanas", difficulty: "medio",
+    question: "O conceito de \"mais-valia\" foi desenvolvido por:",
     options: [
-      { label: "Bem fraco", weight: 0.25 },
-      { label: "Médio", weight: 0.55 },
-      { label: "Bom", weight: 0.78 },
-      { label: "Excelente", weight: 0.95 },
+      { label: "Max Weber", weight: 0 },
+      { label: "Karl Marx", weight: 1 },
+      { label: "Émile Durkheim", weight: 0 },
+      { label: "Auguste Comte", weight: 0 },
     ],
   },
   {
-    id: "n1", area: "natureza",
-    question: "Física (cinemática, energia, eletricidade):",
+    id: "h3", area: "humanas", difficulty: "dificil",
+    question: "A Guerra Fria (1947–1991) caracterizou-se principalmente por:",
     options: [
-      { label: "Detesto e não entendo", weight: 0.15 },
-      { label: "Sei algumas fórmulas", weight: 0.45 },
-      { label: "Resolvo bem", weight: 0.75 },
-      { label: "Mando muito", weight: 0.95 },
+      { label: "Conflito armado direto entre EUA e URSS", weight: 0 },
+      { label: "Disputa ideológica e geopolítica bipolar sem confronto militar direto", weight: 1 },
+      { label: "Aliança militar entre EUA e URSS contra a China", weight: 0 },
+      { label: "Domínio econômico exclusivo da Europa", weight: 0 },
+    ],
+  },
+
+  // ===== CIÊNCIAS DA NATUREZA =====
+  {
+    id: "n1", area: "natureza", difficulty: "facil",
+    question: "A unidade de medida de força no Sistema Internacional é:",
+    options: [
+      { label: "Joule (J)", weight: 0 },
+      { label: "Newton (N)", weight: 1 },
+      { label: "Watt (W)", weight: 0 },
+      { label: "Pascal (Pa)", weight: 0 },
     ],
   },
   {
-    id: "n2", area: "natureza",
-    question: "Química e Biologia em geral:",
+    id: "n2", area: "natureza", difficulty: "medio",
+    question: "A fotossíntese ocorre principalmente em qual organela da célula vegetal?",
     options: [
-      { label: "Tudo embolado na cabeça", weight: 0.2 },
-      { label: "Sei o básico", weight: 0.5 },
-      { label: "Acerto a maioria", weight: 0.78 },
-      { label: "Domínio total", weight: 0.95 },
+      { label: "Mitocôndria", weight: 0 },
+      { label: "Ribossomo", weight: 0 },
+      { label: "Cloroplasto", weight: 1 },
+      { label: "Núcleo", weight: 0 },
+    ],
+  },
+  {
+    id: "n3", area: "natureza", difficulty: "dificil",
+    question: "Qual o pH aproximado de uma solução com [H⁺] = 1 × 10⁻⁴ mol/L?",
+    options: [
+      { label: "2", weight: 0 },
+      { label: "4", weight: 1 },
+      { label: "7", weight: 0 },
+      { label: "10", weight: 0 },
     ],
   },
 ];
