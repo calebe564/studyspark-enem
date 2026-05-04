@@ -119,7 +119,8 @@ function Resultado() {
           );
         })()}
 
-
+        <Card className="p-6 md:p-8 mb-8">
+          <h2 className="font-bold text-xl mb-5">Seu desempenho por área</h2>
           <div className="space-y-5">
             {plan.scores.map((a) => {
               const Icon = AREA_ICON[a.key];
