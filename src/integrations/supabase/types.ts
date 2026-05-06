@@ -14,7 +14,75 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      diagnostic_attempts: {
+        Row: {
+          answers: Json
+          created_at: string
+          current_score: number
+          id: string
+          is_latest: boolean
+          level: string
+          plan: Json
+          target_score: number
+          updated_at: string
+          user_id: string
+          user_level: number
+          xp: number
+        }
+        Insert: {
+          answers: Json
+          created_at?: string
+          current_score: number
+          id?: string
+          is_latest?: boolean
+          level: string
+          plan: Json
+          target_score: number
+          updated_at?: string
+          user_id: string
+          user_level?: number
+          xp?: number
+        }
+        Update: {
+          answers?: Json
+          created_at?: string
+          current_score?: number
+          id?: string
+          is_latest?: boolean
+          level?: string
+          plan?: Json
+          target_score?: number
+          updated_at?: string
+          user_id?: string
+          user_level?: number
+          xp?: number
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
