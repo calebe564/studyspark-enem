@@ -46,7 +46,7 @@ export function useStudyPlan() {
     if (!user) return null;
     if (attemptId) {
       await supabase.from("diagnostic_attempts").update({
-        plan: next as unknown as Record<string, unknown>,
+        plan: next as any,
         xp: next.xp,
         user_level: next.userLevel,
       }).eq("id", attemptId);
@@ -54,8 +54,8 @@ export function useStudyPlan() {
     }
     const { data, error } = await supabase.from("diagnostic_attempts").insert({
       user_id: user.id,
-      answers: (answersOverride ?? {}) as unknown as Record<string, unknown>,
-      plan: next as unknown as Record<string, unknown>,
+      answers: (answersOverride ?? {}) as any,
+      plan: next as any,
       current_score: next.currentScore,
       target_score: next.targetScore,
       level: next.level,
