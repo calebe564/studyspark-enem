@@ -25,7 +25,7 @@ const AREA_ICON: Record<AreaKey, typeof Brain> = {
 };
 
 function Resultado() {
-  const { plan, loaded } = useStudyPlan();
+  const { plan, loaded, user } = useStudyPlan();
 
   if (!loaded) return <div className="min-h-screen" />;
 
