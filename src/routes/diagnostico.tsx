@@ -39,7 +39,7 @@ function Diagnostico() {
       setGenerating(true);
       setTimeout(() => {
         const plan = generatePlan(next);
-        setPlan(plan);
+        setPlan(plan, next);
         navigate({ to: "/resultado" });
       }, 1200);
     }
