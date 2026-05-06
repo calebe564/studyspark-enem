@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { GraduationCap, Menu } from "lucide-react";
+import { GraduationCap, Menu, LogOut } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const { user, signOut } = useAuth();
   return (
     <header className="sticky top-0 z-50 backdrop-blur-lg bg-background/70 border-b border-border/50">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -21,7 +23,16 @@ export function Navbar() {
           <Link to="/diagnostico" className="hover:text-primary transition-colors">Diagnóstico</Link>
         </div>
         <div className="hidden md:flex items-center gap-3">
-          <Button variant="ghost" size="sm" asChild><Link to="/dashboard">Entrar</Link></Button>
+          {user ? (
+            <>
+              <span className="text-xs text-muted-foreground max-w-[160px] truncate">{user.email}</span>
+              <Button variant="ghost" size="sm" onClick={() => signOut()}>
+                <LogOut className="w-4 h-4 mr-1" /> Sair
+              </Button>
+            </>
+          ) : (
+            <Button variant="ghost" size="sm" asChild><Link to="/auth">Entrar</Link></Button>
+          )}
           <Button size="sm" className="bg-gradient-cta shadow-glow hover:opacity-90" asChild>
             <Link to="/diagnostico">Começar grátis</Link>
           </Button>
@@ -36,7 +47,12 @@ export function Navbar() {
           <Link to="/pricing" onClick={() => setOpen(false)}>Planos</Link>
           <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>
           <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
-          <Button className="bg-gradient-cta w-full" asChild><Link to="/diagnostico">Começar grátis</Link></Button>
+          {user ? (
+            <Button variant="outline" className="w-full" onClick={() => { signOut(); setOpen(false); }}>Sair</Button>
+          ) : (
+            <Button variant="outline" className="w-full" asChild><Link to="/auth" onClick={() => setOpen(false)}>Entrar</Link></Button>
+          )}
+          <Button className="bg-gradient-cta w-full" asChild><Link to="/diagnostico" onClick={() => setOpen(false)}>Começar grátis</Link></Button>
         </div>
       )}
     </header>

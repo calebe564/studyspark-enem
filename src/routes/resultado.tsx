@@ -25,7 +25,7 @@ const AREA_ICON: Record<AreaKey, typeof Brain> = {
 };
 
 function Resultado() {
-  const { plan, loaded } = useStudyPlan();
+  const { plan, loaded, user } = useStudyPlan();
 
   if (!loaded) return <div className="min-h-screen" />;
 
@@ -62,6 +62,18 @@ function Resultado() {
             Sua nota projetada hoje seria <strong>{plan.currentScore}</strong>. Com seu plano personalizado, você pode chegar a <strong className="text-primary">{plan.targetScore}+</strong> em 4 meses.
           </p>
         </div>
+
+        {!user && (
+          <Card className="p-5 mb-8 bg-gradient-card border-2 border-primary/30 flex flex-col md:flex-row items-center gap-4">
+            <div className="flex-1">
+              <h3 className="font-bold mb-1">📌 Salve seu resultado no seu perfil</h3>
+              <p className="text-sm text-muted-foreground">Crie sua conta grátis para guardar suas respostas, plano e progresso em qualquer dispositivo.</p>
+            </div>
+            <Button asChild className="bg-gradient-cta shadow-glow w-full md:w-auto">
+              <Link to="/auth">Salvar meu plano</Link>
+            </Button>
+          </Card>
+        )}
 
         <div className="grid md:grid-cols-3 gap-4 mb-8">
           <Card className="p-6 bg-gradient-cta text-white shadow-glow">
