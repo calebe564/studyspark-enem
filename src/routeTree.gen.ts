@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SimuladosRouteImport } from './routes/simulados'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as RevisoesRouteImport } from './routes/revisoes'
 import { Route as ResultadoRouteImport } from './routes/resultado'
@@ -28,6 +29,11 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SimuladosRoute = SimuladosRouteImport.update({
+  id: '/simulados',
+  path: '/simulados',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoadmapRoute = RoadmapRouteImport.update({
   id: '/roadmap',
   path: '/roadmap',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/resultado': typeof ResultadoRoute
   '/revisoes': typeof RevisoesRoute
   '/roadmap': typeof RoadmapRoute
+  '/simulados': typeof SimuladosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/resultado': typeof ResultadoRoute
   '/revisoes': typeof RevisoesRoute
   '/roadmap': typeof RoadmapRoute
+  '/simulados': typeof SimuladosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -179,6 +187,7 @@ export interface FileRoutesById {
   '/resultado': typeof ResultadoRoute
   '/revisoes': typeof RevisoesRoute
   '/roadmap': typeof RoadmapRoute
+  '/simulados': typeof SimuladosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -201,6 +210,7 @@ export interface FileRouteTypes {
     | '/resultado'
     | '/revisoes'
     | '/roadmap'
+    | '/simulados'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -221,6 +231,7 @@ export interface FileRouteTypes {
     | '/resultado'
     | '/revisoes'
     | '/roadmap'
+    | '/simulados'
   id:
     | '__root__'
     | '/'
@@ -241,6 +252,7 @@ export interface FileRouteTypes {
     | '/resultado'
     | '/revisoes'
     | '/roadmap'
+    | '/simulados'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -262,10 +274,18 @@ export interface RootRouteChildren {
   ResultadoRoute: typeof ResultadoRoute
   RevisoesRoute: typeof RevisoesRoute
   RoadmapRoute: typeof RoadmapRoute
+  SimuladosRoute: typeof SimuladosRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/simulados': {
+      id: '/simulados'
+      path: '/simulados'
+      fullPath: '/simulados'
+      preLoaderRoute: typeof SimuladosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/roadmap': {
       id: '/roadmap'
       path: '/roadmap'
@@ -414,6 +434,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResultadoRoute: ResultadoRoute,
   RevisoesRoute: RevisoesRoute,
   RoadmapRoute: RoadmapRoute,
+  SimuladosRoute: SimuladosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

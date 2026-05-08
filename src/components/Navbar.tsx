@@ -24,6 +24,7 @@ export function Navbar() {
           <Link to="/ia" className="hover:text-primary transition-colors flex items-center gap-1">IA <span className="text-[9px] font-bold bg-gradient-to-r from-primary to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">NEW</span></Link>
           <Link to="/revisoes" className="hover:text-primary transition-colors">Revisões</Link>
           <Link to="/redacao" className="hover:text-primary transition-colors flex items-center gap-1">Redação <span className="text-[9px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.5 rounded-full">PRO</span></Link>
+          <Link to="/simulados" className="hover:text-primary transition-colors">Simulados</Link>
           <Link to="/ranking" className="hover:text-primary transition-colors">Ranking</Link>
           <Link to="/conquistas" className="hover:text-primary transition-colors">Conquistas</Link>
           <Link to="/roadmap" className="hover:text-primary transition-colors">Roadmap</Link>
@@ -60,6 +61,7 @@ export function Navbar() {
           <Link to="/ia" onClick={() => setOpen(false)}>IA de Estudos</Link>
           <Link to="/revisoes" onClick={() => setOpen(false)}>Revisões</Link>
           <Link to="/redacao" onClick={() => setOpen(false)}>Redação PRO</Link>
+          <Link to="/simulados" onClick={() => setOpen(false)}>Simulados</Link>
           <Link to="/ranking" onClick={() => setOpen(false)}>Ranking</Link>
           <Link to="/conquistas" onClick={() => setOpen(false)}>Conquistas</Link>
           <Link to="/roadmap" onClick={() => setOpen(false)}>Roadmap</Link>
