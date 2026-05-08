@@ -74,9 +74,6 @@ function Hero() {
             </div>
           </div>
         </div>
-        <div className="relative">
-          <HeroCard />
-        </div>
       </div>
     </section>
   );
