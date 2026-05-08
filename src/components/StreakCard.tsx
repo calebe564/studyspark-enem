@@ -78,6 +78,8 @@ function saveState(s: StreakState) {
 export function StreakCard() {
   const [state, setState] = useState<StreakState>(() => loadState());
   const [pulse, setPulse] = useState(false);
+  const [claimed, setClaimed] = useState<number[]>(() => loadClaimed());
+  const { addXp } = useStudyPlan();
 
   // Update streak based on date
   useEffect(() => {
@@ -97,6 +99,26 @@ export function StreakCard() {
       return next;
     });
   }, []);
+
+  // Auto-claim milestone rewards when reached
+  useEffect(() => {
+    const reached = MILESTONES.filter((m) => state.count >= m.days && !claimed.includes(m.days));
+    if (reached.length === 0) return;
+
+    const newClaimed = [...claimed];
+    reached.forEach((m, i) => {
+      newClaimed.push(m.days);
+      addXp(m.xp);
+      setTimeout(() => {
+        toast.success(`${m.badge} ${m.label} desbloqueado!`, {
+          description: `Você ganhou ${m.reward} por estudar ${m.days} dias seguidos.`,
+          duration: 6000,
+        });
+      }, i * 800);
+    });
+    saveClaimed(newClaimed);
+    setClaimed(newClaimed);
+  }, [state.count, claimed, addXp]);
 
   const motivational = useMemo(() => {
     const i = new Date().getDate() % MOTIVATIONAL.length;
