@@ -62,6 +62,7 @@ export function Navbar() {
           <Link to="/pricing" onClick={() => setOpen(false)}>Planos</Link>
           <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>
           <Link to="/performance" onClick={() => setOpen(false)}>Performance</Link>
+          <Link to="/aula" onClick={() => setOpen(false)}>Player de Aula</Link>
           <Link to="/foco" onClick={() => setOpen(false)}>Modo Foco</Link>
           <Link to="/ia" onClick={() => setOpen(false)}>IA de Estudos</Link>
           <Link to="/revisoes" onClick={() => setOpen(false)}>Revisões</Link>
