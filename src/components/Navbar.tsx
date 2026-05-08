@@ -65,6 +65,7 @@ export function Navbar() {
           <Link to="/roadmap" onClick={() => setOpen(false)}>Roadmap</Link>
           <Link to="/comunidade" onClick={() => setOpen(false)}>Comunidade</Link>
           <Link to="/indicacoes" onClick={() => setOpen(false)}>Indique e Ganhe</Link>
+          <Link to="/metas" onClick={() => setOpen(false)}>Metas</Link>
           <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
           {user ? (
             <Button variant="outline" className="w-full" onClick={() => { signOut(); setOpen(false); }}>Sair</Button>
