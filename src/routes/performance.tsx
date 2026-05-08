@@ -238,7 +238,6 @@ function PerformancePage() {
                   <Bar yAxisId="l" dataKey="questoes" fill="oklch(0.7 0.2 280)" radius={[6, 6, 0, 0]} />
                   <Line yAxisId="r" type="monotone" dataKey="acertos" stroke="oklch(0.7 0.2 320)" strokeWidth={2} dot={{ r: 4 }} />
                 </ComposedChart>
-                </BarChart>
               </ResponsiveContainer>
             </div>
           </Card>
