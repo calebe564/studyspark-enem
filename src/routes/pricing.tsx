@@ -173,7 +173,7 @@ function Pricing() {
                     <>
                       <div className="flex items-baseline gap-1">
                         <span className="text-4xl font-display font-bold">
-                          R$ {fmt(monthlyEquivalent)}
+                          R$ {fmt(p.monthly)}
                         </span>
                         <span className="text-sm text-muted-foreground">/mês</span>
                       </div>
