@@ -43,6 +43,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
+import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
 import { Route as AdminSegurancaRouteImport } from './routes/admin.seguranca'
 
 const SprintEnemRoute = SprintEnemRouteImport.update({
@@ -215,6 +216,11 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminUsuariosRoute = AdminUsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminSegurancaRoute = AdminSegurancaRouteImport.update({
   id: '/seguranca',
   path: '/seguranca',
@@ -255,6 +261,7 @@ export interface FileRoutesByFullPath {
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
   '/admin/seguranca': typeof AdminSegurancaRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
 }
@@ -291,6 +298,7 @@ export interface FileRoutesByTo {
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
   '/admin/seguranca': typeof AdminSegurancaRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin': typeof AdminIndexRoute
 }
@@ -329,6 +337,7 @@ export interface FileRoutesById {
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
   '/admin/seguranca': typeof AdminSegurancaRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin_/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
 }
@@ -368,6 +377,7 @@ export interface FileRouteTypes {
     | '/simulados'
     | '/sprint-enem'
     | '/admin/seguranca'
+    | '/admin/usuarios'
     | '/admin/login'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
@@ -404,6 +414,7 @@ export interface FileRouteTypes {
     | '/simulados'
     | '/sprint-enem'
     | '/admin/seguranca'
+    | '/admin/usuarios'
     | '/admin/login'
     | '/admin'
   id:
@@ -441,6 +452,7 @@ export interface FileRouteTypes {
     | '/simulados'
     | '/sprint-enem'
     | '/admin/seguranca'
+    | '/admin/usuarios'
     | '/admin_/login'
     | '/admin/'
   fileRoutesById: FileRoutesById
@@ -721,6 +733,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/usuarios': {
+      id: '/admin/usuarios'
+      path: '/usuarios'
+      fullPath: '/admin/usuarios'
+      preLoaderRoute: typeof AdminUsuariosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/seguranca': {
       id: '/admin/seguranca'
       path: '/seguranca'
@@ -733,11 +752,13 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminSegurancaRoute: typeof AdminSegurancaRoute
+  AdminUsuariosRoute: typeof AdminUsuariosRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminSegurancaRoute: AdminSegurancaRoute,
+  AdminUsuariosRoute: AdminUsuariosRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
@@ -781,3 +802,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
