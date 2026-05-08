@@ -17,6 +17,7 @@ import { Route as RedacaoRouteImport } from './routes/redacao'
 import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PremiumRouteImport } from './routes/premium'
+import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
 import { Route as MetasRouteImport } from './routes/metas'
 import { Route as IndicacoesRouteImport } from './routes/indicacoes'
@@ -67,6 +68,11 @@ const PricingRoute = PricingRouteImport.update({
 const PremiumRoute = PremiumRouteImport.update({
   id: '/premium',
   path: '/premium',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerformanceRoute = PerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotificacoesRoute = NotificacoesRouteImport.update({
@@ -137,6 +143,7 @@ export interface FileRoutesByFullPath {
   '/indicacoes': typeof IndicacoesRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
+  '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
   '/ranking': typeof RankingRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/indicacoes': typeof IndicacoesRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
+  '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
   '/ranking': typeof RankingRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/indicacoes': typeof IndicacoesRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
+  '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
   '/ranking': typeof RankingRoute
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
     | '/indicacoes'
     | '/metas'
     | '/notificacoes'
+    | '/performance'
     | '/premium'
     | '/pricing'
     | '/ranking'
@@ -224,6 +234,7 @@ export interface FileRouteTypes {
     | '/indicacoes'
     | '/metas'
     | '/notificacoes'
+    | '/performance'
     | '/premium'
     | '/pricing'
     | '/ranking'
@@ -245,6 +256,7 @@ export interface FileRouteTypes {
     | '/indicacoes'
     | '/metas'
     | '/notificacoes'
+    | '/performance'
     | '/premium'
     | '/pricing'
     | '/ranking'
@@ -267,6 +279,7 @@ export interface RootRouteChildren {
   IndicacoesRoute: typeof IndicacoesRoute
   MetasRoute: typeof MetasRoute
   NotificacoesRoute: typeof NotificacoesRoute
+  PerformanceRoute: typeof PerformanceRoute
   PremiumRoute: typeof PremiumRoute
   PricingRoute: typeof PricingRoute
   RankingRoute: typeof RankingRoute
@@ -333,6 +346,13 @@ declare module '@tanstack/react-router' {
       path: '/premium'
       fullPath: '/premium'
       preLoaderRoute: typeof PremiumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/performance': {
+      id: '/performance'
+      path: '/performance'
+      fullPath: '/performance'
+      preLoaderRoute: typeof PerformanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notificacoes': {
@@ -427,6 +447,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndicacoesRoute: IndicacoesRoute,
   MetasRoute: MetasRoute,
   NotificacoesRoute: NotificacoesRoute,
+  PerformanceRoute: PerformanceRoute,
   PremiumRoute: PremiumRoute,
   PricingRoute: PricingRoute,
   RankingRoute: RankingRoute,
