@@ -4,6 +4,8 @@ import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
+import { generateGuardianReport, type Period } from "@/lib/guardianReport";
+import { toast } from "sonner";
 import {
   Users, Calendar, TrendingUp, TrendingDown, Target, FileText, Bell,
   Download, AlertTriangle, CheckCircle2, Clock, BookOpen, Flame,
@@ -335,15 +337,27 @@ function ResponsavelPage() {
               Baixe um relatório completo com todos os indicadores do período.
             </p>
             <div className="space-y-2">
-              <Button size="sm" className="w-full justify-start" variant="outline">
-                <Download className="w-4 h-4 mr-2" /> Relatório semanal (PDF)
-              </Button>
-              <Button size="sm" className="w-full justify-start" variant="outline">
-                <Download className="w-4 h-4 mr-2" /> Relatório mensal (PDF)
-              </Button>
-              <Button size="sm" className="w-full justify-start" variant="outline">
-                <Download className="w-4 h-4 mr-2" /> Boletim trimestral (PDF)
-              </Button>
+              {(["semanal","mensal","trimestral"] as Period[]).map((p) => (
+                <Button
+                  key={p}
+                  size="sm"
+                  className="w-full justify-start"
+                  variant="outline"
+                  onClick={() => {
+                    try {
+                      generateGuardianReport(student, p);
+                      toast.success(`Relatório ${p} gerado`, { description: `Download iniciado para ${student.name}.` });
+                    } catch (e) {
+                      toast.error("Falha ao gerar PDF", { description: String(e) });
+                    }
+                  }}
+                >
+                  <Download className="w-4 h-4 mr-2" />
+                  {p === "semanal" && "Relatório semanal (PDF)"}
+                  {p === "mensal" && "Relatório mensal (PDF)"}
+                  {p === "trimestral" && "Boletim trimestral (PDF)"}
+                </Button>
+              ))}
             </div>
           </div>
         </aside>
