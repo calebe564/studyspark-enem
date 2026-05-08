@@ -17,6 +17,7 @@ import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
+import { Route as IndicacoesRouteImport } from './routes/indicacoes'
 import { Route as IaRouteImport } from './routes/ia'
 import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
 import { Route as DashboardRouteImport } from './routes/dashboard'
@@ -64,6 +65,11 @@ const PremiumRoute = PremiumRouteImport.update({
 const NotificacoesRoute = NotificacoesRouteImport.update({
   id: '/notificacoes',
   path: '/notificacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndicacoesRoute = IndicacoesRouteImport.update({
+  id: '/indicacoes',
+  path: '/indicacoes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IaRoute = IaRouteImport.update({
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/ia': typeof IaRoute
+  '/indicacoes': typeof IndicacoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/ia': typeof IaRoute
+  '/indicacoes': typeof IndicacoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/ia': typeof IaRoute
+  '/indicacoes': typeof IndicacoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/diagnostico'
     | '/ia'
+    | '/indicacoes'
     | '/notificacoes'
     | '/premium'
     | '/pricing'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/diagnostico'
     | '/ia'
+    | '/indicacoes'
     | '/notificacoes'
     | '/premium'
     | '/pricing'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/diagnostico'
     | '/ia'
+    | '/indicacoes'
     | '/notificacoes'
     | '/premium'
     | '/pricing'
@@ -228,6 +240,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   DiagnosticoRoute: typeof DiagnosticoRoute
   IaRoute: typeof IaRoute
+  IndicacoesRoute: typeof IndicacoesRoute
   NotificacoesRoute: typeof NotificacoesRoute
   PremiumRoute: typeof PremiumRoute
   PricingRoute: typeof PricingRoute
@@ -294,6 +307,13 @@ declare module '@tanstack/react-router' {
       path: '/notificacoes'
       fullPath: '/notificacoes'
       preLoaderRoute: typeof NotificacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/indicacoes': {
+      id: '/indicacoes'
+      path: '/indicacoes'
+      fullPath: '/indicacoes'
+      preLoaderRoute: typeof IndicacoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ia': {
@@ -364,6 +384,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   DiagnosticoRoute: DiagnosticoRoute,
   IaRoute: IaRoute,
+  IndicacoesRoute: IndicacoesRoute,
   NotificacoesRoute: NotificacoesRoute,
   PremiumRoute: PremiumRoute,
   PricingRoute: PricingRoute,
