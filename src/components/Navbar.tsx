@@ -19,6 +19,7 @@ export function Navbar() {
         </Link>
         <div className="hidden md:flex items-center gap-8 text-sm font-medium">
           <Link to="/" className="hover:text-primary transition-colors">Início</Link>
+          <Link to="/perfil" className="hover:text-primary transition-colors">Perfil</Link>
           <Link to="/pricing" className="hover:text-primary transition-colors">Planos</Link>
           <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
           <Link to="/aula" className="hover:text-primary transition-colors">Aula</Link>
