@@ -229,14 +229,15 @@ function PerformancePage() {
             </div>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={weeklyData}>
+                <ComposedChart data={weeklyData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
                   <XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={11} />
                   <YAxis yAxisId="l" stroke="hsl(var(--muted-foreground))" fontSize={11} />
                   <YAxis yAxisId="r" orientation="right" stroke="hsl(var(--muted-foreground))" fontSize={11} domain={[0, 100]} />
                   <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
                   <Bar yAxisId="l" dataKey="questoes" fill="oklch(0.7 0.2 280)" radius={[6, 6, 0, 0]} />
-                  <Line yAxisId="r" type="monotone" dataKey="acertos" stroke="oklch(0.7 0.2 320)" strokeWidth={2} />
+                  <Line yAxisId="r" type="monotone" dataKey="acertos" stroke="oklch(0.7 0.2 320)" strokeWidth={2} dot={{ r: 4 }} />
+                </ComposedChart>
                 </BarChart>
               </ResponsiveContainer>
             </div>
