@@ -128,6 +128,9 @@ function Dashboard() {
 
         <div className="grid lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-5">
+            {/* XP & NÍVEL */}
+            <XpLevelCard />
+
             {/* 1. MISSÕES DIÁRIAS GAMIFICADAS */}
             <DailyMissions />
 
