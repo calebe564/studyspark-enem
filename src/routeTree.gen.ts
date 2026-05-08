@@ -14,6 +14,7 @@ import { Route as SimuladosRouteImport } from './routes/simulados'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as RevisoesRouteImport } from './routes/revisoes'
 import { Route as ResultadoRouteImport } from './routes/resultado'
+import { Route as ResponsavelRouteImport } from './routes/responsavel'
 import { Route as RedacaoRouteImport } from './routes/redacao'
 import { Route as RecompensasRouteImport } from './routes/recompensas'
 import { Route as RankingRouteImport } from './routes/ranking'
@@ -62,6 +63,11 @@ const RevisoesRoute = RevisoesRouteImport.update({
 const ResultadoRoute = ResultadoRouteImport.update({
   id: '/resultado',
   path: '/resultado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResponsavelRoute = ResponsavelRouteImport.update({
+  id: '/responsavel',
+  path: '/responsavel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RedacaoRoute = RedacaoRouteImport.update({
@@ -210,6 +216,7 @@ export interface FileRoutesByFullPath {
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
+  '/responsavel': typeof ResponsavelRoute
   '/resultado': typeof ResultadoRoute
   '/revisoes': typeof RevisoesRoute
   '/roadmap': typeof RoadmapRoute
@@ -241,6 +248,7 @@ export interface FileRoutesByTo {
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
+  '/responsavel': typeof ResponsavelRoute
   '/resultado': typeof ResultadoRoute
   '/revisoes': typeof RevisoesRoute
   '/roadmap': typeof RoadmapRoute
@@ -273,6 +281,7 @@ export interface FileRoutesById {
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
+  '/responsavel': typeof ResponsavelRoute
   '/resultado': typeof ResultadoRoute
   '/revisoes': typeof RevisoesRoute
   '/roadmap': typeof RoadmapRoute
@@ -306,6 +315,7 @@ export interface FileRouteTypes {
     | '/ranking'
     | '/recompensas'
     | '/redacao'
+    | '/responsavel'
     | '/resultado'
     | '/revisoes'
     | '/roadmap'
@@ -337,6 +347,7 @@ export interface FileRouteTypes {
     | '/ranking'
     | '/recompensas'
     | '/redacao'
+    | '/responsavel'
     | '/resultado'
     | '/revisoes'
     | '/roadmap'
@@ -368,6 +379,7 @@ export interface FileRouteTypes {
     | '/ranking'
     | '/recompensas'
     | '/redacao'
+    | '/responsavel'
     | '/resultado'
     | '/revisoes'
     | '/roadmap'
@@ -400,6 +412,7 @@ export interface RootRouteChildren {
   RankingRoute: typeof RankingRoute
   RecompensasRoute: typeof RecompensasRoute
   RedacaoRoute: typeof RedacaoRoute
+  ResponsavelRoute: typeof ResponsavelRoute
   ResultadoRoute: typeof ResultadoRoute
   RevisoesRoute: typeof RevisoesRoute
   RoadmapRoute: typeof RoadmapRoute
@@ -442,6 +455,13 @@ declare module '@tanstack/react-router' {
       path: '/resultado'
       fullPath: '/resultado'
       preLoaderRoute: typeof ResultadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/responsavel': {
+      id: '/responsavel'
+      path: '/responsavel'
+      fullPath: '/responsavel'
+      preLoaderRoute: typeof ResponsavelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/redacao': {
@@ -640,6 +660,7 @@ const rootRouteChildren: RootRouteChildren = {
   RankingRoute: RankingRoute,
   RecompensasRoute: RecompensasRoute,
   RedacaoRoute: RedacaoRoute,
+  ResponsavelRoute: ResponsavelRoute,
   ResultadoRoute: ResultadoRoute,
   RevisoesRoute: RevisoesRoute,
   RoadmapRoute: RoadmapRoute,
