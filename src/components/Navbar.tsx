@@ -26,6 +26,7 @@ export function Navbar() {
           <Link to="/ranking" className="hover:text-primary transition-colors">Ranking</Link>
           <Link to="/conquistas" className="hover:text-primary transition-colors">Conquistas</Link>
           <Link to="/roadmap" className="hover:text-primary transition-colors">Roadmap</Link>
+          <Link to="/comunidade" className="hover:text-primary transition-colors">Comunidade</Link>
           <Link to="/diagnostico" className="hover:text-primary transition-colors">Diagnóstico</Link>
         </div>
         <div className="hidden md:flex items-center gap-3">
@@ -58,6 +59,7 @@ export function Navbar() {
           <Link to="/ranking" onClick={() => setOpen(false)}>Ranking</Link>
           <Link to="/conquistas" onClick={() => setOpen(false)}>Conquistas</Link>
           <Link to="/roadmap" onClick={() => setOpen(false)}>Roadmap</Link>
+          <Link to="/comunidade" onClick={() => setOpen(false)}>Comunidade</Link>
           <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
           {user ? (
             <Button variant="outline" className="w-full" onClick={() => { signOut(); setOpen(false); }}>Sair</Button>
