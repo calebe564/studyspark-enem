@@ -40,7 +40,7 @@ export async function logAdminAccess(action: string, status: "success" | "fail" 
     const { data: { user } } = await supabase.auth.getUser();
     await supabase.from("admin_access_logs").insert({
       user_id: user?.id ?? null,
-      email: user?.email ?? metadata.email ?? null,
+      email: user?.email ?? (typeof metadata.email === "string" ? metadata.email : null),
       action,
       status,
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
