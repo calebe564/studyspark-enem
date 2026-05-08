@@ -132,6 +132,9 @@ function Dashboard() {
             {/* XP & NÍVEL */}
             <XpLevelCard />
 
+            {/* REVISÕES INTELIGENTES */}
+            <ReviewsPreview />
+
             {/* 1. MISSÕES DIÁRIAS GAMIFICADAS */}
             <DailyMissions />
 
