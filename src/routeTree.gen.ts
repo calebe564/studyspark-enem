@@ -39,7 +39,20 @@ import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as AutomacoesRouteImport } from './routes/automacoes'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AulaRouteImport } from './routes/aula'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminLoginRouteImport } from './routes/admin_.login'
+import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
+import { Route as AdminSimuladosRouteImport } from './routes/admin.simulados'
+import { Route as AdminSegurancaRouteImport } from './routes/admin.seguranca'
+import { Route as AdminRedacoesRouteImport } from './routes/admin.redacoes'
+import { Route as AdminIaRouteImport } from './routes/admin.ia'
+import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
+import { Route as AdminConteudoRouteImport } from './routes/admin.conteudo'
+import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
+import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
+import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 
 const SprintEnemRoute = SprintEnemRouteImport.update({
   id: '/sprint-enem',
@@ -191,14 +204,80 @@ const AulaRoute = AulaRouteImport.update({
   path: '/aula',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin_/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUsuariosRoute = AdminUsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSimuladosRoute = AdminSimuladosRouteImport.update({
+  id: '/simulados',
+  path: '/simulados',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSegurancaRoute = AdminSegurancaRouteImport.update({
+  id: '/seguranca',
+  path: '/seguranca',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRedacoesRoute = AdminRedacoesRouteImport.update({
+  id: '/redacoes',
+  path: '/redacoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminIaRoute = AdminIaRouteImport.update({
+  id: '/ia',
+  path: '/ia',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFinanceiroRoute = AdminFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminConteudoRoute = AdminConteudoRouteImport.update({
+  id: '/conteudo',
+  path: '/conteudo',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminConfiguracoesRoute = AdminConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminComunidadeRoute = AdminComunidadeRouteImport.update({
+  id: '/comunidade',
+  path: '/comunidade',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/automacoes': typeof AutomacoesRoute
@@ -229,6 +308,18 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/comunidade': typeof AdminComunidadeRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/conteudo': typeof AdminConteudoRoute
+  '/admin/financeiro': typeof AdminFinanceiroRoute
+  '/admin/ia': typeof AdminIaRoute
+  '/admin/redacoes': typeof AdminRedacoesRoute
+  '/admin/seguranca': typeof AdminSegurancaRoute
+  '/admin/simulados': typeof AdminSimuladosRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -262,10 +353,23 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/comunidade': typeof AdminComunidadeRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/conteudo': typeof AdminConteudoRoute
+  '/admin/financeiro': typeof AdminFinanceiroRoute
+  '/admin/ia': typeof AdminIaRoute
+  '/admin/redacoes': typeof AdminRedacoesRoute
+  '/admin/seguranca': typeof AdminSegurancaRoute
+  '/admin/simulados': typeof AdminSimuladosRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/automacoes': typeof AutomacoesRoute
@@ -296,11 +400,24 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/comunidade': typeof AdminComunidadeRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/conteudo': typeof AdminConteudoRoute
+  '/admin/financeiro': typeof AdminFinanceiroRoute
+  '/admin/ia': typeof AdminIaRoute
+  '/admin/redacoes': typeof AdminRedacoesRoute
+  '/admin/seguranca': typeof AdminSegurancaRoute
+  '/admin/simulados': typeof AdminSimuladosRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
+  '/admin_/login': typeof AdminLoginRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/aula'
     | '/auth'
     | '/automacoes'
@@ -331,6 +448,18 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/admin/analytics'
+    | '/admin/comunidade'
+    | '/admin/configuracoes'
+    | '/admin/conteudo'
+    | '/admin/financeiro'
+    | '/admin/ia'
+    | '/admin/redacoes'
+    | '/admin/seguranca'
+    | '/admin/simulados'
+    | '/admin/usuarios'
+    | '/admin/login'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -364,9 +493,22 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/admin/analytics'
+    | '/admin/comunidade'
+    | '/admin/configuracoes'
+    | '/admin/conteudo'
+    | '/admin/financeiro'
+    | '/admin/ia'
+    | '/admin/redacoes'
+    | '/admin/seguranca'
+    | '/admin/simulados'
+    | '/admin/usuarios'
+    | '/admin/login'
+    | '/admin'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/aula'
     | '/auth'
     | '/automacoes'
@@ -397,10 +539,23 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/admin/analytics'
+    | '/admin/comunidade'
+    | '/admin/configuracoes'
+    | '/admin/conteudo'
+    | '/admin/financeiro'
+    | '/admin/ia'
+    | '/admin/redacoes'
+    | '/admin/seguranca'
+    | '/admin/simulados'
+    | '/admin/usuarios'
+    | '/admin_/login'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AulaRoute: typeof AulaRoute
   AuthRoute: typeof AuthRoute
   AutomacoesRoute: typeof AutomacoesRoute
@@ -431,6 +586,7 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   SimuladosRoute: typeof SimuladosRoute
   SprintEnemRoute: typeof SprintEnemRoute
+  AdminLoginRoute: typeof AdminLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -645,6 +801,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AulaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -652,11 +815,126 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin_/login': {
+      id: '/admin_/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/usuarios': {
+      id: '/admin/usuarios'
+      path: '/usuarios'
+      fullPath: '/admin/usuarios'
+      preLoaderRoute: typeof AdminUsuariosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/simulados': {
+      id: '/admin/simulados'
+      path: '/simulados'
+      fullPath: '/admin/simulados'
+      preLoaderRoute: typeof AdminSimuladosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/seguranca': {
+      id: '/admin/seguranca'
+      path: '/seguranca'
+      fullPath: '/admin/seguranca'
+      preLoaderRoute: typeof AdminSegurancaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/redacoes': {
+      id: '/admin/redacoes'
+      path: '/redacoes'
+      fullPath: '/admin/redacoes'
+      preLoaderRoute: typeof AdminRedacoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/ia': {
+      id: '/admin/ia'
+      path: '/ia'
+      fullPath: '/admin/ia'
+      preLoaderRoute: typeof AdminIaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/financeiro': {
+      id: '/admin/financeiro'
+      path: '/financeiro'
+      fullPath: '/admin/financeiro'
+      preLoaderRoute: typeof AdminFinanceiroRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/conteudo': {
+      id: '/admin/conteudo'
+      path: '/conteudo'
+      fullPath: '/admin/conteudo'
+      preLoaderRoute: typeof AdminConteudoRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/configuracoes': {
+      id: '/admin/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/admin/configuracoes'
+      preLoaderRoute: typeof AdminConfiguracoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/comunidade': {
+      id: '/admin/comunidade'
+      path: '/comunidade'
+      fullPath: '/admin/comunidade'
+      preLoaderRoute: typeof AdminComunidadeRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/analytics': {
+      id: '/admin/analytics'
+      path: '/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminComunidadeRoute: typeof AdminComunidadeRoute
+  AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
+  AdminConteudoRoute: typeof AdminConteudoRoute
+  AdminFinanceiroRoute: typeof AdminFinanceiroRoute
+  AdminIaRoute: typeof AdminIaRoute
+  AdminRedacoesRoute: typeof AdminRedacoesRoute
+  AdminSegurancaRoute: typeof AdminSegurancaRoute
+  AdminSimuladosRoute: typeof AdminSimuladosRoute
+  AdminUsuariosRoute: typeof AdminUsuariosRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminComunidadeRoute: AdminComunidadeRoute,
+  AdminConfiguracoesRoute: AdminConfiguracoesRoute,
+  AdminConteudoRoute: AdminConteudoRoute,
+  AdminFinanceiroRoute: AdminFinanceiroRoute,
+  AdminIaRoute: AdminIaRoute,
+  AdminRedacoesRoute: AdminRedacoesRoute,
+  AdminSegurancaRoute: AdminSegurancaRoute,
+  AdminSimuladosRoute: AdminSimuladosRoute,
+  AdminUsuariosRoute: AdminUsuariosRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   AulaRoute: AulaRoute,
   AuthRoute: AuthRoute,
   AutomacoesRoute: AutomacoesRoute,
@@ -687,7 +965,17 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   SimuladosRoute: SimuladosRoute,
   SprintEnemRoute: SprintEnemRoute,
+  AdminLoginRoute: AdminLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
