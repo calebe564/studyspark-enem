@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SprintEnemRouteImport } from './routes/sprint-enem'
 import { Route as SimuladosRouteImport } from './routes/simulados'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as RevisoesRouteImport } from './routes/revisoes'
@@ -36,6 +37,11 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AulaRouteImport } from './routes/aula'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SprintEnemRoute = SprintEnemRouteImport.update({
+  id: '/sprint-enem',
+  path: '/sprint-enem',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SimuladosRoute = SimuladosRouteImport.update({
   id: '/simulados',
   path: '/simulados',
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/revisoes': typeof RevisoesRoute
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
+  '/sprint-enem': typeof SprintEnemRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -222,6 +229,7 @@ export interface FileRoutesByTo {
   '/revisoes': typeof RevisoesRoute
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
+  '/sprint-enem': typeof SprintEnemRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -251,6 +259,7 @@ export interface FileRoutesById {
   '/revisoes': typeof RevisoesRoute
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
+  '/sprint-enem': typeof SprintEnemRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -281,6 +290,7 @@ export interface FileRouteTypes {
     | '/revisoes'
     | '/roadmap'
     | '/simulados'
+    | '/sprint-enem'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -309,6 +319,7 @@ export interface FileRouteTypes {
     | '/revisoes'
     | '/roadmap'
     | '/simulados'
+    | '/sprint-enem'
   id:
     | '__root__'
     | '/'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/revisoes'
     | '/roadmap'
     | '/simulados'
+    | '/sprint-enem'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -366,10 +378,18 @@ export interface RootRouteChildren {
   RevisoesRoute: typeof RevisoesRoute
   RoadmapRoute: typeof RoadmapRoute
   SimuladosRoute: typeof SimuladosRoute
+  SprintEnemRoute: typeof SprintEnemRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sprint-enem': {
+      id: '/sprint-enem'
+      path: '/sprint-enem'
+      fullPath: '/sprint-enem'
+      preLoaderRoute: typeof SprintEnemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/simulados': {
       id: '/simulados'
       path: '/simulados'
@@ -582,6 +602,7 @@ const rootRouteChildren: RootRouteChildren = {
   RevisoesRoute: RevisoesRoute,
   RoadmapRoute: RoadmapRoute,
   SimuladosRoute: SimuladosRoute,
+  SprintEnemRoute: SprintEnemRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

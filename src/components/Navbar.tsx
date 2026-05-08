@@ -25,6 +25,7 @@ export function Navbar() {
           <Link to="/aula" className="hover:text-primary transition-colors">Aula</Link>
           <Link to="/performance" className="hover:text-primary transition-colors">Performance</Link>
           <Link to="/foco" className="hover:text-primary transition-colors flex items-center gap-1">Foco <span className="text-[9px] font-bold bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-1.5 py-0.5 rounded-full">ZEN</span></Link>
+          <Link to="/sprint-enem" className="hover:text-primary transition-colors flex items-center gap-1">Sprint <span className="text-[9px] font-bold bg-gradient-to-r from-rose-600 to-orange-500 text-white px-1.5 py-0.5 rounded-full">30D</span></Link>
           <Link to="/ia" className="hover:text-primary transition-colors flex items-center gap-1">IA <span className="text-[9px] font-bold bg-gradient-to-r from-primary to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">NEW</span></Link>
           <Link to="/revisoes" className="hover:text-primary transition-colors">Revisões</Link>
           <Link to="/redacao" className="hover:text-primary transition-colors flex items-center gap-1">Redação <span className="text-[9px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.5 rounded-full">PRO</span></Link>
