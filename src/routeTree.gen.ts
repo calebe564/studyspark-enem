@@ -28,6 +28,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ConquistasRouteImport } from './routes/conquistas'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AulaRouteImport } from './routes/aula'
 import { Route as IndexRouteImport } from './routes/index'
@@ -127,6 +128,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
   path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuscaRoute = BuscaRouteImport.update({
+  id: '/busca',
+  path: '/busca',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -147,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
+  '/busca': typeof BuscaRoute
   '/checkout': typeof CheckoutRoute
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
@@ -171,6 +178,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
+  '/busca': typeof BuscaRoute
   '/checkout': typeof CheckoutRoute
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
@@ -196,6 +204,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
+  '/busca': typeof BuscaRoute
   '/checkout': typeof CheckoutRoute
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
@@ -222,6 +231,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aula'
     | '/auth'
+    | '/busca'
     | '/checkout'
     | '/comunidade'
     | '/conquistas'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aula'
     | '/auth'
+    | '/busca'
     | '/checkout'
     | '/comunidade'
     | '/conquistas'
@@ -270,6 +281,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aula'
     | '/auth'
+    | '/busca'
     | '/checkout'
     | '/comunidade'
     | '/conquistas'
@@ -295,6 +307,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AulaRoute: typeof AulaRoute
   AuthRoute: typeof AuthRoute
+  BuscaRoute: typeof BuscaRoute
   CheckoutRoute: typeof CheckoutRoute
   ComunidadeRoute: typeof ComunidadeRoute
   ConquistasRoute: typeof ConquistasRoute
@@ -451,6 +464,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/busca': {
+      id: '/busca'
+      path: '/busca'
+      fullPath: '/busca'
+      preLoaderRoute: typeof BuscaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -479,6 +499,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AulaRoute: AulaRoute,
   AuthRoute: AuthRoute,
+  BuscaRoute: BuscaRoute,
   CheckoutRoute: CheckoutRoute,
   ComunidadeRoute: ComunidadeRoute,
   ConquistasRoute: ConquistasRoute,
