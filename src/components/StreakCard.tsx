@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Flame, Trophy, AlertTriangle, Sparkles, Lock, CheckCircle2 } from "lucide-react";
+import { Flame, Trophy, AlertTriangle, Sparkles, Lock, CheckCircle2, Zap, Crown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useStudyPlan } from "@/hooks/useStudyPlan";
+import { toast } from "sonner";
 
 const STREAK_KEY = "bee-streak-v1";
+const CLAIMED_KEY = "bee-streak-claimed-v1";
 
 type StreakState = {
   count: number;
-  lastDay: string; // YYYY-MM-DD
+  lastDay: string;
   best: number;
 };
 
@@ -33,12 +36,32 @@ const MOTIVATIONAL = [
   "Continue. Os aprovados são os que não param.",
 ];
 
-const MILESTONES = [
-  { days: 3, label: "Iniciante de Ferro", reward: "+100 XP bônus", icon: Flame },
-  { days: 7, label: "Semana Perfeita", reward: "Badge exclusiva 🥇", icon: Trophy },
-  { days: 30, label: "Mês de Aço", reward: "Aula bônus liberada", icon: Sparkles },
-  { days: 100, label: "Lendário", reward: "Mentoria gratuita", icon: Trophy },
+type Milestone = {
+  days: number;
+  label: string;
+  reward: string;
+  xp: number;
+  icon: typeof Flame;
+  badge: string;
+};
+
+const MILESTONES: Milestone[] = [
+  { days: 3, label: "Iniciante de Ferro", reward: "+150 XP", xp: 150, icon: Flame, badge: "🔥" },
+  { days: 7, label: "Semana Perfeita", reward: "+500 XP + Badge", xp: 500, icon: Trophy, badge: "🥇" },
+  { days: 30, label: "Mês de Aço", reward: "+2000 XP + Aula bônus", xp: 2000, icon: Sparkles, badge: "💎" },
+  { days: 100, label: "Lendário", reward: "+10000 XP + Mentoria", xp: 10000, icon: Crown, badge: "👑" },
 ];
+
+function loadClaimed(): number[] {
+  try {
+    const raw = localStorage.getItem(CLAIMED_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {}
+  return [];
+}
+function saveClaimed(arr: number[]) {
+  try { localStorage.setItem(CLAIMED_KEY, JSON.stringify(arr)); } catch {}
+}
 
 function loadState(): StreakState {
   try {
@@ -55,6 +78,8 @@ function saveState(s: StreakState) {
 export function StreakCard() {
   const [state, setState] = useState<StreakState>(() => loadState());
   const [pulse, setPulse] = useState(false);
+  const [claimed, setClaimed] = useState<number[]>(() => loadClaimed());
+  const { addXp } = useStudyPlan();
 
   // Update streak based on date
   useEffect(() => {
@@ -74,6 +99,26 @@ export function StreakCard() {
       return next;
     });
   }, []);
+
+  // Auto-claim milestone rewards when reached
+  useEffect(() => {
+    const reached = MILESTONES.filter((m) => state.count >= m.days && !claimed.includes(m.days));
+    if (reached.length === 0) return;
+
+    const newClaimed = [...claimed];
+    reached.forEach((m, i) => {
+      newClaimed.push(m.days);
+      addXp(m.xp);
+      setTimeout(() => {
+        toast.success(`${m.badge} ${m.label} desbloqueado!`, {
+          description: `Você ganhou ${m.reward} por estudar ${m.days} dias seguidos.`,
+          duration: 6000,
+        });
+      }, i * 800);
+    });
+    saveClaimed(newClaimed);
+    setClaimed(newClaimed);
+  }, [state.count, claimed, addXp]);
 
   const motivational = useMemo(() => {
     const i = new Date().getDate() % MOTIVATIONAL.length;

@@ -104,5 +104,16 @@ export function useStudyPlan() {
     });
   }, [user, persistCloud]);
 
-  return { plan, loaded, setPlan, completeMission, user };
+  const addXp = useCallback((amount: number) => {
+    setPlanState((prev) => {
+      if (!prev) return prev;
+      const next: StudyPlan = { ...prev, xp: prev.xp + amount };
+      next.userLevel = 1 + Math.floor(next.xp / 500);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+      if (user) void persistCloud(next);
+      return next;
+    });
+  }, [user, persistCloud]);
+
+  return { plan, loaded, setPlan, completeMission, addXp, user };
 }
