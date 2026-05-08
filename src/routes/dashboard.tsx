@@ -12,6 +12,7 @@ import {
 import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { useState } from "react";
 import { StreakCard } from "@/components/StreakCard";
+import { DailyMissions } from "@/components/DailyMissions";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -126,22 +127,8 @@ function Dashboard() {
 
         <div className="grid lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-5">
-            {/* 1. PLANO DE ESTUDO DIÁRIO */}
-            <Card className="p-6">
-              <SectionHeader icon={Calendar} title="Plano de estudo diário"
-                right={<span className="text-xs text-muted-foreground">{doneCount}/{plan.missions.length} · {progressPct}%</span>} />
-              <div className="h-2 rounded-full bg-muted overflow-hidden mb-4">
-                <div className="h-full bg-gradient-cta rounded-full transition-all" style={{ width: `${progressPct}%` }} />
-              </div>
-              <div className="space-y-2">
-                {todayMissions.map((m) => (
-                  <MissionRow key={m.id} m={m} onStart={() => completeMission(m.id)} />
-                ))}
-                {premiumMissions.map((m) => (
-                  <MissionRow key={m.id} m={m} locked={!isPremium} onStart={() => isPremium && completeMission(m.id)} />
-                ))}
-              </div>
-            </Card>
+            {/* 1. MISSÕES DIÁRIAS GAMIFICADAS */}
+            <DailyMissions />
 
             {/* 2. AULAS LIBERADAS */}
             <Card className="p-6">
