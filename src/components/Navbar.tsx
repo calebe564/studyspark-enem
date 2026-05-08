@@ -3,6 +3,7 @@ import { GraduationCap, Menu, LogOut } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { NotificationBell } from "@/components/NotificationBell";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
