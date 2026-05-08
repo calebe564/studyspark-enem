@@ -342,16 +342,16 @@ function Urgency() {
 /* ---------------- FINAL CTA ---------------- */
 function FinalCTA() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
-      <div className="bg-gradient-cta rounded-3xl p-10 md:p-16 text-center text-white shadow-glow relative overflow-hidden">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-12 md:pb-20">
+      <div className="bg-gradient-cta rounded-2xl md:rounded-3xl p-6 sm:p-10 md:p-16 text-center text-white shadow-glow relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-glow opacity-50" />
         <div className="relative">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold mb-5">
             <Users className="w-3 h-3" /> JUNTE-SE A +50 MIL ESTUDANTES
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span className="underline decoration-wavy decoration-white/50">5 minutos</span> daqui.</h2>
-          <p className="text-white/90 max-w-xl mx-auto mb-8 text-lg">Faça o teste agora. É grátis, não pede cartão e o seu plano fica pronto na hora.</p>
-          <Button size="lg" className="bg-white text-primary hover:bg-white/90 h-16 px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span className="underline decoration-wavy decoration-white/50">5 minutos</span> daqui.</h2>
+          <p className="text-white/90 max-w-xl mx-auto mb-8 text-base sm:text-lg">Faça o teste agora. É grátis, não pede cartão e o seu plano fica pronto na hora.</p>
+          <Button size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 h-14 sm:h-16 px-6 sm:px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
             <Link to="/diagnostico">Fazer teste grátis agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
           </Button>
           <div className="mt-5 text-sm text-white/80 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
