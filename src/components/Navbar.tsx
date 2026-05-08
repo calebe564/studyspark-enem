@@ -42,6 +42,7 @@ export function Navbar() {
           <Link to="/metas" className="hover:text-primary transition-colors">Metas</Link>
           <Link to="/automacoes" className="hover:text-primary transition-colors flex items-center gap-1">Automações <span className="text-[9px] font-bold bg-gradient-to-r from-sky-500 to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">AUTO</span></Link>
           <Link to="/diagnostico" className="hover:text-primary transition-colors">Diagnóstico</Link>
+          <Link to="/marca" className="hover:text-primary transition-colors flex items-center gap-1">Marca <span className="text-[9px] font-bold bg-gradient-to-r from-primary to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">Be.</span></Link>
         </div>
         <div className="hidden md:flex items-center gap-3">
           <Link to="/busca" className="p-2 hover:bg-muted rounded-lg" aria-label="Buscar">
@@ -91,6 +92,7 @@ export function Navbar() {
           <Link to="/metas" onClick={() => setOpen(false)}>Metas</Link>
           <Link to="/automacoes" onClick={() => setOpen(false)}>Automações Email & WhatsApp</Link>
           <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
+          <Link to="/marca" onClick={() => setOpen(false)}>Identidade da Marca</Link>
           {user ? (
             <Button variant="outline" className="w-full" onClick={() => { signOut(); setOpen(false); }}>Sair</Button>
           ) : (
