@@ -24,6 +24,7 @@ import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
 import { Route as MetasRouteImport } from './routes/metas'
+import { Route as MarcaRouteImport } from './routes/marca'
 import { Route as IndicacoesRouteImport } from './routes/indicacoes'
 import { Route as IaRouteImport } from './routes/ia'
 import { Route as FocoRouteImport } from './routes/foco'
@@ -113,6 +114,11 @@ const NotificacoesRoute = NotificacoesRouteImport.update({
 const MetasRoute = MetasRouteImport.update({
   id: '/metas',
   path: '/metas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarcaRoute = MarcaRouteImport.update({
+  id: '/marca',
+  path: '/marca',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndicacoesRoute = IndicacoesRouteImport.update({
@@ -207,6 +213,7 @@ export interface FileRoutesByFullPath {
   '/foco': typeof FocoRoute
   '/ia': typeof IaRoute
   '/indicacoes': typeof IndicacoesRoute
+  '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
   '/perfil': typeof PerfilRoute
@@ -239,6 +246,7 @@ export interface FileRoutesByTo {
   '/foco': typeof FocoRoute
   '/ia': typeof IaRoute
   '/indicacoes': typeof IndicacoesRoute
+  '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
   '/perfil': typeof PerfilRoute
@@ -272,6 +280,7 @@ export interface FileRoutesById {
   '/foco': typeof FocoRoute
   '/ia': typeof IaRoute
   '/indicacoes': typeof IndicacoesRoute
+  '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
   '/perfil': typeof PerfilRoute
@@ -306,6 +315,7 @@ export interface FileRouteTypes {
     | '/foco'
     | '/ia'
     | '/indicacoes'
+    | '/marca'
     | '/metas'
     | '/notificacoes'
     | '/perfil'
@@ -338,6 +348,7 @@ export interface FileRouteTypes {
     | '/foco'
     | '/ia'
     | '/indicacoes'
+    | '/marca'
     | '/metas'
     | '/notificacoes'
     | '/perfil'
@@ -370,6 +381,7 @@ export interface FileRouteTypes {
     | '/foco'
     | '/ia'
     | '/indicacoes'
+    | '/marca'
     | '/metas'
     | '/notificacoes'
     | '/perfil'
@@ -403,6 +415,7 @@ export interface RootRouteChildren {
   FocoRoute: typeof FocoRoute
   IaRoute: typeof IaRoute
   IndicacoesRoute: typeof IndicacoesRoute
+  MarcaRoute: typeof MarcaRoute
   MetasRoute: typeof MetasRoute
   NotificacoesRoute: typeof NotificacoesRoute
   PerfilRoute: typeof PerfilRoute
@@ -525,6 +538,13 @@ declare module '@tanstack/react-router' {
       path: '/metas'
       fullPath: '/metas'
       preLoaderRoute: typeof MetasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marca': {
+      id: '/marca'
+      path: '/marca'
+      fullPath: '/marca'
+      preLoaderRoute: typeof MarcaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/indicacoes': {
@@ -651,6 +671,7 @@ const rootRouteChildren: RootRouteChildren = {
   FocoRoute: FocoRoute,
   IaRoute: IaRoute,
   IndicacoesRoute: IndicacoesRoute,
+  MarcaRoute: MarcaRoute,
   MetasRoute: MetasRoute,
   NotificacoesRoute: NotificacoesRoute,
   PerfilRoute: PerfilRoute,
