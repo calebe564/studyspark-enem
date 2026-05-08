@@ -33,6 +33,7 @@ export function Navbar() {
           <Link to="/ranking" className="hover:text-primary transition-colors">Ranking</Link>
           <Link to="/eventos" className="hover:text-primary transition-colors flex items-center gap-1">Eventos <span className="text-[9px] font-bold bg-rose-500 text-white px-1.5 py-0.5 rounded-full">LIVE</span></Link>
           <Link to="/conquistas" className="hover:text-primary transition-colors">Conquistas</Link>
+          <Link to="/certificados" className="hover:text-primary transition-colors flex items-center gap-1">Certificados <span className="text-[9px] font-bold bg-gradient-to-r from-amber-400 to-yellow-500 text-black px-1.5 py-0.5 rounded-full">★</span></Link>
           <Link to="/recompensas" className="hover:text-primary transition-colors flex items-center gap-1">Loja <span className="text-[9px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.5 rounded-full">XP</span></Link>
           <Link to="/roadmap" className="hover:text-primary transition-colors">Roadmap</Link>
           <Link to="/comunidade" className="hover:text-primary transition-colors">Comunidade</Link>
@@ -80,6 +81,7 @@ export function Navbar() {
           <Link to="/ranking" onClick={() => setOpen(false)}>Ranking</Link>
           <Link to="/eventos" onClick={() => setOpen(false)}>Eventos ao Vivo</Link>
           <Link to="/conquistas" onClick={() => setOpen(false)}>Conquistas</Link>
+          <Link to="/certificados" onClick={() => setOpen(false)}>Certificados</Link>
           <Link to="/recompensas" onClick={() => setOpen(false)}>Loja & Recompensas</Link>
           <Link to="/roadmap" onClick={() => setOpen(false)}>Roadmap</Link>
           <Link to="/comunidade" onClick={() => setOpen(false)}>Comunidade</Link>

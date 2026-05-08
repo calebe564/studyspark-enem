@@ -32,6 +32,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ConquistasRouteImport } from './routes/conquistas'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CertificadosRouteImport } from './routes/certificados'
 import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as AutomacoesRouteImport } from './routes/automacoes'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -153,6 +154,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
   path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CertificadosRoute = CertificadosRouteImport.update({
+  id: '/certificados',
+  path: '/certificados',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BuscaRoute = BuscaRouteImport.update({
   id: '/busca',
   path: '/busca',
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/automacoes': typeof AutomacoesRoute
   '/busca': typeof BuscaRoute
+  '/certificados': typeof CertificadosRoute
   '/checkout': typeof CheckoutRoute
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
@@ -215,6 +222,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/automacoes': typeof AutomacoesRoute
   '/busca': typeof BuscaRoute
+  '/certificados': typeof CertificadosRoute
   '/checkout': typeof CheckoutRoute
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
@@ -246,6 +254,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/automacoes': typeof AutomacoesRoute
   '/busca': typeof BuscaRoute
+  '/certificados': typeof CertificadosRoute
   '/checkout': typeof CheckoutRoute
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
@@ -278,6 +287,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/automacoes'
     | '/busca'
+    | '/certificados'
     | '/checkout'
     | '/comunidade'
     | '/conquistas'
@@ -308,6 +318,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/automacoes'
     | '/busca'
+    | '/certificados'
     | '/checkout'
     | '/comunidade'
     | '/conquistas'
@@ -338,6 +349,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/automacoes'
     | '/busca'
+    | '/certificados'
     | '/checkout'
     | '/comunidade'
     | '/conquistas'
@@ -369,6 +381,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   AutomacoesRoute: typeof AutomacoesRoute
   BuscaRoute: typeof BuscaRoute
+  CertificadosRoute: typeof CertificadosRoute
   CheckoutRoute: typeof CheckoutRoute
   ComunidadeRoute: typeof ComunidadeRoute
   ConquistasRoute: typeof ConquistasRoute
@@ -557,6 +570,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/certificados': {
+      id: '/certificados'
+      path: '/certificados'
+      fullPath: '/certificados'
+      preLoaderRoute: typeof CertificadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/busca': {
       id: '/busca'
       path: '/busca'
@@ -601,6 +621,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   AutomacoesRoute: AutomacoesRoute,
   BuscaRoute: BuscaRoute,
+  CertificadosRoute: CertificadosRoute,
   CheckoutRoute: CheckoutRoute,
   ComunidadeRoute: ComunidadeRoute,
   ConquistasRoute: ConquistasRoute,
