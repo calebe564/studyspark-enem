@@ -33,6 +33,7 @@ import { Route as ConquistasRouteImport } from './routes/conquistas'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as BuscaRouteImport } from './routes/busca'
+import { Route as AutomacoesRouteImport } from './routes/automacoes'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AulaRouteImport } from './routes/aula'
 import { Route as IndexRouteImport } from './routes/index'
@@ -157,6 +158,11 @@ const BuscaRoute = BuscaRouteImport.update({
   path: '/busca',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutomacoesRoute = AutomacoesRouteImport.update({
+  id: '/automacoes',
+  path: '/automacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
+  '/automacoes': typeof AutomacoesRoute
   '/busca': typeof BuscaRoute
   '/checkout': typeof CheckoutRoute
   '/comunidade': typeof ComunidadeRoute
@@ -206,6 +213,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
+  '/automacoes': typeof AutomacoesRoute
   '/busca': typeof BuscaRoute
   '/checkout': typeof CheckoutRoute
   '/comunidade': typeof ComunidadeRoute
@@ -236,6 +244,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
+  '/automacoes': typeof AutomacoesRoute
   '/busca': typeof BuscaRoute
   '/checkout': typeof CheckoutRoute
   '/comunidade': typeof ComunidadeRoute
@@ -267,6 +276,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aula'
     | '/auth'
+    | '/automacoes'
     | '/busca'
     | '/checkout'
     | '/comunidade'
@@ -296,6 +306,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aula'
     | '/auth'
+    | '/automacoes'
     | '/busca'
     | '/checkout'
     | '/comunidade'
@@ -325,6 +336,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aula'
     | '/auth'
+    | '/automacoes'
     | '/busca'
     | '/checkout'
     | '/comunidade'
@@ -355,6 +367,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AulaRoute: typeof AulaRoute
   AuthRoute: typeof AuthRoute
+  AutomacoesRoute: typeof AutomacoesRoute
   BuscaRoute: typeof BuscaRoute
   CheckoutRoute: typeof CheckoutRoute
   ComunidadeRoute: typeof ComunidadeRoute
@@ -551,6 +564,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuscaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/automacoes': {
+      id: '/automacoes'
+      path: '/automacoes'
+      fullPath: '/automacoes'
+      preLoaderRoute: typeof AutomacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -579,6 +599,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AulaRoute: AulaRoute,
   AuthRoute: AuthRoute,
+  AutomacoesRoute: AutomacoesRoute,
   BuscaRoute: BuscaRoute,
   CheckoutRoute: CheckoutRoute,
   ComunidadeRoute: ComunidadeRoute,

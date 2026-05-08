@@ -38,6 +38,7 @@ export function Navbar() {
           <Link to="/comunidade" className="hover:text-primary transition-colors">Comunidade</Link>
           <Link to="/indicacoes" className="hover:text-primary transition-colors flex items-center gap-1">Indique <span className="text-[9px] font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-white px-1.5 py-0.5 rounded-full">+</span></Link>
           <Link to="/metas" className="hover:text-primary transition-colors">Metas</Link>
+          <Link to="/automacoes" className="hover:text-primary transition-colors flex items-center gap-1">Automações <span className="text-[9px] font-bold bg-gradient-to-r from-sky-500 to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">AUTO</span></Link>
           <Link to="/diagnostico" className="hover:text-primary transition-colors">Diagnóstico</Link>
         </div>
         <div className="hidden md:flex items-center gap-3">
@@ -84,6 +85,7 @@ export function Navbar() {
           <Link to="/comunidade" onClick={() => setOpen(false)}>Comunidade</Link>
           <Link to="/indicacoes" onClick={() => setOpen(false)}>Indique e Ganhe</Link>
           <Link to="/metas" onClick={() => setOpen(false)}>Metas</Link>
+          <Link to="/automacoes" onClick={() => setOpen(false)}>Automações Email & WhatsApp</Link>
           <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
           {user ? (
             <Button variant="outline" className="w-full" onClick={() => { signOut(); setOpen(false); }}>Sair</Button>
