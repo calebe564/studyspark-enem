@@ -1,0 +1,284 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import { Navbar } from "@/components/Navbar";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  Sparkles, Send, Bot, User, Brain, Target, Lightbulb,
+  TrendingDown, Calendar, Loader2,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/ia")({
+  head: () => ({
+    meta: [
+      { title: "IA de Estudos — Bom Estudo Enem" },
+      { name: "description", content: "Tire dúvidas, peça planos de estudo e descubra seus pontos fracos com a IA do Bom Estudo." },
+    ],
+  }),
+  component: IAPage,
+});
+
+type Msg = { role: "user" | "assistant"; content: string };
+
+const SUGGESTIONS = [
+  { icon: Brain, label: "Explicar uma questão errada", prompt: "Errei uma questão de função do 1º grau. Pode explicar como resolver f(x) = 2x + 3 quando x = 5?" },
+  { icon: TrendingDown, label: "Detectar pontos fracos", prompt: "Tenho errado muitas questões de matemática e ciências da natureza. Quais podem ser meus pontos fracos?" },
+  { icon: Calendar, label: "Criar plano de estudo", prompt: "Crie um plano de estudo de 7 dias focado em redação e matemática para o ENEM." },
+  { icon: Lightbulb, label: "Recomendar revisões", prompt: "O que devo revisar primeiro se quero subir minha nota em humanas?" },
+];
+
+function IAPage() {
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages]);
+
+  const send = async (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed || isLoading) return;
+
+    const userMsg: Msg = { role: "user", content: trimmed };
+    const newMessages = [...messages, userMsg];
+    setMessages(newMessages);
+    setInput("");
+    setIsLoading(true);
+
+    const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/study-ai`;
+
+    let assistantSoFar = "";
+    const upsert = (chunk: string) => {
+      assistantSoFar += chunk;
+      setMessages((prev) => {
+        const last = prev[prev.length - 1];
+        if (last?.role === "assistant") {
+          return prev.map((m, i) => (i === prev.length - 1 ? { ...m, content: assistantSoFar } : m));
+        }
+        return [...prev, { role: "assistant", content: assistantSoFar }];
+      });
+    };
+
+    try {
+      const resp = await fetch(CHAT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        },
+        body: JSON.stringify({ messages: newMessages }),
+      });
+
+      if (!resp.ok) {
+        if (resp.status === 429) toast.error("Muitas requisições — aguarde um momento.");
+        else if (resp.status === 402) toast.error("Créditos de IA esgotados.");
+        else toast.error("Erro ao conectar com a IA.");
+        setIsLoading(false);
+        return;
+      }
+      if (!resp.body) throw new Error("No body");
+
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let done = false;
+
+      while (!done) {
+        const { done: d, value } = await reader.read();
+        if (d) break;
+        buffer += decoder.decode(value, { stream: true });
+        let nl;
+        while ((nl = buffer.indexOf("\n")) !== -1) {
+          let line = buffer.slice(0, nl);
+          buffer = buffer.slice(nl + 1);
+          if (line.endsWith("\r")) line = line.slice(0, -1);
+          if (line.startsWith(":") || line.trim() === "") continue;
+          if (!line.startsWith("data: ")) continue;
+          const json = line.slice(6).trim();
+          if (json === "[DONE]") { done = true; break; }
+          try {
+            const parsed = JSON.parse(json);
+            const content = parsed.choices?.[0]?.delta?.content;
+            if (content) upsert(content);
+          } catch {
+            buffer = line + "\n" + buffer;
+            break;
+          }
+        }
+      }
+    } catch (e) {
+      console.error(e);
+      toast.error("Falha na conexão com a IA.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      <Navbar />
+
+      {/* Hero header */}
+      <div className="relative border-b border-border/50 bg-gradient-to-br from-primary/5 via-background to-fuchsia-500/5 overflow-hidden">
+        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-primary/10 blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-fuchsia-500/10 blur-3xl" />
+        <div className="relative max-w-4xl mx-auto px-4 py-6 flex items-center gap-4">
+          <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-primary via-fuchsia-500 to-orange-500 flex items-center justify-center shadow-lg shadow-primary/30">
+            <Sparkles className="w-7 h-7 text-white" strokeWidth={2.5} />
+            <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-success border-2 border-background animate-pulse" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="text-xl sm:text-2xl font-display font-bold">IA de Estudos</h1>
+              <Badge className="bg-success/15 text-success border-success/30 hover:bg-success/20 gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Online
+              </Badge>
+            </div>
+            <p className="text-xs sm:text-sm text-muted-foreground">Tutor pessoal para o ENEM — pergunte qualquer coisa.</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Messages */}
+      <div ref={scrollRef} className="flex-1 overflow-y-auto">
+        <div className="max-w-4xl mx-auto px-4 py-6 space-y-5">
+          {messages.length === 0 ? (
+            <div className="space-y-6 py-6">
+              <Card className="p-5 border-2 bg-gradient-to-br from-primary/5 via-background to-fuchsia-500/5">
+                <div className="flex gap-3">
+                  <div className="shrink-0 w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-fuchsia-500 flex items-center justify-center shadow-md">
+                    <Bot className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="font-semibold mb-1">Olá! 👋 Sou sua IA de estudos.</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      Posso explicar questões erradas, recomendar revisões, criar planos de estudo personalizados e detectar seus pontos fracos. Comece com uma sugestão abaixo ou pergunte o que quiser.
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <Target className="w-4 h-4 text-primary" />
+                  <span className="text-sm font-semibold">Sugestões para começar</span>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {SUGGESTIONS.map((s) => {
+                    const Icon = s.icon;
+                    return (
+                      <button
+                        key={s.label}
+                        onClick={() => send(s.prompt)}
+                        className="group text-left p-4 rounded-2xl border-2 border-border hover:border-primary/40 hover:shadow-card transition-all bg-card"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="shrink-0 w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 group-hover:scale-110 transition-all">
+                            <Icon className="w-4 h-4 text-primary" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-semibold text-sm mb-1">{s.label}</div>
+                            <div className="text-xs text-muted-foreground line-clamp-2">{s.prompt}</div>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          ) : (
+            messages.map((m, i) => (
+              <div key={i} className={cn("flex gap-3 animate-fade-in", m.role === "user" && "flex-row-reverse")}>
+                <div className={cn(
+                  "shrink-0 w-9 h-9 rounded-xl flex items-center justify-center shadow-md",
+                  m.role === "user"
+                    ? "bg-muted"
+                    : "bg-gradient-to-br from-primary to-fuchsia-500",
+                )}>
+                  {m.role === "user" ? (
+                    <User className="w-4 h-4" />
+                  ) : (
+                    <Bot className="w-4 h-4 text-white" />
+                  )}
+                </div>
+                <div className={cn(
+                  "max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-3",
+                  m.role === "user"
+                    ? "bg-primary text-primary-foreground rounded-tr-sm"
+                    : "bg-card border border-border rounded-tl-sm",
+                )}>
+                  {m.role === "assistant" ? (
+                    <div className="prose prose-sm max-w-none dark:prose-invert prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0 prose-headings:mt-2 prose-headings:mb-1">
+                      <ReactMarkdown>{m.content || "..."}</ReactMarkdown>
+                    </div>
+                  ) : (
+                    <p className="text-sm whitespace-pre-wrap leading-relaxed">{m.content}</p>
+                  )}
+                </div>
+              </div>
+            ))
+          )}
+
+          {isLoading && messages[messages.length - 1]?.role === "user" && (
+            <div className="flex gap-3 animate-fade-in">
+              <div className="shrink-0 w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-fuchsia-500 flex items-center justify-center shadow-md">
+                <Bot className="w-4 h-4 text-white" />
+              </div>
+              <div className="bg-card border border-border rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-2">
+                <Loader2 className="w-4 h-4 animate-spin text-primary" />
+                <span className="text-sm text-muted-foreground">pensando...</span>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Composer */}
+      <div className="border-t border-border/50 bg-background/80 backdrop-blur sticky bottom-0">
+        <div className="max-w-4xl mx-auto px-4 py-3">
+          <form
+            onSubmit={(e) => { e.preventDefault(); send(input); }}
+            className="flex items-end gap-2"
+          >
+            <div className="flex-1 relative">
+              <textarea
+                ref={inputRef}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    send(input);
+                  }
+                }}
+                placeholder="Pergunte sobre uma questão, peça um plano, descreva sua dificuldade..."
+                rows={1}
+                className="w-full resize-none rounded-2xl border-2 border-border bg-card px-4 py-3 pr-12 text-sm focus:outline-none focus:border-primary/60 transition-colors max-h-32"
+                disabled={isLoading}
+              />
+            </div>
+            <Button
+              type="submit"
+              disabled={!input.trim() || isLoading}
+              size="lg"
+              className="rounded-2xl shrink-0 h-[50px] w-[50px] p-0 bg-gradient-to-br from-primary to-fuchsia-500 hover:opacity-90 shadow-md shadow-primary/20"
+            >
+              {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
+            </Button>
+          </form>
+          <p className="text-[10px] text-muted-foreground text-center mt-2">
+            A IA pode cometer erros. Confira informações importantes.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
