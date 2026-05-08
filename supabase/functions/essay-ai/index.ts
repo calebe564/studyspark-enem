@@ -1,0 +1,119 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+const SYSTEM_PROMPT = `Você é um corretor especialista em redação do ENEM. Avalie a redação do aluno seguindo rigorosamente as 5 competências do ENEM (cada uma de 0 a 200 pontos, totalizando 1000):
+
+1. Domínio da norma culta da língua portuguesa
+2. Compreensão do tema e aplicação das áreas do conhecimento
+3. Seleção, organização e interpretação de informações e argumentos
+4. Conhecimento dos mecanismos linguísticos (coesão)
+5. Proposta de intervenção respeitando os direitos humanos
+
+Seja honesto, técnico e construtivo. Use sempre tom profissional e motivador. Retorne APENAS via tool call estruturada.`;
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  try {
+    const { theme, text } = await req.json();
+    if (!text || text.trim().length < 100) {
+      return new Response(JSON.stringify({ error: "Redação muito curta. Mínimo 100 caracteres." }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY não configurada");
+
+    const userPrompt = `TEMA: ${theme || "Tema livre"}\n\nREDAÇÃO DO ALUNO:\n\n${text}`;
+
+    const resp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "google/gemini-2.5-flash",
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: userPrompt },
+        ],
+        tools: [{
+          type: "function",
+          function: {
+            name: "submit_correction",
+            description: "Devolve a correção estruturada da redação ENEM.",
+            parameters: {
+              type: "object",
+              properties: {
+                competencias: {
+                  type: "array",
+                  description: "As 5 competências, na ordem oficial.",
+                  items: {
+                    type: "object",
+                    properties: {
+                      nome: { type: "string" },
+                      nota: { type: "number", description: "Nota de 0 a 200, múltiplos de 40." },
+                      pontosFortes: { type: "string", description: "1-2 frases destacando o que ficou bom." },
+                      pontosFracos: { type: "string", description: "1-2 frases sobre fragilidades." },
+                      sugestao: { type: "string", description: "Sugestão prática de melhoria." },
+                    },
+                    required: ["nome", "nota", "pontosFortes", "pontosFracos", "sugestao"],
+                  },
+                },
+                comentarioGeral: { type: "string", description: "Parágrafo geral sobre a redação." },
+                proximosPassos: {
+                  type: "array",
+                  items: { type: "string" },
+                  description: "3 ações concretas que o aluno deve fazer para evoluir.",
+                },
+                trechosDestaque: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      trecho: { type: "string" },
+                      tipo: { type: "string", enum: ["positivo", "atencao"] },
+                      comentario: { type: "string" },
+                    },
+                    required: ["trecho", "tipo", "comentario"],
+                  },
+                },
+              },
+              required: ["competencias", "comentarioGeral", "proximosPassos", "trechosDestaque"],
+            },
+          },
+        }],
+        tool_choice: { type: "function", function: { name: "submit_correction" } },
+      }),
+    });
+
+    if (!resp.ok) {
+      if (resp.status === 429) return new Response(JSON.stringify({ error: "Muitas requisições. Tente novamente em instantes." }), { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      if (resp.status === 402) return new Response(JSON.stringify({ error: "Créditos esgotados. Adicione fundos ao workspace." }), { status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      const t = await resp.text();
+      console.error("AI error", resp.status, t);
+      return new Response(JSON.stringify({ error: "Erro ao corrigir redação." }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
+    const data = await resp.json();
+    const toolCall = data.choices?.[0]?.message?.tool_calls?.[0];
+    if (!toolCall) {
+      return new Response(JSON.stringify({ error: "Resposta inválida da IA." }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
+    const correction = JSON.parse(toolCall.function.arguments);
+    const total = correction.competencias.reduce((s: number, c: any) => s + (c.nota || 0), 0);
+
+    return new Response(JSON.stringify({ correction: { ...correction, notaTotal: total } }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  } catch (e) {
+    console.error("essay-ai error", e);
+    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : "Erro desconhecido" }), {
+      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+});

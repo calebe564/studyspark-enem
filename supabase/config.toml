@@ -2,3 +2,6 @@ project_id = "buyuzpqudfhhvyqgdbge"
 
 [functions.study-ai]
 verify_jwt = false
+
+[functions.essay-ai]
+verify_jwt = false
