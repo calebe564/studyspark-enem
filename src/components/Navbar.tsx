@@ -92,6 +92,7 @@ export function Navbar() {
           <Link to="/metas" onClick={() => setOpen(false)}>Metas</Link>
           <Link to="/automacoes" onClick={() => setOpen(false)}>Automações Email & WhatsApp</Link>
           <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
+          <Link to="/marca" onClick={() => setOpen(false)}>Identidade da Marca</Link>
           {user ? (
             <Button variant="outline" className="w-full" onClick={() => { signOut(); setOpen(false); }}>Sair</Button>
           ) : (
