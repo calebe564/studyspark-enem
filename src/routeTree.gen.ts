@@ -25,6 +25,7 @@ import { Route as MetasRouteImport } from './routes/metas'
 import { Route as IndicacoesRouteImport } from './routes/indicacoes'
 import { Route as IaRouteImport } from './routes/ia'
 import { Route as FocoRouteImport } from './routes/foco'
+import { Route as EventosRouteImport } from './routes/eventos'
 import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ConquistasRouteImport } from './routes/conquistas'
@@ -115,6 +116,11 @@ const FocoRoute = FocoRouteImport.update({
   path: '/foco',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventosRoute = EventosRouteImport.update({
+  id: '/eventos',
+  path: '/eventos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DiagnosticoRoute = DiagnosticoRouteImport.update({
   id: '/diagnostico',
   path: '/diagnostico',
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
   '/diagnostico': typeof DiagnosticoRoute
+  '/eventos': typeof EventosRoute
   '/foco': typeof FocoRoute
   '/ia': typeof IaRoute
   '/indicacoes': typeof IndicacoesRoute
@@ -198,6 +205,7 @@ export interface FileRoutesByTo {
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
   '/diagnostico': typeof DiagnosticoRoute
+  '/eventos': typeof EventosRoute
   '/foco': typeof FocoRoute
   '/ia': typeof IaRoute
   '/indicacoes': typeof IndicacoesRoute
@@ -226,6 +234,7 @@ export interface FileRoutesById {
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
   '/diagnostico': typeof DiagnosticoRoute
+  '/eventos': typeof EventosRoute
   '/foco': typeof FocoRoute
   '/ia': typeof IaRoute
   '/indicacoes': typeof IndicacoesRoute
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/conquistas'
     | '/dashboard'
     | '/diagnostico'
+    | '/eventos'
     | '/foco'
     | '/ia'
     | '/indicacoes'
@@ -282,6 +292,7 @@ export interface FileRouteTypes {
     | '/conquistas'
     | '/dashboard'
     | '/diagnostico'
+    | '/eventos'
     | '/foco'
     | '/ia'
     | '/indicacoes'
@@ -309,6 +320,7 @@ export interface FileRouteTypes {
     | '/conquistas'
     | '/dashboard'
     | '/diagnostico'
+    | '/eventos'
     | '/foco'
     | '/ia'
     | '/indicacoes'
@@ -337,6 +349,7 @@ export interface RootRouteChildren {
   ConquistasRoute: typeof ConquistasRoute
   DashboardRoute: typeof DashboardRoute
   DiagnosticoRoute: typeof DiagnosticoRoute
+  EventosRoute: typeof EventosRoute
   FocoRoute: typeof FocoRoute
   IaRoute: typeof IaRoute
   IndicacoesRoute: typeof IndicacoesRoute
@@ -469,6 +482,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FocoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/eventos': {
+      id: '/eventos'
+      path: '/eventos'
+      fullPath: '/eventos'
+      preLoaderRoute: typeof EventosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/diagnostico': {
       id: '/diagnostico'
       path: '/diagnostico'
@@ -545,6 +565,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConquistasRoute: ConquistasRoute,
   DashboardRoute: DashboardRoute,
   DiagnosticoRoute: DiagnosticoRoute,
+  EventosRoute: EventosRoute,
   FocoRoute: FocoRoute,
   IaRoute: IaRoute,
   IndicacoesRoute: IndicacoesRoute,
