@@ -81,6 +81,7 @@ export function Navbar() {
           <Link to="/ranking" onClick={() => setOpen(false)}>Ranking</Link>
           <Link to="/eventos" onClick={() => setOpen(false)}>Eventos ao Vivo</Link>
           <Link to="/conquistas" onClick={() => setOpen(false)}>Conquistas</Link>
+          <Link to="/certificados" onClick={() => setOpen(false)}>Certificados</Link>
           <Link to="/recompensas" onClick={() => setOpen(false)}>Loja & Recompensas</Link>
           <Link to="/roadmap" onClick={() => setOpen(false)}>Roadmap</Link>
           <Link to="/comunidade" onClick={() => setOpen(false)}>Comunidade</Link>
