@@ -12,6 +12,7 @@ import {
 import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { useState } from "react";
 import { StreakCard } from "@/components/StreakCard";
+import { DailyMissions } from "@/components/DailyMissions";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
