@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { useState } from "react";
+import { StreakCard } from "@/components/StreakCard";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
