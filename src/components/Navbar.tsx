@@ -3,6 +3,7 @@ import { GraduationCap, Menu, LogOut } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { NotificationBell } from "@/components/NotificationBell";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -25,6 +26,7 @@ export function Navbar() {
           <Link to="/diagnostico" className="hover:text-primary transition-colors">Diagnóstico</Link>
         </div>
         <div className="hidden md:flex items-center gap-3">
+          {user && <NotificationBell />}
           {user ? (
             <>
               <span className="text-xs text-muted-foreground max-w-[160px] truncate">{user.email}</span>
