@@ -17,7 +17,8 @@ export const Route = createFileRoute("/admin")({
   }),
 });
 
-const NAV = [
+type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean };
+const NAV: NavItem[] = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/admin/usuarios", label: "Usuários", icon: Users },
   { to: "/admin/conteudo", label: "Conteúdo", icon: BookOpen },
@@ -29,7 +30,7 @@ const NAV = [
   { to: "/admin/ia", label: "IA", icon: Sparkles },
   { to: "/admin/seguranca", label: "Segurança", icon: ShieldCheck },
   { to: "/admin/configuracoes", label: "Configurações", icon: Settings },
-] as const;
+];
 
 function AdminLayout() {
   const { user, isAdmin, loading } = useAdmin();
