@@ -30,6 +30,7 @@ export function Navbar() {
           <Link to="/simulados" className="hover:text-primary transition-colors">Simulados</Link>
           <Link to="/ranking" className="hover:text-primary transition-colors">Ranking</Link>
           <Link to="/conquistas" className="hover:text-primary transition-colors">Conquistas</Link>
+          <Link to="/recompensas" className="hover:text-primary transition-colors flex items-center gap-1">Loja <span className="text-[9px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.5 rounded-full">XP</span></Link>
           <Link to="/roadmap" className="hover:text-primary transition-colors">Roadmap</Link>
           <Link to="/comunidade" className="hover:text-primary transition-colors">Comunidade</Link>
           <Link to="/indicacoes" className="hover:text-primary transition-colors flex items-center gap-1">Indique <span className="text-[9px] font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-white px-1.5 py-0.5 rounded-full">+</span></Link>
@@ -73,6 +74,7 @@ export function Navbar() {
           <Link to="/simulados" onClick={() => setOpen(false)}>Simulados</Link>
           <Link to="/ranking" onClick={() => setOpen(false)}>Ranking</Link>
           <Link to="/conquistas" onClick={() => setOpen(false)}>Conquistas</Link>
+          <Link to="/recompensas" onClick={() => setOpen(false)}>Loja & Recompensas</Link>
           <Link to="/roadmap" onClick={() => setOpen(false)}>Roadmap</Link>
           <Link to="/comunidade" onClick={() => setOpen(false)}>Comunidade</Link>
           <Link to="/indicacoes" onClick={() => setOpen(false)}>Indique e Ganhe</Link>
