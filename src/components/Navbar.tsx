@@ -21,6 +21,7 @@ export function Navbar() {
           <Link to="/pricing" className="hover:text-primary transition-colors">Planos</Link>
           <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
           <Link to="/ia" className="hover:text-primary transition-colors flex items-center gap-1">IA <span className="text-[9px] font-bold bg-gradient-to-r from-primary to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">NEW</span></Link>
+          <Link to="/revisoes" className="hover:text-primary transition-colors">Revisões</Link>
           <Link to="/diagnostico" className="hover:text-primary transition-colors">Diagnóstico</Link>
         </div>
         <div className="hidden md:flex items-center gap-3">
@@ -48,6 +49,7 @@ export function Navbar() {
           <Link to="/pricing" onClick={() => setOpen(false)}>Planos</Link>
           <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>
           <Link to="/ia" onClick={() => setOpen(false)}>IA de Estudos</Link>
+          <Link to="/revisoes" onClick={() => setOpen(false)}>Revisões</Link>
           <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
           {user ? (
             <Button variant="outline" className="w-full" onClick={() => { signOut(); setOpen(false); }}>Sair</Button>
