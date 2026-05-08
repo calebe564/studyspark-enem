@@ -20,6 +20,7 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-8 text-sm font-medium">
           <Link to="/" className="hover:text-primary transition-colors">Início</Link>
           <Link to="/perfil" className="hover:text-primary transition-colors">Perfil</Link>
+          <Link to="/responsavel" className="hover:text-primary transition-colors flex items-center gap-1">Responsável <span className="text-[9px] font-bold bg-gradient-to-r from-sky-500 to-emerald-500 text-white px-1.5 py-0.5 rounded-full">PAIS</span></Link>
           <Link to="/pricing" className="hover:text-primary transition-colors">Planos</Link>
           <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
           <Link to="/aula" className="hover:text-primary transition-colors">Aula</Link>
@@ -68,6 +69,7 @@ export function Navbar() {
       {open && (
         <div className="md:hidden border-t border-border/50 px-4 py-4 flex flex-col gap-3 bg-background">
           <Link to="/" onClick={() => setOpen(false)}>Início</Link>
+          <Link to="/responsavel" onClick={() => setOpen(false)}>Painel do Responsável</Link>
           <Link to="/pricing" onClick={() => setOpen(false)}>Planos</Link>
           <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>
           <Link to="/performance" onClick={() => setOpen(false)}>Performance</Link>
