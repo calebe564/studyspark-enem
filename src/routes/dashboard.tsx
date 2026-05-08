@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { useState } from "react";
+import { StreakCard } from "@/components/StreakCard";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -229,6 +230,9 @@ function Dashboard() {
 
           {/* SIDEBAR */}
           <div className="space-y-5">
+            {/* STREAK */}
+            <StreakCard />
+
             {/* Progresso por área */}
             <Card className="p-6">
               <SectionHeader icon={BookOpen} title="Progresso por área" />
