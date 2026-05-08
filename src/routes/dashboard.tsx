@@ -14,6 +14,7 @@ import { useState } from "react";
 import { StreakCard } from "@/components/StreakCard";
 import { DailyMissions } from "@/components/DailyMissions";
 import { XpLevelCard } from "@/components/XpLevelCard";
+import { ReviewsPreview } from "@/components/ReviewsPreview";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
