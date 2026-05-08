@@ -139,7 +139,6 @@ function Pricing() {
         {/* Cards */}
         <div className="grid md:grid-cols-3 gap-6 items-stretch">
           {plans.map((p) => {
-            const monthlyEquivalent = annual && p.annualTotal > 0 ? p.annualTotal / 12 : p.monthly;
             const economy = annual && p.monthly > 0
               ? Math.round(p.monthly * 12 - p.annualTotal)
               : 0;
