@@ -71,6 +71,7 @@ export function Navbar() {
           <Link to="/performance" onClick={() => setOpen(false)}>Performance</Link>
           <Link to="/aula" onClick={() => setOpen(false)}>Player de Aula</Link>
           <Link to="/foco" onClick={() => setOpen(false)}>Modo Foco</Link>
+          <Link to="/sprint-enem" onClick={() => setOpen(false)}>Sprint ENEM 30 dias</Link>
           <Link to="/ia" onClick={() => setOpen(false)}>IA de Estudos</Link>
           <Link to="/revisoes" onClick={() => setOpen(false)}>Revisões</Link>
           <Link to="/redacao" onClick={() => setOpen(false)}>Redação PRO</Link>
