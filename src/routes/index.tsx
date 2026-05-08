@@ -42,34 +42,34 @@ function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-glow pointer-events-none" />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-20 md:pt-20 md:pb-28 text-center relative">
-        <div className="space-y-6 animate-[fade-up_0.6s_ease-out] flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent text-accent-foreground text-sm font-medium">
-            <Sparkles className="w-4 h-4" /> Teste rápido · 5 minutos · 100% grátis
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28 text-center relative">
+        <div className="space-y-5 md:space-y-6 animate-[fade-up_0.6s_ease-out] flex flex-col items-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent text-accent-foreground text-xs sm:text-sm font-medium">
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Teste rápido · 5 min · grátis
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] font-bold leading-[1.05]">
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.6rem] font-bold leading-[1.1]">
             Descubra em poucos minutos <span className="text-gradient">o que falta</span> para você passar no ENEM
           </h1>
-          <p className="text-lg text-muted-foreground max-w-xl">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-xl">
             Receba um <strong>plano de estudo personalizado</strong> baseado no seu nível atual. Pare de estudar no escuro — saiba exatamente o que estudar todo dia.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Button size="lg" className="bg-gradient-cta shadow-glow hover:opacity-90 text-base h-14 px-8 animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
+          <div className="w-full sm:w-auto flex flex-col sm:flex-row gap-3">
+            <Button size="lg" className="w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base h-12 sm:h-14 px-6 sm:px-8 animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
               <Link to="/diagnostico">Fazer teste grátis agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
             </Button>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão de crédito</div>
-            <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora</div>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-muted-foreground">
+            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão</div>
+            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora</div>
           </div>
-          <div className="flex items-center gap-4 pt-2 text-sm text-muted-foreground">
+          <div className="flex items-center justify-center gap-3 pt-1 text-xs sm:text-sm text-muted-foreground">
             <div className="flex -space-x-2">
               {[290, 250, 320, 200].map((h, i) => (
-                <div key={i} className="w-8 h-8 rounded-full border-2 border-background" style={{ background: `oklch(0.65 0.18 ${h})` }} />
+                <div key={i} className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-background" style={{ background: `oklch(0.65 0.18 ${h})` }} />
               ))}
             </div>
             <div className="flex items-center gap-1">
-              {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-warning text-warning" />)}
+              {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-warning text-warning" />)}
               <span className="ml-1 font-medium text-foreground">4.9</span> · +12k alunos
             </div>
           </div>
