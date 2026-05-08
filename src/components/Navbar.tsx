@@ -55,6 +55,7 @@ export function Navbar() {
           <Link to="/ia" onClick={() => setOpen(false)}>IA de Estudos</Link>
           <Link to="/revisoes" onClick={() => setOpen(false)}>Revisões</Link>
           <Link to="/ranking" onClick={() => setOpen(false)}>Ranking</Link>
+          <Link to="/conquistas" onClick={() => setOpen(false)}>Conquistas</Link>
           <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
           {user ? (
             <Button variant="outline" className="w-full" onClick={() => { signOut(); setOpen(false); }}>Sair</Button>
