@@ -230,6 +230,9 @@ function Dashboard() {
 
           {/* SIDEBAR */}
           <div className="space-y-5">
+            {/* STREAK */}
+            <StreakCard />
+
             {/* Progresso por área */}
             <Card className="p-6">
               <SectionHeader icon={BookOpen} title="Progresso por área" />
