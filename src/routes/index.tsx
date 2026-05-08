@@ -149,12 +149,12 @@ function Pain() {
     { icon: AlertCircle, t: "Falta de organização", d: "Sem cronograma, sem foco, sem clareza. O ENEM se aproxima e a ansiedade aumenta." },
   ];
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
       <div className="text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-destructive/10 text-destructive text-xs font-semibold mb-4">
           A REALIDADE DE QUEM ESTUDA SOZINHO
         </div>
-        <h2 className="text-3xl sm:text-4xl font-bold">Você se reconhece em <span className="text-destructive">algum desses</span>?</h2>
+        <h2 className="text-2xl sm:text-4xl font-bold">Você se reconhece em <span className="text-destructive">algum desses</span>?</h2>
       </div>
       <div className="grid sm:grid-cols-3 gap-5">
         {items.map((it) => (
@@ -182,13 +182,13 @@ function Solution() {
     { n: "03", icon: Rocket, t: "Estude com clareza todo dia", d: "Missões diárias gamificadas, simulados e revisões automáticas. Você só precisa abrir e seguir o caminho." },
   ];
   return (
-    <section className="bg-gradient-card py-20">
+    <section className="bg-gradient-card py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
             COMO FUNCIONA
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold">Um plano feito <span className="text-gradient">só pra você</span> em 3 passos</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold">Um plano feito <span className="text-gradient">só pra você</span> em 3 passos</h2>
           <p className="text-muted-foreground mt-3">Chega de tentar adivinhar o que estudar. A gente te mostra o caminho exato.</p>
         </div>
         <div className="grid md:grid-cols-3 gap-5 mb-12">
@@ -204,7 +204,7 @@ function Solution() {
           ))}
         </div>
         <div className="text-center">
-          <Button size="lg" className="bg-gradient-cta shadow-glow h-14 px-8" asChild>
+          <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
             <Link to="/diagnostico">Fazer teste grátis agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
           </Button>
         </div>
@@ -224,12 +224,12 @@ function Benefits() {
     { icon: ShieldCheck, t: "Acompanhamento real", d: "Veja sua nota projetada subir semana após semana. Saiba que está no caminho certo." },
   ];
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
       <div className="text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success/10 text-success text-xs font-semibold mb-4">
           O QUE VOCÊ GANHA
         </div>
-        <h2 className="text-3xl sm:text-4xl font-bold">Tudo pensado pra <span className="text-gradient">você passar</span></h2>
+        <h2 className="text-2xl sm:text-4xl font-bold">Tudo pensado pra <span className="text-gradient">você passar</span></h2>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {items.map((it) => (
@@ -243,7 +243,7 @@ function Benefits() {
         ))}
       </div>
       <div className="text-center mt-10">
-        <Button size="lg" className="bg-gradient-cta shadow-glow h-14 px-8" asChild>
+        <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
           <Link to="/diagnostico">Quero meu plano personalizado <ChevronRight className="w-5 h-5 ml-1" /></Link>
         </Button>
       </div>
@@ -260,13 +260,13 @@ function SocialProof() {
     { n: "Pedro, 20", c: "Tava perdido depois de tentar o ENEM duas vezes. O teste mostrou exatamente onde eu travava. Esse ano vai ser diferente.", a: "Estudante Pré-vestibular", color: 200 },
   ];
   return (
-    <section className="bg-gradient-card py-20">
+    <section className="bg-gradient-card py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warning/15 text-warning-foreground text-xs font-semibold mb-4">
             <Star className="w-3 h-3 fill-current" /> +12.000 AVALIAÇÕES 5 ESTRELAS
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold">Histórias reais de quem <span className="text-gradient">passou</span></h2>
+          <h2 className="text-2xl sm:text-4xl font-bold">Histórias reais de quem <span className="text-gradient">passou</span></h2>
         </div>
         <div className="grid md:grid-cols-2 gap-5 mb-10">
           {t.map((x) => (
