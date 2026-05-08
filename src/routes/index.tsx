@@ -303,15 +303,15 @@ function SocialProof() {
 /* ---------------- URGENCY ---------------- */
 function Urgency() {
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-      <Card className="p-8 md:p-12 border-2 border-primary/30 bg-gradient-card relative overflow-hidden">
+    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <Card className="p-6 md:p-12 border-2 border-primary/30 bg-gradient-card relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-glow opacity-30" />
-        <div className="relative grid md:grid-cols-2 gap-8 items-center">
+        <div className="relative grid md:grid-cols-2 gap-6 md:gap-8 items-center">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warning/15 text-warning-foreground text-xs font-semibold mb-4">
               <Flame className="w-3 h-3" /> AGORA MESMO
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
               Mais de <span className="text-gradient">2.847 alunos</span> começaram o teste hoje
             </h2>
             <p className="text-muted-foreground">Cada dia que passa sem um plano é um dia a menos pra preparação. O ENEM não espera. <strong className="text-foreground">Comece agora.</strong></p>
