@@ -42,8 +42,8 @@ function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-glow pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20 md:pt-20 md:pb-28 grid lg:grid-cols-2 gap-12 items-center relative">
-        <div className="space-y-6 animate-[fade-up_0.6s_ease-out]">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-20 md:pt-20 md:pb-28 text-center relative">
+        <div className="space-y-6 animate-[fade-up_0.6s_ease-out] flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent text-accent-foreground text-sm font-medium">
             <Sparkles className="w-4 h-4" /> Teste rápido · 5 minutos · 100% grátis
           </div>
