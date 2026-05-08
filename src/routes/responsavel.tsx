@@ -4,6 +4,8 @@ import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
+import { generateGuardianReport, type Period } from "@/lib/guardianReport";
+import { toast } from "sonner";
 import {
   Users, Calendar, TrendingUp, TrendingDown, Target, FileText, Bell,
   Download, AlertTriangle, CheckCircle2, Clock, BookOpen, Flame,
