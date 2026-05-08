@@ -37,6 +37,9 @@ export function Navbar() {
           <Link to="/diagnostico" className="hover:text-primary transition-colors">Diagnóstico</Link>
         </div>
         <div className="hidden md:flex items-center gap-3">
+          <Link to="/busca" className="p-2 hover:bg-muted rounded-lg" aria-label="Buscar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </Link>
           {user && <NotificationBell />}
           {user ? (
             <>
