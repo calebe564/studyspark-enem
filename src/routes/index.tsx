@@ -35,6 +35,11 @@ function Landing() {
     return <Navigate to="/dashboard" replace />;
   }
 
+  // Skeleton enquanto verificamos auth/assinatura para evitar flash de conteúdo
+  if (authLoading || (user && subLoading)) {
+    return <LandingSkeleton />;
+  }
+
   useEffect(() => {
     if (authLoading || subLoading) return;
     // Only show the upsell once the backend confirms the user is signed in
