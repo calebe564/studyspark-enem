@@ -215,7 +215,7 @@ export function Navbar() {
                 align="end"
                 className="w-[420px] p-3 max-h-[70vh] overflow-y-auto"
               >
-                <div className="px-2 pb-2 mb-1 border-b border-border/50">
+                <div className="px-2 pb-2 mb-2 border-b border-border/50">
                   <div className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground">
                     FERRAMENTAS
                   </div>
@@ -223,9 +223,18 @@ export function Navbar() {
                     Tudo que você precisa, num só lugar
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-1">
-                  {moreItems.map((item) => (
-                    <ToolGridItem key={item.to} item={item} onClick={() => setMoreOpen(false)} />
+                <div className="space-y-3">
+                  {toolCategories.map((cat) => (
+                    <div key={cat.key}>
+                      <div className="text-[10px] tracking-[0.2em] font-bold text-muted-foreground/80 px-2 mb-1">
+                        {cat.label}
+                      </div>
+                      <div className="grid grid-cols-3 gap-1">
+                        {cat.items.map((item) => (
+                          <ToolGridItem key={item.to} item={item} onClick={() => setMoreOpen(false)} />
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </PopoverContent>
