@@ -34,12 +34,20 @@ describe("ensure_admin_seed → acesso admin garantido", () => {
     }
   });
 
-  it("executa ensure_admin_seed sem erro", async () => {
+  it("executa ensure_admin_seed via service role", async () => {
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { error } = await admin.rpc("ensure_admin_seed");
     expect(error).toBeNull();
+  });
+
+  it("anon NÃO pode executar ensure_admin_seed (RPC bloqueada)", async () => {
+    const anon = createClient(SUPABASE_URL, PUBLISHABLE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { error } = await anon.rpc("ensure_admin_seed");
+    expect(error).not.toBeNull();
   });
 
   it("admin consegue logar com email/senha padrão", async () => {
