@@ -427,6 +427,7 @@ export function Navbar() {
                   </div>
                 )}
                 <div
+                  ref={toolsListRef}
                   id="tools-popover-list"
                   className="space-y-3"
                   onKeyDown={handleToolGridKeyDown}
