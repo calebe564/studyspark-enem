@@ -25,6 +25,17 @@ export const Route = createFileRoute("/")({
 });
 
 function Landing() {
+  const { user, loading } = useAuth();
+  const { isPremium } = useSubscription();
+  const [showUpsell, setShowUpsell] = useState(false);
+
+  useEffect(() => {
+    if (!loading && user && !isPremium) {
+      const t = setTimeout(() => setShowUpsell(true), 400);
+      return () => clearTimeout(t);
+    }
+  }, [user, loading, isPremium]);
+
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -37,6 +48,7 @@ function Landing() {
       <Urgency />
       <FinalCTA />
       <Footer />
+      <PremiumUpsellModal open={showUpsell} onClose={() => setShowUpsell(false)} />
     </div>
   );
 }
