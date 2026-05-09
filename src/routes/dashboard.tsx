@@ -52,6 +52,11 @@ function Dashboard() {
     );
   }
 
+  // Tem plano mas ainda não configurou: força onboarding antes do dashboard
+  if (!plan.onboarding) {
+    return <Navigate to="/onboarding" replace />;
+  }
+
   const todayMissions = plan.missions.filter((m) => !m.premium);
   const premiumMissions = plan.missions.filter((m) => m.premium);
   const doneCount = plan.missions.filter((m) => m.done).length;
