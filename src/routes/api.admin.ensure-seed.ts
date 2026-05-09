@@ -135,7 +135,7 @@ export const Route = createFileRoute("/api/admin/ensure-seed")({
       POST: async ({ request }) => {
         const csrf = checkCsrf(request);
         if (!csrf.ok) {
-          await logAttempt({
+          await logAttempt({ request,
             userId: null,
             email: null,
             status: "fail",
@@ -149,7 +149,7 @@ export const Route = createFileRoute("/api/admin/ensure-seed")({
 
         const guard = await requireAdmin(request);
         if (!guard.ok) {
-          await logAttempt({
+          await logAttempt({ request,
             userId: null,
             email: null,
             status: "fail",
@@ -163,7 +163,7 @@ export const Route = createFileRoute("/api/admin/ensure-seed")({
 
         const { error } = await supabaseAdmin.rpc("ensure_admin_seed");
         if (error) {
-          await logAttempt({
+          await logAttempt({ request,
             userId: guard.userId,
             email: guard.email,
             status: "fail",
@@ -175,7 +175,7 @@ export const Route = createFileRoute("/api/admin/ensure-seed")({
           );
         }
 
-        await logAttempt({
+        await logAttempt({ request,
           userId: guard.userId,
           email: guard.email,
           status: "success",
