@@ -96,12 +96,16 @@ export function Navbar() {
       {open && (
         <div className="md:hidden border-t border-border/50 px-4 py-4 flex flex-col gap-3 bg-background">
           <Link to="/" onClick={() => setOpen(false)}>Início</Link>
-          <Link to="/perfil" onClick={() => setOpen(false)}>Perfil</Link>
-          <Link to="/pricing" onClick={() => setOpen(false)}>Planos</Link>
           {user && (
             <>
-              <Link to="/responsavel" onClick={() => setOpen(false)}>Painel do Responsável</Link>
               <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>
+              <Link to="/performance" onClick={() => setOpen(false)}>Performance</Link>
+              <Link to="/aula" onClick={() => setOpen(false)}>Player de Aula</Link>
+              <Link to="/foco" onClick={() => setOpen(false)}>Modo Foco</Link>
+              <Link to="/sprint-enem" onClick={() => setOpen(false)}>Sprint ENEM 30 dias</Link>
+              <Link to="/ia" onClick={() => setOpen(false)}>IA de Estudos</Link>
+              <Link to="/revisoes" onClick={() => setOpen(false)}>Revisões</Link>
+              <Link to="/redacao" onClick={() => setOpen(false)}>Redação PRO</Link>
               <Link to="/performance" onClick={() => setOpen(false)}>Performance</Link>
               <Link to="/aula" onClick={() => setOpen(false)}>Player de Aula</Link>
               <Link to="/foco" onClick={() => setOpen(false)}>Modo Foco</Link>
