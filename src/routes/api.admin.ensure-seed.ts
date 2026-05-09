@@ -118,6 +118,20 @@ export const Route = createFileRoute("/api/admin/ensure-seed")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const csrf = checkCsrf(request);
+        if (!csrf.ok) {
+          await logAttempt({
+            userId: null,
+            email: null,
+            status: "fail",
+            metadata: { reason: csrf.message },
+          });
+          return new Response(JSON.stringify({ error: csrf.message }), {
+            status: csrf.status,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+
         const guard = await requireAdmin(request);
         if (!guard.ok) {
           await logAttempt({
