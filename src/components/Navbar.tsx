@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation, useRouter } from "@tanstack/react-router";
 import {
   GraduationCap,
   LogOut,
@@ -24,6 +24,7 @@ import {
   Search,
   Home,
   Tv,
+  ArrowLeft,
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -232,15 +233,36 @@ export function Navbar() {
   const desktopCats = filterCats(toolQuery);
   const mobileCats = filterCats(mobileToolQuery);
 
+  const router = useRouter();
+  const location = useLocation();
+  const toolRoutes = new Set(moreItems.map((i) => i.to));
+  const isOnTool = toolRoutes.has(location.pathname);
+  const handleBack = () => {
+    if (window.history.length > 1) router.history.back();
+    else router.navigate({ to: "/dashboard" });
+  };
+
   return (
     <header className="sticky top-0 z-50 backdrop-blur-lg bg-background/70 border-b border-border/50">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <Link to="/" className="flex items-center gap-2 font-display font-bold text-base sm:text-lg shrink-0">
-          <div className="w-9 h-9 rounded-xl bg-gradient-cta flex items-center justify-center shadow-glow">
-            <GraduationCap className="w-5 h-5 text-white" />
-          </div>
-          <span className="hidden sm:inline">Bom Estudo <span className="text-gradient">Enem</span></span>
-        </Link>
+        <div className="flex items-center gap-2 shrink-0">
+          {user && isOnTool && (
+            <button
+              type="button"
+              onClick={handleBack}
+              aria-label="Voltar"
+              className="p-2 -ml-2 rounded-lg hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+          )}
+          <Link to="/" className="flex items-center gap-2 font-display font-bold text-base sm:text-lg">
+            <div className="w-9 h-9 rounded-xl bg-gradient-cta flex items-center justify-center shadow-glow">
+              <GraduationCap className="w-5 h-5 text-white" />
+            </div>
+            <span className="hidden sm:inline">Bom Estudo <span className="text-gradient">Enem</span></span>
+          </Link>
+        </div>
 
         {/* Desktop primary nav */}
         {user && (
