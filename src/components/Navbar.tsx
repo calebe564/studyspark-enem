@@ -74,29 +74,34 @@ export function Navbar() {
       {open && (
         <div className="md:hidden border-t border-border/50 px-4 py-4 flex flex-col gap-3 bg-background">
           <Link to="/" onClick={() => setOpen(false)}>Início</Link>
-          <Link to="/responsavel" onClick={() => setOpen(false)}>Painel do Responsável</Link>
+          <Link to="/perfil" onClick={() => setOpen(false)}>Perfil</Link>
           <Link to="/pricing" onClick={() => setOpen(false)}>Planos</Link>
-          <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>
-          <Link to="/performance" onClick={() => setOpen(false)}>Performance</Link>
-          <Link to="/aula" onClick={() => setOpen(false)}>Player de Aula</Link>
-          <Link to="/foco" onClick={() => setOpen(false)}>Modo Foco</Link>
-          <Link to="/sprint-enem" onClick={() => setOpen(false)}>Sprint ENEM 30 dias</Link>
-          <Link to="/ia" onClick={() => setOpen(false)}>IA de Estudos</Link>
-          <Link to="/revisoes" onClick={() => setOpen(false)}>Revisões</Link>
-          <Link to="/redacao" onClick={() => setOpen(false)}>Redação PRO</Link>
-          <Link to="/simulados" onClick={() => setOpen(false)}>Simulados</Link>
-          <Link to="/ranking" onClick={() => setOpen(false)}>Ranking</Link>
-          <Link to="/eventos" onClick={() => setOpen(false)}>Eventos ao Vivo</Link>
-          <Link to="/conquistas" onClick={() => setOpen(false)}>Conquistas</Link>
-          <Link to="/certificados" onClick={() => setOpen(false)}>Certificados</Link>
-          <Link to="/recompensas" onClick={() => setOpen(false)}>Loja & Recompensas</Link>
-          <Link to="/roadmap" onClick={() => setOpen(false)}>Roadmap</Link>
-          <Link to="/comunidade" onClick={() => setOpen(false)}>Comunidade</Link>
-          <Link to="/indicacoes" onClick={() => setOpen(false)}>Indique e Ganhe</Link>
-          <Link to="/metas" onClick={() => setOpen(false)}>Metas</Link>
-          <Link to="/automacoes" onClick={() => setOpen(false)}>Automações Email & WhatsApp</Link>
-          <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
-          <Link to="/marca" onClick={() => setOpen(false)}>Identidade da Marca</Link>
+          {user && (
+            <>
+              <Link to="/responsavel" onClick={() => setOpen(false)}>Painel do Responsável</Link>
+              <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>
+              <Link to="/performance" onClick={() => setOpen(false)}>Performance</Link>
+              <Link to="/aula" onClick={() => setOpen(false)}>Player de Aula</Link>
+              <Link to="/foco" onClick={() => setOpen(false)}>Modo Foco</Link>
+              <Link to="/sprint-enem" onClick={() => setOpen(false)}>Sprint ENEM 30 dias</Link>
+              <Link to="/ia" onClick={() => setOpen(false)}>IA de Estudos</Link>
+              <Link to="/revisoes" onClick={() => setOpen(false)}>Revisões</Link>
+              <Link to="/redacao" onClick={() => setOpen(false)}>Redação PRO</Link>
+              <Link to="/simulados" onClick={() => setOpen(false)}>Simulados</Link>
+              <Link to="/ranking" onClick={() => setOpen(false)}>Ranking</Link>
+              <Link to="/eventos" onClick={() => setOpen(false)}>Eventos ao Vivo</Link>
+              <Link to="/conquistas" onClick={() => setOpen(false)}>Conquistas</Link>
+              <Link to="/certificados" onClick={() => setOpen(false)}>Certificados</Link>
+              <Link to="/recompensas" onClick={() => setOpen(false)}>Loja & Recompensas</Link>
+              <Link to="/roadmap" onClick={() => setOpen(false)}>Roadmap</Link>
+              <Link to="/comunidade" onClick={() => setOpen(false)}>Comunidade</Link>
+              <Link to="/indicacoes" onClick={() => setOpen(false)}>Indique e Ganhe</Link>
+              <Link to="/metas" onClick={() => setOpen(false)}>Metas</Link>
+              <Link to="/automacoes" onClick={() => setOpen(false)}>Automações Email & WhatsApp</Link>
+              <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
+              <Link to="/marca" onClick={() => setOpen(false)}>Identidade da Marca</Link>
+            </>
+          )}
           {user ? (
             <Button variant="outline" className="w-full" onClick={() => { signOut(); setOpen(false); }}>Sair</Button>
           ) : (
