@@ -163,9 +163,33 @@ function ToolGridItem({
 export function Navbar() {
   const [moreOpen, setMoreOpen] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [toolQuery, setToolQuery] = useState("");
+  const [mobileToolQuery, setMobileToolQuery] = useState("");
   const { user, signOut } = useAuth();
 
   const close = () => setMobileSheetOpen(false);
+
+  const norm = (s: string) =>
+    s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+  const filterCats = (q: string) => {
+    const term = norm(q.trim());
+    if (!term) return toolCategories;
+    return toolCategories
+      .map((c) => ({
+        ...c,
+        items: c.items.filter(
+          (i) =>
+            norm(i.label).includes(term) ||
+            norm(i.to).includes(term) ||
+            (i.badge ? norm(i.badge.text).includes(term) : false)
+        ),
+      }))
+      .filter((c) => c.items.length > 0);
+  };
+
+  const desktopCats = filterCats(toolQuery);
+  const mobileCats = filterCats(mobileToolQuery);
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-lg bg-background/70 border-b border-border/50">
