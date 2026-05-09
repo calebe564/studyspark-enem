@@ -133,12 +133,38 @@ const toolCategories: ToolCategory[] = [
 
 const moreItems: MoreItem[] = toolCategories.flatMap((c) => c.items);
 
+function highlightMatch(text: string, query: string) {
+  const term = query.trim();
+  if (!term) return text;
+  const norm = (s: string) =>
+    s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const haystack = norm(text);
+  const needle = norm(term);
+  const idx = haystack.indexOf(needle);
+  if (idx === -1) return text;
+  // Map back to original indices (NFD removed only combining marks; lengths still align 1:1 here)
+  const before = text.slice(0, idx);
+  const match = text.slice(idx, idx + needle.length);
+  const after = text.slice(idx + needle.length);
+  return (
+    <>
+      {before}
+      <mark className="bg-primary/25 text-primary font-semibold rounded px-0.5">
+        {match}
+      </mark>
+      {after}
+    </>
+  );
+}
+
 function ToolGridItem({
   item,
   onClick,
+  query = "",
 }: {
   item: MoreItem;
   onClick: () => void;
+  query?: string;
 }) {
   const ariaLabel = item.badge
     ? `${item.label} (${item.badge.text})`
@@ -167,7 +193,7 @@ function ToolGridItem({
       </div>
       <div className="flex items-center gap-1 flex-wrap justify-center">
         <span className="text-[11px] font-medium leading-none group-data-[status=active]:text-primary group-data-[status=active]:font-semibold">
-          {item.label}
+          {highlightMatch(item.label, query)}
         </span>
         {item.badge && (
           <span
@@ -346,6 +372,7 @@ export function Navbar() {
                             <ToolGridItem
                               key={item.to}
                               item={item}
+                              query={toolQuery}
                               onClick={() => {
                                 setMoreOpen(false);
                                 setToolQuery("");
@@ -483,6 +510,7 @@ export function Navbar() {
                                 <ToolGridItem
                                   key={item.to}
                                   item={item}
+                                  query={mobileToolQuery}
                                   onClick={() => {
                                     close();
                                     setMobileToolQuery("");
