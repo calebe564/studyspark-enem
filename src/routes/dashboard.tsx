@@ -15,6 +15,7 @@ import { StreakCard } from "@/components/StreakCard";
 import { DailyMissions } from "@/components/DailyMissions";
 import { XpLevelCard } from "@/components/XpLevelCard";
 import { ReviewsPreview } from "@/components/ReviewsPreview";
+import { RequireAuth } from "@/components/RequireAuth";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -23,8 +24,16 @@ export const Route = createFileRoute("/dashboard")({
       { name: "description", content: "Acompanhe seu progresso, missões diárias e plano de estudos." },
     ],
   }),
-  component: Dashboard,
+  component: DashboardRoute,
 });
+
+function DashboardRoute() {
+  return (
+    <RequireAuth>
+      <Dashboard />
+    </RequireAuth>
+  );
+}
 
 // Toggle apenas para demo visual de FREE vs PREMIUM (em prod viria do backend)
 function Dashboard() {

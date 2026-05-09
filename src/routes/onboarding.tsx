@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { AREAS, type AreaKey, type StudyPlan, type OnboardingPrefs } from "@/lib/studyPlan";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
+import { RequireAuth } from "@/components/RequireAuth";
 
 export const Route = createFileRoute("/onboarding")({
   head: () => ({
@@ -18,8 +19,16 @@ export const Route = createFileRoute("/onboarding")({
       { name: "description", content: "Personalize seu plano de estudos: rotina, foco, meta e data do ENEM." },
     ],
   }),
-  component: Onboarding,
+  component: OnboardingRoute,
 });
+
+function OnboardingRoute() {
+  return (
+    <RequireAuth>
+      <Onboarding />
+    </RequireAuth>
+  );
+}
 
 const FOCUS_ICON: Record<AreaKey, typeof Brain> = {
   matematica: Calculator,
