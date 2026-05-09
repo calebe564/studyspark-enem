@@ -163,9 +163,9 @@ function IAPage() {
                     <Bot className="w-5 h-5 text-white" />
                   </div>
                   <div className="flex-1">
-                    <p className="font-semibold mb-1">Olá! 👋 Sou sua IA de estudos.</p>
+                    <p className="font-semibold mb-1">Oi! 👋 Eu sou a Lume.</p>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      Posso explicar questões erradas, recomendar revisões, criar planos de estudo personalizados e detectar seus pontos fracos. Comece com uma sugestão abaixo ou pergunte o que quiser.
+                      Sua IA pessoal de estudos. Eu conheço seu nome, seu plano, sua meta e seu progresso — então posso explicar questões, sugerir revisões e montar planos sob medida pra você. Comece com uma sugestão abaixo ou me pergunte o que quiser.
                     </p>
                   </div>
                 </div>
