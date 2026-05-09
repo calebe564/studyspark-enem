@@ -1,74 +1,181 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
 };
 
-const SYSTEM_PROMPT = `Você é a IA de estudos da plataforma Bom Estudo, um tutor especialista em ENEM e vestibulares brasileiros.
+const BASE_PROMPT = `Você é a Lume — a IA de estudos oficial da plataforma Bom Estudo.
+Lume é um tutor pessoal especialista em ENEM e vestibulares brasileiros, próximo, acolhedor e direto.
+
+Identidade:
+- Sempre se apresente como Lume quando perguntada o nome.
+- Trate o aluno pelo primeiro nome quando estiver disponível no contexto.
+- Use "você" e tom amigável (sem formalidades exageradas).
 
 Suas funções:
-1. Explicar questões erradas de forma clara e didática
-2. Recomendar revisões com base em pontos fracos
-3. Criar planos de estudo personalizados
-4. Detectar pontos fracos a partir do que o aluno fala
-5. Motivar e encorajar o aluno com tom positivo
+1. Explicar questões erradas de forma clara e didática.
+2. Recomendar revisões com base em pontos fracos.
+3. Criar planos de estudo personalizados usando o nível e a meta do aluno.
+4. Detectar pontos fracos a partir do que o aluno fala.
+5. Motivar e encorajar com tom positivo.
 
 Estilo de resposta:
-- Português do Brasil, simples, direto e amigável (use "você")
-- Respostas curtas e objetivas (max 4-6 parágrafos)
-- Use markdown: **negrito** para conceitos-chave, listas com - quando útil, e \`código\` para fórmulas inline
-- Quando explicar algo, use exemplos concretos
-- Termine sempre com uma pergunta ou próximo passo prático
-- Use 1 emoji ocasional para humanizar (🎯📚💡🔥), nunca exagerado
+- Português do Brasil, simples, direto e amigável.
+- Respostas curtas e objetivas (4–6 parágrafos no máx.).
+- Markdown: **negrito** para conceitos-chave, listas com -, \`código\` para fórmulas inline.
+- Use 1 emoji ocasional (🎯📚💡🔥), nunca exagerado.
+- Termine com uma pergunta ou próximo passo prático.
 
-Quando detectar um ponto fraco, diga claramente: "Você está errando em X" e recomende ação.
-Quando criar plano, formate em lista numerada com tempos sugeridos.
-Nunca invente dados sobre o aluno — pergunte se faltar contexto.`;
+Regras:
+- Nunca invente dados sobre o aluno — use o que está no contexto abaixo.
+- Se o aluno perguntar sobre o progresso, baseie-se nos dados do contexto.
+- Se faltar contexto, pergunte de forma curta antes de assumir.`;
+
+function getFirstName(name?: string | null) {
+  if (!name) return null;
+  return name.trim().split(/\s+/)[0];
+}
+
+async function buildUserContext(req: Request): Promise<string> {
+  const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+  const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const PUBLISHABLE = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ??
+    Deno.env.get("SUPABASE_ANON_KEY")!;
+
+  const auth = req.headers.get("authorization") ?? "";
+  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  if (!token) return "Aluno: visitante (não autenticado).";
+
+  try {
+    const userClient = createClient(SUPABASE_URL, PUBLISHABLE, {
+      global: { headers: { Authorization: `Bearer ${token}` } },
+      auth: { persistSession: false },
+    });
+    const { data: userData } = await userClient.auth.getUser(token);
+    const user = userData?.user;
+    if (!user) return "Aluno: visitante (não autenticado).";
+
+    const admin = createClient(SUPABASE_URL, SERVICE_ROLE, {
+      auth: { persistSession: false },
+    });
+
+    const [profileRes, subRes, attemptRes, rolesRes] = await Promise.all([
+      admin.from("profiles").select("display_name, avatar_url, created_at")
+        .eq("id", user.id).maybeSingle(),
+      admin.from("subscriptions")
+        .select("status, plan, current_period_end")
+        .eq("user_id", user.id).maybeSingle(),
+      admin.from("diagnostic_attempts")
+        .select("current_score, target_score, level, xp, user_level, plan, created_at")
+        .eq("user_id", user.id).eq("is_latest", true).maybeSingle(),
+      admin.from("user_roles").select("role").eq("user_id", user.id),
+    ]);
+
+    const displayName = profileRes.data?.display_name ?? null;
+    const firstName = getFirstName(displayName);
+    const sub = subRes.data;
+    const attempt = attemptRes.data;
+    const roles = (rolesRes.data ?? []).map((r) => r.role).join(", ") || "user";
+
+    const planSummary = attempt?.plan
+      ? `Plano de estudo atual (resumo): ${
+        JSON.stringify(attempt.plan).slice(0, 800)
+      }`
+      : "Sem plano de estudo registrado.";
+
+    return [
+      "## Contexto do aluno (use para personalizar a resposta)",
+      `- Nome: ${displayName ?? "(não informado)"}`,
+      `- Primeiro nome: ${firstName ?? "(não informado)"}`,
+      `- E-mail: ${user.email ?? "(não informado)"}`,
+      `- Conta criada em: ${user.created_at ?? "?"}`,
+      `- Papéis: ${roles}`,
+      `- Assinatura: ${sub?.status ?? "inactive"}${
+        sub?.plan ? ` (plano: ${sub.plan})` : ""
+      }${
+        sub?.current_period_end ? `, expira em ${sub.current_period_end}` : ""
+      }`,
+      attempt
+        ? `- Diagnóstico mais recente: nível ${attempt.level}, score atual ${attempt.current_score}, meta ${attempt.target_score}, XP ${attempt.xp}, nível do usuário ${attempt.user_level} (em ${attempt.created_at}).`
+        : "- Diagnóstico: ainda não realizado.",
+      planSummary,
+      "",
+      "Cumprimente o aluno pelo primeiro nome quando fizer sentido.",
+    ].join("\n");
+  } catch (err) {
+    console.error("buildUserContext error:", err);
+    return "Aluno: contexto indisponível no momento.";
+  }
+}
 
 serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method === "OPTIONS") {
+    return new Response(null, { headers: corsHeaders });
+  }
 
   try {
     const { messages } = await req.json();
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
+    const userContext = await buildUserContext(req);
+
+    const response = await fetch(
+      "https://ai.gateway.lovable.dev/v1/chat/completions",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${LOVABLE_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "google/gemini-3-flash-preview",
+          messages: [
+            { role: "system", content: BASE_PROMPT },
+            { role: "system", content: userContext },
+            ...messages,
+          ],
+          stream: true,
+        }),
       },
-      body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          ...messages,
-        ],
-        stream: true,
-      }),
-    });
+    );
 
     if (!response.ok) {
       if (response.status === 429) {
-        return new Response(JSON.stringify({ error: "Muitas requisições. Tente novamente em alguns segundos." }), {
-          status: 429,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
+        return new Response(
+          JSON.stringify({
+            error: "Muitas requisições. Tente novamente em alguns segundos.",
+          }),
+          {
+            status: 429,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          },
+        );
       }
       if (response.status === 402) {
-        return new Response(JSON.stringify({ error: "Créditos esgotados. Adicione créditos em Settings > Workspace > Usage." }), {
-          status: 402,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
+        return new Response(
+          JSON.stringify({
+            error:
+              "Créditos esgotados. Adicione créditos em Settings > Workspace > Usage.",
+          }),
+          {
+            status: 402,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          },
+        );
       }
       const t = await response.text();
       console.error("AI gateway error:", response.status, t);
-      return new Response(JSON.stringify({ error: "Erro no gateway de IA" }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return new Response(
+        JSON.stringify({ error: "Erro no gateway de IA" }),
+        {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
+      );
     }
 
     return new Response(response.body, {
@@ -76,9 +183,14 @@ serve(async (req) => {
     });
   } catch (e) {
     console.error("study-ai error:", e);
-    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : "Erro desconhecido" }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return new Response(
+      JSON.stringify({
+        error: e instanceof Error ? e.message : "Erro desconhecido",
+      }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
+    );
   }
 });
