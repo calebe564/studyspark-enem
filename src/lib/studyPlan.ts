@@ -173,6 +173,15 @@ export interface Mission {
   done?: boolean;
 }
 
+export interface OnboardingPrefs {
+  daysPerWeek: number;        // 1..7
+  minutesPerDay: number;      // 15..240
+  primaryFocus: AreaKey;      // área principal
+  examDate?: string;          // ISO yyyy-mm-dd
+  goal?: string;              // curso/sonho
+  completedAt: number;        // epoch ms
+}
+
 export interface StudyPlan {
   createdAt: number;
   scores: AreaScore[];
@@ -183,6 +192,7 @@ export interface StudyPlan {
   xp: number;
   streak: number;
   userLevel: number;
+  onboarding?: OnboardingPrefs;
 }
 
 const FOCUS_TOPICS: Record<AreaKey, { weak: string; mid: string; strong: string }> = {
