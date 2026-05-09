@@ -1,7 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { GraduationCap, Menu, LogOut } from "lucide-react";
+import { GraduationCap, Menu, LogOut, User } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
 import { NotificationBell } from "@/components/NotificationBell";
 
@@ -19,11 +28,8 @@ export function Navbar() {
         </Link>
         <div className="hidden md:flex items-center gap-6 text-sm font-medium overflow-x-auto">
           <Link to="/" className="hover:text-primary transition-colors">Início</Link>
-          <Link to="/perfil" className="hover:text-primary transition-colors">Perfil</Link>
-          <Link to="/pricing" className="hover:text-primary transition-colors">Planos</Link>
           {user && (
             <>
-              <Link to="/responsavel" className="hover:text-primary transition-colors flex items-center gap-1">Responsável <span className="text-[9px] font-bold bg-gradient-to-r from-sky-500 to-emerald-500 text-white px-1.5 py-0.5 rounded-full">PAIS</span></Link>
               <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
               <Link to="/aula" className="hover:text-primary transition-colors">Aula</Link>
               <Link to="/performance" className="hover:text-primary transition-colors">Performance</Link>
@@ -40,7 +46,6 @@ export function Navbar() {
               <Link to="/recompensas" className="hover:text-primary transition-colors flex items-center gap-1">Loja <span className="text-[9px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.5 rounded-full">XP</span></Link>
               <Link to="/roadmap" className="hover:text-primary transition-colors">Roadmap</Link>
               <Link to="/comunidade" className="hover:text-primary transition-colors">Comunidade</Link>
-              <Link to="/indicacoes" className="hover:text-primary transition-colors flex items-center gap-1">Indique <span className="text-[9px] font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-white px-1.5 py-0.5 rounded-full">+</span></Link>
               <Link to="/metas" className="hover:text-primary transition-colors">Metas</Link>
               <Link to="/automacoes" className="hover:text-primary transition-colors flex items-center gap-1">Automações <span className="text-[9px] font-bold bg-gradient-to-r from-sky-500 to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">AUTO</span></Link>
               <Link to="/diagnostico" className="hover:text-primary transition-colors">Diagnóstico</Link>
@@ -54,12 +59,29 @@ export function Navbar() {
           </Link>
           {user && <NotificationBell />}
           {user ? (
-            <>
-              <span className="text-xs text-muted-foreground max-w-[160px] truncate">{user.email}</span>
-              <Button variant="ghost" size="sm" onClick={() => signOut()}>
-                <LogOut className="w-4 h-4 mr-1" /> Sair
-              </Button>
-            </>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all shadow-glow" aria-label="Conta">
+                  <Avatar className="h-9 w-9">
+                    <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email ?? ""} />
+                    <AvatarFallback className="bg-gradient-cta text-white text-sm font-semibold">
+                      {(user.email ?? "U").charAt(0).toUpperCase()}
+                    </AvatarFallback>
+                  </Avatar>
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel className="truncate">{user.email}</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link to="/perfil" className="cursor-pointer"><User className="w-4 h-4 mr-2" /> Meu Perfil</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => signOut()} className="cursor-pointer text-destructive focus:text-destructive">
+                  <LogOut className="w-4 h-4 mr-2" /> Sair
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
             <Button variant="ghost" size="sm" asChild><Link to="/auth">Entrar</Link></Button>
           )}
@@ -74,12 +96,16 @@ export function Navbar() {
       {open && (
         <div className="md:hidden border-t border-border/50 px-4 py-4 flex flex-col gap-3 bg-background">
           <Link to="/" onClick={() => setOpen(false)}>Início</Link>
-          <Link to="/perfil" onClick={() => setOpen(false)}>Perfil</Link>
-          <Link to="/pricing" onClick={() => setOpen(false)}>Planos</Link>
           {user && (
             <>
-              <Link to="/responsavel" onClick={() => setOpen(false)}>Painel do Responsável</Link>
               <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>
+              <Link to="/performance" onClick={() => setOpen(false)}>Performance</Link>
+              <Link to="/aula" onClick={() => setOpen(false)}>Player de Aula</Link>
+              <Link to="/foco" onClick={() => setOpen(false)}>Modo Foco</Link>
+              <Link to="/sprint-enem" onClick={() => setOpen(false)}>Sprint ENEM 30 dias</Link>
+              <Link to="/ia" onClick={() => setOpen(false)}>IA de Estudos</Link>
+              <Link to="/revisoes" onClick={() => setOpen(false)}>Revisões</Link>
+              <Link to="/redacao" onClick={() => setOpen(false)}>Redação PRO</Link>
               <Link to="/performance" onClick={() => setOpen(false)}>Performance</Link>
               <Link to="/aula" onClick={() => setOpen(false)}>Player de Aula</Link>
               <Link to="/foco" onClick={() => setOpen(false)}>Modo Foco</Link>
@@ -95,7 +121,7 @@ export function Navbar() {
               <Link to="/recompensas" onClick={() => setOpen(false)}>Loja & Recompensas</Link>
               <Link to="/roadmap" onClick={() => setOpen(false)}>Roadmap</Link>
               <Link to="/comunidade" onClick={() => setOpen(false)}>Comunidade</Link>
-              <Link to="/indicacoes" onClick={() => setOpen(false)}>Indique e Ganhe</Link>
+              
               <Link to="/metas" onClick={() => setOpen(false)}>Metas</Link>
               <Link to="/automacoes" onClick={() => setOpen(false)}>Automações Email & WhatsApp</Link>
               <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
