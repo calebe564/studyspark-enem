@@ -13,6 +13,41 @@ import type { Database } from "@/integrations/supabase/types";
  * A função RPC já teve EXECUTE revogado de anon/authenticated, portanto este
  * endpoint é o único caminho aprovado para reaplicar o seed em produção.
  */
+/**
+ * CSRF protection:
+ * 1. Custom header `X-Requested-With: ensure-admin-seed` é obrigatório.
+ *    Browsers só permitem esse header em fetch/XHR (não em <form> ou <img>),
+ *    e ele força preflight CORS — bloqueando ataques cross-site simples.
+ * 2. Origin/Referer (quando presente) precisa bater com o host da requisição.
+ *    Isso bloqueia chamadas vindas de outros sites.
+ */
+function checkCsrf(request: Request):
+  | { ok: true }
+  | { ok: false; status: number; message: string } {
+  const xrw = request.headers.get("x-requested-with");
+  if (xrw !== "ensure-admin-seed") {
+    return { ok: false, status: 403, message: "CSRF: missing X-Requested-With" };
+  }
+
+  const origin = request.headers.get("origin");
+  const referer = request.headers.get("referer");
+  const source = origin ?? referer;
+  if (source) {
+    let sourceHost: string;
+    try {
+      sourceHost = new URL(source).host;
+    } catch {
+      return { ok: false, status: 403, message: "CSRF: invalid origin" };
+    }
+    const requestHost = new URL(request.url).host;
+    if (sourceHost !== requestHost) {
+      return { ok: false, status: 403, message: "CSRF: cross-site request blocked" };
+    }
+  }
+
+  return { ok: true };
+}
+
 async function requireAdmin(request: Request): Promise<
   | { ok: true; userId: string; email: string | null }
   | { ok: false; status: number; message: string }
@@ -83,6 +118,20 @@ export const Route = createFileRoute("/api/admin/ensure-seed")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const csrf = checkCsrf(request);
+        if (!csrf.ok) {
+          await logAttempt({
+            userId: null,
+            email: null,
+            status: "fail",
+            metadata: { reason: csrf.message },
+          });
+          return new Response(JSON.stringify({ error: csrf.message }), {
+            status: csrf.status,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+
         const guard = await requireAdmin(request);
         if (!guard.ok) {
           await logAttempt({
