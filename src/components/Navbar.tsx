@@ -324,9 +324,18 @@ export function Navbar() {
                     <div className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
                       FERRAMENTAS
                     </div>
-                    <div className="grid grid-cols-4 gap-1">
-                      {moreItems.map((item) => (
-                        <ToolGridItem key={item.to} item={item} onClick={close} />
+                    <div className="space-y-3">
+                      {toolCategories.map((cat) => (
+                        <div key={cat.key}>
+                          <div className="text-[10px] tracking-[0.2em] font-bold text-muted-foreground/80 px-2 mb-1">
+                            {cat.label}
+                          </div>
+                          <div className="grid grid-cols-4 gap-1">
+                            {cat.items.map((item) => (
+                              <ToolGridItem key={item.to} item={item} onClick={close} />
+                            ))}
+                          </div>
+                        </div>
                       ))}
                     </div>
                   </div>
