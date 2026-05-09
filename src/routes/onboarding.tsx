@@ -195,7 +195,7 @@ function Onboarding() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {AREAS.map((a) => {
                   const Icon = FOCUS_ICON[a.key];
-                  const score = plan.scores.find((s) => s.area === a.key)?.score ?? 0;
+                  const score = plan.scores.find((s) => s.key === a.key)?.score ?? 0;
                   const active = primaryFocus === a.key;
                   return (
                     <button
