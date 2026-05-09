@@ -139,25 +139,54 @@ function ToolGridItem({
   item: MoreItem;
   onClick: () => void;
 }) {
+  const ariaLabel = item.badge
+    ? `${item.label} (${item.badge.text})`
+    : item.label;
   return (
     <Link
       to={item.to}
       onClick={onClick}
-      className="group flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-lg hover:bg-muted/70 transition-colors text-center"
+      role="menuitem"
+      aria-label={ariaLabel}
+      data-tool-item
+      className="group flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-lg hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:bg-muted/70 transition-colors text-center"
     >
       <div className="w-9 h-9 rounded-lg bg-gradient-cta/10 group-hover:bg-gradient-cta/20 flex items-center justify-center text-primary">
-        <item.icon className="w-4 h-4" />
+        <item.icon className="w-4 h-4" aria-hidden="true" />
       </div>
       <div className="flex items-center gap-1 flex-wrap justify-center">
         <span className="text-[11px] font-medium leading-none">{item.label}</span>
         {item.badge && (
-          <span className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}>
+          <span
+            aria-hidden="true"
+            className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}
+          >
             {item.badge.text}
           </span>
         )}
       </div>
     </Link>
   );
+}
+
+// Roving keyboard navigation (arrows/Home/End) across tool links inside a container.
+function handleToolGridKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+  const keys = ["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Home", "End"];
+  if (!keys.includes(e.key)) return;
+  const container = e.currentTarget;
+  const items = Array.from(
+    container.querySelectorAll<HTMLAnchorElement>("[data-tool-item]")
+  );
+  if (items.length === 0) return;
+  const active = document.activeElement as HTMLElement | null;
+  const idx = active ? items.indexOf(active as HTMLAnchorElement) : -1;
+  e.preventDefault();
+  let next = idx;
+  if (e.key === "ArrowDown" || e.key === "ArrowRight") next = idx < 0 ? 0 : (idx + 1) % items.length;
+  else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = idx <= 0 ? items.length - 1 : idx - 1;
+  else if (e.key === "Home") next = 0;
+  else if (e.key === "End") next = items.length - 1;
+  items[next]?.focus();
 }
 
 export function Navbar() {
@@ -225,19 +254,24 @@ export function Navbar() {
             <Popover open={moreOpen} onOpenChange={setMoreOpen}>
               <PopoverTrigger asChild>
                 <button
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-primary/10 to-fuchsia-500/10 hover:from-primary/20 hover:to-fuchsia-500/20 border border-primary/30 hover:border-primary/50 transition-all text-xs sm:text-sm font-semibold text-primary"
+                  type="button"
                   aria-label="Abrir menu de ferramentas"
+                  aria-haspopup="menu"
+                  aria-expanded={moreOpen}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-primary/10 to-fuchsia-500/10 hover:from-primary/20 hover:to-fuchsia-500/20 border border-primary/30 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all text-xs sm:text-sm font-semibold text-primary"
                 >
-                  <LayoutGrid className="w-4 h-4" />
+                  <LayoutGrid className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Ferramentas</span>
                 </button>
               </PopoverTrigger>
               <PopoverContent
                 align="end"
+                role="menu"
+                aria-label="Ferramentas"
                 className="w-[420px] p-3 max-h-[70vh] overflow-y-auto"
               >
                 <div className="px-2 pb-2 mb-2 border-b border-border/50">
-                  <div className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground">
+                  <div id="tools-popover-title" className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground">
                     FERRAMENTAS
                   </div>
                   <div className="text-xs text-muted-foreground/70 mt-0.5">
@@ -245,24 +279,31 @@ export function Navbar() {
                   </div>
                 </div>
                 <div className="relative mb-3 px-1">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                  <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                   <input
                     type="text"
                     value={toolQuery}
                     onChange={(e) => setToolQuery(e.target.value)}
                     placeholder="Buscar (ex: IA, Simulados, Ranking)"
                     autoFocus
+                    aria-label="Buscar ferramentas"
+                    aria-controls="tools-popover-list"
                     className="w-full h-9 pl-8 pr-3 text-xs rounded-lg bg-muted/60 border border-border/50 focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/70"
                   />
                 </div>
-                <div className="space-y-3">
+                <div
+                  id="tools-popover-list"
+                  className="space-y-3"
+                  onKeyDown={handleToolGridKeyDown}
+                  role="presentation"
+                >
                   {desktopCats.length === 0 ? (
-                    <div className="text-center text-xs text-muted-foreground py-6">
+                    <div role="status" aria-live="polite" className="text-center text-xs text-muted-foreground py-6">
                       Nenhuma ferramenta encontrada para "{toolQuery}"
                     </div>
                   ) : (
                     desktopCats.map((cat) => (
-                      <div key={cat.key}>
+                      <div key={cat.key} role="group" aria-label={cat.label}>
                         <div className="text-[10px] tracking-[0.2em] font-bold text-muted-foreground/80 px-2 mb-1">
                           {cat.label}
                         </div>
@@ -357,36 +398,49 @@ export function Navbar() {
                   </SheetHeader>
 
                   <div className="flex-1 overflow-y-auto p-3">
-                    <div className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
+                    <div id="mobile-primary-title" className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
                       PRINCIPAL
                     </div>
-                    <div className="grid grid-cols-4 gap-1 mb-4">
+                    <div
+                      role="menu"
+                      aria-labelledby="mobile-primary-title"
+                      onKeyDown={handleToolGridKeyDown}
+                      className="grid grid-cols-4 gap-1 mb-4"
+                    >
                       {primaryItems.map((item) => (
                         <ToolGridItem key={item.to} item={item} onClick={close} />
                       ))}
                     </div>
 
-                    <div className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
+                    <div id="mobile-tools-title" className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
                       FERRAMENTAS
                     </div>
                     <div className="relative mb-3 px-1">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                      <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                       <input
                         type="text"
                         value={mobileToolQuery}
                         onChange={(e) => setMobileToolQuery(e.target.value)}
                         placeholder="Buscar ferramentas"
+                        aria-label="Buscar ferramentas"
+                        aria-controls="mobile-tools-list"
                         className="w-full h-9 pl-8 pr-3 text-xs rounded-lg bg-muted/60 border border-border/50 focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/70"
                       />
                     </div>
-                    <div className="space-y-3">
+                    <div
+                      id="mobile-tools-list"
+                      role="menu"
+                      aria-labelledby="mobile-tools-title"
+                      onKeyDown={handleToolGridKeyDown}
+                      className="space-y-3"
+                    >
                       {mobileCats.length === 0 ? (
-                        <div className="text-center text-xs text-muted-foreground py-6">
+                        <div role="status" aria-live="polite" className="text-center text-xs text-muted-foreground py-6">
                           Nada encontrado para "{mobileToolQuery}"
                         </div>
                       ) : (
                         mobileCats.map((cat) => (
-                          <div key={cat.key}>
+                          <div key={cat.key} role="group" aria-label={cat.label}>
                             <div className="text-[10px] tracking-[0.2em] font-bold text-muted-foreground/80 px-2 mb-1">
                               {cat.label}
                             </div>
