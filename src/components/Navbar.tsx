@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation, useRouter } from "@tanstack/react-router";
 import {
   GraduationCap,
   LogOut,
@@ -24,6 +24,7 @@ import {
   Search,
   Home,
   Tv,
+  ArrowLeft,
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
