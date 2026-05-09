@@ -121,7 +121,7 @@ export function Navbar() {
               <Link to="/recompensas" onClick={() => setOpen(false)}>Loja & Recompensas</Link>
               <Link to="/roadmap" onClick={() => setOpen(false)}>Roadmap</Link>
               <Link to="/comunidade" onClick={() => setOpen(false)}>Comunidade</Link>
-              <Link to="/indicacoes" onClick={() => setOpen(false)}>Indique e Ganhe</Link>
+              
               <Link to="/metas" onClick={() => setOpen(false)}>Metas</Link>
               <Link to="/automacoes" onClick={() => setOpen(false)}>Automações Email & WhatsApp</Link>
               <Link to="/diagnostico" onClick={() => setOpen(false)}>Diagnóstico</Link>
