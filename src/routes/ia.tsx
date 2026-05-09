@@ -11,12 +11,13 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/ia")({
   head: () => ({
     meta: [
-      { title: "IA de Estudos — Bom Estudo Enem" },
-      { name: "description", content: "Tire dúvidas, peça planos de estudo e descubra seus pontos fracos com a IA do Bom Estudo." },
+      { title: "Lume — IA de Estudos · Bom Estudo" },
+      { name: "description", content: "Converse com a Lume, sua IA pessoal de estudos. Ela conhece seu progresso, plano e meta para te ajudar de verdade." },
     ],
   }),
   component: IAPage,
