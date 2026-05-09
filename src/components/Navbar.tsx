@@ -17,32 +17,36 @@ export function Navbar() {
           </div>
           <span>Bom Estudo <span className="text-gradient">Enem</span></span>
         </Link>
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium">
+        <div className="hidden md:flex items-center gap-6 text-sm font-medium overflow-x-auto">
           <Link to="/" className="hover:text-primary transition-colors">Início</Link>
           <Link to="/perfil" className="hover:text-primary transition-colors">Perfil</Link>
-          <Link to="/responsavel" className="hover:text-primary transition-colors flex items-center gap-1">Responsável <span className="text-[9px] font-bold bg-gradient-to-r from-sky-500 to-emerald-500 text-white px-1.5 py-0.5 rounded-full">PAIS</span></Link>
           <Link to="/pricing" className="hover:text-primary transition-colors">Planos</Link>
-          <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
-          <Link to="/aula" className="hover:text-primary transition-colors">Aula</Link>
-          <Link to="/performance" className="hover:text-primary transition-colors">Performance</Link>
-          <Link to="/foco" className="hover:text-primary transition-colors flex items-center gap-1">Foco <span className="text-[9px] font-bold bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-1.5 py-0.5 rounded-full">ZEN</span></Link>
-          <Link to="/sprint-enem" className="hover:text-primary transition-colors flex items-center gap-1">Sprint <span className="text-[9px] font-bold bg-gradient-to-r from-rose-600 to-orange-500 text-white px-1.5 py-0.5 rounded-full">30D</span></Link>
-          <Link to="/ia" className="hover:text-primary transition-colors flex items-center gap-1">IA <span className="text-[9px] font-bold bg-gradient-to-r from-primary to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">NEW</span></Link>
-          <Link to="/revisoes" className="hover:text-primary transition-colors">Revisões</Link>
-          <Link to="/redacao" className="hover:text-primary transition-colors flex items-center gap-1">Redação <span className="text-[9px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.5 rounded-full">PRO</span></Link>
-          <Link to="/simulados" className="hover:text-primary transition-colors">Simulados</Link>
-          <Link to="/ranking" className="hover:text-primary transition-colors">Ranking</Link>
-          <Link to="/eventos" className="hover:text-primary transition-colors flex items-center gap-1">Eventos <span className="text-[9px] font-bold bg-rose-500 text-white px-1.5 py-0.5 rounded-full">LIVE</span></Link>
-          <Link to="/conquistas" className="hover:text-primary transition-colors">Conquistas</Link>
-          <Link to="/certificados" className="hover:text-primary transition-colors flex items-center gap-1">Certificados <span className="text-[9px] font-bold bg-gradient-to-r from-amber-400 to-yellow-500 text-black px-1.5 py-0.5 rounded-full">★</span></Link>
-          <Link to="/recompensas" className="hover:text-primary transition-colors flex items-center gap-1">Loja <span className="text-[9px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.5 rounded-full">XP</span></Link>
-          <Link to="/roadmap" className="hover:text-primary transition-colors">Roadmap</Link>
-          <Link to="/comunidade" className="hover:text-primary transition-colors">Comunidade</Link>
-          <Link to="/indicacoes" className="hover:text-primary transition-colors flex items-center gap-1">Indique <span className="text-[9px] font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-white px-1.5 py-0.5 rounded-full">+</span></Link>
-          <Link to="/metas" className="hover:text-primary transition-colors">Metas</Link>
-          <Link to="/automacoes" className="hover:text-primary transition-colors flex items-center gap-1">Automações <span className="text-[9px] font-bold bg-gradient-to-r from-sky-500 to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">AUTO</span></Link>
-          <Link to="/diagnostico" className="hover:text-primary transition-colors">Diagnóstico</Link>
-          <Link to="/marca" className="hover:text-primary transition-colors flex items-center gap-1">Marca <span className="text-[9px] font-bold bg-gradient-to-r from-primary to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">Be.</span></Link>
+          {user && (
+            <>
+              <Link to="/responsavel" className="hover:text-primary transition-colors flex items-center gap-1">Responsável <span className="text-[9px] font-bold bg-gradient-to-r from-sky-500 to-emerald-500 text-white px-1.5 py-0.5 rounded-full">PAIS</span></Link>
+              <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
+              <Link to="/aula" className="hover:text-primary transition-colors">Aula</Link>
+              <Link to="/performance" className="hover:text-primary transition-colors">Performance</Link>
+              <Link to="/foco" className="hover:text-primary transition-colors flex items-center gap-1">Foco <span className="text-[9px] font-bold bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-1.5 py-0.5 rounded-full">ZEN</span></Link>
+              <Link to="/sprint-enem" className="hover:text-primary transition-colors flex items-center gap-1">Sprint <span className="text-[9px] font-bold bg-gradient-to-r from-rose-600 to-orange-500 text-white px-1.5 py-0.5 rounded-full">30D</span></Link>
+              <Link to="/ia" className="hover:text-primary transition-colors flex items-center gap-1">IA <span className="text-[9px] font-bold bg-gradient-to-r from-primary to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">NEW</span></Link>
+              <Link to="/revisoes" className="hover:text-primary transition-colors">Revisões</Link>
+              <Link to="/redacao" className="hover:text-primary transition-colors flex items-center gap-1">Redação <span className="text-[9px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.5 rounded-full">PRO</span></Link>
+              <Link to="/simulados" className="hover:text-primary transition-colors">Simulados</Link>
+              <Link to="/ranking" className="hover:text-primary transition-colors">Ranking</Link>
+              <Link to="/eventos" className="hover:text-primary transition-colors flex items-center gap-1">Eventos <span className="text-[9px] font-bold bg-rose-500 text-white px-1.5 py-0.5 rounded-full">LIVE</span></Link>
+              <Link to="/conquistas" className="hover:text-primary transition-colors">Conquistas</Link>
+              <Link to="/certificados" className="hover:text-primary transition-colors flex items-center gap-1">Certificados <span className="text-[9px] font-bold bg-gradient-to-r from-amber-400 to-yellow-500 text-black px-1.5 py-0.5 rounded-full">★</span></Link>
+              <Link to="/recompensas" className="hover:text-primary transition-colors flex items-center gap-1">Loja <span className="text-[9px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.5 rounded-full">XP</span></Link>
+              <Link to="/roadmap" className="hover:text-primary transition-colors">Roadmap</Link>
+              <Link to="/comunidade" className="hover:text-primary transition-colors">Comunidade</Link>
+              <Link to="/indicacoes" className="hover:text-primary transition-colors flex items-center gap-1">Indique <span className="text-[9px] font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-white px-1.5 py-0.5 rounded-full">+</span></Link>
+              <Link to="/metas" className="hover:text-primary transition-colors">Metas</Link>
+              <Link to="/automacoes" className="hover:text-primary transition-colors flex items-center gap-1">Automações <span className="text-[9px] font-bold bg-gradient-to-r from-sky-500 to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">AUTO</span></Link>
+              <Link to="/diagnostico" className="hover:text-primary transition-colors">Diagnóstico</Link>
+              <Link to="/marca" className="hover:text-primary transition-colors flex items-center gap-1">Marca <span className="text-[9px] font-bold bg-gradient-to-r from-primary to-fuchsia-500 text-white px-1.5 py-0.5 rounded-full">Be.</span></Link>
+            </>
+          )}
         </div>
         <div className="hidden md:flex items-center gap-3">
           <Link to="/busca" className="p-2 hover:bg-muted rounded-lg" aria-label="Buscar">
