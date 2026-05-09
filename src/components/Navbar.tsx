@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import {
   GraduationCap,
-  Menu,
   LogOut,
   User,
   LayoutGrid,
@@ -22,6 +21,9 @@ import {
   Workflow,
   Stethoscope,
   Palette,
+  Search,
+  Home,
+  Tv,
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -39,6 +41,13 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
 import { NotificationBell } from "@/components/NotificationBell";
 
@@ -48,6 +57,18 @@ type MoreItem = {
   icon: typeof LayoutGrid;
   badge?: { text: string; className: string };
 };
+
+const primaryItems: MoreItem[] = [
+  { to: "/", label: "Início", icon: Home },
+  { to: "/dashboard", label: "Dashboard", icon: LayoutGrid },
+  { to: "/aula", label: "Aula", icon: Tv },
+  {
+    to: "/eventos",
+    label: "Eventos",
+    icon: Tv,
+    badge: { text: "LIVE", className: "from-rose-500 to-rose-500 text-white" },
+  },
+];
 
 const moreItems: MoreItem[] = [
   { to: "/performance", label: "Performance", icon: TrendingUp },
@@ -109,19 +130,52 @@ const moreItems: MoreItem[] = [
   },
 ];
 
+function ToolGridItem({
+  item,
+  onClick,
+}: {
+  item: MoreItem;
+  onClick: () => void;
+}) {
+  return (
+    <Link
+      to={item.to}
+      onClick={onClick}
+      className="group flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-lg hover:bg-muted/70 transition-colors text-center"
+    >
+      <div className="w-9 h-9 rounded-lg bg-gradient-cta/10 group-hover:bg-gradient-cta/20 flex items-center justify-center text-primary">
+        <item.icon className="w-4 h-4" />
+      </div>
+      <div className="flex items-center gap-1 flex-wrap justify-center">
+        <span className="text-[11px] font-medium leading-none">{item.label}</span>
+        {item.badge && (
+          <span className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}>
+            {item.badge.text}
+          </span>
+        )}
+      </div>
+    </Link>
+  );
+}
+
 export function Navbar() {
-  const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const { user, signOut } = useAuth();
+
+  const close = () => setMobileSheetOpen(false);
+
   return (
     <header className="sticky top-0 z-50 backdrop-blur-lg bg-background/70 border-b border-border/50">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 font-display font-bold text-lg">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <Link to="/" className="flex items-center gap-2 font-display font-bold text-base sm:text-lg shrink-0">
           <div className="w-9 h-9 rounded-xl bg-gradient-cta flex items-center justify-center shadow-glow">
             <GraduationCap className="w-5 h-5 text-white" />
           </div>
-          <span>Bom Estudo <span className="text-gradient">Enem</span></span>
+          <span className="hidden sm:inline">Bom Estudo <span className="text-gradient">Enem</span></span>
         </Link>
+
+        {/* Desktop primary nav */}
         <div className="hidden md:flex items-center gap-6 text-sm font-medium">
           <Link to="/" className="hover:text-primary transition-colors">Início</Link>
           {user && (
@@ -135,16 +189,20 @@ export function Navbar() {
             </>
           )}
         </div>
-        <div className="hidden md:flex items-center gap-3">
+
+        {/* Right side controls */}
+        <div className="flex items-center gap-2 sm:gap-3">
           <Link to="/busca" className="p-2 hover:bg-muted rounded-lg" aria-label="Buscar">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
           </Link>
           {user && <NotificationBell />}
+
+          {/* Desktop "Mais" popover */}
           {user && (
             <Popover open={moreOpen} onOpenChange={setMoreOpen}>
               <PopoverTrigger asChild>
                 <button
-                  className="p-2 rounded-lg hover:bg-muted transition-colors flex items-center gap-1 text-sm font-medium"
+                  className="hidden md:flex p-2 rounded-lg hover:bg-muted transition-colors items-center gap-1 text-sm font-medium"
                   aria-label="Mais ferramentas"
                 >
                   <LayoutGrid className="w-4 h-4" />
@@ -165,97 +223,127 @@ export function Navbar() {
                 </div>
                 <div className="grid grid-cols-3 gap-1">
                   {moreItems.map((item) => (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      onClick={() => setMoreOpen(false)}
-                      className="group flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-lg hover:bg-muted/70 transition-colors text-center"
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-gradient-cta/10 group-hover:bg-gradient-cta/20 flex items-center justify-center text-primary">
-                        <item.icon className="w-4 h-4" />
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <span className="text-[11px] font-medium leading-none">{item.label}</span>
-                        {item.badge && (
-                          <span className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}>
-                            {item.badge.text}
-                          </span>
-                        )}
-                      </div>
-                    </Link>
+                    <ToolGridItem key={item.to} item={item} onClick={() => setMoreOpen(false)} />
                   ))}
                 </div>
               </PopoverContent>
             </Popover>
           )}
+
+          {/* Mobile: avatar/profile triggers full Sheet with everything */}
           {user ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button className="rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all shadow-glow" aria-label="Conta">
-                  <Avatar className="h-9 w-9">
-                    <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email ?? ""} />
-                    <AvatarFallback className="bg-gradient-cta text-white text-sm font-semibold">
-                      {(user.email ?? "U").charAt(0).toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel className="truncate">{user.email}</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link to="/perfil" className="cursor-pointer"><User className="w-4 h-4 mr-2" /> Meu Perfil</Link>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => signOut()} className="cursor-pointer text-destructive focus:text-destructive">
-                  <LogOut className="w-4 h-4 mr-2" /> Sair
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <Button variant="ghost" size="sm" asChild><Link to="/auth">Entrar</Link></Button>
-          )}
-          {!user && (
-            <Button size="sm" className="bg-gradient-cta shadow-glow hover:opacity-90" asChild>
-              <Link to="/diagnostico">Começar grátis</Link>
-            </Button>
-          )}
-        </div>
-        <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="menu">
-          <Menu className="w-6 h-6" />
-        </button>
-      </nav>
-      {open && (
-        <div className="md:hidden border-t border-border/50 px-4 py-4 flex flex-col gap-3 bg-background max-h-[80vh] overflow-y-auto">
-          <Link to="/" onClick={() => setOpen(false)}>Início</Link>
-          {user && (
             <>
-              <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>
-              <Link to="/aula" onClick={() => setOpen(false)}>Aula</Link>
-              <Link to="/eventos" onClick={() => setOpen(false)}>Eventos ao Vivo</Link>
-              <div className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground pt-2">FERRAMENTAS</div>
-              {moreItems.map((item) => (
-                <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="flex items-center gap-2">
-                  <item.icon className="w-4 h-4 text-primary" /> {item.label}
-                  {item.badge && (
-                    <span className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}>
-                      {item.badge.text}
-                    </span>
-                  )}
-                </Link>
-              ))}
+              {/* Desktop dropdown */}
+              <div className="hidden md:block">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button className="rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all shadow-glow" aria-label="Conta">
+                      <Avatar className="h-9 w-9">
+                        <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email ?? ""} />
+                        <AvatarFallback className="bg-gradient-cta text-white text-sm font-semibold">
+                          {(user.email ?? "U").charAt(0).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel className="truncate">{user.email}</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <Link to="/perfil" className="cursor-pointer"><User className="w-4 h-4 mr-2" /> Meu Perfil</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => signOut()} className="cursor-pointer text-destructive focus:text-destructive">
+                      <LogOut className="w-4 h-4 mr-2" /> Sair
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+
+              {/* Mobile sheet trigger */}
+              <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
+                <SheetTrigger asChild>
+                  <button
+                    className="md:hidden rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all shadow-glow"
+                    aria-label="Menu de perfil e ferramentas"
+                  >
+                    <Avatar className="h-9 w-9">
+                      <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email ?? ""} />
+                      <AvatarFallback className="bg-gradient-cta text-white text-sm font-semibold">
+                        {(user.email ?? "U").charAt(0).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                  </button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-[88vw] sm:w-[420px] p-0 flex flex-col">
+                  <SheetHeader className="p-5 border-b border-border/50 text-left">
+                    <div className="flex items-center gap-3">
+                      <Avatar className="h-11 w-11 ring-2 ring-primary/40">
+                        <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email ?? ""} />
+                        <AvatarFallback className="bg-gradient-cta text-white text-sm font-semibold">
+                          {(user.email ?? "U").charAt(0).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0 flex-1">
+                        <SheetTitle className="text-sm font-semibold truncate">
+                          {user.user_metadata?.display_name ?? "Minha conta"}
+                        </SheetTitle>
+                        <div className="text-xs text-muted-foreground truncate">{user.email}</div>
+                      </div>
+                    </div>
+                    <Link
+                      to="/perfil"
+                      onClick={close}
+                      className="mt-3 flex items-center justify-center gap-2 text-xs font-medium px-3 py-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
+                    >
+                      <User className="w-3.5 h-3.5" /> Ver meu perfil
+                    </Link>
+                  </SheetHeader>
+
+                  <div className="flex-1 overflow-y-auto p-3">
+                    <div className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
+                      PRINCIPAL
+                    </div>
+                    <div className="grid grid-cols-4 gap-1 mb-4">
+                      {primaryItems.map((item) => (
+                        <ToolGridItem key={item.to} item={item} onClick={close} />
+                      ))}
+                    </div>
+
+                    <div className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
+                      FERRAMENTAS
+                    </div>
+                    <div className="grid grid-cols-4 gap-1">
+                      {moreItems.map((item) => (
+                        <ToolGridItem key={item.to} item={item} onClick={close} />
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="p-3 border-t border-border/50">
+                    <Button
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => { signOut(); close(); }}
+                    >
+                      <LogOut className="w-4 h-4 mr-2" /> Sair
+                    </Button>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
+                <Link to="/auth">Entrar</Link>
+              </Button>
+              <Button size="sm" className="bg-gradient-cta shadow-glow hover:opacity-90" asChild>
+                <Link to="/diagnostico">Começar grátis</Link>
+              </Button>
             </>
           )}
-          {user ? (
-            <Button variant="outline" className="w-full" onClick={() => { signOut(); setOpen(false); }}>Sair</Button>
-          ) : (
-            <Button variant="outline" className="w-full" asChild><Link to="/auth" onClick={() => setOpen(false)}>Entrar</Link></Button>
-          )}
-          {!user && (
-            <Button className="bg-gradient-cta w-full" asChild><Link to="/diagnostico" onClick={() => setOpen(false)}>Começar grátis</Link></Button>
-          )}
         </div>
-      )}
+      </nav>
     </header>
   );
 }
