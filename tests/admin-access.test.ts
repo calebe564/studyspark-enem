@@ -97,4 +97,16 @@ describe("ensure_admin_seed → acesso admin garantido", () => {
     expect(error).toBeNull();
     expect(ok).toBe(true);
   });
+
+  it("endpoint /api/admin/ensure-seed rejeita request sem header CSRF", async () => {
+    const baseUrl = process.env.PREVIEW_URL || process.env.VITE_APP_URL;
+    if (!baseUrl) return; // skip se não houver URL pública configurada
+    const res = await fetch(`${baseUrl}/api/admin/ensure-seed`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    });
+    expect(res.status).toBe(403);
+    const body = await res.json();
+    expect(String(body.error)).toMatch(/CSRF/i);
+  });
 });
