@@ -351,6 +351,43 @@ export function Navbar() {
                     className="w-full h-9 pl-8 pr-3 text-xs rounded-lg bg-muted/60 border border-border/50 focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/70"
                   />
                 </div>
+                {toolQuery.trim() && (
+                  <div
+                    role="listbox"
+                    aria-label="Sugestões"
+                    className="mb-3 rounded-lg border border-border/50 bg-muted/30 overflow-hidden"
+                  >
+                    {desktopCats.flatMap((c) => c.items).slice(0, 5).length === 0 ? (
+                      <div className="text-xs text-muted-foreground px-3 py-2">
+                        Sem sugestões
+                      </div>
+                    ) : (
+                      desktopCats
+                        .flatMap((c) => c.items)
+                        .slice(0, 5)
+                        .map((item) => (
+                          <Link
+                            key={`sg-${item.to}`}
+                            to={item.to}
+                            role="option"
+                            onClick={() => {
+                              setMoreOpen(false);
+                              setToolQuery("");
+                            }}
+                            className="flex items-center gap-2 px-3 py-2 text-xs hover:bg-muted focus-visible:bg-muted focus-visible:outline-none transition-colors"
+                          >
+                            <item.icon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+                            <span className="flex-1 truncate">{highlightMatch(item.label, toolQuery)}</span>
+                            {item.badge && (
+                              <span aria-hidden="true" className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}>
+                                {item.badge.text}
+                              </span>
+                            )}
+                          </Link>
+                        ))
+                    )}
+                  </div>
+                )}
                 <div
                   id="tools-popover-list"
                   className="space-y-3"
