@@ -52,7 +52,7 @@ function Landing() {
   }, [user, authLoading, subLoading, isActive]);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen pb-24 sm:pb-0">
       <Navbar />
       <Hero />
       <LiveCounter />
@@ -63,7 +63,46 @@ function Landing() {
       <Urgency />
       <FinalCTA />
       <Footer />
+      <StickyDiagnosticCTA />
       <PremiumUpsellModal open={showUpsell} onClose={() => setShowUpsell(false)} />
+    </div>
+  );
+}
+
+/* ---------------- STICKY DIAGNOSTIC CTA ---------------- */
+function StickyDiagnosticCTA() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 320);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <div
+      className={`fixed inset-x-0 bottom-0 z-40 px-3 pb-3 sm:px-6 sm:pb-5 pointer-events-none transition-all duration-300 ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+      }`}
+      aria-hidden={!visible}
+    >
+      <div className="pointer-events-auto max-w-3xl mx-auto rounded-2xl bg-card/95 backdrop-blur border-2 border-primary/30 shadow-glow p-3 sm:p-4 flex items-center gap-3">
+        <div className="hidden sm:flex w-11 h-11 rounded-xl bg-gradient-cta items-center justify-center shrink-0 shadow-glow">
+          <Sparkles className="w-5 h-5 text-white" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="font-semibold text-sm sm:text-base leading-tight truncate">
+            Pronto para descobrir seu nível?
+          </div>
+          <div className="text-[11px] sm:text-xs text-muted-foreground truncate">
+            5 min · grátis · sem cartão
+          </div>
+        </div>
+        <Button size="lg" className="bg-gradient-cta shadow-glow h-11 sm:h-12 px-4 sm:px-6 text-sm sm:text-base font-semibold shrink-0" asChild>
+          <Link to="/diagnostico">
+            Começar <ChevronRight className="w-4 h-4 ml-1" />
+          </Link>
+        </Button>
+      </div>
     </div>
   );
 }
@@ -139,10 +178,17 @@ function Hero() {
           <p className="text-base sm:text-lg text-muted-foreground max-w-xl">
             Receba um <strong>plano de estudo personalizado</strong> baseado no seu nível atual. Pare de estudar no escuro — saiba exatamente o que estudar todo dia.
           </p>
-          <div className="w-full sm:w-auto flex flex-col sm:flex-row gap-3">
-            <Button size="lg" className="w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base h-12 sm:h-14 px-6 sm:px-8 animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
-              <Link to="/diagnostico">Fazer teste grátis agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+          <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <Button size="lg" className="w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-14 sm:h-16 px-7 sm:px-10 animate-[pulse-glow_2.5s_ease-in-out_infinite] ring-2 ring-primary/30 ring-offset-2 ring-offset-background" asChild>
+              <Link to="/diagnostico">
+                <Sparkles className="w-5 h-5 mr-1" />
+                Começar diagnóstico grátis
+                <ChevronRight className="w-5 h-5 ml-1" />
+              </Link>
             </Button>
+          </div>
+          <div className="text-xs sm:text-sm text-muted-foreground -mt-2">
+            ⏱️ Leva só 5 minutos · sem cadastro pra começar
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-muted-foreground">
             <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão</div>
