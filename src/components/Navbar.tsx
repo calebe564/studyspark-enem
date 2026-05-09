@@ -270,8 +270,8 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-lg bg-background/70 border-b border-border/50">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 shrink-0">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 md:gap-4">
+        <div className="flex items-center gap-2 shrink-0 min-w-0">
           {user && isOnTool && (
             <button
               type="button"
@@ -282,17 +282,17 @@ export function Navbar() {
               <ArrowLeft className="w-5 h-5" />
             </button>
           )}
-          <Link to="/" className="flex items-center gap-2 font-display font-bold text-base sm:text-lg">
-            <div className="w-9 h-9 rounded-xl bg-gradient-cta flex items-center justify-center shadow-glow">
+          <Link to="/" className="flex items-center gap-2 font-display font-bold text-base lg:text-lg min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-gradient-cta flex items-center justify-center shadow-glow shrink-0">
               <GraduationCap className="w-5 h-5 text-white" />
             </div>
-            <span className="hidden sm:inline">Bom Estudo <span className="text-gradient">Enem</span></span>
+            <span className="hidden lg:inline truncate">Bom Estudo <span className="text-gradient">Enem</span></span>
           </Link>
         </div>
 
         {/* Desktop primary nav */}
         {user && (
-          <div className="hidden md:flex items-center gap-6 text-sm font-medium">
+          <div className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium shrink-0">
             <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
             <Link to="/aula" className="hover:text-primary transition-colors">Aula</Link>
             <Link to="/eventos" className="hover:text-primary transition-colors flex items-center gap-1">
@@ -303,7 +303,7 @@ export function Navbar() {
         )}
 
         {/* Right side controls */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 lg:gap-3 shrink-0">
           <Link to="/busca" className="p-2 hover:bg-muted rounded-lg" aria-label="Buscar">
             <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
           </Link>
@@ -318,10 +318,10 @@ export function Navbar() {
                   aria-label="Abrir menu de ferramentas"
                   aria-haspopup="menu"
                   aria-expanded={moreOpen}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-primary/10 to-fuchsia-500/10 hover:from-primary/20 hover:to-fuchsia-500/20 border border-primary/30 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all text-xs sm:text-sm font-semibold text-primary"
+                  className="flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-full bg-gradient-to-r from-primary/10 to-fuchsia-500/10 hover:from-primary/20 hover:to-fuchsia-500/20 border border-primary/30 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all text-xs lg:text-sm font-semibold text-primary"
                 >
                   <LayoutGrid className="w-4 h-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">Ferramentas</span>
+                  <span className="hidden lg:inline">Ferramentas</span>
                 </button>
               </PopoverTrigger>
               <PopoverContent
