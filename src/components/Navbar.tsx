@@ -85,9 +85,11 @@ export function Navbar() {
           ) : (
             <Button variant="ghost" size="sm" asChild><Link to="/auth">Entrar</Link></Button>
           )}
-          <Button size="sm" className="bg-gradient-cta shadow-glow hover:opacity-90" asChild>
-            <Link to="/diagnostico">Começar grátis</Link>
-          </Button>
+          {!user && (
+            <Button size="sm" className="bg-gradient-cta shadow-glow hover:opacity-90" asChild>
+              <Link to="/diagnostico">Começar grátis</Link>
+            </Button>
+          )}
         </div>
         <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="menu">
           <Menu className="w-6 h-6" />
