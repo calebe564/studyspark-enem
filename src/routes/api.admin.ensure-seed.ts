@@ -95,18 +95,33 @@ async function requireAdmin(request: Request): Promise<
   return { ok: true, userId: userData.user.id, email: userData.user.email ?? null };
 }
 
+function extractClientMeta(request: Request) {
+  const h = request.headers;
+  const ip =
+    h.get("cf-connecting-ip") ||
+    h.get("x-real-ip") ||
+    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    null;
+  const userAgent = h.get("user-agent") || null;
+  return { ip, userAgent };
+}
+
 async function logAttempt(params: {
   userId: string | null;
   email: string | null;
   status: "success" | "fail";
+  request: Request;
   metadata?: Record<string, unknown>;
 }) {
+  const { ip, userAgent } = extractClientMeta(params.request);
   try {
     await supabaseAdmin.from("admin_access_logs").insert({
       user_id: params.userId,
       email: params.email,
       action: "ensure_admin_seed",
       status: params.status,
+      ip_address: ip,
+      user_agent: userAgent,
       metadata: (params.metadata ?? {}) as never,
     });
   } catch {
