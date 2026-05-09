@@ -372,19 +372,42 @@ export function Navbar() {
                     <div className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
                       FERRAMENTAS
                     </div>
+                    <div className="relative mb-3 px-1">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                      <input
+                        type="text"
+                        value={mobileToolQuery}
+                        onChange={(e) => setMobileToolQuery(e.target.value)}
+                        placeholder="Buscar ferramentas"
+                        className="w-full h-9 pl-8 pr-3 text-xs rounded-lg bg-muted/60 border border-border/50 focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/70"
+                      />
+                    </div>
                     <div className="space-y-3">
-                      {toolCategories.map((cat) => (
-                        <div key={cat.key}>
-                          <div className="text-[10px] tracking-[0.2em] font-bold text-muted-foreground/80 px-2 mb-1">
-                            {cat.label}
-                          </div>
-                          <div className="grid grid-cols-4 gap-1">
-                            {cat.items.map((item) => (
-                              <ToolGridItem key={item.to} item={item} onClick={close} />
-                            ))}
-                          </div>
+                      {mobileCats.length === 0 ? (
+                        <div className="text-center text-xs text-muted-foreground py-6">
+                          Nada encontrado para "{mobileToolQuery}"
                         </div>
-                      ))}
+                      ) : (
+                        mobileCats.map((cat) => (
+                          <div key={cat.key}>
+                            <div className="text-[10px] tracking-[0.2em] font-bold text-muted-foreground/80 px-2 mb-1">
+                              {cat.label}
+                            </div>
+                            <div className="grid grid-cols-4 gap-1">
+                              {cat.items.map((item) => (
+                                <ToolGridItem
+                                  key={item.to}
+                                  item={item}
+                                  onClick={() => {
+                                    close();
+                                    setMobileToolQuery("");
+                                  }}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        ))
+                      )}
                     </div>
                   </div>
 
