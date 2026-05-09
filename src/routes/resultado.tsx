@@ -264,14 +264,22 @@ function Resultado() {
             </div>
 
             {/* CTA */}
-            <Button size="lg" className="h-14 px-8 bg-white text-primary hover:bg-white/90 font-bold text-base w-full sm:w-auto shadow-xl" asChild>
-              <Link to="/pricing">
-                <Zap className="w-5 h-5 mr-2 fill-primary" />
-                Quero meu plano completo
-                <ChevronRight className="w-5 h-5 ml-1" />
-              </Link>
-            </Button>
-            <p className="text-xs text-white/80 mt-3">✓ 7 dias de garantia · ✓ Cancele quando quiser</p>
+            <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+              <Button size="lg" className="h-14 px-8 bg-white text-primary hover:bg-white/90 font-bold text-base w-full sm:w-auto shadow-xl" asChild>
+                <Link to="/onboarding">
+                  <Sparkles className="w-5 h-5 mr-2" />
+                  Configurar meu plano
+                  <ChevronRight className="w-5 h-5 ml-1" />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" className="h-14 px-6 bg-white/10 border-white/40 text-white hover:bg-white/20 hover:text-white w-full sm:w-auto" asChild>
+                <Link to="/pricing">
+                  <Zap className="w-5 h-5 mr-2" />
+                  Ver plano completo
+                </Link>
+              </Button>
+            </div>
+            <p className="text-xs text-white/80 mt-3">✓ Personalizamos sua rotina · ✓ 7 dias de garantia no premium</p>
           </div>
         </Card>
 
