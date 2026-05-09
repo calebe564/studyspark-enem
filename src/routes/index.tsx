@@ -29,6 +29,11 @@ function Landing() {
   const { isActive, loading: subLoading } = useSubscription();
   const [showUpsell, setShowUpsell] = useState(false);
 
+  // Usuário autenticado vai direto para o Dashboard
+  if (!authLoading && user) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
   useEffect(() => {
     if (authLoading || subLoading) return;
     // Only show the upsell once the backend confirms the user is signed in
