@@ -53,6 +53,7 @@ import { Route as AdminConteudoRouteImport } from './routes/admin.conteudo'
 import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
 import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
 
 const SprintEnemRoute = SprintEnemRouteImport.update({
   id: '/sprint-enem',
@@ -274,6 +275,11 @@ const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
   path: '/analytics',
   getParentRoute: () => AdminRoute,
 } as any)
+const ApiAdminEnsureSeedRoute = ApiAdminEnsureSeedRouteImport.update({
+  id: '/api/admin/ensure-seed',
+  path: '/api/admin/ensure-seed',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -320,6 +326,7 @@ export interface FileRoutesByFullPath {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
+  '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -365,6 +372,7 @@ export interface FileRoutesByTo {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin': typeof AdminIndexRoute
+  '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -412,6 +420,7 @@ export interface FileRoutesById {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin_/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
+  '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -460,6 +469,7 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin/login'
     | '/admin/'
+    | '/api/admin/ensure-seed'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -505,6 +515,7 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin/login'
     | '/admin'
+    | '/api/admin/ensure-seed'
   id:
     | '__root__'
     | '/'
@@ -551,6 +562,7 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin_/login'
     | '/admin/'
+    | '/api/admin/ensure-seed'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -587,6 +599,7 @@ export interface RootRouteChildren {
   SimuladosRoute: typeof SimuladosRoute
   SprintEnemRoute: typeof SprintEnemRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -899,6 +912,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAnalyticsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/api/admin/ensure-seed': {
+      id: '/api/admin/ensure-seed'
+      path: '/api/admin/ensure-seed'
+      fullPath: '/api/admin/ensure-seed'
+      preLoaderRoute: typeof ApiAdminEnsureSeedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -966,6 +986,7 @@ const rootRouteChildren: RootRouteChildren = {
   SimuladosRoute: SimuladosRoute,
   SprintEnemRoute: SprintEnemRoute,
   AdminLoginRoute: AdminLoginRoute,
+  ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
