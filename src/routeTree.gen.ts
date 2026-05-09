@@ -22,6 +22,7 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
 import { Route as MetasRouteImport } from './routes/metas'
 import { Route as MarcaRouteImport } from './routes/marca'
@@ -118,6 +119,11 @@ const PerformanceRoute = PerformanceRouteImport.update({
 const PerfilRoute = PerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotificacoesRoute = NotificacoesRouteImport.update({
@@ -301,6 +307,7 @@ export interface FileRoutesByFullPath {
   '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
+  '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
@@ -347,6 +354,7 @@ export interface FileRoutesByTo {
   '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
+  '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
@@ -395,6 +403,7 @@ export interface FileRoutesById {
   '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
+  '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
@@ -444,6 +453,7 @@ export interface FileRouteTypes {
     | '/marca'
     | '/metas'
     | '/notificacoes'
+    | '/onboarding'
     | '/perfil'
     | '/performance'
     | '/premium'
@@ -490,6 +500,7 @@ export interface FileRouteTypes {
     | '/marca'
     | '/metas'
     | '/notificacoes'
+    | '/onboarding'
     | '/perfil'
     | '/performance'
     | '/premium'
@@ -537,6 +548,7 @@ export interface FileRouteTypes {
     | '/marca'
     | '/metas'
     | '/notificacoes'
+    | '/onboarding'
     | '/perfil'
     | '/performance'
     | '/premium'
@@ -585,6 +597,7 @@ export interface RootRouteChildren {
   MarcaRoute: typeof MarcaRoute
   MetasRoute: typeof MetasRoute
   NotificacoesRoute: typeof NotificacoesRoute
+  OnboardingRoute: typeof OnboardingRoute
   PerfilRoute: typeof PerfilRoute
   PerformanceRoute: typeof PerformanceRoute
   PremiumRoute: typeof PremiumRoute
@@ -693,6 +706,13 @@ declare module '@tanstack/react-router' {
       path: '/perfil'
       fullPath: '/perfil'
       preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notificacoes': {
@@ -972,6 +992,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarcaRoute: MarcaRoute,
   MetasRoute: MetasRoute,
   NotificacoesRoute: NotificacoesRoute,
+  OnboardingRoute: OnboardingRoute,
   PerfilRoute: PerfilRoute,
   PerformanceRoute: PerformanceRoute,
   PremiumRoute: PremiumRoute,
