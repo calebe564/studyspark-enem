@@ -1,8 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { PremiumUpsellModal } from "@/components/PremiumUpsellModal";
+import { useAuth } from "@/hooks/useAuth";
+import { useSubscription } from "@/hooks/useSubscription";
 import {
   ChevronRight, Sparkles, Star, Trophy, Flame, Zap, Target, Brain, Clock,
   AlertCircle, Compass, TrendingDown, CheckCircle2, Rocket, Award, Users, BookOpen, ShieldCheck,
@@ -21,6 +25,17 @@ export const Route = createFileRoute("/")({
 });
 
 function Landing() {
+  const { user, loading } = useAuth();
+  const { isPremium } = useSubscription();
+  const [showUpsell, setShowUpsell] = useState(false);
+
+  useEffect(() => {
+    if (!loading && user && !isPremium) {
+      const t = setTimeout(() => setShowUpsell(true), 400);
+      return () => clearTimeout(t);
+    }
+  }, [user, loading, isPremium]);
+
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -33,6 +48,7 @@ function Landing() {
       <Urgency />
       <FinalCTA />
       <Footer />
+      <PremiumUpsellModal open={showUpsell} onClose={() => setShowUpsell(false)} />
     </div>
   );
 }
