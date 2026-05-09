@@ -139,25 +139,54 @@ function ToolGridItem({
   item: MoreItem;
   onClick: () => void;
 }) {
+  const ariaLabel = item.badge
+    ? `${item.label} (${item.badge.text})`
+    : item.label;
   return (
     <Link
       to={item.to}
       onClick={onClick}
-      className="group flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-lg hover:bg-muted/70 transition-colors text-center"
+      role="menuitem"
+      aria-label={ariaLabel}
+      data-tool-item
+      className="group flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-lg hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:bg-muted/70 transition-colors text-center"
     >
       <div className="w-9 h-9 rounded-lg bg-gradient-cta/10 group-hover:bg-gradient-cta/20 flex items-center justify-center text-primary">
-        <item.icon className="w-4 h-4" />
+        <item.icon className="w-4 h-4" aria-hidden="true" />
       </div>
       <div className="flex items-center gap-1 flex-wrap justify-center">
         <span className="text-[11px] font-medium leading-none">{item.label}</span>
         {item.badge && (
-          <span className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}>
+          <span
+            aria-hidden="true"
+            className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}
+          >
             {item.badge.text}
           </span>
         )}
       </div>
     </Link>
   );
+}
+
+// Roving keyboard navigation (arrows/Home/End) across tool links inside a container.
+function handleToolGridKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+  const keys = ["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Home", "End"];
+  if (!keys.includes(e.key)) return;
+  const container = e.currentTarget;
+  const items = Array.from(
+    container.querySelectorAll<HTMLAnchorElement>("[data-tool-item]")
+  );
+  if (items.length === 0) return;
+  const active = document.activeElement as HTMLElement | null;
+  const idx = active ? items.indexOf(active as HTMLAnchorElement) : -1;
+  e.preventDefault();
+  let next = idx;
+  if (e.key === "ArrowDown" || e.key === "ArrowRight") next = idx < 0 ? 0 : (idx + 1) % items.length;
+  else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = idx <= 0 ? items.length - 1 : idx - 1;
+  else if (e.key === "Home") next = 0;
+  else if (e.key === "End") next = items.length - 1;
+  items[next]?.focus();
 }
 
 export function Navbar() {
