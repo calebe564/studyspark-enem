@@ -139,10 +139,17 @@ function Hero() {
           <p className="text-base sm:text-lg text-muted-foreground max-w-xl">
             Receba um <strong>plano de estudo personalizado</strong> baseado no seu nível atual. Pare de estudar no escuro — saiba exatamente o que estudar todo dia.
           </p>
-          <div className="w-full sm:w-auto flex flex-col sm:flex-row gap-3">
-            <Button size="lg" className="w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base h-12 sm:h-14 px-6 sm:px-8 animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
-              <Link to="/diagnostico">Fazer teste grátis agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+          <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <Button size="lg" className="w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-14 sm:h-16 px-7 sm:px-10 animate-[pulse-glow_2.5s_ease-in-out_infinite] ring-2 ring-primary/30 ring-offset-2 ring-offset-background" asChild>
+              <Link to="/diagnostico">
+                <Sparkles className="w-5 h-5 mr-1" />
+                Começar diagnóstico grátis
+                <ChevronRight className="w-5 h-5 ml-1" />
+              </Link>
             </Button>
+          </div>
+          <div className="text-xs sm:text-sm text-muted-foreground -mt-2">
+            ⏱️ Leva só 5 minutos · sem cadastro pra começar
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-muted-foreground">
             <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão</div>
