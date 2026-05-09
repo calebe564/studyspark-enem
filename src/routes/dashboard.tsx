@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -50,6 +50,11 @@ function Dashboard() {
         <Footer />
       </div>
     );
+  }
+
+  // Tem plano mas ainda não configurou: força onboarding antes do dashboard
+  if (!plan.onboarding) {
+    return <Navigate to="/onboarding" replace />;
   }
 
   const todayMissions = plan.missions.filter((m) => !m.premium);
