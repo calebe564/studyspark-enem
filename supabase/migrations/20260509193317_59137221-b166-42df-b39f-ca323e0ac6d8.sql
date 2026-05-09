@@ -1,0 +1,67 @@
+create or replace function public.ensure_admin_seed()
+returns void
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  v_email text := 'calebesouzamartins45@gmail.com';
+  v_password text := 'BomEstudocalebe2006';
+  v_user_id uuid;
+begin
+  -- 1. Garante usuário em auth.users
+  select id into v_user_id from auth.users where email = v_email limit 1;
+
+  if v_user_id is null then
+    v_user_id := gen_random_uuid();
+
+    insert into auth.users (
+      instance_id, id, aud, role, email,
+      encrypted_password, email_confirmed_at,
+      raw_app_meta_data, raw_user_meta_data,
+      created_at, updated_at,
+      confirmation_token, email_change, email_change_token_new, recovery_token
+    ) values (
+      '00000000-0000-0000-0000-000000000000',
+      v_user_id, 'authenticated', 'authenticated', v_email,
+      crypt(v_password, gen_salt('bf')), now(),
+      jsonb_build_object('provider','email','providers',jsonb_build_array('email')),
+      jsonb_build_object('display_name','Administrador'),
+      now(), now(), '', '', '', ''
+    );
+
+    insert into auth.identities (
+      id, user_id, provider_id, identity_data, provider,
+      last_sign_in_at, created_at, updated_at
+    ) values (
+      gen_random_uuid(), v_user_id, v_user_id::text,
+      jsonb_build_object('sub', v_user_id::text, 'email', v_email, 'email_verified', true),
+      'email', now(), now(), now()
+    );
+  end if;
+
+  -- 2. Perfil
+  insert into public.profiles (id, display_name)
+  values (v_user_id, 'Administrador')
+  on conflict (id) do nothing;
+
+  -- 3. Role de admin (idempotente)
+  insert into public.user_roles (user_id, role)
+  values (v_user_id, 'admin')
+  on conflict (user_id, role) do nothing;
+
+  -- 4. Assinatura ativa vitalícia
+  insert into public.subscriptions (user_id, status, plan, current_period_end)
+  values (v_user_id, 'active', 'admin', now() + interval '100 years')
+  on conflict (user_id) do update set
+    status = 'active',
+    plan = 'admin',
+    current_period_end = excluded.current_period_end,
+    updated_at = now();
+end;
+$$;
+
+revoke all on function public.ensure_admin_seed() from public, anon, authenticated;
+
+-- Executa o seed imediatamente
+select public.ensure_admin_seed();
