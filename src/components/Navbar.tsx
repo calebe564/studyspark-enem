@@ -197,16 +197,16 @@ export function Navbar() {
           </Link>
           {user && <NotificationBell />}
 
-          {/* Desktop "Mais" popover */}
+          {/* Aba "Ferramentas" ao lado da foto de perfil */}
           {user && (
             <Popover open={moreOpen} onOpenChange={setMoreOpen}>
               <PopoverTrigger asChild>
                 <button
-                  className="hidden md:flex p-2 rounded-lg hover:bg-muted transition-colors items-center gap-1 text-sm font-medium"
-                  aria-label="Mais ferramentas"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-primary/10 to-fuchsia-500/10 hover:from-primary/20 hover:to-fuchsia-500/20 border border-primary/30 hover:border-primary/50 transition-all text-xs sm:text-sm font-semibold text-primary"
+                  aria-label="Abrir menu de ferramentas"
                 >
                   <LayoutGrid className="w-4 h-4" />
-                  <span className="hidden lg:inline">Mais</span>
+                  <span className="hidden sm:inline">Ferramentas</span>
                 </button>
               </PopoverTrigger>
               <PopoverContent
