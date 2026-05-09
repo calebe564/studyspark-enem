@@ -135,7 +135,9 @@ export function Navbar() {
           ) : (
             <Button variant="outline" className="w-full" asChild><Link to="/auth" onClick={() => setOpen(false)}>Entrar</Link></Button>
           )}
-          <Button className="bg-gradient-cta w-full" asChild><Link to="/diagnostico" onClick={() => setOpen(false)}>Começar grátis</Link></Button>
+          {!user && (
+            <Button className="bg-gradient-cta w-full" asChild><Link to="/diagnostico" onClick={() => setOpen(false)}>Começar grátis</Link></Button>
+          )}
         </div>
       )}
     </header>
