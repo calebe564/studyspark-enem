@@ -25,16 +25,20 @@ export const Route = createFileRoute("/")({
 });
 
 function Landing() {
-  const { user, loading } = useAuth();
-  const { isPremium } = useSubscription();
+  const { user, loading: authLoading } = useAuth();
+  const { isActive, loading: subLoading } = useSubscription();
   const [showUpsell, setShowUpsell] = useState(false);
 
   useEffect(() => {
-    if (!loading && user && !isPremium) {
-      const t = setTimeout(() => setShowUpsell(true), 400);
+    if (authLoading || subLoading) return;
+    // Only show the upsell once the backend confirms the user is signed in
+    // AND that their billing is not active.
+    if (user && !isActive) {
+      const t = setTimeout(() => setShowUpsell(true), 500);
       return () => clearTimeout(t);
     }
-  }, [user, loading, isPremium]);
+    setShowUpsell(false);
+  }, [user, authLoading, subLoading, isActive]);
 
   return (
     <div className="min-h-screen">
