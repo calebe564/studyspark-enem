@@ -70,65 +70,67 @@ const primaryItems: MoreItem[] = [
   },
 ];
 
-const moreItems: MoreItem[] = [
-  { to: "/performance", label: "Performance", icon: TrendingUp },
+// Badge palette unificada (gamificada)
+const BADGE = {
+  new: "from-primary to-fuchsia-500 text-white",         // novidade
+  pro: "from-amber-500 to-orange-500 text-white",        // premium / XP
+  hot: "from-rose-600 to-orange-500 text-white",         // urgência / live
+  zen: "from-indigo-500 to-purple-600 text-white",       // foco / mente
+  star: "from-amber-400 to-yellow-500 text-black",       // conquista
+  auto: "from-sky-500 to-fuchsia-500 text-white",        // automação
+} as const;
+
+type ToolCategory = {
+  key: string;
+  label: string;
+  items: MoreItem[];
+};
+
+const toolCategories: ToolCategory[] = [
   {
-    to: "/foco",
-    label: "Foco",
-    icon: Brain,
-    badge: { text: "ZEN", className: "from-indigo-500 to-purple-600 text-white" },
+    key: "estudo",
+    label: "ESTUDO",
+    items: [
+      { to: "/performance", label: "Performance", icon: TrendingUp },
+      { to: "/foco", label: "Foco", icon: Brain, badge: { text: "ZEN", className: BADGE.zen } },
+      { to: "/sprint-enem", label: "Sprint", icon: Rocket, badge: { text: "30D", className: BADGE.hot } },
+      { to: "/revisoes", label: "Revisões", icon: RotateCcw },
+      { to: "/diagnostico", label: "Diagnóstico", icon: Stethoscope },
+    ],
   },
   {
-    to: "/sprint-enem",
-    label: "Sprint",
-    icon: Rocket,
-    badge: { text: "30D", className: "from-rose-600 to-orange-500 text-white" },
+    key: "pratica",
+    label: "PRÁTICA",
+    items: [
+      { to: "/ia", label: "IA", icon: Sparkles, badge: { text: "NEW", className: BADGE.new } },
+      { to: "/redacao", label: "Redação", icon: PenSquare, badge: { text: "PRO", className: BADGE.pro } },
+      { to: "/simulados", label: "Simulados", icon: ClipboardList },
+    ],
   },
   {
-    to: "/ia",
-    label: "IA",
-    icon: Sparkles,
-    badge: { text: "NEW", className: "from-primary to-fuchsia-500 text-white" },
-  },
-  { to: "/revisoes", label: "Revisões", icon: RotateCcw },
-  {
-    to: "/redacao",
-    label: "Redação",
-    icon: PenSquare,
-    badge: { text: "PRO", className: "from-amber-500 to-orange-500 text-white" },
-  },
-  { to: "/simulados", label: "Simulados", icon: ClipboardList },
-  { to: "/ranking", label: "Ranking", icon: Trophy },
-  { to: "/conquistas", label: "Conquistas", icon: Award },
-  {
-    to: "/certificados",
-    label: "Certificados",
-    icon: BadgeCheck,
-    badge: { text: "★", className: "from-amber-400 to-yellow-500 text-black" },
+    key: "progresso",
+    label: "PROGRESSO",
+    items: [
+      { to: "/ranking", label: "Ranking", icon: Trophy },
+      { to: "/conquistas", label: "Conquistas", icon: Award },
+      { to: "/certificados", label: "Certificados", icon: BadgeCheck, badge: { text: "★", className: BADGE.star } },
+      { to: "/metas", label: "Metas", icon: Target },
+      { to: "/roadmap", label: "Roadmap", icon: Map },
+    ],
   },
   {
-    to: "/recompensas",
-    label: "Loja",
-    icon: Store,
-    badge: { text: "XP", className: "from-amber-500 to-orange-500 text-white" },
-  },
-  { to: "/roadmap", label: "Roadmap", icon: Map },
-  { to: "/comunidade", label: "Comunidade", icon: Users },
-  { to: "/metas", label: "Metas", icon: Target },
-  {
-    to: "/automacoes",
-    label: "Automações",
-    icon: Workflow,
-    badge: { text: "AUTO", className: "from-sky-500 to-fuchsia-500 text-white" },
-  },
-  { to: "/diagnostico", label: "Diagnóstico", icon: Stethoscope },
-  {
-    to: "/marca",
-    label: "Marca",
-    icon: Palette,
-    badge: { text: "Be.", className: "from-primary to-fuchsia-500 text-white" },
+    key: "extras",
+    label: "EXTRAS",
+    items: [
+      { to: "/recompensas", label: "Loja", icon: Store, badge: { text: "XP", className: BADGE.pro } },
+      { to: "/comunidade", label: "Comunidade", icon: Users },
+      { to: "/automacoes", label: "Automações", icon: Workflow, badge: { text: "AUTO", className: BADGE.auto } },
+      { to: "/marca", label: "Marca", icon: Palette, badge: { text: "Be.", className: BADGE.new } },
+    ],
   },
 ];
+
+const moreItems: MoreItem[] = toolCategories.flatMap((c) => c.items);
 
 function ToolGridItem({
   item,
