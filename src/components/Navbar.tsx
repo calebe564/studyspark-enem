@@ -149,13 +149,25 @@ function ToolGridItem({
       role="menuitem"
       aria-label={ariaLabel}
       data-tool-item
-      className="group flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-lg hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:bg-muted/70 transition-colors text-center"
+      activeOptions={{ exact: true }}
+      activeProps={{
+        "aria-current": "page",
+        className:
+          "group flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-lg text-center bg-gradient-to-br from-primary/15 to-fuchsia-500/10 ring-1 ring-primary/40 shadow-sm",
+      }}
+      inactiveProps={{
+        className:
+          "group flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-lg text-center hover:bg-muted/70 focus-visible:bg-muted/70 transition-colors",
+      }}
+      className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
-      <div className="w-9 h-9 rounded-lg bg-gradient-cta/10 group-hover:bg-gradient-cta/20 flex items-center justify-center text-primary">
+      <div className="w-9 h-9 rounded-lg bg-gradient-cta/10 group-hover:bg-gradient-cta/20 group-data-[status=active]:bg-gradient-cta/25 flex items-center justify-center text-primary">
         <item.icon className="w-4 h-4" aria-hidden="true" />
       </div>
       <div className="flex items-center gap-1 flex-wrap justify-center">
-        <span className="text-[11px] font-medium leading-none">{item.label}</span>
+        <span className="text-[11px] font-medium leading-none group-data-[status=active]:text-primary group-data-[status=active]:font-semibold">
+          {item.label}
+        </span>
         {item.badge && (
           <span
             aria-hidden="true"
