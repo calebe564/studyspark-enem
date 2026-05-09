@@ -235,6 +235,40 @@ export function Navbar() {
   const [mobileToolQuery, setMobileToolQuery] = useState("");
   const { user, signOut } = useAuth();
 
+  // Refs para gerenciar foco no menu de Ferramentas (acessibilidade WAI-ARIA).
+  const toolsTriggerRef = useRef<HTMLButtonElement>(null);
+  const toolsSearchRef = useRef<HTMLInputElement>(null);
+  const toolsListRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
+
+  // Ao abrir, move foco para o primeiro item interativo (busca).
+  // Ao fechar, devolve o foco ao botão disparador.
+  useEffect(() => {
+    if (moreOpen) {
+      wasOpenRef.current = true;
+      const t = window.setTimeout(() => toolsSearchRef.current?.focus(), 0);
+      return () => window.clearTimeout(t);
+    }
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      toolsTriggerRef.current?.focus();
+    }
+  }, [moreOpen]);
+
+  // ArrowDown a partir da busca pula para o primeiro link de ferramenta.
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      const first = toolsListRef.current?.querySelector<HTMLAnchorElement>("[data-tool-item]");
+      if (first) {
+        e.preventDefault();
+        first.focus();
+      }
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      setMoreOpen(false);
+    }
+  };
+
   const close = () => setMobileSheetOpen(false);
 
   const norm = (s: string) =>
