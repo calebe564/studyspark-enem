@@ -26,7 +26,7 @@ import {
   Tv,
   ArrowLeft,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -235,6 +235,40 @@ export function Navbar() {
   const [mobileToolQuery, setMobileToolQuery] = useState("");
   const { user, signOut } = useAuth();
 
+  // Refs para gerenciar foco no menu de Ferramentas (acessibilidade WAI-ARIA).
+  const toolsTriggerRef = useRef<HTMLButtonElement>(null);
+  const toolsSearchRef = useRef<HTMLInputElement>(null);
+  const toolsListRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
+
+  // Ao abrir, move foco para o primeiro item interativo (busca).
+  // Ao fechar, devolve o foco ao botão disparador.
+  useEffect(() => {
+    if (moreOpen) {
+      wasOpenRef.current = true;
+      const t = window.setTimeout(() => toolsSearchRef.current?.focus(), 0);
+      return () => window.clearTimeout(t);
+    }
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      toolsTriggerRef.current?.focus();
+    }
+  }, [moreOpen]);
+
+  // ArrowDown a partir da busca pula para o primeiro link de ferramenta.
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      const first = toolsListRef.current?.querySelector<HTMLAnchorElement>("[data-tool-item]");
+      if (first) {
+        e.preventDefault();
+        first.focus();
+      }
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      setMoreOpen(false);
+    }
+  };
+
   const close = () => setMobileSheetOpen(false);
 
   const norm = (s: string) =>
@@ -314,6 +348,7 @@ export function Navbar() {
             <Popover open={moreOpen} onOpenChange={setMoreOpen}>
               <PopoverTrigger asChild>
                 <button
+                  ref={toolsTriggerRef}
                   type="button"
                   aria-label="Abrir menu de ferramentas"
                   aria-haspopup="menu"
@@ -328,6 +363,8 @@ export function Navbar() {
                 align="end"
                 role="menu"
                 aria-label="Ferramentas"
+                onOpenAutoFocus={(e) => e.preventDefault()}
+                onCloseAutoFocus={(e) => e.preventDefault()}
                 className="w-[420px] p-3 max-h-[70vh] overflow-y-auto"
               >
                 <div className="px-2 pb-2 mb-2 border-b border-border/50">
@@ -341,11 +378,12 @@ export function Navbar() {
                 <div className="relative mb-3 px-1">
                   <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                   <input
+                    ref={toolsSearchRef}
                     type="text"
                     value={toolQuery}
                     onChange={(e) => setToolQuery(e.target.value)}
+                    onKeyDown={handleSearchKeyDown}
                     placeholder="Buscar (ex: IA, Simulados, Ranking)"
-                    autoFocus
                     aria-label="Buscar ferramentas"
                     aria-controls="tools-popover-list"
                     className="w-full h-9 pl-8 pr-3 text-xs rounded-lg bg-muted/60 border border-border/50 focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/70"
@@ -389,6 +427,7 @@ export function Navbar() {
                   </div>
                 )}
                 <div
+                  ref={toolsListRef}
                   id="tools-popover-list"
                   className="space-y-3"
                   onKeyDown={handleToolGridKeyDown}
