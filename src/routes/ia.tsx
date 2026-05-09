@@ -11,12 +11,13 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/ia")({
   head: () => ({
     meta: [
-      { title: "IA de Estudos — Bom Estudo Enem" },
-      { name: "description", content: "Tire dúvidas, peça planos de estudo e descubra seus pontos fracos com a IA do Bom Estudo." },
+      { title: "Lume — IA de Estudos · Bom Estudo" },
+      { name: "description", content: "Converse com a Lume, sua IA pessoal de estudos. Ela conhece seu progresso, plano e meta para te ajudar de verdade." },
     ],
   }),
   component: IAPage,
@@ -67,11 +68,16 @@ function IAPage() {
     };
 
     try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData.session?.access_token
+        ?? import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          Authorization: `Bearer ${accessToken}`,
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
         },
         body: JSON.stringify({ messages: newMessages }),
       });
@@ -136,12 +142,12 @@ function IAPage() {
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-xl sm:text-2xl font-display font-bold">IA de Estudos</h1>
+              <h1 className="text-xl sm:text-2xl font-display font-bold">Lume</h1>
               <Badge className="bg-success/15 text-success border-success/30 hover:bg-success/20 gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Online
               </Badge>
             </div>
-            <p className="text-xs sm:text-sm text-muted-foreground">Tutor pessoal para o ENEM — pergunte qualquer coisa.</p>
+            <p className="text-xs sm:text-sm text-muted-foreground">Sua IA pessoal de estudos — conhece seu progresso e te ajuda de verdade.</p>
           </div>
         </div>
       </div>
@@ -157,9 +163,9 @@ function IAPage() {
                     <Bot className="w-5 h-5 text-white" />
                   </div>
                   <div className="flex-1">
-                    <p className="font-semibold mb-1">Olá! 👋 Sou sua IA de estudos.</p>
+                    <p className="font-semibold mb-1">Oi! 👋 Eu sou a Lume.</p>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      Posso explicar questões erradas, recomendar revisões, criar planos de estudo personalizados e detectar seus pontos fracos. Comece com uma sugestão abaixo ou pergunte o que quiser.
+                      Sua IA pessoal de estudos. Eu conheço seu nome, seu plano, sua meta e seu progresso — então posso explicar questões, sugerir revisões e montar planos sob medida pra você. Comece com uma sugestão abaixo ou me pergunte o que quiser.
                     </p>
                   </div>
                 </div>
