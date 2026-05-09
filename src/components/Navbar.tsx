@@ -510,6 +510,7 @@ export function Navbar() {
                                 <ToolGridItem
                                   key={item.to}
                                   item={item}
+                                  query={mobileToolQuery}
                                   onClick={() => {
                                     close();
                                     setMobileToolQuery("");
