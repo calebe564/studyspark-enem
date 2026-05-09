@@ -202,19 +202,16 @@ export function Navbar() {
         </Link>
 
         {/* Desktop primary nav */}
-        <div className="hidden md:flex items-center gap-6 text-sm font-medium">
-          
-          {user && (
-            <>
-              <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
-              <Link to="/aula" className="hover:text-primary transition-colors">Aula</Link>
-              <Link to="/eventos" className="hover:text-primary transition-colors flex items-center gap-1">
-                Eventos
-                <span className="text-[9px] font-bold bg-rose-500 text-white px-1.5 py-0.5 rounded-full">LIVE</span>
-              </Link>
-            </>
-          )}
-        </div>
+        {user && (
+          <div className="hidden md:flex items-center gap-6 text-sm font-medium">
+            <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
+            <Link to="/aula" className="hover:text-primary transition-colors">Aula</Link>
+            <Link to="/eventos" className="hover:text-primary transition-colors flex items-center gap-1">
+              Eventos
+              <span className="text-[9px] font-bold bg-rose-500 text-white px-1.5 py-0.5 rounded-full">LIVE</span>
+            </Link>
+          </div>
+        )}
 
         {/* Right side controls */}
         <div className="flex items-center gap-2 sm:gap-3">
