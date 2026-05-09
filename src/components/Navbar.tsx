@@ -254,10 +254,13 @@ export function Navbar() {
             <Popover open={moreOpen} onOpenChange={setMoreOpen}>
               <PopoverTrigger asChild>
                 <button
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-primary/10 to-fuchsia-500/10 hover:from-primary/20 hover:to-fuchsia-500/20 border border-primary/30 hover:border-primary/50 transition-all text-xs sm:text-sm font-semibold text-primary"
+                  type="button"
                   aria-label="Abrir menu de ferramentas"
+                  aria-haspopup="menu"
+                  aria-expanded={moreOpen}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-primary/10 to-fuchsia-500/10 hover:from-primary/20 hover:to-fuchsia-500/20 border border-primary/30 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all text-xs sm:text-sm font-semibold text-primary"
                 >
-                  <LayoutGrid className="w-4 h-4" />
+                  <LayoutGrid className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Ferramentas</span>
                 </button>
               </PopoverTrigger>
