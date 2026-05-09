@@ -73,7 +73,7 @@ function AuthPage() {
   };
 
   const google = async () => {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: redirectTo || window.location.origin });
     if (r.error) toast.error("Erro com Google");
   };
 
