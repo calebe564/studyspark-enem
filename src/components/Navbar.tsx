@@ -177,7 +177,7 @@ export function Navbar() {
 
         {/* Desktop primary nav */}
         <div className="hidden md:flex items-center gap-6 text-sm font-medium">
-          <Link to="/" className="hover:text-primary transition-colors">Início</Link>
+          
           {user && (
             <>
               <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
