@@ -72,7 +72,7 @@ function Onboarding() {
   // Pré-seleciona o foco com a área de menor score
   if (primaryFocus === null && plan.scores.length) {
     const weakest = [...plan.scores].sort((a, b) => a.score - b.score)[0];
-    setPrimaryFocus(weakest.area);
+    setPrimaryFocus(weakest.key);
   }
 
   const STEPS = ["Rotina", "Foco", "Meta"] as const;
