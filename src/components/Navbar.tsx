@@ -378,11 +378,12 @@ export function Navbar() {
                 <div className="relative mb-3 px-1">
                   <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                   <input
+                    ref={toolsSearchRef}
                     type="text"
                     value={toolQuery}
                     onChange={(e) => setToolQuery(e.target.value)}
+                    onKeyDown={handleSearchKeyDown}
                     placeholder="Buscar (ex: IA, Simulados, Ranking)"
-                    autoFocus
                     aria-label="Buscar ferramentas"
                     aria-controls="tools-popover-list"
                     className="w-full h-9 pl-8 pr-3 text-xs rounded-lg bg-muted/60 border border-border/50 focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/70"
