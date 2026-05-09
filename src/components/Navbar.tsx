@@ -372,6 +372,7 @@ export function Navbar() {
                             <ToolGridItem
                               key={item.to}
                               item={item}
+                              query={toolQuery}
                               onClick={() => {
                                 setMoreOpen(false);
                                 setToolQuery("");
