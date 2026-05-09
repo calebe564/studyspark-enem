@@ -142,12 +142,12 @@ function IAPage() {
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-xl sm:text-2xl font-display font-bold">IA de Estudos</h1>
+              <h1 className="text-xl sm:text-2xl font-display font-bold">Lume</h1>
               <Badge className="bg-success/15 text-success border-success/30 hover:bg-success/20 gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Online
               </Badge>
             </div>
-            <p className="text-xs sm:text-sm text-muted-foreground">Tutor pessoal para o ENEM — pergunte qualquer coisa.</p>
+            <p className="text-xs sm:text-sm text-muted-foreground">Sua IA pessoal de estudos — conhece seu progresso e te ajuda de verdade.</p>
           </div>
         </div>
       </div>
