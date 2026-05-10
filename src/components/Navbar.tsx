@@ -534,8 +534,11 @@ export function Navbar() {
               <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
                 <SheetTrigger asChild>
                   <button
+                    ref={sheetTriggerRef}
                     className="md:hidden rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all shadow-glow"
                     aria-label="Menu de perfil e ferramentas"
+                    aria-haspopup="dialog"
+                    aria-expanded={mobileSheetOpen}
                   >
                     <Avatar className="h-9 w-9">
                       <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email ?? ""} />
@@ -545,7 +548,18 @@ export function Navbar() {
                     </Avatar>
                   </button>
                 </SheetTrigger>
-                <SheetContent side="right" className="w-[88vw] sm:w-[420px] p-0 flex flex-col">
+                <SheetContent
+                  side="right"
+                  className="w-[88vw] sm:w-[420px] p-0 flex flex-col"
+                  onKeyDown={handleSheetKeyDown}
+                  onEscapeKeyDown={() => setMobileSheetOpen(false)}
+                  onCloseAutoFocus={(e) => {
+                    // Bloqueia o foco automático do Radix; nosso useEffect
+                    // restaura o foco ao SheetTrigger garantindo navegação
+                    // por teclado consistente.
+                    e.preventDefault();
+                  }}
+                >
                   <SheetHeader className="p-5 border-b border-border/50 text-left">
                     <div className="flex items-center gap-3">
                       <Avatar className="h-11 w-11 ring-2 ring-primary/40">
