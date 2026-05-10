@@ -114,6 +114,7 @@ function Onboarding() {
   return (
     <div className="min-h-screen bg-muted/20">
       <Navbar />
+      <main id="main-content">
       <section className="max-w-2xl mx-auto px-4 sm:px-6 py-10 md:py-16">
         <div className="mb-6">
           <div className="flex items-center justify-between text-xs font-medium text-muted-foreground mb-2">
@@ -310,6 +311,7 @@ function Onboarding() {
           </p>
         )}
       </section>
+      </main>
       <Footer />
     </div>
   );
