@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * Auditoria de acessibilidade automatizada com axe-core.
  *
@@ -33,12 +34,10 @@ function makeDom(bodyInner: string) {
 }
 
 async function runAxe(html: string, label: string) {
-  const dom = makeDom(html);
-  // axe precisa de window/document globais para algumas regras.
-  const g = globalThis as unknown as { window: Window; document: Document };
-  g.window = dom.window as unknown as Window;
-  g.document = dom.window.document;
-  const results: AxeResults = await axe.run(dom.window.document, {
+  // Em ambiente jsdom o `document` global já existe; substituímos seu body
+  // pelo fixture para que axe avalie exatamente esse HTML.
+  document.body.innerHTML = html;
+  const results: AxeResults = await axe.run(document, {
     runOnly: {
       type: "tag",
       values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"],
