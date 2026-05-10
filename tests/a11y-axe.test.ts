@@ -36,6 +36,8 @@ function makeDom(bodyInner: string) {
 async function runAxe(html: string, label: string) {
   // Em ambiente jsdom o `document` global já existe; substituímos seu body
   // pelo fixture para que axe avalie exatamente esse HTML.
+  document.documentElement.lang = "pt-BR";
+  document.title = `Teste — ${label}`;
   document.body.innerHTML = html;
   const results: AxeResults = await axe.run(document, {
     runOnly: {
