@@ -399,6 +399,8 @@ export function Navbar() {
                 aria-label="Ferramentas"
                 onOpenAutoFocus={(e) => e.preventDefault()}
                 onCloseAutoFocus={(e) => e.preventDefault()}
+                onKeyDown={handlePopoverKeyDown}
+                onEscapeKeyDown={() => setMoreOpen(false)}
                 className="w-[420px] p-3 max-h-[70vh] overflow-y-auto"
               >
                 <div className="px-2 pb-2 mb-2 border-b border-border/50">
