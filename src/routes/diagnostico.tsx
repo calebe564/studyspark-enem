@@ -48,6 +48,7 @@ function Diagnostico() {
   return (
     <div className="min-h-screen">
       <Navbar />
+      <main id="main-content">
       <section className="max-w-2xl mx-auto px-4 sm:px-6 py-12 md:py-16">
         {generating ? (
           <Card className="p-12 text-center">
@@ -82,21 +83,27 @@ function Diagnostico() {
                 </span>
               </div>
               <h2 className="text-2xl font-bold mb-6">{q.question}</h2>
-              <div className="space-y-2">
-                {q.options.map((o, i) => (
+              <div className="space-y-2" role="radiogroup" aria-label={`Opções da pergunta ${step + 1}`}>
+                {q.options.map((o, i) => {
+                  const selected = answers[q.id] === o.weight;
+                  return (
                   <button
                     key={i}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
                     onClick={() => choose(o.weight)}
-                    className={`w-full text-left p-4 rounded-xl border-2 transition-all hover:border-primary hover:bg-accent ${answers[q.id] === o.weight ? "border-primary bg-accent" : "border-border"}`}
+                    className={`w-full text-left p-4 rounded-xl border-2 transition-all hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${selected ? "border-primary bg-accent" : "border-border"}`}
                   >
                     <div className="flex items-center gap-3">
-                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold ${answers[q.id] === o.weight ? "bg-primary border-primary text-primary-foreground" : "border-muted-foreground/30"}`}>
+                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold ${selected ? "bg-primary border-primary text-primary-foreground" : "border-muted-foreground/30"}`}>
                         {String.fromCharCode(65 + i)}
                       </div>
                       <span className="font-medium">{o.label}</span>
                     </div>
                   </button>
-                ))}
+                  );
+                })}
               </div>
               <div className="flex justify-between mt-6">
                 <Button variant="ghost" onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0}>
@@ -108,6 +115,7 @@ function Diagnostico() {
           </>
         )}
       </section>
+      </main>
       <Footer />
     </div>
   );

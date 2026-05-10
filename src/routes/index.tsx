@@ -30,6 +30,16 @@ function Landing() {
   const { isActive, loading: subLoading } = useSubscription();
   const [showUpsell, setShowUpsell] = useState(false);
 
+  // Hooks devem ser chamados incondicionalmente, antes de qualquer return.
+  useEffect(() => {
+    if (authLoading || subLoading) return;
+    if (user && !isActive) {
+      const t = setTimeout(() => setShowUpsell(true), 500);
+      return () => clearTimeout(t);
+    }
+    setShowUpsell(false);
+  }, [user, authLoading, subLoading, isActive]);
+
   // Usuário autenticado vai direto para o Dashboard
   if (!authLoading && user) {
     return <Navigate to="/dashboard" replace />;
@@ -40,28 +50,19 @@ function Landing() {
     return <LandingSkeleton />;
   }
 
-  useEffect(() => {
-    if (authLoading || subLoading) return;
-    // Only show the upsell once the backend confirms the user is signed in
-    // AND that their billing is not active.
-    if (user && !isActive) {
-      const t = setTimeout(() => setShowUpsell(true), 500);
-      return () => clearTimeout(t);
-    }
-    setShowUpsell(false);
-  }, [user, authLoading, subLoading, isActive]);
-
   return (
     <div className="min-h-screen pb-24 sm:pb-0">
       <Navbar />
-      <Hero />
-      <LiveCounter />
-      <Pain />
-      <Solution />
-      <Benefits />
-      <SocialProof />
-      <Urgency />
-      <FinalCTA />
+      <main id="main-content">
+        <Hero />
+        <LiveCounter />
+        <Pain />
+        <Solution />
+        <Benefits />
+        <SocialProof />
+        <Urgency />
+        <FinalCTA />
+      </main>
       <Footer />
       <StickyDiagnosticCTA />
       <PremiumUpsellModal open={showUpsell} onClose={() => setShowUpsell(false)} />

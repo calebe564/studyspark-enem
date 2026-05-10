@@ -80,6 +80,7 @@ function AuthPage() {
   return (
     <div className="min-h-screen">
       <Navbar />
+      <main id="main-content">
       <section className="max-w-md mx-auto px-4 py-12">
         <Card className="p-8">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-cta flex items-center justify-center shadow-glow mb-4">
@@ -135,6 +136,7 @@ function AuthPage() {
           Quer só testar? <Link to="/diagnostico" className="text-primary underline">Fazer diagnóstico sem login</Link>
         </p>
       </section>
+      </main>
       <Footer />
     </div>
   );

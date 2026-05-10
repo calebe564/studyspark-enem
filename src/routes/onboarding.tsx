@@ -114,6 +114,7 @@ function Onboarding() {
   return (
     <div className="min-h-screen bg-muted/20">
       <Navbar />
+      <main id="main-content">
       <section className="max-w-2xl mx-auto px-4 sm:px-6 py-10 md:py-16">
         <div className="mb-6">
           <div className="flex items-center justify-between text-xs font-medium text-muted-foreground mb-2">
@@ -150,13 +151,15 @@ function Onboarding() {
               <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Dias por semana
               </label>
-              <div className="grid grid-cols-5 gap-2 mt-2 mb-6">
+              <div className="grid grid-cols-5 gap-2 mt-2 mb-6" role="radiogroup" aria-label="Dias de estudo por semana">
                 {DAYS_OPTIONS.map((d) => (
                   <button
                     key={d}
                     type="button"
+                    role="radio"
+                    aria-checked={daysPerWeek === d}
                     onClick={() => setDaysPerWeek(d)}
-                    className={`py-3 rounded-lg text-sm font-semibold transition-all border ${
+                    className={`py-3 rounded-lg text-sm font-semibold transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       daysPerWeek === d
                         ? "bg-gradient-cta text-white border-transparent shadow-glow"
                         : "bg-muted/40 hover:bg-muted border-border/50"
@@ -170,13 +173,15 @@ function Onboarding() {
               <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" /> Minutos por dia
               </label>
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-2">
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-2" role="radiogroup" aria-label="Minutos de estudo por dia">
                 {MINUTES_OPTIONS.map((m) => (
                   <button
                     key={m}
                     type="button"
+                    role="radio"
+                    aria-checked={minutesPerDay === m}
                     onClick={() => setMinutesPerDay(m)}
-                    className={`py-3 rounded-lg text-sm font-semibold transition-all border ${
+                    className={`py-3 rounded-lg text-sm font-semibold transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       minutesPerDay === m
                         ? "bg-gradient-cta text-white border-transparent shadow-glow"
                         : "bg-muted/40 hover:bg-muted border-border/50"
@@ -201,7 +206,7 @@ function Onboarding() {
                 Vamos puxar mais missões dessa área. Sugerimos a sua área mais fraca pelo diagnóstico.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Área prioritária">
                 {AREAS.map((a) => {
                   const Icon = FOCUS_ICON[a.key];
                   const score = plan.scores.find((s) => s.key === a.key)?.score ?? 0;
@@ -210,8 +215,10 @@ function Onboarding() {
                     <button
                       key={a.key}
                       type="button"
+                      role="radio"
+                      aria-checked={active}
                       onClick={() => setPrimaryFocus(a.key)}
-                      className={`text-left p-4 rounded-xl border transition-all ${
+                      className={`text-left p-4 rounded-xl border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                         active
                           ? "bg-gradient-to-br from-primary/15 to-fuchsia-500/10 border-primary/50 ring-1 ring-primary/40"
                           : "bg-muted/30 hover:bg-muted/50 border-border/50"
@@ -219,10 +226,10 @@ function Onboarding() {
                     >
                       <div className="flex items-center justify-between mb-1.5">
                         <div className="flex items-center gap-2">
-                          <Icon className="w-4 h-4 text-primary" />
+                          <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
                           <span className="font-semibold text-sm">{a.name}</span>
                         </div>
-                        {active && <CheckCircle2 className="w-4 h-4 text-primary" />}
+                        {active && <CheckCircle2 className="w-4 h-4 text-primary" aria-hidden="true" />}
                       </div>
                       <div className="text-[11px] text-muted-foreground">
                         Seu nível atual: <span className="font-semibold text-foreground">{score}/100</span>
@@ -310,6 +317,7 @@ function Onboarding() {
           </p>
         )}
       </section>
+      </main>
       <Footer />
     </div>
   );
