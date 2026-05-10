@@ -135,7 +135,7 @@ describe("Acessibilidade — páginas principais (axe-core)", () => {
     const html = `
       ${shellOpen}
       <section>
-        <div role="progressbar" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"></div>
+        <div role="progressbar" aria-label="Progresso da configuração" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"></div>
         <h1>Sua rotina de estudo</h1>
         <div role="radiogroup" aria-label="Dias por semana">
           <button type="button" role="radio" aria-checked="false">3</button>
