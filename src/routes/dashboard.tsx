@@ -103,6 +103,7 @@ function Dashboard() {
   return (
     <div className="min-h-screen bg-muted/20">
       <Navbar />
+      <main id="main-content">
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-10 space-y-6">
         {/* HERO STATS */}
         <Card className="p-6 md:p-8 bg-gradient-cta text-white shadow-glow relative overflow-hidden">
@@ -320,6 +321,7 @@ function Dashboard() {
           </div>
         </div>
       </section>
+      </main>
       <Footer />
     </div>
   );
