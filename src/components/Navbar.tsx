@@ -241,6 +241,10 @@ export function Navbar() {
   const toolsListRef = useRef<HTMLDivElement>(null);
   const wasOpenRef = useRef(false);
 
+  // Refs para gerenciar foco da Sheet mobile (mesma garantia do Popover).
+  const sheetTriggerRef = useRef<HTMLButtonElement>(null);
+  const sheetWasOpenRef = useRef(false);
+
   // Ao abrir, move foco para o primeiro item interativo (busca).
   // Ao fechar, devolve o foco ao botão disparador.
   useEffect(() => {
@@ -255,6 +259,19 @@ export function Navbar() {
     }
   }, [moreOpen]);
 
+  // Mesma lógica para a Sheet mobile: ao fechar (inclusive via ESC),
+  // restaura o foco ao avatar/disparador.
+  useEffect(() => {
+    if (mobileSheetOpen) {
+      sheetWasOpenRef.current = true;
+      return;
+    }
+    if (sheetWasOpenRef.current) {
+      sheetWasOpenRef.current = false;
+      sheetTriggerRef.current?.focus();
+    }
+  }, [mobileSheetOpen]);
+
   // ArrowDown a partir da busca pula para o primeiro link de ferramenta.
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
@@ -266,6 +283,23 @@ export function Navbar() {
     } else if (e.key === "Escape") {
       e.preventDefault();
       setMoreOpen(false);
+    }
+  };
+
+  // ESC explícito em qualquer ponto do Popover/Sheet — garante o fechamento
+  // mesmo se algum filho consumir o evento antes do Radix tratá-lo.
+  const handlePopoverKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      setMoreOpen(false);
+    }
+  };
+  const handleSheetKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      setMobileSheetOpen(false);
     }
   };
 
@@ -365,6 +399,8 @@ export function Navbar() {
                 aria-label="Ferramentas"
                 onOpenAutoFocus={(e) => e.preventDefault()}
                 onCloseAutoFocus={(e) => e.preventDefault()}
+                onKeyDown={handlePopoverKeyDown}
+                onEscapeKeyDown={() => setMoreOpen(false)}
                 className="w-[420px] p-3 max-h-[70vh] overflow-y-auto"
               >
                 <div className="px-2 pb-2 mb-2 border-b border-border/50">
@@ -498,8 +534,11 @@ export function Navbar() {
               <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
                 <SheetTrigger asChild>
                   <button
+                    ref={sheetTriggerRef}
                     className="md:hidden rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all shadow-glow"
                     aria-label="Menu de perfil e ferramentas"
+                    aria-haspopup="dialog"
+                    aria-expanded={mobileSheetOpen}
                   >
                     <Avatar className="h-9 w-9">
                       <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email ?? ""} />
@@ -509,7 +548,18 @@ export function Navbar() {
                     </Avatar>
                   </button>
                 </SheetTrigger>
-                <SheetContent side="right" className="w-[88vw] sm:w-[420px] p-0 flex flex-col">
+                <SheetContent
+                  side="right"
+                  className="w-[88vw] sm:w-[420px] p-0 flex flex-col"
+                  onKeyDown={handleSheetKeyDown}
+                  onEscapeKeyDown={() => setMobileSheetOpen(false)}
+                  onCloseAutoFocus={(e) => {
+                    // Bloqueia o foco automático do Radix; nosso useEffect
+                    // restaura o foco ao SheetTrigger garantindo navegação
+                    // por teclado consistente.
+                    e.preventDefault();
+                  }}
+                >
                   <SheetHeader className="p-5 border-b border-border/50 text-left">
                     <div className="flex items-center gap-3">
                       <Avatar className="h-11 w-11 ring-2 ring-primary/40">
