@@ -48,6 +48,7 @@ function Diagnostico() {
   return (
     <div className="min-h-screen">
       <Navbar />
+      <main id="main-content">
       <section className="max-w-2xl mx-auto px-4 sm:px-6 py-12 md:py-16">
         {generating ? (
           <Card className="p-12 text-center">
@@ -108,6 +109,7 @@ function Diagnostico() {
           </>
         )}
       </section>
+      </main>
       <Footer />
     </div>
   );
