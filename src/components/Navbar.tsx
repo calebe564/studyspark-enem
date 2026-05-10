@@ -241,6 +241,10 @@ export function Navbar() {
   const toolsListRef = useRef<HTMLDivElement>(null);
   const wasOpenRef = useRef(false);
 
+  // Refs para gerenciar foco da Sheet mobile (mesma garantia do Popover).
+  const sheetTriggerRef = useRef<HTMLButtonElement>(null);
+  const sheetWasOpenRef = useRef(false);
+
   // Ao abrir, move foco para o primeiro item interativo (busca).
   // Ao fechar, devolve o foco ao botão disparador.
   useEffect(() => {
@@ -255,6 +259,19 @@ export function Navbar() {
     }
   }, [moreOpen]);
 
+  // Mesma lógica para a Sheet mobile: ao fechar (inclusive via ESC),
+  // restaura o foco ao avatar/disparador.
+  useEffect(() => {
+    if (mobileSheetOpen) {
+      sheetWasOpenRef.current = true;
+      return;
+    }
+    if (sheetWasOpenRef.current) {
+      sheetWasOpenRef.current = false;
+      sheetTriggerRef.current?.focus();
+    }
+  }, [mobileSheetOpen]);
+
   // ArrowDown a partir da busca pula para o primeiro link de ferramenta.
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
@@ -266,6 +283,23 @@ export function Navbar() {
     } else if (e.key === "Escape") {
       e.preventDefault();
       setMoreOpen(false);
+    }
+  };
+
+  // ESC explícito em qualquer ponto do Popover/Sheet — garante o fechamento
+  // mesmo se algum filho consumir o evento antes do Radix tratá-lo.
+  const handlePopoverKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      setMoreOpen(false);
+    }
+  };
+  const handleSheetKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      setMobileSheetOpen(false);
     }
   };
 
