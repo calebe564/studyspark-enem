@@ -337,8 +337,8 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-lg bg-background/70 border-b border-border/50">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 md:gap-4">
+    <header role="banner" className="sticky top-0 z-50 backdrop-blur-lg bg-background/70 border-b border-border/50">
+      <nav id="site-nav" aria-label="Navegação principal" className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 md:gap-4">
         <div className="flex items-center gap-2 shrink-0 min-w-0">
           {user && isOnTool && (
             <button
