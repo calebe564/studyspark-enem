@@ -128,16 +128,29 @@ function Dashboard() {
                   <span>Nível {plan.userLevel}</span>
                   <span>{xpToNext} XP até o próximo</span>
                 </div>
-                <div className="h-3 rounded-full bg-white/20 overflow-hidden">
+                <div
+                  className="h-3 rounded-full bg-white/20 overflow-hidden"
+                  role="progressbar"
+                  aria-valuenow={Math.round(levelPct)}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`Progresso do nível ${plan.userLevel}: ${Math.round(levelPct)}% concluído, faltam ${xpToNext} XP para o próximo nível`}
+                >
                   <div className="h-full bg-white rounded-full transition-all" style={{ width: `${levelPct}%` }} />
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
-              <BigStat icon={Flame} value={plan.streak} label="dias" />
-              <BigStat icon={Zap} value={plan.xp.toLocaleString("pt-BR")} label="XP" />
-              <BigStat icon={Trophy} value={`Nv ${plan.userLevel}`} label="nível" />
+            <div
+              className="grid grid-cols-3 gap-3"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              aria-label={`Resumo atual: ${plan.streak} dias de ofensiva, ${plan.xp.toLocaleString("pt-BR")} pontos de experiência, nível ${plan.userLevel}`}
+            >
+              <BigStat icon={Flame} value={plan.streak} label="dias" ariaLabel={`${plan.streak} dias de ofensiva`} />
+              <BigStat icon={Zap} value={plan.xp.toLocaleString("pt-BR")} label="XP" ariaLabel={`${plan.xp.toLocaleString("pt-BR")} pontos de experiência`} />
+              <BigStat icon={Trophy} value={`Nv ${plan.userLevel}`} label="nível" ariaLabel={`Nível ${plan.userLevel}`} />
             </div>
           </div>
         </Card>
@@ -246,11 +259,18 @@ function Dashboard() {
             {/* Progresso por área */}
             <Card className="p-6">
               <SectionHeader icon={BookOpen} title="Progresso por área" />
-              <div className="space-y-3">
+              <div className="space-y-3" role="region" aria-live="polite" aria-label="Progresso por área de conhecimento">
                 {plan.scores.map((a) => (
                   <div key={a.key}>
                     <div className="flex justify-between text-sm mb-1.5"><span>{a.name}</span><span className="font-semibold">{a.score}%</span></div>
-                    <div className="h-2 rounded-full bg-muted overflow-hidden">
+                    <div
+                      className="h-2 rounded-full bg-muted overflow-hidden"
+                      role="progressbar"
+                      aria-valuenow={a.score}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`${a.name}: ${a.score}% de domínio`}
+                    >
                       <div className="h-full rounded-full transition-all" style={{ width: `${a.score}%`, background: a.color }} />
                     </div>
                   </div>
@@ -327,10 +347,10 @@ function Dashboard() {
   );
 }
 
-function BigStat({ icon: Icon, value, label }: { icon: typeof Flame; value: string | number; label: string }) {
+function BigStat({ icon: Icon, value, label, ariaLabel }: { icon: typeof Flame; value: string | number; label: string; ariaLabel?: string }) {
   return (
-    <div className="bg-white/15 backdrop-blur rounded-2xl p-3 text-center border border-white/20">
-      <Icon className="w-5 h-5 mx-auto mb-1" />
+    <div className="bg-white/15 backdrop-blur rounded-2xl p-3 text-center border border-white/20" aria-label={ariaLabel}>
+      <Icon className="w-5 h-5 mx-auto mb-1" aria-hidden="true" />
       <div className="font-bold text-lg leading-tight">{value}</div>
       <div className="text-[10px] uppercase tracking-wide opacity-80">{label}</div>
     </div>

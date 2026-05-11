@@ -69,16 +69,21 @@ export function XpLevelCard() {
   if (!plan) return null;
 
   return (
-    <Card className={cn(
-      "relative overflow-hidden border-2 transition-all",
-      levelUp ? "border-amber-400 shadow-2xl scale-[1.01]" : "border-border",
-    )}>
+    <Card
+      className={cn(
+        "relative overflow-hidden border-2 transition-all",
+        levelUp ? "border-amber-400 shadow-2xl scale-[1.01]" : "border-border",
+      )}
+      role="region"
+      aria-live="polite"
+      aria-label={`Patente ${tier.name}, nível ${level}. ${xpInLevel} de ${XP_PER_LEVEL} XP no nível atual, ${xpToNext} XP até o nível ${level + 1}. Total: ${xp.toLocaleString("pt-BR")} XP.`}
+    >
       {/* Animated background glow per tier */}
       <div className={cn(
         "absolute -top-32 -right-32 w-80 h-80 rounded-full blur-3xl pointer-events-none transition-opacity",
         `bg-gradient-to-br ${tier.gradient}`,
         levelUp ? "opacity-50 animate-pulse" : "opacity-20",
-      )} />
+      )} aria-hidden="true" />
       <div className={cn(
         "absolute -bottom-24 -left-24 w-64 h-64 rounded-full blur-3xl pointer-events-none opacity-15",
         `bg-gradient-to-br ${tier.gradient}`,
@@ -132,7 +137,14 @@ export function XpLevelCard() {
               Nv {level + 1} em {xpToNext} XP
             </span>
           </div>
-          <div className="relative h-4 rounded-full bg-muted overflow-hidden">
+          <div
+            className="relative h-4 rounded-full bg-muted overflow-hidden"
+            role="progressbar"
+            aria-valuenow={Math.round(pct)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`Progresso do nível ${level}: ${xpInLevel} de ${XP_PER_LEVEL} XP, faltam ${xpToNext} XP para o nível ${level + 1}`}
+          >
             <div
               className={cn(
                 "h-full rounded-full transition-all duration-1000 ease-out relative",
@@ -141,7 +153,7 @@ export function XpLevelCard() {
               style={{ width: `${animatedPct}%` }}
             >
               {/* Shimmer effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 animate-pulse" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 animate-pulse" aria-hidden="true" />
             </div>
           </div>
           <div className="flex items-center justify-between mt-2 text-[10px] text-muted-foreground">
