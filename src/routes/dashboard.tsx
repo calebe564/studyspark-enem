@@ -259,11 +259,18 @@ function Dashboard() {
             {/* Progresso por área */}
             <Card className="p-6">
               <SectionHeader icon={BookOpen} title="Progresso por área" />
-              <div className="space-y-3">
+              <div className="space-y-3" role="region" aria-live="polite" aria-label="Progresso por área de conhecimento">
                 {plan.scores.map((a) => (
                   <div key={a.key}>
                     <div className="flex justify-between text-sm mb-1.5"><span>{a.name}</span><span className="font-semibold">{a.score}%</span></div>
-                    <div className="h-2 rounded-full bg-muted overflow-hidden">
+                    <div
+                      className="h-2 rounded-full bg-muted overflow-hidden"
+                      role="progressbar"
+                      aria-valuenow={a.score}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`${a.name}: ${a.score}% de domínio`}
+                    >
                       <div className="h-full rounded-full transition-all" style={{ width: `${a.score}%`, background: a.color }} />
                     </div>
                   </div>
