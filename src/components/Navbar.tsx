@@ -712,6 +712,7 @@ export function Navbar() {
           )}
         </div>
       </nav>
+      <Breadcrumbs />
     </header>
   );
 }
