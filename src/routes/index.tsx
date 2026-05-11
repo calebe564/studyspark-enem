@@ -169,60 +169,6 @@ function StickyDiagnosticCTA() {
   );
 }
 
-/* ---------------- LOADING SKELETON ---------------- */
-function LandingSkeleton() {
-  return (
-    <div className="min-h-screen" aria-busy="true" aria-live="polite">
-      {/* Navbar skeleton */}
-      <div className="border-b border-border/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Skeleton className="w-9 h-9 rounded-xl" />
-            <Skeleton className="h-4 w-32 hidden sm:block" />
-          </div>
-          <div className="flex items-center gap-2">
-            <Skeleton className="h-9 w-20 hidden sm:block" />
-            <Skeleton className="h-9 w-24 rounded-md" />
-          </div>
-        </div>
-      </div>
-      {/* Hero skeleton */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28">
-        <div className="flex flex-col items-center space-y-5 md:space-y-6">
-          <Skeleton className="h-7 w-56 rounded-full" />
-          <Skeleton className="h-10 sm:h-14 w-full max-w-2xl" />
-          <Skeleton className="h-10 sm:h-14 w-3/4 max-w-xl" />
-          <Skeleton className="h-5 w-full max-w-lg" />
-          <Skeleton className="h-5 w-2/3 max-w-md" />
-          <Skeleton className="h-12 sm:h-14 w-full sm:w-64 rounded-md" />
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-            <Skeleton className="h-4 w-24" />
-            <Skeleton className="h-4 w-28" />
-          </div>
-        </div>
-      </section>
-      {/* Section cards skeleton */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
-        <div className="text-center mb-12 flex flex-col items-center gap-3">
-          <Skeleton className="h-6 w-64" />
-          <Skeleton className="h-8 w-80 max-w-full" />
-        </div>
-        <div className="grid sm:grid-cols-3 gap-5">
-          {[0, 1, 2].map((i) => (
-            <Card key={i} className="p-6">
-              <Skeleton className="w-12 h-12 rounded-xl mb-4" />
-              <Skeleton className="h-5 w-40 mb-2" />
-              <Skeleton className="h-4 w-full mb-1.5" />
-              <Skeleton className="h-4 w-5/6" />
-            </Card>
-          ))}
-        </div>
-      </section>
-      <span className="sr-only">Carregando…</span>
-    </div>
-  );
-}
-
 /* ---------------- HERO ---------------- */
 
 function Hero() {
