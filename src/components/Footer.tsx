@@ -2,7 +2,7 @@ import { GraduationCap } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/50 bg-muted/30 mt-20">
+    <footer id="site-footer" role="contentinfo" aria-label="Rodapé do site" className="border-t border-border/50 bg-muted/30 mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-4 gap-8">
         <div>
           <div className="flex items-center gap-2 font-display font-bold mb-3">
