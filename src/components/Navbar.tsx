@@ -51,6 +51,7 @@ import {
 } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
 import { NotificationBell } from "@/components/NotificationBell";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 type MoreItem = {
   to: string;
