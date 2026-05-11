@@ -340,10 +340,10 @@ function Dashboard() {
   );
 }
 
-function BigStat({ icon: Icon, value, label }: { icon: typeof Flame; value: string | number; label: string }) {
+function BigStat({ icon: Icon, value, label, ariaLabel }: { icon: typeof Flame; value: string | number; label: string; ariaLabel?: string }) {
   return (
-    <div className="bg-white/15 backdrop-blur rounded-2xl p-3 text-center border border-white/20">
-      <Icon className="w-5 h-5 mx-auto mb-1" />
+    <div className="bg-white/15 backdrop-blur rounded-2xl p-3 text-center border border-white/20" aria-label={ariaLabel}>
+      <Icon className="w-5 h-5 mx-auto mb-1" aria-hidden="true" />
       <div className="font-bold text-lg leading-tight">{value}</div>
       <div className="text-[10px] uppercase tracking-wide opacity-80">{label}</div>
     </div>
