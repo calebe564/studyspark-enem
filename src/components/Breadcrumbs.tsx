@@ -120,7 +120,8 @@ export function Breadcrumbs() {
                 </span>
               ) : (
                 <Link
-                  to={crumb.to}
+                  to={crumb.to as string}
+                  // @ts-expect-error — dynamic route from breadcrumb registry
                   className="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-1 -mx-1"
                 >
                   {isHome ? (
