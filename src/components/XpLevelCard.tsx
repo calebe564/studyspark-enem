@@ -137,7 +137,14 @@ export function XpLevelCard() {
               Nv {level + 1} em {xpToNext} XP
             </span>
           </div>
-          <div className="relative h-4 rounded-full bg-muted overflow-hidden">
+          <div
+            className="relative h-4 rounded-full bg-muted overflow-hidden"
+            role="progressbar"
+            aria-valuenow={Math.round(pct)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`Progresso do nível ${level}: ${xpInLevel} de ${XP_PER_LEVEL} XP, faltam ${xpToNext} XP para o nível ${level + 1}`}
+          >
             <div
               className={cn(
                 "h-full rounded-full transition-all duration-1000 ease-out relative",
@@ -146,7 +153,7 @@ export function XpLevelCard() {
               style={{ width: `${animatedPct}%` }}
             >
               {/* Shimmer effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 animate-pulse" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 animate-pulse" aria-hidden="true" />
             </div>
           </div>
           <div className="flex items-center justify-between mt-2 text-[10px] text-muted-foreground">
