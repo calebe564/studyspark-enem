@@ -68,13 +68,35 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   return (
     <>
-      {/* Skip-to-content link visível ao foco para usuários de teclado/leitor de tela. */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-      >
-        Pular para o conteúdo principal
-      </a>
+      {/* Skip links — visíveis ao foco para usuários de teclado/leitor de tela. */}
+      <nav aria-label="Atalhos de acessibilidade" className="sr-only focus-within:not-sr-only">
+        <ul className="focus-within:fixed focus-within:top-3 focus-within:left-3 focus-within:right-3 focus-within:z-[100] focus-within:flex focus-within:flex-wrap focus-within:gap-2 sm:focus-within:right-auto">
+          <li>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Pular para o conteúdo principal
+            </a>
+          </li>
+          <li>
+            <a
+              href="#site-nav"
+              className="sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Pular para a navegação
+            </a>
+          </li>
+          <li>
+            <a
+              href="#site-footer"
+              className="sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Pular para o rodapé
+            </a>
+          </li>
+        </ul>
+      </nav>
       <Outlet />
       <Toaster richColors position="top-center" />
     </>
