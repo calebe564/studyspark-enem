@@ -69,16 +69,21 @@ export function XpLevelCard() {
   if (!plan) return null;
 
   return (
-    <Card className={cn(
-      "relative overflow-hidden border-2 transition-all",
-      levelUp ? "border-amber-400 shadow-2xl scale-[1.01]" : "border-border",
-    )}>
+    <Card
+      className={cn(
+        "relative overflow-hidden border-2 transition-all",
+        levelUp ? "border-amber-400 shadow-2xl scale-[1.01]" : "border-border",
+      )}
+      role="region"
+      aria-live="polite"
+      aria-label={`Patente ${tier.name}, nível ${level}. ${xpInLevel} de ${XP_PER_LEVEL} XP no nível atual, ${xpToNext} XP até o nível ${level + 1}. Total: ${xp.toLocaleString("pt-BR")} XP.`}
+    >
       {/* Animated background glow per tier */}
       <div className={cn(
         "absolute -top-32 -right-32 w-80 h-80 rounded-full blur-3xl pointer-events-none transition-opacity",
         `bg-gradient-to-br ${tier.gradient}`,
         levelUp ? "opacity-50 animate-pulse" : "opacity-20",
-      )} />
+      )} aria-hidden="true" />
       <div className={cn(
         "absolute -bottom-24 -left-24 w-64 h-64 rounded-full blur-3xl pointer-events-none opacity-15",
         `bg-gradient-to-br ${tier.gradient}`,
