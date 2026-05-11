@@ -45,15 +45,15 @@ function Landing() {
     return <Navigate to="/dashboard" replace />;
   }
 
-  // Skeleton enquanto verificamos auth/assinatura para evitar flash de conteúdo
-  if (authLoading || (user && subLoading)) {
-    return <LandingSkeleton />;
-  }
+  const isLoadingStatus = authLoading || (!!user && subLoading);
 
   return (
     <div className="min-h-screen pb-24 sm:pb-0">
+      {/* Navbar sempre visível — evita flash durante authLoading/subLoading */}
       <Navbar />
       <main id="main-content">
+        {/* Placeholder de status do usuário e assinatura no topo */}
+        <StatusBanner loading={isLoadingStatus} user={user} isActive={isActive} />
         <Hero />
         <LiveCounter />
         <Pain />
@@ -67,6 +67,67 @@ function Landing() {
       <StickyDiagnosticCTA />
       <PremiumUpsellModal open={showUpsell} onClose={() => setShowUpsell(false)} />
     </div>
+  );
+}
+
+/* ---------------- STATUS BANNER (auth + assinatura) ---------------- */
+function StatusBanner({
+  loading,
+  user,
+  isActive,
+}: {
+  loading: boolean;
+  user: unknown;
+  isActive: boolean;
+}) {
+  // Sem usuário e sem loading → não ocupa espaço.
+  if (!loading && !user) return null;
+
+  return (
+    <section
+      aria-label="Status da sua conta"
+      aria-busy={loading || undefined}
+      aria-live="polite"
+      className="border-b border-border/40 bg-muted/20"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4 min-h-[52px]">
+        {loading ? (
+          <>
+            {/* Placeholder do usuário */}
+            <div className="flex items-center gap-3 min-w-0">
+              <Skeleton className="w-8 h-8 rounded-full shrink-0" />
+              <div className="space-y-1.5 min-w-0">
+                <Skeleton className="h-3.5 w-32 sm:w-44" />
+                <Skeleton className="h-3 w-20 sm:w-28" />
+              </div>
+            </div>
+            {/* Placeholder da assinatura */}
+            <div className="flex items-center gap-2 shrink-0">
+              <Skeleton className="h-6 w-20 rounded-full" />
+              <Skeleton className="h-8 w-24 rounded-md hidden sm:block" />
+            </div>
+            <span className="sr-only">Carregando status da conta e assinatura…</span>
+          </>
+        ) : (
+          <>
+            <div className="flex items-center gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-success shrink-0" aria-hidden="true" />
+              <span className="text-muted-foreground">
+                Você está autenticado{isActive ? " · Plano " : ""}
+                {isActive && <strong className="text-foreground">Premium ativo</strong>}
+                {!isActive && " · "}
+                {!isActive && <strong className="text-foreground">Plano gratuito</strong>}
+              </span>
+            </div>
+            {!isActive && (
+              <Button size="sm" variant="outline" asChild className="shrink-0">
+                <Link to="/pricing">Ver planos</Link>
+              </Button>
+            )}
+          </>
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -104,60 +165,6 @@ function StickyDiagnosticCTA() {
           </Link>
         </Button>
       </div>
-    </div>
-  );
-}
-
-/* ---------------- LOADING SKELETON ---------------- */
-function LandingSkeleton() {
-  return (
-    <div className="min-h-screen" aria-busy="true" aria-live="polite">
-      {/* Navbar skeleton */}
-      <div className="border-b border-border/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Skeleton className="w-9 h-9 rounded-xl" />
-            <Skeleton className="h-4 w-32 hidden sm:block" />
-          </div>
-          <div className="flex items-center gap-2">
-            <Skeleton className="h-9 w-20 hidden sm:block" />
-            <Skeleton className="h-9 w-24 rounded-md" />
-          </div>
-        </div>
-      </div>
-      {/* Hero skeleton */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28">
-        <div className="flex flex-col items-center space-y-5 md:space-y-6">
-          <Skeleton className="h-7 w-56 rounded-full" />
-          <Skeleton className="h-10 sm:h-14 w-full max-w-2xl" />
-          <Skeleton className="h-10 sm:h-14 w-3/4 max-w-xl" />
-          <Skeleton className="h-5 w-full max-w-lg" />
-          <Skeleton className="h-5 w-2/3 max-w-md" />
-          <Skeleton className="h-12 sm:h-14 w-full sm:w-64 rounded-md" />
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-            <Skeleton className="h-4 w-24" />
-            <Skeleton className="h-4 w-28" />
-          </div>
-        </div>
-      </section>
-      {/* Section cards skeleton */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
-        <div className="text-center mb-12 flex flex-col items-center gap-3">
-          <Skeleton className="h-6 w-64" />
-          <Skeleton className="h-8 w-80 max-w-full" />
-        </div>
-        <div className="grid sm:grid-cols-3 gap-5">
-          {[0, 1, 2].map((i) => (
-            <Card key={i} className="p-6">
-              <Skeleton className="w-12 h-12 rounded-xl mb-4" />
-              <Skeleton className="h-5 w-40 mb-2" />
-              <Skeleton className="h-4 w-full mb-1.5" />
-              <Skeleton className="h-4 w-5/6" />
-            </Card>
-          ))}
-        </div>
-      </section>
-      <span className="sr-only">Carregando…</span>
     </div>
   );
 }
