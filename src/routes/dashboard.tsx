@@ -128,16 +128,29 @@ function Dashboard() {
                   <span>Nível {plan.userLevel}</span>
                   <span>{xpToNext} XP até o próximo</span>
                 </div>
-                <div className="h-3 rounded-full bg-white/20 overflow-hidden">
+                <div
+                  className="h-3 rounded-full bg-white/20 overflow-hidden"
+                  role="progressbar"
+                  aria-valuenow={Math.round(levelPct)}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`Progresso do nível ${plan.userLevel}: ${Math.round(levelPct)}% concluído, faltam ${xpToNext} XP para o próximo nível`}
+                >
                   <div className="h-full bg-white rounded-full transition-all" style={{ width: `${levelPct}%` }} />
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
-              <BigStat icon={Flame} value={plan.streak} label="dias" />
-              <BigStat icon={Zap} value={plan.xp.toLocaleString("pt-BR")} label="XP" />
-              <BigStat icon={Trophy} value={`Nv ${plan.userLevel}`} label="nível" />
+            <div
+              className="grid grid-cols-3 gap-3"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              aria-label={`Resumo atual: ${plan.streak} dias de ofensiva, ${plan.xp.toLocaleString("pt-BR")} pontos de experiência, nível ${plan.userLevel}`}
+            >
+              <BigStat icon={Flame} value={plan.streak} label="dias" ariaLabel={`${plan.streak} dias de ofensiva`} />
+              <BigStat icon={Zap} value={plan.xp.toLocaleString("pt-BR")} label="XP" ariaLabel={`${plan.xp.toLocaleString("pt-BR")} pontos de experiência`} />
+              <BigStat icon={Trophy} value={`Nv ${plan.userLevel}`} label="nível" ariaLabel={`Nível ${plan.userLevel}`} />
             </div>
           </div>
         </Card>
