@@ -37,7 +37,9 @@ export function RequireAuth({ children, redirectTo = "/auth", fallback }: Requir
   }
 
   if (!user) {
-    const search = { redirect: location.href } as Record<string, string>;
+    // Store only the in-app path (no origin) to prevent open redirects on /auth
+    const safePath = `${location.pathname}${location.searchStr ?? ""}`;
+    const search = { redirect: safePath.startsWith("/") && !safePath.startsWith("//") ? safePath : "/" } as Record<string, string>;
     return <Navigate to={redirectTo} search={search} replace />;
   }
 
