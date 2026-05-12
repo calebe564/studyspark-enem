@@ -18,9 +18,14 @@ import {
   loadEssays, saveEssay, deleteEssay, correctEssay, gradeBand,
   type EssayEntry, type Correction, COMPETENCIA_NAMES,
 } from "@/lib/essays";
+import { RequireAuth } from "@/components/RequireAuth";
 
 export const Route = createFileRoute("/redacao")({
-  component: RedacaoPage,
+  component: () => (
+    <RequireAuth>
+      <RedacaoPage />
+    </RequireAuth>
+  ),
   head: () => ({
     meta: [
       { title: "Redação Premium | Bom Estudo" },

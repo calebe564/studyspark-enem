@@ -39,7 +39,7 @@ function getFirstName(name?: string | null) {
   return name.trim().split(/\s+/)[0];
 }
 
-async function buildUserContext(req: Request): Promise<string> {
+async function buildUserContext(req: Request): Promise<{ ok: true; context: string } | { ok: false }> {
   const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
   const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const PUBLISHABLE = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ??
@@ -47,7 +47,7 @@ async function buildUserContext(req: Request): Promise<string> {
 
   const auth = req.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  if (!token) return "Aluno: visitante (não autenticado).";
+  if (!token) return { ok: false };
 
   try {
     const userClient = createClient(SUPABASE_URL, PUBLISHABLE, {
@@ -56,7 +56,8 @@ async function buildUserContext(req: Request): Promise<string> {
     });
     const { data: userData } = await userClient.auth.getUser(token);
     const user = userData?.user;
-    if (!user) return "Aluno: visitante (não autenticado).";
+    if (!user) return { ok: false };
+
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE, {
       auth: { persistSession: false },

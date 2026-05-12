@@ -12,6 +12,7 @@ import {
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { RequireAuth } from "@/components/RequireAuth";
 
 export const Route = createFileRoute("/ia")({
   head: () => ({
@@ -20,7 +21,11 @@ export const Route = createFileRoute("/ia")({
       { name: "description", content: "Converse com a Lume, sua IA pessoal de estudos. Ela conhece seu progresso, plano e meta para te ajudar de verdade." },
     ],
   }),
-  component: IAPage,
+  component: () => (
+    <RequireAuth>
+      <IAPage />
+    </RequireAuth>
+  ),
 });
 
 type Msg = { role: "user" | "assistant"; content: string };
