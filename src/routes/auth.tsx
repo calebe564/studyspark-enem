@@ -24,10 +24,22 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
+function isSafeRedirect(url: string | undefined): url is string {
+  if (!url) return false;
+  // Only allow same-origin paths starting with a single "/"
+  if (!url.startsWith("/") || url.startsWith("//")) return false;
+  try {
+    const parsed = new URL(url, window.location.origin);
+    return parsed.origin === window.location.origin;
+  } catch {
+    return false;
+  }
+}
+
 function AuthPage() {
   const navigate = useNavigate();
   const { redirect: redirectTo } = Route.useSearch();
-  const target = redirectTo || "/dashboard";
+  const safeRedirect = typeof window !== "undefined" && isSafeRedirect(redirectTo) ? redirectTo : undefined;
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -37,11 +49,10 @@ function AuthPage() {
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) {
-        if (redirectTo) window.location.href = redirectTo;
-        else navigate({ to: "/dashboard" });
+        navigate({ to: safeRedirect ?? "/dashboard" });
       }
     });
-  }, [navigate, redirectTo]);
+  }, [navigate, safeRedirect]);
 
 
   const submit = async (e: React.FormEvent) => {
@@ -62,8 +73,7 @@ function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         toast.success("Bem-vindo de volta!");
-        if (redirectTo) window.location.href = redirectTo;
-        else navigate({ to: "/dashboard" });
+        navigate({ to: safeRedirect ?? "/dashboard" });
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Erro ao autenticar");
@@ -73,7 +83,7 @@ function AuthPage() {
   };
 
   const google = async () => {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: redirectTo || window.location.origin });
+    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
     if (r.error) toast.error("Erro com Google");
   };
 
