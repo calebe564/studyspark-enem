@@ -161,29 +161,18 @@ export const Route = createFileRoute("/api/admin/ensure-seed")({
           });
         }
 
-        const { error } = await supabaseAdmin.rpc("ensure_admin_seed");
-        if (error) {
-          await logAttempt({ request,
-            userId: guard.userId,
-            email: guard.email,
-            status: "fail",
-            metadata: { reason: error.message },
-          });
-          return new Response(
-            JSON.stringify({ error: "Seed failed", details: error.message }),
-            { status: 500, headers: { "Content-Type": "application/json" } },
-          );
-        }
-
+        // ensure_admin_seed was removed because it contained a hardcoded
+        // plaintext admin password. Admin seeding must now be done via the
+        // Lovable Cloud → Users panel.
         await logAttempt({ request,
           userId: guard.userId,
           email: guard.email,
-          status: "success",
+          status: "fail",
+          metadata: { reason: "ensure_admin_seed removed; seed via Cloud UI" },
         });
-
         return new Response(
-          JSON.stringify({ ok: true, message: "Admin seed reaplicado." }),
-          { status: 200, headers: { "Content-Type": "application/json" } },
+          JSON.stringify({ error: "Endpoint disabled. Seed the admin user manually via Lovable Cloud → Users." }),
+          { status: 410, headers: { "Content-Type": "application/json" } },
         );
       },
     },

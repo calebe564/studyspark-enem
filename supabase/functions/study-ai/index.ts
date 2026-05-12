@@ -39,7 +39,7 @@ function getFirstName(name?: string | null) {
   return name.trim().split(/\s+/)[0];
 }
 
-async function buildUserContext(req: Request): Promise<string> {
+async function buildUserContext(req: Request): Promise<{ ok: true; context: string } | { ok: false }> {
   const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
   const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const PUBLISHABLE = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ??
@@ -47,7 +47,7 @@ async function buildUserContext(req: Request): Promise<string> {
 
   const auth = req.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  if (!token) return "Aluno: visitante (não autenticado).";
+  if (!token) return { ok: false };
 
   try {
     const userClient = createClient(SUPABASE_URL, PUBLISHABLE, {
@@ -56,7 +56,8 @@ async function buildUserContext(req: Request): Promise<string> {
     });
     const { data: userData } = await userClient.auth.getUser(token);
     const user = userData?.user;
-    if (!user) return "Aluno: visitante (não autenticado).";
+    if (!user) return { ok: false };
+
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE, {
       auth: { persistSession: false },
@@ -86,28 +87,31 @@ async function buildUserContext(req: Request): Promise<string> {
       }`
       : "Sem plano de estudo registrado.";
 
-    return [
-      "## Contexto do aluno (use para personalizar a resposta)",
-      `- Nome: ${displayName ?? "(não informado)"}`,
-      `- Primeiro nome: ${firstName ?? "(não informado)"}`,
-      `- E-mail: ${user.email ?? "(não informado)"}`,
-      `- Conta criada em: ${user.created_at ?? "?"}`,
-      `- Papéis: ${roles}`,
-      `- Assinatura: ${sub?.status ?? "inactive"}${
-        sub?.plan ? ` (plano: ${sub.plan})` : ""
-      }${
-        sub?.current_period_end ? `, expira em ${sub.current_period_end}` : ""
-      }`,
-      attempt
-        ? `- Diagnóstico mais recente: nível ${attempt.level}, score atual ${attempt.current_score}, meta ${attempt.target_score}, XP ${attempt.xp}, nível do usuário ${attempt.user_level} (em ${attempt.created_at}).`
-        : "- Diagnóstico: ainda não realizado.",
-      planSummary,
-      "",
-      "Cumprimente o aluno pelo primeiro nome quando fizer sentido.",
-    ].join("\n");
+    return {
+      ok: true,
+      context: [
+        "## Contexto do aluno (use para personalizar a resposta)",
+        `- Nome: ${displayName ?? "(não informado)"}`,
+        `- Primeiro nome: ${firstName ?? "(não informado)"}`,
+        `- E-mail: ${user.email ?? "(não informado)"}`,
+        `- Conta criada em: ${user.created_at ?? "?"}`,
+        `- Papéis: ${roles}`,
+        `- Assinatura: ${sub?.status ?? "inactive"}${
+          sub?.plan ? ` (plano: ${sub.plan})` : ""
+        }${
+          sub?.current_period_end ? `, expira em ${sub.current_period_end}` : ""
+        }`,
+        attempt
+          ? `- Diagnóstico mais recente: nível ${attempt.level}, score atual ${attempt.current_score}, meta ${attempt.target_score}, XP ${attempt.xp}, nível do usuário ${attempt.user_level} (em ${attempt.created_at}).`
+          : "- Diagnóstico: ainda não realizado.",
+        planSummary,
+        "",
+        "Cumprimente o aluno pelo primeiro nome quando fizer sentido.",
+      ].join("\n"),
+    };
   } catch (err) {
     console.error("buildUserContext error:", err);
-    return "Aluno: contexto indisponível no momento.";
+    return { ok: false };
   }
 }
 
@@ -121,7 +125,14 @@ serve(async (req) => {
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
-    const userContext = await buildUserContext(req);
+    const authResult = await buildUserContext(req);
+    if (!authResult.ok) {
+      return new Response(JSON.stringify({ error: "Não autenticado." }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const userContext = authResult.context;
 
     const response = await fetch(
       "https://ai.gateway.lovable.dev/v1/chat/completions",
