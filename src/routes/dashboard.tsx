@@ -10,7 +10,7 @@ import {
   PenLine, Crown, ChevronRight, Award, TrendingUp, Clock,
 } from "lucide-react";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
-import { useState } from "react";
+import { useSubscription } from "@/hooks/useSubscription";
 import { StreakCard } from "@/components/StreakCard";
 import { DailyMissions } from "@/components/DailyMissions";
 import { XpLevelCard } from "@/components/XpLevelCard";
@@ -38,7 +38,7 @@ function DashboardRoute() {
 // Toggle apenas para demo visual de FREE vs PREMIUM (em prod viria do backend)
 function Dashboard() {
   const { plan, loaded, completeMission, user } = useStudyPlan();
-  const [isPremium, setIsPremium] = useState(false);
+  const { isPremium } = useSubscription();
 
   if (!loaded) return <div className="min-h-screen" />;
 
@@ -114,9 +114,6 @@ function Dashboard() {
                 <Badge className="bg-white/20 text-white border-white/30 backdrop-blur">
                   {isPremium ? <><Crown className="w-3 h-3 mr-1" /> PREMIUM</> : "PLANO FREE"}
                 </Badge>
-                <button onClick={() => setIsPremium((v) => !v)} className="text-xs underline opacity-80 hover:opacity-100">
-                  trocar visão (demo)
-                </button>
               </div>
               <h1 className="text-2xl md:text-4xl font-display font-bold mb-1">
                 Olá, {user?.user_metadata?.display_name || user?.email?.split("@")[0] || "Estudante"} 👋
