@@ -10,7 +10,7 @@ import {
   PenLine, Crown, ChevronRight, Award, TrendingUp, Clock,
 } from "lucide-react";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
-import { useState } from "react";
+import { useSubscription } from "@/hooks/useSubscription";
 import { StreakCard } from "@/components/StreakCard";
 import { DailyMissions } from "@/components/DailyMissions";
 import { XpLevelCard } from "@/components/XpLevelCard";
