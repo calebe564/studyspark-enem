@@ -174,17 +174,6 @@ export const Route = createFileRoute("/api/admin/ensure-seed")({
           JSON.stringify({ error: "Endpoint disabled. Seed the admin user manually via Lovable Cloud → Users." }),
           { status: 410, headers: { "Content-Type": "application/json" } },
         );
-
-        await logAttempt({ request,
-          userId: guard.userId,
-          email: guard.email,
-          status: "success",
-        });
-
-        return new Response(
-          JSON.stringify({ ok: true, message: "Admin seed reaplicado." }),
-          { status: 200, headers: { "Content-Type": "application/json" } },
-        );
       },
     },
   },
