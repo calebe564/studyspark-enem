@@ -42,6 +42,10 @@ function AdminLogin() {
   const [lock, setLock] = useState<Lockout>({ attempts: 0 });
   const [now, setNow] = useState(Date.now());
 
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const verifyCaptcha = useServerFn(verifyTurnstileToken);
+  const handleToken = useCallback((t: string | null) => setCaptchaToken(t), []);
+
   useEffect(() => { setLock(getLockout()); }, []);
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
