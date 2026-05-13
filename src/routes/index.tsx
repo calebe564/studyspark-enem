@@ -1,17 +1,20 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PremiumUpsellModal } from "@/components/PremiumUpsellModal";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import {
   ChevronRight, Sparkles, Star, Trophy, Flame, Zap, Target, Brain, Clock,
   AlertCircle, Compass, TrendingDown, CheckCircle2, Rocket, Award, Users, BookOpen, ShieldCheck,
 } from "lucide-react";
+
+const PremiumUpsellModal = lazy(() =>
+  import("@/components/PremiumUpsellModal").then((m) => ({ default: m.PremiumUpsellModal }))
+);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,7 +68,11 @@ function Landing() {
       </main>
       <Footer />
       <StickyDiagnosticCTA />
-      <PremiumUpsellModal open={showUpsell} onClose={() => setShowUpsell(false)} />
+      {showUpsell && (
+        <Suspense fallback={null}>
+          <PremiumUpsellModal open={showUpsell} onClose={() => setShowUpsell(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }
