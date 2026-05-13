@@ -55,23 +55,43 @@ function AdminLogin() {
   const locked = !!lock.until && lock.until > now;
   const remaining = locked ? Math.ceil((lock.until! - now) / 1000) : 0;
 
+  function resetCaptcha() {
+    setCaptchaToken(null);
+    if (typeof window !== "undefined" && window.turnstile) {
+      try { window.turnstile.reset(); } catch { /* noop */ }
+    }
+  }
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErr(null);
     if (locked) return;
 
+    if (!captchaToken) {
+      setErr("Conclua o desafio anti-bot antes de continuar.");
+      return;
+    }
+
+    setLoading(true);
+    const captchaResult = await verifyCaptcha({ data: { token: captchaToken } });
+    if (!captchaResult.success) {
+      setLoading(false);
+      resetCaptcha();
+      setErr("Falha na verificação anti-bot. Tente novamente.");
+      return;
+    }
+
     if (mode === "reset") {
-      setLoading(true);
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: `${window.location.origin}/reset-password`,
       });
       setLoading(false);
+      resetCaptcha();
       if (error) { setErr(error.message); return; }
       setErr("Se o email existir, enviamos instruções de recuperação.");
       return;
     }
 
-    setLoading(true);
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
 
@@ -79,6 +99,7 @@ function AdminLogin() {
       const next = { attempts: lock.attempts + 1, until: lock.attempts + 1 >= MAX_ATTEMPTS ? Date.now() + LOCK_MS : undefined };
       setLockout(next); setLock(next);
       await logAdminAccess("admin_login_failed", "fail", { email, attempt: next.attempts });
+      resetCaptcha();
       setErr(error?.message ?? "Credenciais inválidas.");
       return;
     }
