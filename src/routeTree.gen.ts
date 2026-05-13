@@ -43,6 +43,7 @@ import { Route as AulaRouteImport } from './routes/aula'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
 import { Route as AdminSimuladosRouteImport } from './routes/admin.simulados'
@@ -55,6 +56,7 @@ import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configura
 import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const SprintEnemRoute = SprintEnemRouteImport.update({
   id: '/sprint-enem',
@@ -226,6 +228,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
+  id: '/return',
+  path: '/return',
+  getParentRoute: () => CheckoutRoute,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin_/login',
   path: '/admin/login',
@@ -286,6 +293,12 @@ const ApiAdminEnsureSeedRoute = ApiAdminEnsureSeedRouteImport.update({
   path: '/api/admin/ensure-seed',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -295,7 +308,7 @@ export interface FileRoutesByFullPath {
   '/automacoes': typeof AutomacoesRoute
   '/busca': typeof BuscaRoute
   '/certificados': typeof CertificadosRoute
-  '/checkout': typeof CheckoutRoute
+  '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
@@ -332,8 +345,10 @@ export interface FileRoutesByFullPath {
   '/admin/simulados': typeof AdminSimuladosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -342,7 +357,7 @@ export interface FileRoutesByTo {
   '/automacoes': typeof AutomacoesRoute
   '/busca': typeof BuscaRoute
   '/certificados': typeof CertificadosRoute
-  '/checkout': typeof CheckoutRoute
+  '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
@@ -379,8 +394,10 @@ export interface FileRoutesByTo {
   '/admin/simulados': typeof AdminSimuladosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/admin': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -391,7 +408,7 @@ export interface FileRoutesById {
   '/automacoes': typeof AutomacoesRoute
   '/busca': typeof BuscaRoute
   '/certificados': typeof CertificadosRoute
-  '/checkout': typeof CheckoutRoute
+  '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
@@ -428,8 +445,10 @@ export interface FileRoutesById {
   '/admin/simulados': typeof AdminSimuladosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin_/login': typeof AdminLoginRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -478,8 +497,10 @@ export interface FileRouteTypes {
     | '/admin/simulados'
     | '/admin/usuarios'
     | '/admin/login'
+    | '/checkout/return'
     | '/admin/'
     | '/api/admin/ensure-seed'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -525,8 +546,10 @@ export interface FileRouteTypes {
     | '/admin/simulados'
     | '/admin/usuarios'
     | '/admin/login'
+    | '/checkout/return'
     | '/admin'
     | '/api/admin/ensure-seed'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -573,8 +596,10 @@ export interface FileRouteTypes {
     | '/admin/simulados'
     | '/admin/usuarios'
     | '/admin_/login'
+    | '/checkout/return'
     | '/admin/'
     | '/api/admin/ensure-seed'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -585,7 +610,7 @@ export interface RootRouteChildren {
   AutomacoesRoute: typeof AutomacoesRoute
   BuscaRoute: typeof BuscaRoute
   CertificadosRoute: typeof CertificadosRoute
-  CheckoutRoute: typeof CheckoutRoute
+  CheckoutRoute: typeof CheckoutRouteWithChildren
   ComunidadeRoute: typeof ComunidadeRoute
   ConquistasRoute: typeof ConquistasRoute
   DashboardRoute: typeof DashboardRoute
@@ -613,6 +638,7 @@ export interface RootRouteChildren {
   SprintEnemRoute: typeof SprintEnemRoute
   AdminLoginRoute: typeof AdminLoginRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -855,6 +881,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/checkout/return': {
+      id: '/checkout/return'
+      path: '/return'
+      fullPath: '/checkout/return'
+      preLoaderRoute: typeof CheckoutReturnRouteImport
+      parentRoute: typeof CheckoutRoute
+    }
     '/admin_/login': {
       id: '/admin_/login'
       path: '/admin/login'
@@ -939,6 +972,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminEnsureSeedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -972,6 +1012,18 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface CheckoutRouteChildren {
+  CheckoutReturnRoute: typeof CheckoutReturnRoute
+}
+
+const CheckoutRouteChildren: CheckoutRouteChildren = {
+  CheckoutReturnRoute: CheckoutReturnRoute,
+}
+
+const CheckoutRouteWithChildren = CheckoutRoute._addFileChildren(
+  CheckoutRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
@@ -980,7 +1032,7 @@ const rootRouteChildren: RootRouteChildren = {
   AutomacoesRoute: AutomacoesRoute,
   BuscaRoute: BuscaRoute,
   CertificadosRoute: CertificadosRoute,
-  CheckoutRoute: CheckoutRoute,
+  CheckoutRoute: CheckoutRouteWithChildren,
   ComunidadeRoute: ComunidadeRoute,
   ConquistasRoute: ConquistasRoute,
   DashboardRoute: DashboardRoute,
@@ -1008,6 +1060,7 @@ const rootRouteChildren: RootRouteChildren = {
   SprintEnemRoute: SprintEnemRoute,
   AdminLoginRoute: AdminLoginRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

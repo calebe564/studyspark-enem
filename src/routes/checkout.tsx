@@ -1,49 +1,36 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import {
   ShieldCheck, Lock, Check, Star, Users, Clock, Flame,
-  CreditCard, QrCode, Zap, Crown, Sparkles, ArrowRight,
-  AlertCircle, BadgePercent, Award, TrendingUp, Gift,
+  Crown, Sparkles, AlertCircle, Award, TrendingUp,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Checkbox } from "@/components/ui/checkbox";
-import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
+import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 
 export const Route = createFileRoute("/checkout")({
   component: CheckoutPage,
   head: () => ({
     meta: [
       { title: "Checkout Seguro | Bom Estudo Premium" },
-      { name: "description", content: "Garanta sua vaga premium com pagamento 100% seguro via Pix, cartão ou parcelado." },
+      { name: "description", content: "Garanta sua vaga premium com pagamento 100% seguro." },
     ],
   }),
 });
 
-type Method = "pix" | "card";
-
 const PRICE_FULL = 597;
 const PRICE_NOW = 297;
-const ORDER_BUMP_PRICE = 47;
-const PIX_DISCOUNT = 0.05;
+const ELITE_PRICE_ID = "elite_annual_card";
 
 function CheckoutPage() {
-  const navigate = useNavigate();
-
-  const [method, setMethod] = useState<Method>("pix");
-  const [installments, setInstallments] = useState(12);
-  const [bump, setBump] = useState(true);
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
-  const [cpf, setCpf] = useState("");
-  const [phone, setPhone] = useState("");
-  const [card, setCard] = useState({ number: "", name: "", exp: "", cvv: "" });
-  const [processing, setProcessing] = useState(false);
   const [stockLeft] = useState(() => Math.floor(Math.random() * 8) + 12);
   const [viewers] = useState(() => Math.floor(Math.random() * 40) + 80);
+  const [showCheckout, setShowCheckout] = useState(false);
+  const [user, setUser] = useState<{ id: string; email: string | null } | null>(null);
+  const [loadingUser, setLoadingUser] = useState(true);
 
   // Countdown timer
   const [secondsLeft, setSecondsLeft] = useState(15 * 60);
@@ -54,52 +41,31 @@ function CheckoutPage() {
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const ss = String(secondsLeft % 60).padStart(2, "0");
 
-  // Recover abandoned: persist email/method
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("bomestudo:checkout") || "{}");
-      if (saved.email) setEmail(saved.email);
-      if (saved.name) setName(saved.name);
-      if (saved.method) setMethod(saved.method);
-    } catch {}
+    let mounted = true;
+    supabase.auth.getUser().then(({ data }) => {
+      if (!mounted) return;
+      const u = data.user;
+      setUser(u ? { id: u.id, email: u.email ?? null } : null);
+      setLoadingUser(false);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
+      const u = session?.user;
+      setUser(u ? { id: u.id, email: u.email ?? null } : null);
+    });
+    return () => { mounted = false; sub.subscription.unsubscribe(); };
   }, []);
-  useEffect(() => {
-    try { localStorage.setItem("bomestudo:checkout", JSON.stringify({ email, name, method })); } catch {}
-  }, [email, name, method]);
-
-  const subtotal = PRICE_NOW + (bump ? ORDER_BUMP_PRICE : 0);
-  const total = useMemo(() => {
-    if (method === "pix") return +(subtotal * (1 - PIX_DISCOUNT)).toFixed(2);
-    return subtotal;
-  }, [method, subtotal]);
-  const installmentValue = +(total / installments).toFixed(2);
 
   const fmt = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !name || !cpf) {
-      toast.error("Preencha seus dados para continuar");
-      return;
-    }
-    if (method === "card" && (!card.number || !card.cvv || !card.exp)) {
-      toast.error("Complete os dados do cartão");
-      return;
-    }
-    setProcessing(true);
-    setTimeout(() => {
-      toast.success("Pagamento processado!", { description: "Bem-vindo ao Bom Estudo Premium 🎉" });
-      try { localStorage.removeItem("bomestudo:checkout"); } catch {}
-      setTimeout(() => navigate({ to: "/dashboard" }), 1500);
-    }, 1800);
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
+      <PaymentTestModeBanner />
+
       {/* Top trust bar */}
       <div className="bg-emerald-500/10 border-b border-emerald-500/20 text-center py-2 text-xs font-medium flex items-center justify-center gap-2">
         <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-        <span>Conexão segura · Criptografia SSL 256 bits · Seus dados protegidos</span>
+        <span>Conexão segura · Pagamento processado por Stripe · PCI-DSS</span>
       </div>
 
       {/* Urgency timer */}
@@ -124,7 +90,6 @@ function CheckoutPage() {
       </header>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
-        {/* Social proof viewers */}
         <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground mb-6">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
@@ -134,136 +99,51 @@ function CheckoutPage() {
         </div>
 
         <div className="grid lg:grid-cols-[1fr_400px] gap-6">
-          {/* LEFT — form */}
-          <form onSubmit={submit} className="space-y-6 order-2 lg:order-1">
-            {/* Step 1 — contact */}
+          {/* LEFT — checkout */}
+          <div className="space-y-6 order-2 lg:order-1">
             <Card className="p-6 border-border/60">
               <div className="flex items-center gap-2 mb-4">
                 <div className="w-7 h-7 rounded-full bg-primary text-primary-foreground font-bold text-sm flex items-center justify-center">1</div>
-                <h2 className="font-display font-bold">Seus dados</h2>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div className="sm:col-span-2">
-                  <Label htmlFor="email" className="text-xs">E-mail</Label>
-                  <Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com" className="mt-1" />
-                </div>
-                <div>
-                  <Label htmlFor="name" className="text-xs">Nome completo</Label>
-                  <Input id="name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Seu nome" className="mt-1" />
-                </div>
-                <div>
-                  <Label htmlFor="cpf" className="text-xs">CPF</Label>
-                  <Input id="cpf" required value={cpf} onChange={(e) => setCpf(e.target.value)} placeholder="000.000.000-00" className="mt-1" />
-                </div>
-                <div className="sm:col-span-2">
-                  <Label htmlFor="phone" className="text-xs">Celular (WhatsApp)</Label>
-                  <Input id="phone" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="(11) 99999-9999" className="mt-1" />
-                </div>
-              </div>
-            </Card>
-
-            {/* Step 2 — payment method */}
-            <Card className="p-6 border-border/60">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-7 h-7 rounded-full bg-primary text-primary-foreground font-bold text-sm flex items-center justify-center">2</div>
-                <h2 className="font-display font-bold">Forma de pagamento</h2>
+                <h2 className="font-display font-bold">Pagamento seguro</h2>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 mb-4">
-                <button
-                  type="button"
-                  onClick={() => setMethod("pix")}
-                  className={`relative p-4 rounded-xl border-2 transition-all text-left ${
-                    method === "pix" ? "border-primary bg-primary/5 shadow-md" : "border-border hover:border-primary/50"
-                  }`}
-                >
-                  <Badge className="absolute -top-2 right-3 bg-emerald-500 text-white text-[10px]">5% OFF</Badge>
-                  <QrCode className="w-6 h-6 mb-2 text-primary" />
-                  <div className="font-semibold text-sm">Pix</div>
-                  <div className="text-xs text-muted-foreground">Aprovação imediata</div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMethod("card")}
-                  className={`p-4 rounded-xl border-2 transition-all text-left ${
-                    method === "card" ? "border-primary bg-primary/5 shadow-md" : "border-border hover:border-primary/50"
-                  }`}
-                >
-                  <CreditCard className="w-6 h-6 mb-2 text-primary" />
-                  <div className="font-semibold text-sm">Cartão</div>
-                  <div className="text-xs text-muted-foreground">Em até 12x</div>
-                </button>
-              </div>
-
-              {method === "pix" && (
-                <div className="rounded-xl bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border border-emerald-500/20 p-4 flex gap-3">
-                  <Zap className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-                  <div className="text-sm">
-                    <strong>Aprovação em segundos.</strong> Após confirmar, você recebe o QR code para pagar.
-                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold"> Economize {fmt(subtotal * PIX_DISCOUNT)} pagando à vista.</span>
-                  </div>
-                </div>
-              )}
-
-              {method === "card" && (
-                <div className="space-y-3 animate-fade-in">
-                  <div>
-                    <Label className="text-xs">Número do cartão</Label>
-                    <Input value={card.number} onChange={(e) => setCard({ ...card, number: e.target.value })} placeholder="0000 0000 0000 0000" className="mt-1 font-mono" maxLength={19} />
-                  </div>
-                  <div>
-                    <Label className="text-xs">Nome impresso no cartão</Label>
-                    <Input value={card.name} onChange={(e) => setCard({ ...card, name: e.target.value })} placeholder="Como está no cartão" className="mt-1" />
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <Label className="text-xs">Validade</Label>
-                      <Input value={card.exp} onChange={(e) => setCard({ ...card, exp: e.target.value })} placeholder="MM/AA" className="mt-1 font-mono" maxLength={5} />
-                    </div>
-                    <div>
-                      <Label className="text-xs">CVV</Label>
-                      <Input value={card.cvv} onChange={(e) => setCard({ ...card, cvv: e.target.value })} placeholder="123" className="mt-1 font-mono" maxLength={4} />
-                    </div>
-                  </div>
-                  <div>
-                    <Label className="text-xs">Parcelamento</Label>
-                    <select
-                      value={installments}
-                      onChange={(e) => setInstallments(+e.target.value)}
-                      className="mt-1 w-full h-10 px-3 rounded-md border border-input bg-background text-sm"
-                    >
-                      {[1, 2, 3, 6, 10, 12].map(n => (
-                        <option key={n} value={n}>
-                          {n}x de {fmt(total / n)} {n === 1 ? "à vista" : "sem juros"}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              )}
-            </Card>
-
-            {/* Order bump */}
-            <Card
-              onClick={() => setBump(!bump)}
-              className={`p-5 cursor-pointer transition-all border-2 ${
-                bump ? "border-amber-500 bg-amber-500/5 shadow-lg" : "border-dashed border-border"
-              }`}
-            >
-              <div className="flex items-start gap-3">
-                <Checkbox checked={bump} onCheckedChange={() => setBump(!bump)} className="mt-1" />
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <Gift className="w-4 h-4 text-amber-500" />
-                    <span className="font-display font-bold text-sm">SIM! Quero o Pacote Redação Nota 1000</span>
-                    <Badge className="bg-amber-500 text-white text-[10px]">+{fmt(ORDER_BUMP_PRICE)}</Badge>
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    50 modelos de redação nota 1000 corrigidas + 20 repertórios prontos. <span className="line-through">{fmt(197)}</span>{" "}
-                    <span className="font-semibold text-amber-600 dark:text-amber-400">só hoje por {fmt(ORDER_BUMP_PRICE)}</span>.
+              {!showCheckout && (
+                <>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Clique abaixo para abrir o formulário de pagamento seguro. Os dados do seu cartão são processados diretamente pelo Stripe — nunca passam pelos nossos servidores.
                   </p>
+                  {!user && !loadingUser && (
+                    <div className="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-sm flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                      <span>
+                        Você precisa estar logado para assinar.{" "}
+                        <Link to="/auth" className="underline font-medium">Entrar agora</Link>.
+                      </span>
+                    </div>
+                  )}
+                  <Button
+                    type="button"
+                    size="lg"
+                    disabled={!user || loadingUser}
+                    onClick={() => setShowCheckout(true)}
+                    className="w-full h-14 text-base bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 shadow-glow font-bold"
+                  >
+                    <Lock className="w-4 h-4 mr-2" />
+                    {loadingUser ? "Carregando..." : "Continuar para pagamento"}
+                  </Button>
+                </>
+              )}
+
+              {showCheckout && user && (
+                <div className="rounded-lg overflow-hidden bg-white">
+                  <StripeEmbeddedCheckout
+                    priceId={ELITE_PRICE_ID}
+                    customerEmail={user.email ?? undefined}
+                    userId={user.id}
+                    returnUrl={`${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`}
+                  />
                 </div>
-              </div>
+              )}
             </Card>
 
             {/* Trust badges */}
@@ -282,30 +162,13 @@ function CheckoutPage() {
               </div>
             </div>
 
-            <Button
-              type="submit"
-              disabled={processing}
-              size="lg"
-              className="w-full h-14 text-base bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 shadow-glow font-bold"
-            >
-              {processing ? (
-                <>Processando...</>
-              ) : (
-                <>
-                  <Lock className="w-4 h-4 mr-2" />
-                  {method === "pix" ? "Gerar Pix e finalizar" : "Finalizar compra com segurança"}
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </>
-              )}
-            </Button>
-
             <p className="text-[11px] text-center text-muted-foreground">
               Ao continuar, você concorda com os <Link to="/" className="underline">Termos</Link> e <Link to="/" className="underline">Política de Privacidade</Link>.
-              Pagamento processado por gateway certificado PCI-DSS.
+              Pagamento processado por Stripe (PCI-DSS Level 1).
             </p>
-          </form>
+          </div>
 
-          {/* RIGHT — summary + social proof */}
+          {/* RIGHT — summary */}
           <aside className="space-y-4 order-1 lg:order-2 lg:sticky lg:top-6 lg:self-start">
             <Card className="overflow-hidden border-border/60 shadow-xl">
               <div className="bg-gradient-to-br from-primary via-fuchsia-500 to-amber-500 p-5 text-white relative">
@@ -341,28 +204,13 @@ function CheckoutPage() {
                     <span>Subtotal</span>
                     <span className="font-semibold">{fmt(PRICE_NOW)}</span>
                   </div>
-                  {bump && (
-                    <div className="flex justify-between text-amber-600 dark:text-amber-400">
-                      <span className="flex items-center gap-1"><Gift className="w-3 h-3" /> Pacote Redação</span>
-                      <span className="font-semibold">{fmt(ORDER_BUMP_PRICE)}</span>
-                    </div>
-                  )}
-                  {method === "pix" && (
-                    <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
-                      <span className="flex items-center gap-1"><BadgePercent className="w-3 h-3" /> Desconto Pix (5%)</span>
-                      <span className="font-semibold">−{fmt(subtotal * PIX_DISCOUNT)}</span>
-                    </div>
-                  )}
                 </div>
 
                 <div className="border-t border-border/60 pt-4">
                   <div className="flex items-baseline justify-between">
                     <span className="text-sm font-semibold">Total</span>
                     <div className="text-right">
-                      <div className="font-display font-bold text-3xl text-gradient">{fmt(total)}</div>
-                      {method === "card" && installments > 1 && (
-                        <div className="text-xs text-muted-foreground">ou {installments}x de {fmt(installmentValue)} sem juros</div>
-                      )}
+                      <div className="font-display font-bold text-3xl text-gradient">{fmt(PRICE_NOW)}</div>
                     </div>
                   </div>
                   <div className="mt-2 flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 rounded-lg px-3 py-2">
@@ -373,7 +221,6 @@ function CheckoutPage() {
               </div>
             </Card>
 
-            {/* Scarcity */}
             <Card className="p-4 border-orange-500/30 bg-orange-500/5">
               <div className="flex items-center gap-2 text-sm">
                 <AlertCircle className="w-4 h-4 text-orange-500 flex-shrink-0" />
@@ -384,7 +231,6 @@ function CheckoutPage() {
               </div>
             </Card>
 
-            {/* Social proof */}
             <Card className="p-4 border-border/60">
               <div className="flex items-center gap-1 mb-2">
                 {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />)}
@@ -400,7 +246,6 @@ function CheckoutPage() {
               </div>
             </Card>
 
-            {/* Guarantee */}
             <Card className="p-4 border-emerald-500/30 bg-gradient-to-br from-emerald-500/5 to-teal-500/5">
               <div className="flex gap-3">
                 <div className="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
@@ -415,7 +260,6 @@ function CheckoutPage() {
               </div>
             </Card>
 
-            {/* Live activity */}
             <div className="text-xs text-muted-foreground space-y-1.5">
               <LiveItem name="Carlos M." city="São Paulo" minutes={2} />
               <LiveItem name="Beatriz L." city="Rio de Janeiro" minutes={5} />
@@ -425,7 +269,7 @@ function CheckoutPage() {
             <div className="flex items-center justify-center gap-3 pt-2 opacity-70">
               <Sparkles className="w-3 h-3" />
               <span className="text-[10px] uppercase tracking-wider">Aceitamos</span>
-              <span className="text-[10px] font-semibold">Visa · Master · Elo · Hiper · Pix</span>
+              <span className="text-[10px] font-semibold">Visa · Master · Elo · Pix</span>
             </div>
           </aside>
         </div>
