@@ -153,14 +153,27 @@ serve(async (req) => {
   }
 
   try {
-    const { messages } = await req.json();
+    const body = await req.json().catch(() => null);
+    const safeMessages = validateMessages((body as { messages?: unknown } | null)?.messages);
+    if (!safeMessages) {
+      return new Response(
+        JSON.stringify({
+          error: `Mensagens inválidas. Máx ${MAX_MESSAGES} mensagens, ${MAX_MESSAGE_CHARS} caracteres cada, papéis user/assistant.`,
+        }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
     const authResult = await buildUserContext(req);
     if (!authResult.ok) {
-      return new Response(JSON.stringify({ error: "Não autenticado." }), {
-        status: 401,
+      const message = authResult.status === 402
+        ? "Assinatura premium necessária."
+        : "Não autenticado.";
+      return new Response(JSON.stringify({ error: message }), {
+        status: authResult.status,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -179,7 +192,7 @@ serve(async (req) => {
           messages: [
             { role: "system", content: BASE_PROMPT },
             { role: "system", content: userContext },
-            ...messages,
+            ...safeMessages,
           ],
           stream: true,
         }),
