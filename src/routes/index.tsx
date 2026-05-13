@@ -190,7 +190,7 @@ function Hero() {
             <Button size="lg" className="w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-14 sm:h-16 px-7 sm:px-10 animate-[pulse-glow_2.5s_ease-in-out_infinite] ring-2 ring-primary/30 ring-offset-2 ring-offset-background" asChild>
               <Link to="/diagnostico">
                 <Sparkles className="w-5 h-5 mr-1" />
-                Começar diagnóstico grátis
+                Começar diagnóstico
                 <ChevronRight className="w-5 h-5 ml-1" />
               </Link>
             </Button>
@@ -345,7 +345,7 @@ function Solution() {
         </div>
         <div className="text-center">
           <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-            <Link to="/diagnostico">Fazer teste grátis agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+            <Link to="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
           </Button>
         </div>
       </div>
@@ -492,7 +492,7 @@ function FinalCTA() {
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span className="underline decoration-wavy decoration-white/50">5 minutos</span> daqui.</h2>
           <p className="text-white/90 max-w-xl mx-auto mb-8 text-base sm:text-lg">Faça o teste agora. É grátis, não pede cartão e o seu plano fica pronto na hora.</p>
           <Button size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 h-14 sm:h-16 px-6 sm:px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
-            <Link to="/diagnostico">Fazer teste grátis agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+            <Link to="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
           </Button>
           <div className="mt-5 text-sm text-white/80 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> 5 minutos</span>
