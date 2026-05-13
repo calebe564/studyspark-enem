@@ -22,7 +22,7 @@ export function createStripeClient(env: StripeEnv): Stripe {
   const lovableApiKey = getEnv("LOVABLE_API_KEY");
 
   return new Stripe(connectionApiKey, {
-    apiVersion: "2026-03-25.dahlia" as Stripe.StripeConfig["apiVersion"],
+    apiVersion: "2026-03-25.dahlia" as any,
     httpClient: Stripe.createFetchHttpClient(((input: any, init?: RequestInit) => {
       const gatewayUrl = input.toString().replace("https://api.stripe.com", GATEWAY_STRIPE_BASE);
       return fetch(gatewayUrl, {
