@@ -55,6 +55,7 @@ import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configura
 import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const SprintEnemRoute = SprintEnemRouteImport.update({
   id: '/sprint-enem',
@@ -286,6 +287,12 @@ const ApiAdminEnsureSeedRoute = ApiAdminEnsureSeedRouteImport.update({
   path: '/api/admin/ensure-seed',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -334,6 +341,7 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -381,6 +389,7 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/admin': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -430,6 +439,7 @@ export interface FileRoutesById {
   '/admin_/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -480,6 +490,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/'
     | '/api/admin/ensure-seed'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -527,6 +538,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin'
     | '/api/admin/ensure-seed'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -575,6 +587,7 @@ export interface FileRouteTypes {
     | '/admin_/login'
     | '/admin/'
     | '/api/admin/ensure-seed'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -613,6 +626,7 @@ export interface RootRouteChildren {
   SprintEnemRoute: typeof SprintEnemRoute
   AdminLoginRoute: typeof AdminLoginRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -939,6 +953,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminEnsureSeedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1008,6 +1029,7 @@ const rootRouteChildren: RootRouteChildren = {
   SprintEnemRoute: SprintEnemRoute,
   AdminLoginRoute: AdminLoginRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
