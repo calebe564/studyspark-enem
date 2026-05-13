@@ -144,7 +144,10 @@ function AuthPage() {
               <Label htmlFor="password">Senha</Label>
               <Input id="password" type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required />
             </div>
-            <Button type="submit" disabled={loading} className="w-full bg-gradient-cta shadow-glow h-11">
+            <div className="pt-1">
+              <TurnstileWidget onToken={onCaptchaToken} />
+            </div>
+            <Button type="submit" disabled={loading || !captchaToken} className="w-full bg-gradient-cta shadow-glow h-11">
               <Sparkles className="w-4 h-4 mr-2" />
               {loading ? "Carregando..." : mode === "signin" ? "Entrar" : "Criar conta grátis"}
             </Button>
