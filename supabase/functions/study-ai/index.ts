@@ -39,7 +39,10 @@ function getFirstName(name?: string | null) {
   return name.trim().split(/\s+/)[0];
 }
 
-async function buildUserContext(req: Request): Promise<{ ok: true; context: string } | { ok: false }> {
+async function buildUserContext(req: Request): Promise<
+  | { ok: true; context: string; isPremium: boolean }
+  | { ok: false; status: 401 | 402 }
+> {
   const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
   const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const PUBLISHABLE = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ??
@@ -47,7 +50,7 @@ async function buildUserContext(req: Request): Promise<{ ok: true; context: stri
 
   const auth = req.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  if (!token) return { ok: false };
+  if (!token) return { ok: false, status: 401 };
 
   try {
     const userClient = createClient(SUPABASE_URL, PUBLISHABLE, {
@@ -56,14 +59,13 @@ async function buildUserContext(req: Request): Promise<{ ok: true; context: stri
     });
     const { data: userData } = await userClient.auth.getUser(token);
     const user = userData?.user;
-    if (!user) return { ok: false };
-
+    if (!user) return { ok: false, status: 401 };
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE, {
       auth: { persistSession: false },
     });
 
-    const [profileRes, subRes, attemptRes, rolesRes] = await Promise.all([
+    const [profileRes, subRes, attemptRes, rolesRes, subActiveRes] = await Promise.all([
       admin.from("profiles").select("display_name, avatar_url, created_at")
         .eq("id", user.id).maybeSingle(),
       admin.from("subscriptions")
@@ -73,13 +75,21 @@ async function buildUserContext(req: Request): Promise<{ ok: true; context: stri
         .select("current_score, target_score, level, xp, user_level, plan, created_at")
         .eq("user_id", user.id).eq("is_latest", true).maybeSingle(),
       admin.from("user_roles").select("role").eq("user_id", user.id),
+      admin.rpc("has_active_subscription", { _user_id: user.id }),
     ]);
+
+    const roles = (rolesRes.data ?? []).map((r) => r.role);
+    const isAdmin = roles.includes("admin");
+    const hasActiveSub = subActiveRes.data === true;
+    if (!isAdmin && !hasActiveSub) {
+      return { ok: false, status: 402 };
+    }
 
     const displayName = profileRes.data?.display_name ?? null;
     const firstName = getFirstName(displayName);
     const sub = subRes.data;
     const attempt = attemptRes.data;
-    const roles = (rolesRes.data ?? []).map((r) => r.role).join(", ") || "user";
+    const rolesStr = roles.join(", ") || "user";
 
     const planSummary = attempt?.plan
       ? `Plano de estudo atual (resumo): ${
@@ -89,13 +99,14 @@ async function buildUserContext(req: Request): Promise<{ ok: true; context: stri
 
     return {
       ok: true,
+      isPremium: true,
       context: [
         "## Contexto do aluno (use para personalizar a resposta)",
         `- Nome: ${displayName ?? "(não informado)"}`,
         `- Primeiro nome: ${firstName ?? "(não informado)"}`,
         `- E-mail: ${user.email ?? "(não informado)"}`,
         `- Conta criada em: ${user.created_at ?? "?"}`,
-        `- Papéis: ${roles}`,
+        `- Papéis: ${rolesStr}`,
         `- Assinatura: ${sub?.status ?? "inactive"}${
           sub?.plan ? ` (plano: ${sub.plan})` : ""
         }${
@@ -111,8 +122,29 @@ async function buildUserContext(req: Request): Promise<{ ok: true; context: stri
     };
   } catch (err) {
     console.error("buildUserContext error:", err);
-    return { ok: false };
+    return { ok: false, status: 401 };
   }
+}
+
+const MAX_MESSAGES = 50;
+const MAX_MESSAGE_CHARS = 4000;
+
+type SafeMessage = { role: "user" | "assistant"; content: string };
+
+function validateMessages(input: unknown): SafeMessage[] | null {
+  if (!Array.isArray(input)) return null;
+  if (input.length === 0 || input.length > MAX_MESSAGES) return null;
+  const out: SafeMessage[] = [];
+  for (const m of input) {
+    if (!m || typeof m !== "object") return null;
+    const role = (m as { role?: unknown }).role;
+    const content = (m as { content?: unknown }).content;
+    if (role !== "user" && role !== "assistant") return null;
+    if (typeof content !== "string") return null;
+    if (content.length === 0 || content.length > MAX_MESSAGE_CHARS) return null;
+    out.push({ role, content });
+  }
+  return out;
 }
 
 serve(async (req) => {
@@ -121,14 +153,27 @@ serve(async (req) => {
   }
 
   try {
-    const { messages } = await req.json();
+    const body = await req.json().catch(() => null);
+    const safeMessages = validateMessages((body as { messages?: unknown } | null)?.messages);
+    if (!safeMessages) {
+      return new Response(
+        JSON.stringify({
+          error: `Mensagens inválidas. Máx ${MAX_MESSAGES} mensagens, ${MAX_MESSAGE_CHARS} caracteres cada, papéis user/assistant.`,
+        }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
     const authResult = await buildUserContext(req);
     if (!authResult.ok) {
-      return new Response(JSON.stringify({ error: "Não autenticado." }), {
-        status: 401,
+      const message = authResult.status === 402
+        ? "Assinatura premium necessária."
+        : "Não autenticado.";
+      return new Response(JSON.stringify({ error: message }), {
+        status: authResult.status,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -147,7 +192,7 @@ serve(async (req) => {
           messages: [
             { role: "system", content: BASE_PROMPT },
             { role: "system", content: userContext },
-            ...messages,
+            ...safeMessages,
           ],
           stream: true,
         }),
