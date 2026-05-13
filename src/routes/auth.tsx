@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,6 +10,9 @@ import { GraduationCap, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { toast } from "sonner";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
+import { useServerFn } from "@tanstack/react-start";
+import { verifyTurnstileToken } from "@/lib/turnstile.functions";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -45,6 +48,9 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const verifyCaptcha = useServerFn(verifyTurnstileToken);
+  const onCaptchaToken = useCallback((t: string | null) => setCaptchaToken(t), []);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -57,8 +63,18 @@ function AuthPage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!captchaToken) {
+      toast.error("Confirme o captcha antes de continuar.");
+      return;
+    }
     setLoading(true);
     try {
+      const v = await verifyCaptcha({ data: { token: captchaToken } });
+      if (!v.success) {
+        toast.error("Falha na verificação anti-bot. Tente novamente.");
+        setCaptchaToken(null);
+        return;
+      }
       if (mode === "signup") {
         const { error } = await supabase.auth.signUp({
           email, password,
@@ -128,7 +144,10 @@ function AuthPage() {
               <Label htmlFor="password">Senha</Label>
               <Input id="password" type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required />
             </div>
-            <Button type="submit" disabled={loading} className="w-full bg-gradient-cta shadow-glow h-11">
+            <div className="pt-1">
+              <TurnstileWidget onToken={onCaptchaToken} />
+            </div>
+            <Button type="submit" disabled={loading || !captchaToken} className="w-full bg-gradient-cta shadow-glow h-11">
               <Sparkles className="w-4 h-4 mr-2" />
               {loading ? "Carregando..." : mode === "signin" ? "Entrar" : "Criar conta grátis"}
             </Button>
