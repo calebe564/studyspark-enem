@@ -1,7 +1,10 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { logAdminAccess } from "@/hooks/useAdmin";
+import { verifyTurnstileToken } from "@/lib/turnstile.functions";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { ShieldCheck, Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle, KeyRound, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/admin_/login")({
@@ -39,6 +42,10 @@ function AdminLogin() {
   const [lock, setLock] = useState<Lockout>({ attempts: 0 });
   const [now, setNow] = useState(Date.now());
 
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const verifyCaptcha = useServerFn(verifyTurnstileToken);
+  const handleToken = useCallback((t: string | null) => setCaptchaToken(t), []);
+
   useEffect(() => { setLock(getLockout()); }, []);
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -48,23 +55,43 @@ function AdminLogin() {
   const locked = !!lock.until && lock.until > now;
   const remaining = locked ? Math.ceil((lock.until! - now) / 1000) : 0;
 
+  function resetCaptcha() {
+    setCaptchaToken(null);
+    if (typeof window !== "undefined" && window.turnstile) {
+      try { window.turnstile.reset(); } catch { /* noop */ }
+    }
+  }
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErr(null);
     if (locked) return;
 
+    if (!captchaToken) {
+      setErr("Conclua o desafio anti-bot antes de continuar.");
+      return;
+    }
+
+    setLoading(true);
+    const captchaResult = await verifyCaptcha({ data: { token: captchaToken } });
+    if (!captchaResult.success) {
+      setLoading(false);
+      resetCaptcha();
+      setErr("Falha na verificação anti-bot. Tente novamente.");
+      return;
+    }
+
     if (mode === "reset") {
-      setLoading(true);
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: `${window.location.origin}/reset-password`,
       });
       setLoading(false);
+      resetCaptcha();
       if (error) { setErr(error.message); return; }
       setErr("Se o email existir, enviamos instruções de recuperação.");
       return;
     }
 
-    setLoading(true);
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
 
@@ -72,6 +99,7 @@ function AdminLogin() {
       const next = { attempts: lock.attempts + 1, until: lock.attempts + 1 >= MAX_ATTEMPTS ? Date.now() + LOCK_MS : undefined };
       setLockout(next); setLock(next);
       await logAdminAccess("admin_login_failed", "fail", { email, attempt: next.attempts });
+      resetCaptcha();
       setErr(error?.message ?? "Credenciais inválidas.");
       return;
     }
@@ -84,6 +112,7 @@ function AdminLogin() {
     if (!roleRow) {
       await supabase.auth.signOut();
       await logAdminAccess("admin_login_denied", "fail", { email });
+      resetCaptcha();
       setErr("Esta conta não possui permissão administrativa.");
       return;
     }
@@ -201,9 +230,13 @@ function AdminLogin() {
                 </div>
               )}
 
+              <div className="pt-1">
+                <TurnstileWidget onToken={handleToken} theme="dark" />
+              </div>
+
               <button
                 type="submit"
-                disabled={loading || locked}
+                disabled={loading || locked || !captchaToken}
                 className="group w-full h-11 rounded-lg bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400 font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_8px_32px_-8px_rgba(168,85,247,0.6)] transition"
               >
                 {loading ? (
