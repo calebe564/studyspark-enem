@@ -706,7 +706,7 @@ export function Navbar() {
                 <Link to="/auth">Entrar</Link>
               </Button>
               <Button size="sm" className="bg-gradient-cta shadow-glow hover:opacity-90" asChild>
-                <Link to="/diagnostico">Começar grátis</Link>
+                <Link to="/diagnostico">Começar agora</Link>
               </Button>
             </>
           )}

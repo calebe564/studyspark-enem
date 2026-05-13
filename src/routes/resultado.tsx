@@ -54,7 +54,7 @@ function Resultado() {
             <h1 className="text-2xl font-bold mb-3">Você ainda não fez o teste</h1>
             <p className="text-muted-foreground mb-6">Faça o diagnóstico de 5 minutos para gerar seu plano personalizado.</p>
             <Button size="lg" className="bg-gradient-cta shadow-glow" asChild>
-              <Link to="/diagnostico">Começar teste grátis <ChevronRight className="w-5 h-5 ml-1" /></Link>
+              <Link to="/diagnostico">Começar teste <ChevronRight className="w-5 h-5 ml-1" /></Link>
             </Button>
           </Card>
         </section>

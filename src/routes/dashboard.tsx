@@ -52,7 +52,7 @@ function Dashboard() {
             <h1 className="text-2xl font-bold mb-3">Vamos criar seu plano primeiro</h1>
             <p className="text-muted-foreground mb-6">Faça o teste de 5 minutos para destravar seu dashboard personalizado.</p>
             <Button size="lg" className="bg-gradient-cta shadow-glow" asChild>
-              <Link to="/diagnostico">Fazer teste grátis</Link>
+              <Link to="/diagnostico">Fazer teste</Link>
             </Button>
           </Card>
         </section>

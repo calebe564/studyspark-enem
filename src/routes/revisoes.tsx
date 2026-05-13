@@ -80,7 +80,7 @@ function RevisoesPage() {
             <h1 className="text-2xl font-bold mb-3">Faça o diagnóstico primeiro</h1>
             <p className="text-muted-foreground mb-6">Precisamos identificar suas matérias fracas para montar o plano de revisão.</p>
             <Button size="lg" className="bg-gradient-cta shadow-glow" asChild>
-              <Link to="/diagnostico">Fazer teste grátis</Link>
+              <Link to="/diagnostico">Fazer teste</Link>
             </Button>
           </Card>
         </section>
