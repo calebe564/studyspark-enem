@@ -17,6 +17,10 @@ const SYSTEM_PROMPT = `Você é um corretor especialista em redação do ENEM. A
 
 Seja honesto, técnico e construtivo. Use sempre tom profissional e motivador. Retorne APENAS via tool call estruturada.`;
 
+const MAX_THEME_CHARS = 500;
+const MAX_TEXT_CHARS = 10000;
+const MIN_TEXT_CHARS = 100;
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -30,6 +34,7 @@ serve(async (req) => {
       });
     }
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+    const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const PUBLISHABLE = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY")!;
     const userClient = createClient(SUPABASE_URL, PUBLISHABLE, {
       global: { headers: { Authorization: `Bearer ${token}` } },
@@ -41,13 +46,41 @@ serve(async (req) => {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+    const user = userData.user;
 
-    const { theme, text } = await req.json();
-    if (!text || text.trim().length < 100) {
-      return new Response(JSON.stringify({ error: "Redação muito curta. Mínimo 100 caracteres." }), {
+    // Verify premium subscription (or admin)
+    const admin = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
+    const [{ data: hasSub }, { data: rolesRows }] = await Promise.all([
+      admin.rpc("has_active_subscription", { _user_id: user.id }),
+      admin.from("user_roles").select("role").eq("user_id", user.id),
+    ]);
+    const isAdmin = (rolesRows ?? []).some((r) => r.role === "admin");
+    if (!isAdmin && hasSub !== true) {
+      return new Response(JSON.stringify({ error: "Assinatura premium necessária." }), {
+        status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const body = await req.json().catch(() => null) as { theme?: unknown; text?: unknown } | null;
+    const themeRaw = typeof body?.theme === "string" ? body.theme : "";
+    const textRaw = typeof body?.text === "string" ? body.text : "";
+    if (themeRaw.length > MAX_THEME_CHARS) {
+      return new Response(JSON.stringify({ error: `Tema muito longo (máx ${MAX_THEME_CHARS}).` }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+    if (textRaw.trim().length < MIN_TEXT_CHARS) {
+      return new Response(JSON.stringify({ error: `Redação muito curta. Mínimo ${MIN_TEXT_CHARS} caracteres.` }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (textRaw.length > MAX_TEXT_CHARS) {
+      return new Response(JSON.stringify({ error: `Redação muito longa (máx ${MAX_TEXT_CHARS}).` }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const theme = themeRaw;
+    const text = textRaw;
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY não configurada");
