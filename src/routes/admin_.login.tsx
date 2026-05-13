@@ -112,6 +112,7 @@ function AdminLogin() {
     if (!roleRow) {
       await supabase.auth.signOut();
       await logAdminAccess("admin_login_denied", "fail", { email });
+      resetCaptcha();
       setErr("Esta conta não possui permissão administrativa.");
       return;
     }
