@@ -69,7 +69,13 @@ function AuthPage() {
     }
     setLoading(true);
     try {
-      const v = await verifyCaptcha({ data: { token: captchaToken } });
+      const v = await verifyCaptcha({
+        data: {
+          token: captchaToken,
+          context: mode === "signup" ? "auth_signup" : "auth_signin",
+          email: email || undefined,
+        },
+      });
       if (!v.success) {
         toast.error("Falha na verificação anti-bot. Tente novamente.");
         setCaptchaToken(null);

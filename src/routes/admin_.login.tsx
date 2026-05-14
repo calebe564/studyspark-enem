@@ -73,7 +73,9 @@ function AdminLogin() {
     }
 
     setLoading(true);
-    const captchaResult = await verifyCaptcha({ data: { token: captchaToken } });
+    const captchaResult = await verifyCaptcha({
+      data: { token: captchaToken, context: "admin_login", email: email || undefined },
+    });
     if (!captchaResult.success) {
       setLoading(false);
       resetCaptcha();
