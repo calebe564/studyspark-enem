@@ -138,8 +138,6 @@ function CheckoutPage() {
                 <div className="rounded-lg overflow-hidden bg-white">
                   <StripeEmbeddedCheckout
                     priceId={ELITE_PRICE_ID}
-                    customerEmail={user.email ?? undefined}
-                    userId={user.id}
                     returnUrl={`${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`}
                   />
                 </div>
