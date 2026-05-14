@@ -7,16 +7,12 @@ import { createCheckoutSession } from "@/utils/payments.functions";
 interface StripeEmbeddedCheckoutProps {
   priceId: string;
   quantity?: number;
-  customerEmail?: string;
-  userId?: string;
   returnUrl?: string;
 }
 
 export function StripeEmbeddedCheckout({
   priceId,
   quantity,
-  customerEmail,
-  userId,
   returnUrl,
 }: StripeEmbeddedCheckoutProps) {
   const createSession = useServerFn(createCheckoutSession);
@@ -28,15 +24,13 @@ export function StripeEmbeddedCheckout({
           data: {
             priceId,
             quantity,
-            customerEmail,
-            userId,
             returnUrl: returnUrl || window.location.href,
             environment: getStripeEnvironment(),
           },
         }),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [priceId, quantity, customerEmail, userId, returnUrl],
+    [priceId, quantity, returnUrl],
   );
 
   return (
