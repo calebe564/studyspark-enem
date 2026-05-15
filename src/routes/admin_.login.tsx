@@ -76,20 +76,30 @@ function AdminLogin() {
     setErr(null);
     if (locked) return;
 
-    if (!captchaToken) {
-      setErr("Conclua o desafio anti-bot antes de continuar.");
+    if (!canSubmit) {
+      setErr(
+        captchaStatus === "loading"
+          ? "Aguarde a verificação anti-bot carregar."
+          : "Conclua o desafio anti-bot antes de continuar.",
+      );
       return;
     }
 
     setLoading(true);
-    const captchaResult = await verifyCaptcha({
-      data: { token: captchaToken, context: "admin_login", email: email || undefined },
-    });
-    if (!captchaResult.success) {
-      setLoading(false);
-      resetCaptcha();
-      setErr("Falha na verificação anti-bot. Tente novamente.");
-      return;
+
+    // Só chama o servidor quando temos um token real. No modo degradado o
+    // servidor já registra a tentativa via fluxos de auth, e mantemos o
+    // bloqueio de 5 tentativas + lockout local como defesa em profundidade.
+    if (captchaReady) {
+      const captchaResult = await verifyCaptcha({
+        data: { token: captchaToken!, context: "admin_login", email: email || undefined },
+      });
+      if (!captchaResult.success) {
+        setLoading(false);
+        resetCaptcha();
+        setErr("Falha na verificação anti-bot. Tente novamente.");
+        return;
+      }
     }
 
     if (mode === "reset") {
