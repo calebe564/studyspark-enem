@@ -49,8 +49,14 @@ function AuthPage() {
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaStatus, setCaptchaStatus] = useState<TurnstileStatus>("loading");
   const verifyCaptcha = useServerFn(verifyTurnstileToken);
   const onCaptchaToken = useCallback((t: string | null) => setCaptchaToken(t), []);
+  const onCaptchaStatus = useCallback((s: TurnstileStatus) => setCaptchaStatus(s), []);
+  const captchaDegraded =
+    captchaStatus === "unconfigured" || captchaStatus === "unreachable";
+  const captchaReady = captchaStatus === "verified" && !!captchaToken;
+  const canSubmit = captchaReady || captchaDegraded;
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
