@@ -10,7 +10,7 @@ import { GraduationCap, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { toast } from "sonner";
-import { TurnstileWidget } from "@/components/TurnstileWidget";
+import { TurnstileWidget, type TurnstileStatus } from "@/components/TurnstileWidget";
 import { useServerFn } from "@tanstack/react-start";
 import { verifyTurnstileToken } from "@/lib/turnstile.functions";
 
@@ -49,8 +49,14 @@ function AuthPage() {
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaStatus, setCaptchaStatus] = useState<TurnstileStatus>("loading");
   const verifyCaptcha = useServerFn(verifyTurnstileToken);
   const onCaptchaToken = useCallback((t: string | null) => setCaptchaToken(t), []);
+  const onCaptchaStatus = useCallback((s: TurnstileStatus) => setCaptchaStatus(s), []);
+  const captchaDegraded =
+    captchaStatus === "unconfigured" || captchaStatus === "unreachable";
+  const captchaReady = captchaStatus === "verified" && !!captchaToken;
+  const canSubmit = captchaReady || captchaDegraded;
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -63,23 +69,29 @@ function AuthPage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!captchaToken) {
-      toast.error("Confirme o captcha antes de continuar.");
+    if (!canSubmit) {
+      toast.error(
+        captchaStatus === "loading"
+          ? "Aguarde o captcha carregar."
+          : "Confirme o captcha antes de continuar.",
+      );
       return;
     }
     setLoading(true);
     try {
-      const v = await verifyCaptcha({
-        data: {
-          token: captchaToken,
-          context: mode === "signup" ? "auth_signup" : "auth_signin",
-          email: email || undefined,
-        },
-      });
-      if (!v.success) {
-        toast.error("Falha na verificação anti-bot. Tente novamente.");
-        setCaptchaToken(null);
-        return;
+      if (captchaReady) {
+        const v = await verifyCaptcha({
+          data: {
+            token: captchaToken!,
+            context: mode === "signup" ? "auth_signup" : "auth_signin",
+            email: email || undefined,
+          },
+        });
+        if (!v.success) {
+          toast.error("Falha na verificação anti-bot. Tente novamente.");
+          setCaptchaToken(null);
+          return;
+        }
       }
       if (mode === "signup") {
         const { error } = await supabase.auth.signUp({
@@ -151,9 +163,9 @@ function AuthPage() {
               <Input id="password" type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required />
             </div>
             <div className="pt-1">
-              <TurnstileWidget onToken={onCaptchaToken} />
+              <TurnstileWidget onToken={onCaptchaToken} onStatusChange={onCaptchaStatus} />
             </div>
-            <Button type="submit" disabled={loading || !captchaToken} className="w-full bg-gradient-cta shadow-glow h-11">
+            <Button type="submit" disabled={loading || !canSubmit} className="w-full bg-gradient-cta shadow-glow h-11">
               <Sparkles className="w-4 h-4 mr-2" />
               {loading ? "Carregando..." : mode === "signin" ? "Entrar" : "Criar conta grátis"}
             </Button>

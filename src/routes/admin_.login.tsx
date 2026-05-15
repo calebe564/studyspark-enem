@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { logAdminAccess } from "@/hooks/useAdmin";
 import { verifyTurnstileToken } from "@/lib/turnstile.functions";
-import { TurnstileWidget } from "@/components/TurnstileWidget";
+import { TurnstileWidget, type TurnstileStatus } from "@/components/TurnstileWidget";
 import { ShieldCheck, Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle, KeyRound, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/admin_/login")({
@@ -43,8 +43,17 @@ function AdminLogin() {
   const [now, setNow] = useState(Date.now());
 
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaStatus, setCaptchaStatus] = useState<TurnstileStatus>("loading");
   const verifyCaptcha = useServerFn(verifyTurnstileToken);
   const handleToken = useCallback((t: string | null) => setCaptchaToken(t), []);
+  const handleStatus = useCallback((s: TurnstileStatus) => setCaptchaStatus(s), []);
+
+  // Modo degradado: se o captcha não está configurado ou está inalcançável,
+  // não bloqueamos o login — caso contrário o admin ficaria fora do sistema.
+  const captchaDegraded =
+    captchaStatus === "unconfigured" || captchaStatus === "unreachable";
+  const captchaReady = captchaStatus === "verified" && !!captchaToken;
+  const canSubmit = captchaReady || captchaDegraded;
 
   useEffect(() => { setLock(getLockout()); }, []);
   useEffect(() => {
@@ -67,20 +76,30 @@ function AdminLogin() {
     setErr(null);
     if (locked) return;
 
-    if (!captchaToken) {
-      setErr("Conclua o desafio anti-bot antes de continuar.");
+    if (!canSubmit) {
+      setErr(
+        captchaStatus === "loading"
+          ? "Aguarde a verificação anti-bot carregar."
+          : "Conclua o desafio anti-bot antes de continuar.",
+      );
       return;
     }
 
     setLoading(true);
-    const captchaResult = await verifyCaptcha({
-      data: { token: captchaToken, context: "admin_login", email: email || undefined },
-    });
-    if (!captchaResult.success) {
-      setLoading(false);
-      resetCaptcha();
-      setErr("Falha na verificação anti-bot. Tente novamente.");
-      return;
+
+    // Só chama o servidor quando temos um token real. No modo degradado o
+    // servidor já registra a tentativa via fluxos de auth, e mantemos o
+    // bloqueio de 5 tentativas + lockout local como defesa em profundidade.
+    if (captchaReady) {
+      const captchaResult = await verifyCaptcha({
+        data: { token: captchaToken!, context: "admin_login", email: email || undefined },
+      });
+      if (!captchaResult.success) {
+        setLoading(false);
+        resetCaptcha();
+        setErr("Falha na verificação anti-bot. Tente novamente.");
+        return;
+      }
     }
 
     if (mode === "reset") {
@@ -233,12 +252,16 @@ function AdminLogin() {
               )}
 
               <div className="pt-1">
-                <TurnstileWidget onToken={handleToken} theme="dark" />
+                <TurnstileWidget
+                  onToken={handleToken}
+                  onStatusChange={handleStatus}
+                  theme="dark"
+                />
               </div>
 
               <button
                 type="submit"
-                disabled={loading || locked || !captchaToken}
+                disabled={loading || locked || !canSubmit}
                 className="group w-full h-11 rounded-lg bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400 font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_8px_32px_-8px_rgba(168,85,247,0.6)] transition"
               >
                 {loading ? (
