@@ -252,12 +252,16 @@ function AdminLogin() {
               )}
 
               <div className="pt-1">
-                <TurnstileWidget onToken={handleToken} theme="dark" />
+                <TurnstileWidget
+                  onToken={handleToken}
+                  onStatusChange={handleStatus}
+                  theme="dark"
+                />
               </div>
 
               <button
                 type="submit"
-                disabled={loading || locked || !captchaToken}
+                disabled={loading || locked || !canSubmit}
                 className="group w-full h-11 rounded-lg bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400 font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_8px_32px_-8px_rgba(168,85,247,0.6)] transition"
               >
                 {loading ? (
