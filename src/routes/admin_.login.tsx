@@ -43,8 +43,17 @@ function AdminLogin() {
   const [now, setNow] = useState(Date.now());
 
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaStatus, setCaptchaStatus] = useState<TurnstileStatus>("loading");
   const verifyCaptcha = useServerFn(verifyTurnstileToken);
   const handleToken = useCallback((t: string | null) => setCaptchaToken(t), []);
+  const handleStatus = useCallback((s: TurnstileStatus) => setCaptchaStatus(s), []);
+
+  // Modo degradado: se o captcha não está configurado ou está inalcançável,
+  // não bloqueamos o login — caso contrário o admin ficaria fora do sistema.
+  const captchaDegraded =
+    captchaStatus === "unconfigured" || captchaStatus === "unreachable";
+  const captchaReady = captchaStatus === "verified" && !!captchaToken;
+  const canSubmit = captchaReady || captchaDegraded;
 
   useEffect(() => { setLock(getLockout()); }, []);
   useEffect(() => {
