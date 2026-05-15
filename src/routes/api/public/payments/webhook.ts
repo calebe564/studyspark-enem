@@ -252,8 +252,14 @@ export const Route = createFileRoute("/api/public/payments/webhook")({
         }
 
         if (claim.kind === "duplicate") {
-          log("info", "event_duplicate_ignored", { ...baseCtx, prior_status: claim.status });
-          return Response.json({ received: true, duplicate: true });
+          // Se a tentativa anterior falhou, permitimos reprocessar e
+          // sobrescrever o status; caso contrário retornamos 200.
+          if (claim.status === "failed") {
+            log("info", "event_retry_after_failure", { ...baseCtx });
+          } else {
+            log("info", "event_duplicate_ignored", { ...baseCtx, prior_status: claim.status });
+            return Response.json({ received: true, duplicate: true });
+          }
         }
 
         // 3) Processamento + atualização do status.
