@@ -210,11 +210,6 @@ function Hero() {
             <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora</div>
           </div>
           <div className="flex items-center justify-center gap-3 pt-1 text-xs sm:text-sm text-muted-foreground">
-            <div className="flex -space-x-2">
-              {[290, 250, 320, 200].map((h, i) => (
-                <div key={i} className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-background" style={{ background: `oklch(0.65 0.18 ${h})` }} />
-              ))}
-            </div>
             <div className="flex items-center gap-1">
               {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-warning text-warning" />)}
               <span className="ml-1 font-medium text-foreground">4.9</span> · +12k alunos
