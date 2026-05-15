@@ -119,6 +119,45 @@ export type Database = {
         }
         Relationships: []
       }
+      stripe_webhook_events: {
+        Row: {
+          created_at: string
+          environment: string
+          error_message: string | null
+          event_id: string
+          id: string
+          payload: Json | null
+          processed_at: string | null
+          status: string
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          environment: string
+          error_message?: string | null
+          event_id: string
+          id?: string
+          payload?: Json | null
+          processed_at?: string | null
+          status?: string
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          environment?: string
+          error_message?: string | null
+          event_id?: string
+          id?: string
+          payload?: Json | null
+          processed_at?: string | null
+          status?: string
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           cancel_at_period_end: boolean | null

@@ -37,17 +37,47 @@ export function createStripeClient(env: StripeEnv): Stripe {
   });
 }
 
+export interface VerifiedStripeEvent {
+  id: string;
+  type: string;
+  livemode?: boolean;
+  created?: number;
+  data: { object: any };
+}
+
+/**
+ * Verifica a assinatura do webhook do Stripe (HMAC SHA-256, padrão `t=…,v1=…`).
+ * Lança erros tipados:
+ *   - `WebhookSignatureError`     → 401 (assinatura inválida / payload adulterado)
+ *   - `WebhookConfigurationError` → 500 (segredo do webhook não configurado)
+ */
+export class WebhookSignatureError extends Error {
+  code = "invalid_signature" as const;
+}
+export class WebhookConfigurationError extends Error {
+  code = "missing_secret" as const;
+}
+
 export async function verifyWebhook(
   req: Request,
   env: StripeEnv,
-): Promise<{ type: string; data: { object: any } }> {
+): Promise<VerifiedStripeEvent> {
   const signature = req.headers.get("stripe-signature");
   const body = await req.text();
-  const secret = env === "sandbox"
-    ? getEnv("PAYMENTS_SANDBOX_WEBHOOK_SECRET")
-    : getEnv("PAYMENTS_LIVE_WEBHOOK_SECRET");
 
-  if (!signature || !body) throw new Error("Missing signature or body");
+  let secret: string;
+  try {
+    secret = env === "sandbox"
+      ? getEnv("PAYMENTS_SANDBOX_WEBHOOK_SECRET")
+      : getEnv("PAYMENTS_LIVE_WEBHOOK_SECRET");
+  } catch {
+    throw new WebhookConfigurationError(
+      `Webhook secret not configured for env=${env}`,
+    );
+  }
+
+  if (!signature) throw new WebhookSignatureError("Missing stripe-signature header");
+  if (!body) throw new WebhookSignatureError("Empty request body");
 
   let timestamp: string | undefined;
   const v1Signatures: string[] = [];
@@ -56,10 +86,14 @@ export async function verifyWebhook(
     if (key === "t") timestamp = value;
     if (key === "v1") v1Signatures.push(value);
   }
-  if (!timestamp || v1Signatures.length === 0) throw new Error("Invalid signature format");
+  if (!timestamp || v1Signatures.length === 0) {
+    throw new WebhookSignatureError("Invalid signature format");
+  }
 
-  const age = Math.abs(Date.now() / 1000 - Number(timestamp));
-  if (age > 300) throw new Error("Webhook timestamp too old");
+  const ts = Number(timestamp);
+  if (!Number.isFinite(ts)) throw new WebhookSignatureError("Invalid timestamp");
+  const age = Math.abs(Date.now() / 1000 - ts);
+  if (age > 300) throw new WebhookSignatureError("Webhook timestamp too old");
 
   const key = await crypto.subtle.importKey(
     "raw",
@@ -75,7 +109,28 @@ export async function verifyWebhook(
   );
   const expected = Buffer.from(new Uint8Array(signed)).toString("hex");
 
-  if (!v1Signatures.includes(expected)) throw new Error("Invalid webhook signature");
+  // Comparação em tempo constante para evitar timing-attacks.
+  const expectedBuf = Buffer.from(expected, "hex");
+  const matches = v1Signatures.some((sig) => {
+    const sigBuf = Buffer.from(sig, "hex");
+    if (sigBuf.length !== expectedBuf.length) return false;
+    let diff = 0;
+    for (let i = 0; i < expectedBuf.length; i++) {
+      diff |= expectedBuf[i] ^ sigBuf[i];
+    }
+    return diff === 0;
+  });
 
-  return JSON.parse(body);
+  if (!matches) throw new WebhookSignatureError("Invalid webhook signature");
+
+  let parsed: VerifiedStripeEvent;
+  try {
+    parsed = JSON.parse(body) as VerifiedStripeEvent;
+  } catch {
+    throw new WebhookSignatureError("Body is not valid JSON");
+  }
+  if (!parsed?.id || !parsed?.type || !parsed?.data?.object) {
+    throw new WebhookSignatureError("Malformed Stripe event payload");
+  }
+  return parsed;
 }

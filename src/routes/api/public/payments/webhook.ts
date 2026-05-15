@@ -1,6 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import {
+  type StripeEnv,
+  type VerifiedStripeEvent,
+  verifyWebhook,
+  WebhookConfigurationError,
+  WebhookSignatureError,
+} from "@/lib/stripe.server";
 
 let _supabase: SupabaseClient | null = null;
 function getSupabase(): SupabaseClient {
@@ -13,11 +19,95 @@ function getSupabase(): SupabaseClient {
   return _supabase;
 }
 
+// ---------------- Logging estruturado ----------------
+
+function log(
+  level: "info" | "warn" | "error",
+  msg: string,
+  ctx: Record<string, unknown> = {},
+) {
+  const line = JSON.stringify({
+    ts: new Date().toISOString(),
+    scope: "stripe.webhook",
+    level,
+    msg,
+    ...ctx,
+  });
+  if (level === "error") console.error(line);
+  else if (level === "warn") console.warn(line);
+  else console.log(line);
+}
+
+// ---------------- Idempotência ----------------
+
+type IdempotencyResult =
+  | { kind: "new" }
+  | { kind: "duplicate"; status: string };
+
+/**
+ * Insere o evento na tabela de idempotência. Se já existir, retorna `duplicate`
+ * para que o handler responda 200 sem reprocessar.
+ */
+async function claimEvent(
+  event: VerifiedStripeEvent,
+  env: StripeEnv,
+): Promise<IdempotencyResult> {
+  const supabase = getSupabase();
+  const { error } = await supabase.from("stripe_webhook_events").insert({
+    event_id: event.id,
+    type: event.type,
+    environment: env,
+    status: "received",
+    payload: event as unknown as Record<string, unknown>,
+  });
+
+  if (!error) return { kind: "new" };
+
+  // 23505 = unique_violation → duplicado
+  // Pode vir como string em libs PostgREST.
+  const code = (error as { code?: string }).code;
+  if (code === "23505") {
+    const { data } = await supabase
+      .from("stripe_webhook_events")
+      .select("status")
+      .eq("event_id", event.id)
+      .maybeSingle();
+    return { kind: "duplicate", status: (data?.status as string) ?? "unknown" };
+  }
+
+  // Falha ao gravar (ex: tabela ausente). Não bloqueia o processamento, mas
+  // logamos para auditoria — Stripe vai retentar se respondermos != 2xx.
+  log("error", "failed_to_claim_event", { event_id: event.id, error: error.message });
+  throw new Error(`Failed to record webhook event: ${error.message}`);
+}
+
+async function markEvent(
+  eventId: string,
+  status: "processed" | "failed" | "skipped",
+  errorMessage?: string,
+) {
+  const { error } = await getSupabase()
+    .from("stripe_webhook_events")
+    .update({
+      status,
+      error_message: errorMessage ?? null,
+      processed_at: new Date().toISOString(),
+    })
+    .eq("event_id", eventId);
+  if (error) {
+    log("warn", "failed_to_mark_event", { event_id: eventId, status, error: error.message });
+  }
+}
+
+// ---------------- Handlers de domínio ----------------
+
 async function handleSubscriptionCreated(subscription: any, env: StripeEnv) {
   const userId = subscription.metadata?.userId;
   if (!userId) {
-    console.error("No userId in subscription metadata");
-    return;
+    log("warn", "subscription_missing_user_metadata", {
+      subscription_id: subscription.id,
+    });
+    return { skipped: "no_user_id" as const };
   }
   const item = subscription.items?.data?.[0];
   const priceId = item?.price?.lookup_key
@@ -27,7 +117,7 @@ async function handleSubscriptionCreated(subscription: any, env: StripeEnv) {
   const periodStart = item?.current_period_start ?? subscription.current_period_start;
   const periodEnd = item?.current_period_end ?? subscription.current_period_end;
 
-  await getSupabase().from("subscriptions").upsert(
+  const { error } = await getSupabase().from("subscriptions").upsert(
     {
       user_id: userId,
       stripe_subscription_id: subscription.id,
@@ -42,6 +132,8 @@ async function handleSubscriptionCreated(subscription: any, env: StripeEnv) {
     },
     { onConflict: "stripe_subscription_id" },
   );
+  if (error) throw new Error(`upsert subscriptions failed: ${error.message}`);
+  return { ok: true as const };
 }
 
 async function handleSubscriptionUpdated(subscription: any, env: StripeEnv) {
@@ -53,7 +145,7 @@ async function handleSubscriptionUpdated(subscription: any, env: StripeEnv) {
   const periodStart = item?.current_period_start ?? subscription.current_period_start;
   const periodEnd = item?.current_period_end ?? subscription.current_period_end;
 
-  await getSupabase()
+  const { error } = await getSupabase()
     .from("subscriptions")
     .update({
       status: subscription.status,
@@ -66,10 +158,12 @@ async function handleSubscriptionUpdated(subscription: any, env: StripeEnv) {
     })
     .eq("stripe_subscription_id", subscription.id)
     .eq("environment", env);
+  if (error) throw new Error(`update subscriptions failed: ${error.message}`);
+  return { ok: true as const };
 }
 
 async function handleSubscriptionDeleted(subscription: any, env: StripeEnv) {
-  await getSupabase()
+  const { error } = await getSupabase()
     .from("subscriptions")
     .update({
       status: "canceled",
@@ -77,41 +171,118 @@ async function handleSubscriptionDeleted(subscription: any, env: StripeEnv) {
     })
     .eq("stripe_subscription_id", subscription.id)
     .eq("environment", env);
+  if (error) throw new Error(`cancel subscription failed: ${error.message}`);
+  return { ok: true as const };
 }
 
-async function handleWebhook(req: Request, env: StripeEnv) {
-  const event = await verifyWebhook(req, env);
+async function dispatch(event: VerifiedStripeEvent, env: StripeEnv) {
   switch (event.type) {
     case "customer.subscription.created":
-      await handleSubscriptionCreated(event.data.object, env);
-      break;
+      return handleSubscriptionCreated(event.data.object, env);
     case "customer.subscription.updated":
-      await handleSubscriptionUpdated(event.data.object, env);
-      break;
+      return handleSubscriptionUpdated(event.data.object, env);
     case "customer.subscription.deleted":
-      await handleSubscriptionDeleted(event.data.object, env);
-      break;
+      return handleSubscriptionDeleted(event.data.object, env);
     default:
-      console.log("Unhandled event:", event.type);
+      log("info", "event_unhandled", { event_id: event.id, type: event.type });
+      return { skipped: "unhandled_type" as const };
   }
 }
+
+// ---------------- Route ----------------
 
 export const Route = createFileRoute("/api/public/payments/webhook")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const startedAt = Date.now();
         const rawEnv = new URL(request.url).searchParams.get("env");
         if (rawEnv !== "sandbox" && rawEnv !== "live") {
-          console.error("Webhook received with invalid or missing env query parameter:", rawEnv);
-          return Response.json({ received: true, ignored: "invalid env" });
+          log("warn", "invalid_env_param", { rawEnv });
+          // 400: requisição malformada do lado do chamador (não retentar).
+          return new Response("Invalid env query parameter", { status: 400 });
         }
         const env: StripeEnv = rawEnv;
+
+        // 1) Verificação de assinatura (HMAC + timestamp ≤ 5min).
+        let event: VerifiedStripeEvent;
         try {
-          await handleWebhook(request, env);
-          return Response.json({ received: true });
+          event = await verifyWebhook(request, env);
         } catch (e) {
-          console.error("Webhook error:", e);
-          return new Response("Webhook error", { status: 400 });
+          if (e instanceof WebhookConfigurationError) {
+            log("error", "webhook_secret_missing", { env, error: e.message });
+            // 500 → Stripe retenta; permite consertar a env var sem perder eventos.
+            return new Response("Webhook secret not configured", { status: 500 });
+          }
+          if (e instanceof WebhookSignatureError) {
+            log("warn", "invalid_signature", {
+              env,
+              error: e.message,
+              ip: request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for"),
+              ua: request.headers.get("user-agent"),
+            });
+            // 401 → assinatura ruim; Stripe NÃO retenta erros 4xx exceto 408/429.
+            return new Response("Invalid signature", { status: 401 });
+          }
+          log("error", "verify_unexpected_error", {
+            env,
+            error: e instanceof Error ? e.message : String(e),
+          });
+          return new Response("Verification failed", { status: 400 });
+        }
+
+        const baseCtx = {
+          env,
+          event_id: event.id,
+          type: event.type,
+          livemode: event.livemode,
+        };
+
+        // 2) Idempotência via tabela stripe_webhook_events.
+        let claim: IdempotencyResult;
+        try {
+          claim = await claimEvent(event, env);
+        } catch (e) {
+          // Falha ao gravar a claim → 500, Stripe retenta.
+          log("error", "claim_failed", {
+            ...baseCtx,
+            error: e instanceof Error ? e.message : String(e),
+          });
+          return new Response("Idempotency store unavailable", { status: 500 });
+        }
+
+        if (claim.kind === "duplicate") {
+          // Se a tentativa anterior falhou, permitimos reprocessar e
+          // sobrescrever o status; caso contrário retornamos 200.
+          if (claim.status === "failed") {
+            log("info", "event_retry_after_failure", { ...baseCtx });
+          } else {
+            log("info", "event_duplicate_ignored", { ...baseCtx, prior_status: claim.status });
+            return Response.json({ received: true, duplicate: true });
+          }
+        }
+
+        // 3) Processamento + atualização do status.
+        try {
+          const result = await dispatch(event, env);
+          const skipped = "skipped" in result ? result.skipped : null;
+          await markEvent(event.id, skipped ? "skipped" : "processed", skipped ?? undefined);
+          log("info", "event_processed", {
+            ...baseCtx,
+            duration_ms: Date.now() - startedAt,
+            skipped,
+          });
+          return Response.json({ received: true, skipped: skipped ?? false });
+        } catch (e) {
+          const message = e instanceof Error ? e.message : String(e);
+          await markEvent(event.id, "failed", message);
+          log("error", "event_processing_failed", {
+            ...baseCtx,
+            duration_ms: Date.now() - startedAt,
+            error: message,
+          });
+          // 500 → Stripe retenta com backoff exponencial até 3 dias.
+          return new Response("Webhook processing failed", { status: 500 });
         }
       },
     },
