@@ -81,3 +81,33 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
 
     return (session as any).client_secret as string;
   });
+
+export type CheckoutSessionStatus = {
+  status: "complete" | "open" | "expired" | "unknown";
+  paymentStatus: "paid" | "unpaid" | "no_payment_required" | "unknown";
+  mode: "payment" | "subscription" | "setup" | "unknown";
+  belongsToUser: boolean;
+};
+
+export const getCheckoutSessionStatus = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { sessionId: string; environment: StripeEnv }) => {
+    if (typeof data.sessionId !== "string" || !/^cs_(test|live)_[a-zA-Z0-9]+$/.test(data.sessionId)) {
+      throw new Error("Invalid sessionId");
+    }
+    if (data.environment !== "sandbox" && data.environment !== "live") {
+      throw new Error("Invalid environment");
+    }
+    return data;
+  })
+  .handler(async ({ data, context }): Promise<CheckoutSessionStatus> => {
+    const stripe = createStripeClient(data.environment);
+    const session = await stripe.checkout.sessions.retrieve(data.sessionId);
+    const metaUserId = (session.metadata as Record<string, string> | null)?.userId;
+    return {
+      status: (session.status as CheckoutSessionStatus["status"]) ?? "unknown",
+      paymentStatus: (session.payment_status as CheckoutSessionStatus["paymentStatus"]) ?? "unknown",
+      mode: (session.mode as CheckoutSessionStatus["mode"]) ?? "unknown",
+      belongsToUser: !metaUserId || metaUserId === context.userId,
+    };
+  });
