@@ -72,7 +72,7 @@ function Premium() {
 
             <div>
               <Button size="lg" className="bg-gradient-cta shadow-glow text-lg px-8 h-14" asChild>
-                <Link to="/pricing">
+                <Link to="/checkout">
                   <Zap className="w-5 h-5 mr-2" /> Desbloquear agora
                 </Link>
               </Button>
@@ -181,7 +181,7 @@ function Premium() {
               Desbloqueie tudo agora e comece a evoluir já no próximo estudo.
             </p>
             <Button size="lg" className="bg-white text-primary hover:bg-white/90 text-lg px-8 h-14" asChild>
-              <Link to="/pricing">
+              <Link to="/checkout">
                 Desbloquear agora <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </Button>
