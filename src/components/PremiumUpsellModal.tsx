@@ -62,8 +62,8 @@ export function PremiumUpsellModal({ open, onClose }: Props) {
               className="flex-1 bg-gradient-cta shadow-glow hover:opacity-90 text-base h-12 sm:h-14 animate-[pulse-glow_2.5s_ease-in-out_infinite]"
               asChild
             >
-              <Link to="/premium" onClick={onClose}>
-                <Crown className="w-5 h-5 mr-1" /> Reativar agora <ChevronRight className="w-5 h-5 ml-1" />
+              <Link to="/checkout" onClick={onClose}>
+                <Crown className="w-5 h-5 mr-1" /> Desbloquear agora <ChevronRight className="w-5 h-5 ml-1" />
               </Link>
             </Button>
             <Button
