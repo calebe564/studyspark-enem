@@ -111,3 +111,36 @@ export const getCheckoutSessionStatus = createServerFn({ method: "POST" })
       belongsToUser: !metaUserId || metaUserId === context.userId,
     };
   });
+
+export const createPortalSession = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { returnUrl?: string; environment: StripeEnv }) => {
+    if (data.environment !== "sandbox" && data.environment !== "live") {
+      throw new Error("Invalid environment");
+    }
+    if (data.returnUrl !== undefined && (typeof data.returnUrl !== "string" || data.returnUrl.length > 2048)) {
+      throw new Error("Invalid returnUrl");
+    }
+    return data;
+  })
+  .handler(async ({ data, context }) => {
+    const { supabase, userId } = context;
+    const { data: sub, error } = await supabase
+      .from("subscriptions")
+      .select("stripe_customer_id")
+      .eq("user_id", userId)
+      .eq("environment", data.environment)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error || !sub?.stripe_customer_id) {
+      throw new Error("No subscription found");
+    }
+
+    const stripe = createStripeClient(data.environment);
+    const portal = await stripe.billingPortal.sessions.create({
+      customer: sub.stripe_customer_id,
+      ...(data.returnUrl && { return_url: data.returnUrl }),
+    });
+    return portal.url;
+  });
