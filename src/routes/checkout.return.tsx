@@ -1,5 +1,17 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { CheckCircle2 } from "lucide-react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { CheckCircle2, Loader2, XCircle, AlertTriangle } from "lucide-react";
+import { toast } from "sonner";
+import { getCheckoutSessionStatus } from "@/utils/payments.functions";
+import { getStripeEnvironment } from "@/lib/stripe";
+import { useAuth } from "@/hooks/useAuth";
+
+type ViewState =
+  | { kind: "loading" }
+  | { kind: "success" }
+  | { kind: "pending" }
+  | { kind: "error"; message: string };
 
 export const Route = createFileRoute("/checkout/return")({
   validateSearch: (search: Record<string, unknown>): { session_id?: string } => ({
@@ -10,24 +22,128 @@ export const Route = createFileRoute("/checkout/return")({
 
 function CheckoutReturn() {
   const { session_id: sessionId } = Route.useSearch();
+  const navigate = useNavigate();
+  const { user, loading: authLoading } = useAuth();
+  const fetchStatus = useServerFn(getCheckoutSessionStatus);
+  const [state, setState] = useState<ViewState>({ kind: "loading" });
+  const ranRef = useRef(false);
+
+  useEffect(() => {
+    if (ranRef.current) return;
+    if (authLoading) return;
+
+    if (!sessionId) {
+      ranRef.current = true;
+      const message = "Sessão de pagamento não encontrada.";
+      setState({ kind: "error", message });
+      toast.error(message);
+      const t = setTimeout(() => navigate({ to: "/dashboard" }), 2500);
+      return () => clearTimeout(t);
+    }
+
+    if (!user) {
+      ranRef.current = true;
+      const message = "Faça login para confirmar seu pagamento.";
+      setState({ kind: "error", message });
+      toast.error(message);
+      const t = setTimeout(
+        () => navigate({ to: "/auth", search: { redirect: `/checkout/return?session_id=${sessionId}` } as Record<string, string> }),
+        2000,
+      );
+      return () => clearTimeout(t);
+    }
+
+    ranRef.current = true;
+    (async () => {
+      try {
+        const result = await fetchStatus({
+          data: { sessionId, environment: getStripeEnvironment() },
+        });
+
+        if (!result.belongsToUser) {
+          const message = "Esta sessão de pagamento não pertence à sua conta.";
+          setState({ kind: "error", message });
+          toast.error(message);
+          setTimeout(() => navigate({ to: "/dashboard" }), 3000);
+          return;
+        }
+
+        const paid =
+          result.status === "complete" &&
+          (result.paymentStatus === "paid" || result.paymentStatus === "no_payment_required");
+
+        if (paid) {
+          setState({ kind: "success" });
+          toast.success("Pagamento confirmado! Seu acesso premium está sendo liberado.");
+          setTimeout(() => navigate({ to: "/dashboard", search: { checkout: "success" } as Record<string, string> }), 2200);
+          return;
+        }
+
+        if (result.status === "open") {
+          setState({ kind: "pending" });
+          toast("Pagamento ainda em processamento.", {
+            description: "Vamos avisar você assim que for confirmado.",
+          });
+          setTimeout(() => navigate({ to: "/dashboard" }), 3000);
+          return;
+        }
+
+        const message =
+          result.status === "expired"
+            ? "Esta sessão de pagamento expirou. Tente novamente."
+            : "Não conseguimos confirmar o pagamento.";
+        setState({ kind: "error", message });
+        toast.error(message);
+        setTimeout(() => navigate({ to: "/pricing" }), 3000);
+      } catch (err) {
+        const message =
+          err instanceof Error ? err.message : "Erro ao verificar sua sessão de pagamento.";
+        setState({ kind: "error", message });
+        toast.error(message);
+        setTimeout(() => navigate({ to: "/dashboard" }), 3000);
+      }
+    })();
+  }, [sessionId, user, authLoading, fetchStatus, navigate]);
+
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-background to-primary/5">
-      <div className="max-w-md text-center space-y-4">
-        <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto" />
-        <h1 className="font-display font-bold text-3xl">
-          {sessionId ? "Pagamento confirmado!" : "Sessão não encontrada"}
-        </h1>
-        <p className="text-muted-foreground">
-          {sessionId
-            ? "Bem-vindo ao Bom Estudo Premium. Seu acesso será liberado em instantes."
-            : "Não conseguimos identificar sua sessão de pagamento."}
-        </p>
-        <Link
-          to="/dashboard"
-          className="inline-block px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90"
-        >
-          Ir para o dashboard
-        </Link>
+      <div className="max-w-md w-full text-center space-y-4" aria-live="polite">
+        {state.kind === "loading" && (
+          <>
+            <Loader2 className="w-12 h-12 text-primary mx-auto animate-spin" />
+            <h1 className="font-display font-bold text-2xl">Confirmando seu pagamento…</h1>
+            <p className="text-muted-foreground">Só um instante.</p>
+          </>
+        )}
+        {state.kind === "success" && (
+          <>
+            <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto" />
+            <h1 className="font-display font-bold text-3xl">Pagamento confirmado!</h1>
+            <p className="text-muted-foreground">
+              Bem-vindo ao Bom Estudo Premium. Estamos te levando para o dashboard.
+            </p>
+          </>
+        )}
+        {state.kind === "pending" && (
+          <>
+            <Loader2 className="w-12 h-12 text-amber-500 mx-auto animate-spin" />
+            <h1 className="font-display font-bold text-2xl">Quase lá</h1>
+            <p className="text-muted-foreground">
+              Seu pagamento ainda está sendo processado. Vamos te redirecionar ao dashboard.
+            </p>
+          </>
+        )}
+        {state.kind === "error" && (
+          <>
+            {state.message.toLowerCase().includes("não pertence") ? (
+              <AlertTriangle className="w-16 h-16 text-amber-500 mx-auto" />
+            ) : (
+              <XCircle className="w-16 h-16 text-destructive mx-auto" />
+            )}
+            <h1 className="font-display font-bold text-2xl">Não foi possível confirmar</h1>
+            <p className="text-muted-foreground">{state.message}</p>
+          </>
+        )}
       </div>
     </div>
   );
