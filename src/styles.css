@@ -2,6 +2,10 @@
 @source "../src";
 @import "tw-animate-css";
 
+@import "@fontsource/sora/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
