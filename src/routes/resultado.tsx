@@ -266,9 +266,9 @@ function Resultado() {
             {/* CTA */}
             <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
               <Button size="lg" className="h-14 px-8 bg-white text-primary hover:bg-white/90 font-bold text-base w-full sm:w-auto shadow-xl" asChild>
-                <Link to="/onboarding">
+                <Link to={user ? "/onboarding" : "/auth"} search={user ? undefined : { redirect: "/onboarding" }}>
                   <Sparkles className="w-5 h-5 mr-2" />
-                  Configurar meu plano
+                  {user ? "Configurar meu plano" : "Criar conta grátis e salvar plano"}
                   <ChevronRight className="w-5 h-5 ml-1" />
                 </Link>
               </Button>
@@ -279,7 +279,11 @@ function Resultado() {
                 </Link>
               </Button>
             </div>
-            <p className="text-xs text-white/80 mt-3">✓ Personalizamos sua rotina · ✓ 7 dias de garantia no premium</p>
+            <p className="text-xs text-white/80 mt-3">
+              {user
+                ? "✓ Personalizamos sua rotina · ✓ 7 dias de garantia no premium"
+                : "✓ Grátis · ✓ Seu plano fica salvo · ✓ Acompanhe seu progresso"}
+            </p>
           </div>
         </Card>
 
