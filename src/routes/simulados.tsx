@@ -15,6 +15,8 @@ import {
   Sparkles, Calendar, ListChecks, Pause,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { RequireAuth } from "@/components/RequireAuth";
+import { PremiumGate } from "@/components/PremiumGate";
 
 type Stage = "intro" | "exam" | "result";
 type SimResult = {
@@ -31,7 +33,17 @@ const HISTORY_KEY = "bomestudo:simulados:history:v1";
 const EXAM_DURATION = 90 * 60; // 90 minutes
 
 export const Route = createFileRoute("/simulados")({
-  component: SimuladosPage,
+  component: () => (
+    <RequireAuth>
+      <PremiumGate
+        context="Simulados ENEM"
+        title="Simulados completos são Premium"
+        description="Faça simulados estilo ENEM com cronômetro real, cálculo TRI e análise detalhada — exclusivo do plano Premium."
+      >
+        <SimuladosPage />
+      </PremiumGate>
+    </RequireAuth>
+  ),
   head: () => ({
     meta: [
       { title: "Simulados ENEM — Bom Estudo" },

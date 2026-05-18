@@ -19,11 +19,18 @@ import {
   type EssayEntry, type Correction, COMPETENCIA_NAMES,
 } from "@/lib/essays";
 import { RequireAuth } from "@/components/RequireAuth";
+import { PremiumGate } from "@/components/PremiumGate";
 
 export const Route = createFileRoute("/redacao")({
   component: () => (
     <RequireAuth>
-      <RedacaoPage />
+      <PremiumGate
+        context="Redação PRO"
+        title="Correção de redação é Premium"
+        description="Envie sua redação e receba nota por competência com correção detalhada por IA — exclusivo do plano Premium."
+      >
+        <RedacaoPage />
+      </PremiumGate>
     </RequireAuth>
   ),
   head: () => ({

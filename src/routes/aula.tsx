@@ -10,6 +10,8 @@ import { Navbar } from "@/components/Navbar";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { RequireAuth } from "@/components/RequireAuth";
+import { PremiumGate } from "@/components/PremiumGate";
 
 export const Route = createFileRoute("/aula")({
   head: () => ({
@@ -20,7 +22,17 @@ export const Route = createFileRoute("/aula")({
       { property: "og:description", content: "Assista, anote e domine cada aula com o player premium." },
     ],
   }),
-  component: AulaPage,
+  component: () => (
+    <RequireAuth>
+      <PremiumGate
+        context="Aulas Premium"
+        title="Esta aula é Premium"
+        description="Acesse o player completo com anotações, bookmarks, materiais e velocidade ajustável — exclusivo do plano Premium."
+      >
+        <AulaPage />
+      </PremiumGate>
+    </RequireAuth>
+  ),
 });
 
 const VIDEO_URL = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
