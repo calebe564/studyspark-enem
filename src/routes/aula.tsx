@@ -10,6 +10,8 @@ import { Navbar } from "@/components/Navbar";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { RequireAuth } from "@/components/RequireAuth";
+import { PremiumGate } from "@/components/PremiumGate";
 
 export const Route = createFileRoute("/aula")({
   head: () => ({
