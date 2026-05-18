@@ -15,6 +15,8 @@ import {
   Sparkles, Calendar, ListChecks, Pause,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { RequireAuth } from "@/components/RequireAuth";
+import { PremiumGate } from "@/components/PremiumGate";
 
 type Stage = "intro" | "exam" | "result";
 type SimResult = {
