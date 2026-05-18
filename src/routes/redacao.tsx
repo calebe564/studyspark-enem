@@ -19,6 +19,7 @@ import {
   type EssayEntry, type Correction, COMPETENCIA_NAMES,
 } from "@/lib/essays";
 import { RequireAuth } from "@/components/RequireAuth";
+import { PremiumGate } from "@/components/PremiumGate";
 
 export const Route = createFileRoute("/redacao")({
   component: () => (
