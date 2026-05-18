@@ -23,7 +23,13 @@ import { RequireAuth } from "@/components/RequireAuth";
 export const Route = createFileRoute("/redacao")({
   component: () => (
     <RequireAuth>
-      <RedacaoPage />
+      <PremiumGate
+        context="Redação PRO"
+        title="Correção de redação é Premium"
+        description="Envie sua redação e receba nota por competência com correção detalhada por IA — exclusivo do plano Premium."
+      >
+        <RedacaoPage />
+      </PremiumGate>
     </RequireAuth>
   ),
   head: () => ({
