@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import {
   Lock, Crown, Check, Sparkles, ShieldCheck, Flame, ArrowRight,
@@ -7,6 +7,7 @@ import {
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { DEFAULT_PLAN, type CheckoutPlanKey } from "@/lib/checkout-plans";
 
 export interface PremiumLockScreenProps {
   /** Título principal — ex: "Esta aula é Premium" */
@@ -19,6 +20,10 @@ export interface PremiumLockScreenProps {
   context?: string;
   /** Variante visual: completa (página) ou compacta (inline) */
   variant?: "page" | "inline";
+  /** Plano a ser pré-selecionado no checkout. Default: DEFAULT_PLAN */
+  plan?: CheckoutPlanKey;
+  /** Identificador da seção/feature que originou o upsell (ex: "aulas", "redacao", "simulados") */
+  source?: string;
 }
 
 const DEFAULT_BENEFITS = [
@@ -30,15 +35,21 @@ const DEFAULT_BENEFITS = [
   { icon: ShieldCheck, text: "Garantia incondicional de 7 dias" },
 ];
 
-const CHECKOUT_HREF = "/checkout";
-
 export function PremiumLockScreen({
   title = "Conteúdo exclusivo Premium",
   description = "Desbloqueie agora e continue evoluindo sem limites para sua aprovação no ENEM.",
   icon,
   context,
   variant = "page",
+  plan,
+  source,
 }: PremiumLockScreenProps) {
+  const location = useLocation();
+  const checkoutSearch = {
+    plan: plan ?? DEFAULT_PLAN,
+    source: source ?? "premium_gate",
+    from: location.pathname,
+  };
   const Wrapper = variant === "page" ? "section" : "div";
   return (
     <Wrapper
