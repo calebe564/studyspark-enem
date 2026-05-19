@@ -39,6 +39,7 @@ export const Route = createFileRoute("/simulados")({
         context="Simulados ENEM"
         title="Simulados completos são Premium"
         description="Faça simulados estilo ENEM com cronômetro real, cálculo TRI e análise detalhada — exclusivo do plano Premium."
+        source="simulados"
       >
         <SimuladosPage />
       </PremiumGate>
