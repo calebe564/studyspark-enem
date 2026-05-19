@@ -42,6 +42,8 @@ const PRICE_FULL = 597;
 const PRICE_NOW = 297;
 
 function CheckoutPage() {
+  const { plan, source, from } = Route.useSearch();
+  const priceId = resolvePriceId(plan);
   const [stockLeft] = useState(() => Math.floor(Math.random() * 8) + 12);
   const [viewers] = useState(() => Math.floor(Math.random() * 40) + 80);
   const [showCheckout, setShowCheckout] = useState(false);
