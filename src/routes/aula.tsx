@@ -28,6 +28,7 @@ export const Route = createFileRoute("/aula")({
         context="Aulas Premium"
         title="Esta aula é Premium"
         description="Acesse o player completo com anotações, bookmarks, materiais e velocidade ajustável — exclusivo do plano Premium."
+        source="aulas"
       >
         <AulaPage />
       </PremiumGate>
