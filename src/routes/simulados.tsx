@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -7,18 +8,29 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  AREA_META, QUESTIONS, SimArea, SimQuestion, calculateTRI, approvalChance,
+  AREA_META, type SimArea, type PublicSimQuestion, calculateTRI, approvalChance,
 } from "@/lib/simulado";
+import { getSimuladoQuestions, gradeSimulado } from "@/lib/simulado.functions";
 import {
   Clock, Play, ChevronLeft, ChevronRight, Flag, CheckCircle2, XCircle,
   TrendingUp, Award, AlertTriangle, Target, BarChart3, Trophy, BookOpen,
-  Sparkles, Calendar, ListChecks, Pause,
+  Sparkles, Calendar, ListChecks, Pause, Loader2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { RequireAuth } from "@/components/RequireAuth";
 import { PremiumGate } from "@/components/PremiumGate";
 
 type Stage = "intro" | "exam" | "result";
+type GradedQuestion = {
+  id: string;
+  area: SimArea;
+  subject: string;
+  difficulty: "facil" | "medio" | "dificil";
+  correct: "A" | "B" | "C" | "D" | "E";
+  explanation: string;
+  userAnswer: string | null;
+  isCorrect: boolean;
+};
 type SimResult = {
   date: number;
   duration: number;
@@ -27,6 +39,7 @@ type SimResult = {
   avg: number;
   hits: number;
   total: number;
+  graded: GradedQuestion[];
 };
 
 const HISTORY_KEY = "bomestudo:simulados:history:v1";
@@ -54,6 +67,11 @@ export const Route = createFileRoute("/simulados")({
 });
 
 function SimuladosPage() {
+  const fetchQuestions = useServerFn(getSimuladoQuestions);
+  const submitGrade = useServerFn(gradeSimulado);
+
+  const [questions, setQuestions] = useState<PublicSimQuestion[] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>("intro");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [current, setCurrent] = useState(0);
@@ -62,6 +80,7 @@ function SimuladosPage() {
   const [startedAt, setStartedAt] = useState<number>(0);
   const [result, setResult] = useState<SimResult | null>(null);
   const [history, setHistory] = useState<SimResult[]>([]);
+  const [grading, setGrading] = useState(false);
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -71,7 +90,60 @@ function SimuladosPage() {
     } catch {}
   }, []);
 
-  // Timer
+  // Fetch questions from premium-gated server fn
+  useEffect(() => {
+    let cancelled = false;
+    fetchQuestions()
+      .then((res) => { if (!cancelled) setQuestions(res.questions); })
+      .catch((err) => {
+        console.error("Falha ao carregar simulado", err);
+        if (!cancelled) setLoadError("Não foi possível carregar o simulado. Recarregue a página.");
+      });
+    return () => { cancelled = true; };
+  }, [fetchQuestions]);
+
+  async function finishExam() {
+    if (!questions || grading) return;
+    setGrading(true);
+    const duration = Math.round((Date.now() - startedAt) / 1000);
+    try {
+      const { graded } = await submitGrade({
+        data: {
+          answers: answers as Record<string, "A" | "B" | "C" | "D" | "E">,
+        },
+      });
+
+      const scoresByArea = {} as Record<SimArea, number>;
+      (Object.keys(AREA_META) as SimArea[]).forEach((area) => {
+        const areaQs = graded.filter((q) => q.area === area);
+        scoresByArea[area] = calculateTRI(answers, areaQs);
+      });
+      const avg = Math.round(Object.values(scoresByArea).reduce((a, b) => a + b, 0) / 4);
+      const hits = graded.filter((q) => q.isCorrect).length;
+      const r: SimResult = {
+        date: Date.now(),
+        duration,
+        answers,
+        scoresByArea,
+        avg,
+        hits,
+        total: graded.length,
+        graded,
+      };
+      const newHistory = [r, ...history].slice(0, 20);
+      setHistory(newHistory);
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(newHistory)); } catch {}
+      setResult(r);
+      setStage("result");
+    } catch (err) {
+      console.error("Falha ao corrigir simulado", err);
+      setLoadError("Não foi possível enviar suas respostas. Tente novamente.");
+    } finally {
+      setGrading(false);
+    }
+  }
+
+  // Timer — depends on finishExam (declared above)
   useEffect(() => {
     if (stage !== "exam" || paused) return;
     timerRef.current = window.setInterval(() => {
@@ -84,9 +156,11 @@ function SimuladosPage() {
       });
     }, 1000);
     return () => { if (timerRef.current) window.clearInterval(timerRef.current); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage, paused]);
 
   function startExam() {
+    if (!questions) return;
     setAnswers({});
     setCurrent(0);
     setTimeLeft(EXAM_DURATION);
@@ -99,38 +173,35 @@ function SimuladosPage() {
     setAnswers((a) => ({ ...a, [qid]: letter }));
   }
 
-  function finishExam() {
-    const duration = Math.round((Date.now() - startedAt) / 1000);
-    const scoresByArea = {} as Record<SimArea, number>;
-    (Object.keys(AREA_META) as SimArea[]).forEach((area) => {
-      const qs = QUESTIONS.filter((q) => q.area === area);
-      scoresByArea[area] = calculateTRI(answers, qs);
-    });
-    const avg = Math.round(Object.values(scoresByArea).reduce((a, b) => a + b, 0) / 4);
-    const hits = QUESTIONS.filter((q) => answers[q.id] === q.correct).length;
-    const r: SimResult = {
-      date: Date.now(),
-      duration,
-      answers,
-      scoresByArea,
-      avg,
-      hits,
-      total: QUESTIONS.length,
-    };
-    const newHistory = [r, ...history].slice(0, 20);
-    setHistory(newHistory);
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(newHistory));
-    setResult(r);
-    setStage("result");
+  if (loadError) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="max-w-2xl mx-auto px-4 py-20 text-center">
+          <AlertTriangle className="w-10 h-10 mx-auto text-amber-500" />
+          <h1 className="font-display text-2xl font-bold mt-3">{loadError}</h1>
+        </main>
+      </div>
+    );
+  }
+
+  if (!questions) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-muted-foreground">
+        <Loader2 className="w-6 h-6 animate-spin" />
+      </div>
+    );
   }
 
   if (stage === "exam") {
     return (
       <ExamView
+        questions={questions}
         current={current} setCurrent={setCurrent}
         answers={answers} onAnswer={answer}
         timeLeft={timeLeft} paused={paused} setPaused={setPaused}
         onFinish={finishExam}
+        grading={grading}
       />
     );
   }
@@ -139,11 +210,11 @@ function SimuladosPage() {
     return <ResultView result={result} history={history} onRestart={() => setStage("intro")} />;
   }
 
-  return <IntroView history={history} onStart={startExam} />;
+  return <IntroView questions={questions} history={history} onStart={startExam} />;
 }
 
 // ============== INTRO ==============
-function IntroView({ history, onStart }: { history: SimResult[]; onStart: () => void }) {
+function IntroView({ questions, history, onStart }: { questions: PublicSimQuestion[]; history: SimResult[]; onStart: () => void }) {
   const last = history[0];
   const best = history.reduce<SimResult | null>((b, r) => (!b || r.avg > b.avg ? r : b), null);
 
@@ -164,7 +235,7 @@ function IntroView({ history, onStart }: { history: SimResult[]; onStart: () => 
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-8">
-            <InfoCard icon={ListChecks} value={QUESTIONS.length} label="Questões" tint="text-cyan-500" />
+            <InfoCard icon={ListChecks} value={questions.length} label="Questões" tint="text-cyan-500" />
             <InfoCard icon={Clock} value="90 min" label="Tempo total" tint="text-amber-500" />
             <InfoCard icon={BarChart3} value="4 áreas" label="ENEM completo" tint="text-fuchsia-500" />
             <InfoCard icon={Trophy} value={best ? best.avg : "—"} label="Sua melhor nota" tint="text-emerald-500" />
@@ -183,7 +254,7 @@ function IntroView({ history, onStart }: { history: SimResult[]; onStart: () => 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {(Object.keys(AREA_META) as SimArea[]).map((area) => {
               const meta = AREA_META[area];
-              const count = QUESTIONS.filter((q) => q.area === area).length;
+              const count = questions.filter((q) => q.area === area).length;
               return (
                 <Card key={area} className="p-5 relative overflow-hidden hover:-translate-y-0.5 transition-transform">
                   <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full bg-gradient-to-br ${meta.color} opacity-20 blur-2xl`} />
@@ -288,7 +359,7 @@ function IntroView({ history, onStart }: { history: SimResult[]; onStart: () => 
   );
 }
 
-function InfoCard({ icon: Icon, value, label, tint }: any) {
+function InfoCard({ icon: Icon, value, label, tint }: { icon: React.ComponentType<{ className?: string }>; value: React.ReactNode; label: string; tint: string }) {
   return (
     <Card className="p-4">
       <Icon className={`w-5 h-5 ${tint}`} />
@@ -299,13 +370,26 @@ function InfoCard({ icon: Icon, value, label, tint }: any) {
 }
 
 // ============== EXAM ==============
+type ExamViewProps = {
+  questions: PublicSimQuestion[];
+  current: number;
+  setCurrent: (n: number) => void;
+  answers: Record<string, string>;
+  onAnswer: (qid: string, letter: string) => void;
+  timeLeft: number;
+  paused: boolean;
+  setPaused: (b: boolean) => void;
+  onFinish: () => void;
+  grading: boolean;
+};
+
 function ExamView({
-  current, setCurrent, answers, onAnswer, timeLeft, paused, setPaused, onFinish,
-}: any) {
-  const q: SimQuestion = QUESTIONS[current];
+  questions, current, setCurrent, answers, onAnswer, timeLeft, paused, setPaused, onFinish, grading,
+}: ExamViewProps) {
+  const q = questions[current];
   const min = Math.floor(timeLeft / 60);
   const sec = timeLeft % 60;
-  const progress = ((current + 1) / QUESTIONS.length) * 100;
+  const progress = ((current + 1) / questions.length) * 100;
   const lowTime = timeLeft < 5 * 60;
   const meta = AREA_META[q.area];
   const answered = Object.keys(answers).length;
@@ -320,8 +404,8 @@ function ExamView({
               <Target className="w-4 h-4 text-white" />
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Simulado ENEM · {answered}/{QUESTIONS.length} respondidas</p>
-              <p className="text-sm font-semibold">Questão {current + 1} de {QUESTIONS.length}</p>
+              <p className="text-xs text-muted-foreground">Simulado ENEM · {answered}/{questions.length} respondidas</p>
+              <p className="text-sm font-semibold">Questão {current + 1} de {questions.length}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -335,8 +419,9 @@ function ExamView({
             <Button variant="outline" size="sm" onClick={() => setPaused(!paused)}>
               {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
             </Button>
-            <Button variant="destructive" size="sm" onClick={onFinish}>
-              <Flag className="w-4 h-4 mr-1.5" /> Encerrar
+            <Button variant="destructive" size="sm" onClick={onFinish} disabled={grading}>
+              {grading ? <Loader2 className="w-4 h-4 mr-1.5 animate-spin" /> : <Flag className="w-4 h-4 mr-1.5" />}
+              Encerrar
             </Button>
           </div>
         </div>
@@ -402,9 +487,10 @@ function ExamView({
             <Button variant="outline" disabled={current === 0} onClick={() => setCurrent(current - 1)}>
               <ChevronLeft className="w-4 h-4 mr-1.5" /> Anterior
             </Button>
-            {current === QUESTIONS.length - 1 ? (
-              <Button className="bg-gradient-cta" onClick={onFinish}>
-                <Flag className="w-4 h-4 mr-1.5" /> Finalizar simulado
+            {current === questions.length - 1 ? (
+              <Button className="bg-gradient-cta" onClick={onFinish} disabled={grading}>
+                {grading ? <Loader2 className="w-4 h-4 mr-1.5 animate-spin" /> : <Flag className="w-4 h-4 mr-1.5" />}
+                Finalizar simulado
               </Button>
             ) : (
               <Button onClick={() => setCurrent(current + 1)}>
@@ -419,7 +505,7 @@ function ExamView({
           <Card className="p-4">
             <p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">Mapa de questões</p>
             <div className="grid grid-cols-8 lg:grid-cols-5 gap-1.5">
-              {QUESTIONS.map((qq, i) => {
+              {questions.map((qq, i) => {
                 const isCur = i === current;
                 const isAns = !!answers[qq.id];
                 return (
@@ -459,11 +545,11 @@ function ResultView({ result, history, onRestart }: { result: SimResult; history
 
   const subjectStats = useMemo(() => {
     const map: Record<string, { hits: number; total: number; area: SimArea }> = {};
-    QUESTIONS.forEach((q) => {
+    result.graded.forEach((q) => {
       const key = q.subject;
       if (!map[key]) map[key] = { hits: 0, total: 0, area: q.area };
       map[key].total++;
-      if (result.answers[q.id] === q.correct) map[key].hits++;
+      if (q.isCorrect) map[key].hits++;
     });
     return Object.entries(map)
       .map(([subject, v]) => ({ subject, ...v, rate: v.hits / v.total }))
@@ -630,9 +716,9 @@ function ResultView({ result, history, onRestart }: { result: SimResult; history
         <section>
           <h2 className="font-display text-2xl font-bold mb-4">Gabarito comentado</h2>
           <div className="space-y-3">
-            {QUESTIONS.map((q, i) => {
-              const userAns = result.answers[q.id];
-              const correct = userAns === q.correct;
+            {result.graded.map((q, i) => {
+              const userAns = q.userAnswer;
+              const correct = q.isCorrect;
               return (
                 <Card key={q.id} className="p-5">
                   <div className="flex items-start gap-3">
@@ -647,7 +733,6 @@ function ResultView({ result, history, onRestart }: { result: SimResult; history
                         <Badge variant="outline">{AREA_META[q.area].short}</Badge>
                         <Badge variant="outline">{q.subject}</Badge>
                       </div>
-                      <p className="font-medium text-sm">{q.statement}</p>
                       <div className="mt-2 text-xs flex flex-wrap gap-3">
                         <span>Sua resposta: <strong className={correct ? "text-emerald-500" : "text-rose-500"}>{userAns ?? "Em branco"}</strong></span>
                         <span>Gabarito: <strong className="text-emerald-500">{q.correct}</strong></span>
@@ -665,7 +750,7 @@ function ResultView({ result, history, onRestart }: { result: SimResult; history
   );
 }
 
-function MiniStat({ icon: Icon, value, label, tint }: any) {
+function MiniStat({ icon: Icon, value, label, tint }: { icon: React.ComponentType<{ className?: string }>; value: React.ReactNode; label: string; tint: string }) {
   return (
     <Card className="p-4">
       <Icon className={cn("w-5 h-5 mx-auto", tint)} />
