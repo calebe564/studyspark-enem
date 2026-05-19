@@ -155,8 +155,8 @@ function CheckoutPage() {
               {showCheckout && user && (
                 <div className="rounded-lg overflow-hidden bg-white">
                   <StripeEmbeddedCheckout
-                    priceId={ELITE_PRICE_ID}
-                    returnUrl={`${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`}
+                    priceId={priceId}
+                    returnUrl={`${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}${source ? `&source=${encodeURIComponent(source)}` : ""}${from ? `&from=${encodeURIComponent(from)}` : ""}&plan=${encodeURIComponent(plan)}`}
                   />
                 </div>
               )}
