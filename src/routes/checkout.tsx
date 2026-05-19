@@ -10,9 +10,26 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
+import {
+  DEFAULT_PLAN,
+  isCheckoutPlanKey,
+  resolvePriceId,
+  type CheckoutPlanKey,
+} from "@/lib/checkout-plans";
+
+type CheckoutSearch = {
+  plan: CheckoutPlanKey;
+  source?: string;
+  from?: string;
+};
 
 export const Route = createFileRoute("/checkout")({
   component: CheckoutPage,
+  validateSearch: (search: Record<string, unknown>): CheckoutSearch => ({
+    plan: isCheckoutPlanKey(search.plan) ? search.plan : DEFAULT_PLAN,
+    source: typeof search.source === "string" ? search.source.slice(0, 64) : undefined,
+    from: typeof search.from === "string" ? search.from.slice(0, 128) : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Checkout Seguro | Bom Estudo Premium" },
@@ -23,9 +40,10 @@ export const Route = createFileRoute("/checkout")({
 
 const PRICE_FULL = 597;
 const PRICE_NOW = 297;
-const ELITE_PRICE_ID = "elite_annual_card";
 
 function CheckoutPage() {
+  const { plan, source, from } = Route.useSearch();
+  const priceId = resolvePriceId(plan);
   const [stockLeft] = useState(() => Math.floor(Math.random() * 8) + 12);
   const [viewers] = useState(() => Math.floor(Math.random() * 40) + 80);
   const [showCheckout, setShowCheckout] = useState(false);
@@ -137,8 +155,8 @@ function CheckoutPage() {
               {showCheckout && user && (
                 <div className="rounded-lg overflow-hidden bg-white">
                   <StripeEmbeddedCheckout
-                    priceId={ELITE_PRICE_ID}
-                    returnUrl={`${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`}
+                    priceId={priceId}
+                    returnUrl={`${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}${source ? `&source=${encodeURIComponent(source)}` : ""}${from ? `&from=${encodeURIComponent(from)}` : ""}&plan=${encodeURIComponent(plan)}`}
                   />
                 </div>
               )}

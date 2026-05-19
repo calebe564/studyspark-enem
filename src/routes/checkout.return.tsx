@@ -14,8 +14,16 @@ type ViewState =
   | { kind: "error"; message: string };
 
 export const Route = createFileRoute("/checkout/return")({
-  validateSearch: (search: Record<string, unknown>): { session_id?: string } => ({
+  validateSearch: (search: Record<string, unknown>): {
+    session_id?: string;
+    source?: string;
+    from?: string;
+    plan?: string;
+  } => ({
     session_id: typeof search.session_id === "string" ? search.session_id : undefined,
+    source: typeof search.source === "string" ? search.source.slice(0, 64) : undefined,
+    from: typeof search.from === "string" ? search.from.slice(0, 128) : undefined,
+    plan: typeof search.plan === "string" ? search.plan.slice(0, 64) : undefined,
   }),
   component: CheckoutReturn,
 });
