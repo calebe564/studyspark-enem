@@ -11,7 +11,17 @@ import {
   Headphones, Download, Infinity as InfinityIcon,
 } from "lucide-react";
 import { DEFAULT_PLAN } from "@/lib/checkout-plans";
+import { track } from "@/lib/analytics";
 import { useEffect, useState } from "react";
+
+const trackUpgrade = (source: string) => () =>
+  track("upgrade_clicked", {
+    context: "premium",
+    source,
+    from: "/premium",
+    plan: DEFAULT_PLAN,
+    cta: "desbloquear_agora",
+  });
 
 export const Route = createFileRoute("/premium")({
   head: () => ({
