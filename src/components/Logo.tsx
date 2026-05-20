@@ -17,31 +17,17 @@ export function Logo({ className = "" }: { className?: string }) {
       aria-label="Bom Estudo Enem — Página inicial"
     >
       {/* Wordmark com chapéu sobre o "O" */}
-      <span
-        className="relative font-display font-bold text-base lg:text-lg tracking-tight"
-        style={{ color: "#1a3a5c" }}
-      >
-        {/* Ícone de formatura sutil acima do "O" */}
-        <span className="absolute -top-[14px] left-[13px] lg:left-[15px] pointer-events-none">
+      <span className="relative font-display font-bold text-base lg:text-lg tracking-tight text-[#8ab4d9]">
+        {/* Ícone de formatura sutil acima do "O" de "Bom" */}
+        <span className="absolute -top-[13px] left-[11px] lg:left-[13px] pointer-events-none">
           <GraduationCap
-            className="w-[13px] h-[13px] lg:w-[15px] lg:h-[15px]"
-            style={{ color: "#1a3a5c" }}
+            className="w-3 h-3 lg:w-[14px] lg:h-[14px] text-[#8ab4d9]"
             strokeWidth={2.2}
             aria-hidden="true"
           />
         </span>
 
-        <span className="text-[#1a3a5c]">B</span>
-        <span className="text-[#1a3a5c]">o</span>
-        <span className="text-[#1a3a5c]">m</span>
-        <span className="text-[#1a3a5c]"> </span>
-        <span className="text-[#1a3a5c]">E</span>
-        <span className="text-[#1a3a5c]">s</span>
-        <span className="text-[#1a3a5c]">t</span>
-        <span className="text-[#1a3a5c]">u</span>
-        <span className="text-[#1a3a5c]">d</span>
-        <span className="text-[#1a3a5c]">o</span>
-        <span className="text-[#1a3a5c]"> </span>
+        <span className="text-[#8ab4d9]">Bom Estudo </span>
         <span className="text-[#c9a84c]">Enem</span>
       </span>
     </Link>
