@@ -162,7 +162,7 @@ export function PremiumLockScreen({
               asChild
               className="flex-1 bg-gradient-cta shadow-glow hover:opacity-90 text-base h-12 sm:h-14 animate-[pulse-glow_2.5s_ease-in-out_infinite]"
             >
-              <Link to="/checkout" search={checkoutSearch}>
+              <Link to="/checkout" search={checkoutSearch} onClick={handleUpgradeClick}>
                 <Crown className="w-5 h-5 mr-1.5" aria-hidden="true" />
                 Desbloquear agora
                 <ArrowRight className="w-5 h-5 ml-1.5" aria-hidden="true" />
