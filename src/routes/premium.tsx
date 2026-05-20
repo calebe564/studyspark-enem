@@ -88,6 +88,7 @@ function Premium() {
                 <Link
                   to="/checkout"
                   search={{ plan: DEFAULT_PLAN, source: "premium_hero", from: "/premium" }}
+                  onClick={trackUpgrade("premium_hero")}
                 >
                   <Zap className="w-5 h-5 mr-2" /> Desbloquear agora
                 </Link>
