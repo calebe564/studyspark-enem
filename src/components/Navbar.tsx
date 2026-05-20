@@ -352,12 +352,7 @@ export function Navbar() {
               <ArrowLeft className="w-5 h-5" />
             </button>
           )}
-          <Link to="/" className="flex items-center gap-2 font-display font-bold text-base lg:text-lg min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-cta flex items-center justify-center shadow-glow shrink-0">
-              <GraduationCap className="w-5 h-5 text-white" />
-            </div>
-            <span className="hidden lg:inline truncate">Bom Estudo <span className="text-gradient">Enem</span></span>
-          </Link>
+          <Logo />
         </div>
 
         {/* Desktop primary nav */}
