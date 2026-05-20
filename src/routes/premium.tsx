@@ -324,6 +324,7 @@ function Premium() {
               <Link
                 to="/checkout"
                 search={{ plan: DEFAULT_PLAN, source: "premium_footer", from: "/premium" }}
+                onClick={trackUpgrade("premium_footer")}
               >
                 Desbloquear agora <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
