@@ -147,6 +147,128 @@ function Premium() {
           </Card>
         </div>
 
+        {/* BENEFÍCIOS PREMIUM — lista detalhada */}
+        <div className="mb-10">
+          <div className="text-center mb-6">
+            <Badge variant="outline" className="border-primary/40 text-primary mb-3">
+              <Crown className="w-3 h-3 mr-1" /> O QUE VOCÊ DESBLOQUEIA
+            </Badge>
+            <h2 className="font-display font-bold text-2xl md:text-3xl">
+              Tudo o que vem no <span className="text-gradient">Premium</span>
+            </h2>
+            <p className="text-sm text-muted-foreground mt-2">
+              Mais de 10 ferramentas pensadas para acelerar sua aprovação no ENEM.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-3">
+            {[
+              { icon: Tv, title: "Aulas completas e ilimitadas", desc: "Todas as matérias do ENEM, sem bloqueio." },
+              { icon: ClipboardList, title: "Simulados ENEM ilimitados", desc: "Banca oficial, gabarito e desempenho." },
+              { icon: PenSquare, title: "Correção de redação", desc: "IA + professor com nota nas 5 competências." },
+              { icon: Sparkles, title: "Tutor IA ilimitado", desc: "Tira dúvidas 24h, explica passo a passo." },
+              { icon: Brain, title: "Plano de estudos adaptativo", desc: "Ajusta sozinho ao seu desempenho real." },
+              { icon: Trophy, title: "Ranking e conquistas", desc: "Gamificação completa para manter o ritmo." },
+              { icon: Download, title: "Materiais para baixar", desc: "PDFs, resumos e mapas mentais offline." },
+              { icon: Headphones, title: "Suporte prioritário", desc: "Atendimento humano em até 24h." },
+            ].map((b) => (
+              <Card key={b.title} className="p-4 flex items-start gap-3 hover:border-primary/40 transition-colors">
+                <div className="w-10 h-10 rounded-lg bg-gradient-cta/15 flex items-center justify-center shrink-0">
+                  <b.icon className="w-5 h-5 text-primary" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-semibold text-sm">{b.title}</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">{b.desc}</div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* COMPARAÇÃO FREE vs PREMIUM */}
+        <div className="mb-10">
+          <div className="text-center mb-6">
+            <Badge variant="outline" className="mb-3">COMPARATIVO</Badge>
+            <h2 className="font-display font-bold text-2xl md:text-3xl">
+              Free vs <span className="text-gradient">Premium</span>
+            </h2>
+          </div>
+
+          <Card className="overflow-hidden p-0">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border bg-muted/40">
+                    <th className="text-left font-semibold py-3 px-4">Recurso</th>
+                    <th className="text-center font-semibold py-3 px-4 w-28">Free</th>
+                    <th className="text-center font-semibold py-3 px-4 w-28 text-primary">
+                      <span className="inline-flex items-center gap-1">
+                        <Crown className="w-4 h-4" /> Premium
+                      </span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {([
+                    { label: "Aulas disponíveis", free: "Limitadas (3 matérias)", premium: "Todas (ilimitadas)" },
+                    { label: "Simulados ENEM completos", free: false, premium: true },
+                    { label: "Correção de redação por IA", free: "1 por mês", premium: "Ilimitadas" },
+                    { label: "Correção humana de redação", free: false, premium: true },
+                    { label: "Tutor IA (perguntas)", free: "5 / dia", premium: "Ilimitado" },
+                    { label: "Plano de estudos adaptativo", free: false, premium: true },
+                    { label: "Diagnóstico personalizado", free: "Básico", premium: "Completo + replanejamento" },
+                    { label: "Materiais para baixar (PDF)", free: false, premium: true },
+                    { label: "Ranking, conquistas e XP", free: true, premium: true },
+                    { label: "Suporte", free: "Comunidade", premium: "Prioritário 24h" },
+                    { label: "Sem anúncios", free: false, premium: true },
+                  ] as const).map((row) => (
+                    <tr key={row.label} className="border-b border-border/40 last:border-0 hover:bg-muted/20">
+                      <td className="py-3 px-4 text-foreground/90">{row.label}</td>
+                      <td className="py-3 px-4 text-center">
+                        {typeof row.free === "boolean" ? (
+                          row.free
+                            ? <Check className="w-4 h-4 text-success mx-auto" />
+                            : <X className="w-4 h-4 text-muted-foreground/60 mx-auto" />
+                        ) : (
+                          <span className="text-xs text-muted-foreground">{row.free}</span>
+                        )}
+                      </td>
+                      <td className="py-3 px-4 text-center bg-primary/5">
+                        {typeof row.premium === "boolean" ? (
+                          row.premium
+                            ? <Check className="w-4 h-4 text-primary mx-auto" />
+                            : <X className="w-4 h-4 text-muted-foreground/60 mx-auto" />
+                        ) : (
+                          <span className="text-xs font-medium text-primary">{row.premium}</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                  <tr className="bg-gradient-card">
+                    <td className="py-4 px-4 font-semibold">
+                      <span className="inline-flex items-center gap-1.5">
+                        <InfinityIcon className="w-4 h-4 text-primary" /> Acesso total
+                      </span>
+                    </td>
+                    <td className="py-4 px-4 text-center text-xs text-muted-foreground">R$ 0</td>
+                    <td className="py-4 px-4 text-center bg-primary/10">
+                      <Button size="sm" className="bg-gradient-cta shadow-glow" asChild>
+                        <Link
+                          to="/checkout"
+                          search={{ plan: DEFAULT_PLAN, source: "premium_compare", from: "/premium" }}
+                        >
+                          Assinar
+                        </Link>
+                      </Button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        </div>
+
+
         {/* Escassez */}
         <Card className="p-5 mb-8 border-warning/30 bg-warning/5">
           <div className="flex items-center gap-3">
