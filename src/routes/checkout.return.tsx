@@ -30,7 +30,7 @@ export const Route = createFileRoute("/checkout/return")({
 });
 
 function CheckoutReturn() {
-  const { session_id: sessionId } = Route.useSearch();
+  const { session_id: sessionId, source, from, plan } = Route.useSearch();
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const fetchStatus = useServerFn(getCheckoutSessionStatus);
