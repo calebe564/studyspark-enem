@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import {
   Lock, Crown, Check, Sparkles, ShieldCheck, Flame, ArrowRight,
   Zap, GraduationCap, FileText, PenLine, BookOpen, AlertTriangle,
@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DEFAULT_PLAN, type CheckoutPlanKey } from "@/lib/checkout-plans";
+import { track, resolveContext } from "@/lib/analytics";
 
 export interface PremiumLockScreenProps {
   /** Título principal — ex: "Esta aula é Premium" */
@@ -45,11 +46,38 @@ export function PremiumLockScreen({
   source,
 }: PremiumLockScreenProps) {
   const location = useLocation();
+  const resolvedSource = source ?? "premium_gate";
+  const resolvedPlan = plan ?? DEFAULT_PLAN;
+  const analyticsContext = resolveContext(resolvedSource);
   const checkoutSearch = {
-    plan: plan ?? DEFAULT_PLAN,
-    source: source ?? "premium_gate",
+    plan: resolvedPlan,
+    source: resolvedSource,
     from: location.pathname,
   };
+
+  // Evento: visualização da tela de bloqueio (dispara apenas no mount).
+  useEffect(() => {
+    track("premium_lock_viewed", {
+      context: analyticsContext,
+      source: resolvedSource,
+      from: location.pathname,
+      plan: resolvedPlan,
+      variant,
+      label: context,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleUpgradeClick = () => {
+    track("upgrade_clicked", {
+      context: analyticsContext,
+      source: resolvedSource,
+      from: location.pathname,
+      plan: resolvedPlan,
+      cta: "desbloquear_agora",
+    });
+  };
+
   const Wrapper = variant === "page" ? "section" : "div";
   return (
     <Wrapper
@@ -134,7 +162,7 @@ export function PremiumLockScreen({
               asChild
               className="flex-1 bg-gradient-cta shadow-glow hover:opacity-90 text-base h-12 sm:h-14 animate-[pulse-glow_2.5s_ease-in-out_infinite]"
             >
-              <Link to="/checkout" search={checkoutSearch}>
+              <Link to="/checkout" search={checkoutSearch} onClick={handleUpgradeClick}>
                 <Crown className="w-5 h-5 mr-1.5" aria-hidden="true" />
                 Desbloquear agora
                 <ArrowRight className="w-5 h-5 ml-1.5" aria-hidden="true" />

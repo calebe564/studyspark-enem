@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { getCheckoutSessionStatus } from "@/utils/payments.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { useAuth } from "@/hooks/useAuth";
+import { track, resolveContext } from "@/lib/analytics";
 
 type ViewState =
   | { kind: "loading" }
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/checkout/return")({
 });
 
 function CheckoutReturn() {
-  const { session_id: sessionId } = Route.useSearch();
+  const { session_id: sessionId, source, from, plan } = Route.useSearch();
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const fetchStatus = useServerFn(getCheckoutSessionStatus);
@@ -82,6 +83,14 @@ function CheckoutReturn() {
 
         if (paid) {
           setState({ kind: "success" });
+          track("checkout_completed", {
+            context: resolveContext(source),
+            source,
+            from,
+            plan,
+            sessionId,
+            userId: user.id,
+          });
           toast.success("Pagamento confirmado! Seu acesso premium está sendo liberado.");
           setTimeout(() => navigate({ to: "/dashboard", search: { checkout: "success" } as Record<string, string> }), 2200);
           return;
@@ -111,7 +120,7 @@ function CheckoutReturn() {
         setTimeout(() => navigate({ to: "/dashboard" }), 3000);
       }
     })();
-  }, [sessionId, user, authLoading, fetchStatus, navigate]);
+  }, [sessionId, user, authLoading, fetchStatus, navigate, source, from, plan]);
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-background to-primary/5">
