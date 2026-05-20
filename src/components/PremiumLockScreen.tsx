@@ -46,11 +46,38 @@ export function PremiumLockScreen({
   source,
 }: PremiumLockScreenProps) {
   const location = useLocation();
+  const resolvedSource = source ?? "premium_gate";
+  const resolvedPlan = plan ?? DEFAULT_PLAN;
+  const analyticsContext = resolveContext(resolvedSource);
   const checkoutSearch = {
-    plan: plan ?? DEFAULT_PLAN,
-    source: source ?? "premium_gate",
+    plan: resolvedPlan,
+    source: resolvedSource,
     from: location.pathname,
   };
+
+  // Evento: visualização da tela de bloqueio (dispara apenas no mount).
+  useEffect(() => {
+    track("premium_lock_viewed", {
+      context: analyticsContext,
+      source: resolvedSource,
+      from: location.pathname,
+      plan: resolvedPlan,
+      variant,
+      label: context,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleUpgradeClick = () => {
+    track("upgrade_clicked", {
+      context: analyticsContext,
+      source: resolvedSource,
+      from: location.pathname,
+      plan: resolvedPlan,
+      cta: "desbloquear_agora",
+    });
+  };
+
   const Wrapper = variant === "page" ? "section" : "div";
   return (
     <Wrapper
