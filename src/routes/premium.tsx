@@ -5,9 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
-  Lock, Check, Zap, Crown, AlertTriangle, Flame, Users,
+  Lock, Check, X, Zap, Crown, AlertTriangle, Flame, Users,
   TrendingUp, Star, ShieldCheck, Clock, ArrowRight,
+  Tv, ClipboardList, PenSquare, Sparkles, Brain, Trophy,
+  Headphones, Download, Infinity as InfinityIcon,
 } from "lucide-react";
+import { DEFAULT_PLAN } from "@/lib/checkout-plans";
 import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/premium")({
