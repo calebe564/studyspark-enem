@@ -267,6 +267,7 @@ function Premium() {
                         <Link
                           to="/checkout"
                           search={{ plan: DEFAULT_PLAN, source: "premium_compare", from: "/premium" }}
+                          onClick={trackUpgrade("premium_compare")}
                         >
                           Assinar
                         </Link>
