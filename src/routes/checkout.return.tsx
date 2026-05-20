@@ -83,6 +83,14 @@ function CheckoutReturn() {
 
         if (paid) {
           setState({ kind: "success" });
+          track("checkout_completed", {
+            context: resolveContext(source),
+            source,
+            from,
+            plan,
+            sessionId,
+            userId: user.id,
+          });
           toast.success("Pagamento confirmado! Seu acesso premium está sendo liberado.");
           setTimeout(() => navigate({ to: "/dashboard", search: { checkout: "success" } as Record<string, string> }), 2200);
           return;
