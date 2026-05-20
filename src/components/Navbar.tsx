@@ -52,6 +52,7 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { NotificationBell } from "@/components/NotificationBell";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Logo } from "@/components/Logo";
 
 type MoreItem = {
   to: string;
