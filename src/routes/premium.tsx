@@ -75,7 +75,10 @@ function Premium() {
 
             <div>
               <Button size="lg" className="bg-gradient-cta shadow-glow text-lg px-8 h-14" asChild>
-                <Link to="/checkout">
+                <Link
+                  to="/checkout"
+                  search={{ plan: DEFAULT_PLAN, source: "premium_hero", from: "/premium" }}
+                >
                   <Zap className="w-5 h-5 mr-2" /> Desbloquear agora
                 </Link>
               </Button>
