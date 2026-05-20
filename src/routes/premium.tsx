@@ -309,7 +309,10 @@ function Premium() {
               Desbloqueie tudo agora e comece a evoluir já no próximo estudo.
             </p>
             <Button size="lg" className="bg-white text-primary hover:bg-white/90 text-lg px-8 h-14" asChild>
-              <Link to="/checkout">
+              <Link
+                to="/checkout"
+                search={{ plan: DEFAULT_PLAN, source: "premium_footer", from: "/premium" }}
+              >
                 Desbloquear agora <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </Button>
