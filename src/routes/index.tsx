@@ -180,9 +180,10 @@ function StickyDiagnosticCTA() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-glow pointer-events-none" />
+    <section className="relative overflow-hidden min-h-[640px] sm:min-h-[680px] md:min-h-[760px]">
+      <div className="absolute inset-0 bg-gradient-glow pointer-events-none" aria-hidden="true" />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28 text-center relative">
+
         <div className="space-y-5 md:space-y-6 animate-[fade-up_0.6s_ease-out] flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent text-accent-foreground text-xs sm:text-sm font-medium">
             <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Teste rápido · 5 min
