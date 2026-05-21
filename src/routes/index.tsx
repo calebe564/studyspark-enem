@@ -184,7 +184,7 @@ function Hero() {
       <div className="absolute inset-0 bg-gradient-glow pointer-events-none" aria-hidden="true" />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28 text-center relative">
 
-        <div className="space-y-5 md:space-y-6 animate-[fade-up_0.6s_ease-out] flex flex-col items-center">
+        <div className="space-y-5 md:space-y-6 hero-rise flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent text-accent-foreground text-xs sm:text-sm font-medium">
             <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Teste rápido · 5 min
           </div>
@@ -195,13 +195,16 @@ function Hero() {
             Receba um <strong>plano de estudo personalizado</strong> baseado no seu nível atual. Pare de estudar no escuro — saiba exatamente o que estudar todo dia.
           </p>
           <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <Button size="lg" className="w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-14 sm:h-16 px-7 sm:px-10 animate-[pulse-glow_2.5s_ease-in-out_infinite] ring-2 ring-primary/30 ring-offset-2 ring-offset-background" asChild>
-              <Link to="/diagnostico">
-                <Sparkles className="w-5 h-5 mr-1" />
-                Começar diagnóstico
-                <ChevronRight className="w-5 h-5 ml-1" />
-              </Link>
-            </Button>
+            <div className="relative isolate w-full sm:w-auto">
+              <span className="cta-ring" aria-hidden="true" />
+              <Button size="lg" className="cta-pulse w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-14 sm:h-16 px-7 sm:px-10 ring-2 ring-primary/30 ring-offset-2 ring-offset-background" asChild>
+                <Link to="/diagnostico">
+                  <Sparkles className="w-5 h-5 mr-1" />
+                  Começar diagnóstico
+                  <ChevronRight className="w-5 h-5 ml-1" />
+                </Link>
+              </Button>
+            </div>
           </div>
           <div className="text-xs sm:text-sm text-muted-foreground -mt-2">
             ⏱️ Leva só 5 minutos · sem cadastro pra começar
