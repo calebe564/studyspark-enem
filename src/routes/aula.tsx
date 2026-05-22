@@ -1,9 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useQuery } from "@tanstack/react-query";
 import {
   Play, Pause, Volume2, VolumeX, Maximize, Minimize, SkipBack, SkipForward,
   Bookmark, BookmarkPlus, FileText, MessageSquare, Download, CheckCircle2,
   Gauge, ListVideo, Clock, ChevronRight, StickyNote, Send, Sparkles, Lock,
+  Loader2, AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/Navbar";
@@ -12,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { RequireAuth } from "@/components/RequireAuth";
 import { PremiumGate } from "@/components/PremiumGate";
+import { getPremiumLesson } from "@/lib/lessons.functions";
 
 export const Route = createFileRoute("/aula")({
   head: () => ({
@@ -36,7 +40,7 @@ export const Route = createFileRoute("/aula")({
   ),
 });
 
-const VIDEO_URL = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+// Video URL is fetched from the premium-gated server fn (see getPremiumLesson).
 
 type Lesson = { id: string; title: string; duration: string; module: string; locked?: boolean; done?: boolean };
 const LESSONS: Lesson[] = [
@@ -99,6 +103,16 @@ function AulaPage() {
   ]);
   const [commentDraft, setCommentDraft] = useState("");
   const [completed, setCompleted] = useState(false);
+
+  // Fetch premium-gated lesson (videoUrl is only returned to active subscribers).
+  const fetchPremiumLesson = useServerFn(getPremiumLesson);
+  const lessonQuery = useQuery({
+    queryKey: ["premium-lesson", "l1"],
+    queryFn: () => fetchPremiumLesson({ data: { lessonId: "l1" } }),
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+  });
+  const videoUrl = lessonQuery.data?.videoUrl ?? null;
 
   const lesson = LESSONS[1];
   const progress = duration ? (time / duration) * 100 : 0;
@@ -220,16 +234,37 @@ function AulaPage() {
               ref={wrapRef}
               className="relative group bg-black rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10 aspect-video"
             >
-              <video
-                ref={videoRef}
-                src={VIDEO_URL}
-                className="w-full h-full"
-                onTimeUpdate={e => setTime((e.target as HTMLVideoElement).currentTime)}
-                onLoadedMetadata={e => setDuration((e.target as HTMLVideoElement).duration)}
-                onEnded={() => { setPlaying(false); setCompleted(true); }}
-                onClick={toggle}
-                playsInline
-              />
+              {videoUrl ? (
+                <video
+                  ref={videoRef}
+                  src={videoUrl}
+                  className="w-full h-full"
+                  onTimeUpdate={e => setTime((e.target as HTMLVideoElement).currentTime)}
+                  onLoadedMetadata={e => setDuration((e.target as HTMLVideoElement).duration)}
+                  onEnded={() => { setPlaying(false); setCompleted(true); }}
+                  onClick={toggle}
+                  playsInline
+                />
+              ) : lessonQuery.isError ? (
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-white/90 gap-3 px-6 text-center">
+                  <AlertTriangle className="w-8 h-8 text-amber-400" aria-hidden="true" />
+                  <p className="text-sm max-w-sm">
+                    Não foi possível carregar esta aula. Verifique sua conexão e tente novamente.
+                  </p>
+                  <Button size="sm" variant="secondary" onClick={() => lessonQuery.refetch()}>
+                    Tentar novamente
+                  </Button>
+                </div>
+              ) : (
+                <div
+                  className="absolute inset-0 flex items-center justify-center text-white/80"
+                  aria-busy="true"
+                  aria-live="polite"
+                >
+                  <Loader2 className="w-8 h-8 animate-spin" aria-hidden="true" />
+                  <span className="sr-only">Carregando aula…</span>
+                </div>
+              )}
 
               {/* Resumed toast */}
               {resumed && (
