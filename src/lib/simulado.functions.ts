@@ -41,7 +41,10 @@ export const gradeSimulado = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => GradeInput.parse(input))
   .handler(async ({ data, context }) => {
-    await ensurePremium(context.userId);
+    await ensurePremium(context.userId, {
+      resource: "simulado:grade",
+      metadata: { answerCount: Object.keys(data.answers).length },
+    });
 
     const answers = data.answers;
     const graded = SIMULADO_QUESTIONS.map((q: SimQuestion) => ({
