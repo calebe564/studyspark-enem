@@ -40,7 +40,7 @@ export const Route = createFileRoute("/aula")({
   ),
 });
 
-const VIDEO_URL = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+// Video URL is fetched from the premium-gated server fn (see getPremiumLesson).
 
 type Lesson = { id: string; title: string; duration: string; module: string; locked?: boolean; done?: boolean };
 const LESSONS: Lesson[] = [
