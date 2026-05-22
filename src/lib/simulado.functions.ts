@@ -11,7 +11,7 @@ import type { PublicSimQuestion, SimQuestion } from "@/lib/simulado";
 export const getSimuladoQuestions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await ensurePremium(context.userId);
+    await ensurePremium(context.userId, { resource: "simulado:questions" });
 
     const questions: PublicSimQuestion[] = SIMULADO_QUESTIONS.map((q) => ({
       id: q.id,
