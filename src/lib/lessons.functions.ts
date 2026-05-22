@@ -16,8 +16,11 @@ export const getPremiumLesson = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => Input.parse(input ?? {}))
   .handler(async ({ data, context }) => {
-    await ensurePremium(context.userId);
     const id = data.lessonId ?? DEFAULT_LESSON_ID;
+    await ensurePremium(context.userId, {
+      resource: `lesson:${id}`,
+      metadata: { lessonId: id },
+    });
     const lesson = LESSON_CATALOG[id];
     if (!lesson) {
       throw new Response("Aula não encontrada.", { status: 404 });

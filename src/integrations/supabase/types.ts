@@ -95,6 +95,42 @@ export type Database = {
         }
         Relationships: []
       }
+      premium_access_logs: {
+        Row: {
+          created_at: string
+          has_active_subscription: boolean
+          id: string
+          is_admin: boolean
+          metadata: Json
+          outcome: string
+          reason: string | null
+          resource: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          has_active_subscription?: boolean
+          id?: string
+          is_admin?: boolean
+          metadata?: Json
+          outcome: string
+          reason?: string | null
+          resource: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          has_active_subscription?: boolean
+          id?: string
+          is_admin?: boolean
+          metadata?: Json
+          outcome?: string
+          reason?: string | null
+          resource?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
