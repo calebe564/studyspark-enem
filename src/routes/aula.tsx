@@ -104,6 +104,16 @@ function AulaPage() {
   const [commentDraft, setCommentDraft] = useState("");
   const [completed, setCompleted] = useState(false);
 
+  // Fetch premium-gated lesson (videoUrl is only returned to active subscribers).
+  const fetchPremiumLesson = useServerFn(getPremiumLesson);
+  const lessonQuery = useQuery({
+    queryKey: ["premium-lesson", "l1"],
+    queryFn: () => fetchPremiumLesson({ data: { lessonId: "l1" } }),
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+  });
+  const videoUrl = lessonQuery.data?.videoUrl ?? null;
+
   const lesson = LESSONS[1];
   const progress = duration ? (time / duration) * 100 : 0;
 
