@@ -234,16 +234,37 @@ function AulaPage() {
               ref={wrapRef}
               className="relative group bg-black rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10 aspect-video"
             >
-              <video
-                ref={videoRef}
-                src={VIDEO_URL}
-                className="w-full h-full"
-                onTimeUpdate={e => setTime((e.target as HTMLVideoElement).currentTime)}
-                onLoadedMetadata={e => setDuration((e.target as HTMLVideoElement).duration)}
-                onEnded={() => { setPlaying(false); setCompleted(true); }}
-                onClick={toggle}
-                playsInline
-              />
+              {videoUrl ? (
+                <video
+                  ref={videoRef}
+                  src={videoUrl}
+                  className="w-full h-full"
+                  onTimeUpdate={e => setTime((e.target as HTMLVideoElement).currentTime)}
+                  onLoadedMetadata={e => setDuration((e.target as HTMLVideoElement).duration)}
+                  onEnded={() => { setPlaying(false); setCompleted(true); }}
+                  onClick={toggle}
+                  playsInline
+                />
+              ) : lessonQuery.isError ? (
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-white/90 gap-3 px-6 text-center">
+                  <AlertTriangle className="w-8 h-8 text-amber-400" aria-hidden="true" />
+                  <p className="text-sm max-w-sm">
+                    Não foi possível carregar esta aula. Verifique sua conexão e tente novamente.
+                  </p>
+                  <Button size="sm" variant="secondary" onClick={() => lessonQuery.refetch()}>
+                    Tentar novamente
+                  </Button>
+                </div>
+              ) : (
+                <div
+                  className="absolute inset-0 flex items-center justify-center text-white/80"
+                  aria-busy="true"
+                  aria-live="polite"
+                >
+                  <Loader2 className="w-8 h-8 animate-spin" aria-hidden="true" />
+                  <span className="sr-only">Carregando aula…</span>
+                </div>
+              )}
 
               {/* Resumed toast */}
               {resumed && (
