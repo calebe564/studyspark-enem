@@ -1,9 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useQuery } from "@tanstack/react-query";
 import {
   Play, Pause, Volume2, VolumeX, Maximize, Minimize, SkipBack, SkipForward,
   Bookmark, BookmarkPlus, FileText, MessageSquare, Download, CheckCircle2,
   Gauge, ListVideo, Clock, ChevronRight, StickyNote, Send, Sparkles, Lock,
+  Loader2, AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/Navbar";
@@ -12,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { RequireAuth } from "@/components/RequireAuth";
 import { PremiumGate } from "@/components/PremiumGate";
+import { getPremiumLesson } from "@/lib/lessons.functions";
 
 export const Route = createFileRoute("/aula")({
   head: () => ({
