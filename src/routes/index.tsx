@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
+import { trackFunnelStep } from "@/lib/analytics";
 import {
   ChevronRight, Sparkles, Star, Trophy, Flame, Zap, Target, Brain, Clock,
   AlertCircle, Compass, TrendingDown, CheckCircle2, Rocket, Award, Users, BookOpen, ShieldCheck,
@@ -34,6 +35,13 @@ function Landing() {
   const [showUpsell, setShowUpsell] = useState(false);
 
   // Hooks devem ser chamados incondicionalmente, antes de qualquer return.
+  useEffect(() => {
+    // Funil: visualização do landing (apenas visitantes não autenticados)
+    if (!authLoading && !user) {
+      trackFunnelStep("landing_view", { context: "geral", source: "landing" });
+    }
+  }, [authLoading, user]);
+
   useEffect(() => {
     if (authLoading || subLoading) return;
     if (user && !isActive) {
