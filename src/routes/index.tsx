@@ -36,6 +36,13 @@ function Landing() {
 
   // Hooks devem ser chamados incondicionalmente, antes de qualquer return.
   useEffect(() => {
+    // Funil: visualização do landing (apenas visitantes não autenticados)
+    if (!authLoading && !user) {
+      trackFunnelStep("landing_view", { context: "geral", source: "landing" });
+    }
+  }, [authLoading, user]);
+
+  useEffect(() => {
     if (authLoading || subLoading) return;
     if (user && !isActive) {
       const t = setTimeout(() => setShowUpsell(true), 500);
