@@ -4,9 +4,10 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ChevronRight, ChevronLeft, Sparkles, Brain } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { QUIZ, generatePlan, AREAS } from "@/lib/studyPlan";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
+import { trackFunnelStep } from "@/lib/analytics";
 
 export const Route = createFileRoute("/diagnostico")({
   head: () => ({
@@ -25,6 +26,11 @@ function Diagnostico() {
   const navigate = useNavigate();
   const { setPlan } = useStudyPlan();
 
+  // Funil: diagnóstico iniciado
+  useEffect(() => {
+    trackFunnelStep("diagnostic_started", { context: "geral", source: "diagnostico" });
+  }, []);
+
   const total = QUIZ.length;
   const q = QUIZ[step];
   const areaInfo = AREAS.find((a) => a.key === q.area)!;
@@ -37,6 +43,12 @@ function Diagnostico() {
       setTimeout(() => setStep(step + 1), 150);
     } else {
       setGenerating(true);
+      // Funil: diagnóstico concluído
+      trackFunnelStep("diagnostic_completed", {
+        context: "geral",
+        source: "diagnostico",
+        answersCount: Object.keys(next).length,
+      });
       setTimeout(() => {
         const plan = generatePlan(next);
         setPlan(plan, next);
