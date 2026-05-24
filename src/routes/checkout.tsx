@@ -16,6 +16,7 @@ import {
   resolvePriceId,
   type CheckoutPlanKey,
 } from "@/lib/checkout-plans";
+import { trackFunnelStep, resolveContext } from "@/lib/analytics";
 
 type CheckoutSearch = {
   plan: CheckoutPlanKey;
@@ -73,6 +74,16 @@ function CheckoutPage() {
     });
     return () => { mounted = false; sub.subscription.unsubscribe(); };
   }, []);
+
+  // Funil: checkout iniciado — contexto vem do `source` (aulas, redacao, simulados, premium…)
+  useEffect(() => {
+    trackFunnelStep("checkout_started", {
+      context: resolveContext(source),
+      source: source ?? "checkout",
+      from,
+      plan,
+    });
+  }, [source, from, plan]);
 
   const fmt = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 

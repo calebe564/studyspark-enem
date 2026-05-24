@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { getCheckoutSessionStatus } from "@/utils/payments.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { useAuth } from "@/hooks/useAuth";
-import { track, resolveContext } from "@/lib/analytics";
+import { track, trackFunnelStep, resolveContext } from "@/lib/analytics";
 
 type ViewState =
   | { kind: "loading" }
@@ -90,6 +90,14 @@ function CheckoutReturn() {
             plan,
             sessionId,
             userId: user.id,
+          });
+          // Funil: conversão final
+          trackFunnelStep("checkout_completed", {
+            context: resolveContext(source),
+            source: source ?? "checkout",
+            from,
+            plan,
+            sessionId,
           });
           toast.success("Pagamento confirmado! Seu acesso premium está sendo liberado.");
           setTimeout(() => navigate({ to: "/dashboard", search: { checkout: "success" } as Record<string, string> }), 2200);
