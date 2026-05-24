@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DEFAULT_PLAN, type CheckoutPlanKey } from "@/lib/checkout-plans";
-import { track, resolveContext } from "@/lib/analytics";
+import { track, trackFunnelStep, resolveContext } from "@/lib/analytics";
 
 export interface PremiumLockScreenProps {
   /** Título principal — ex: "Esta aula é Premium" */
@@ -64,6 +64,13 @@ export function PremiumLockScreen({
       plan: resolvedPlan,
       variant,
       label: context,
+    });
+    // Funil: bloqueio premium visto (segmentado por contexto)
+    trackFunnelStep("premium_block_viewed", {
+      context: analyticsContext,
+      source: resolvedSource,
+      from: location.pathname,
+      plan: resolvedPlan,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
