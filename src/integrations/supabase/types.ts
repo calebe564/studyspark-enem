@@ -95,6 +95,45 @@ export type Database = {
         }
         Relationships: []
       }
+      funnel_events: {
+        Row: {
+          context: string
+          created_at: string
+          from_path: string | null
+          id: string
+          metadata: Json
+          plan: string | null
+          session_id: string | null
+          source: string | null
+          step: string
+          user_id: string | null
+        }
+        Insert: {
+          context: string
+          created_at?: string
+          from_path?: string | null
+          id?: string
+          metadata?: Json
+          plan?: string | null
+          session_id?: string | null
+          source?: string | null
+          step: string
+          user_id?: string | null
+        }
+        Update: {
+          context?: string
+          created_at?: string
+          from_path?: string | null
+          id?: string
+          metadata?: Json
+          plan?: string | null
+          session_id?: string | null
+          source?: string | null
+          step?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       premium_access_logs: {
         Row: {
           created_at: string
