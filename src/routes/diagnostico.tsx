@@ -43,14 +43,46 @@ function Diagnostico() {
       setTimeout(() => setStep(step + 1), 150);
     } else {
       setGenerating(true);
-      // Funil: diagnóstico concluído
+      const plan = generatePlan(next);
+
+      // Deriva a seção recomendada a partir do plano:
+      //  - Linguagens fraca  → Redação (correção/competências)
+      //  - Avançado overall  → Simulados (treinar pra prova real)
+      //  - Caso contrário    → Aulas (precisa de conteúdo)
+      const scoresByArea = Object.fromEntries(
+        plan.scores.map((s) => [s.key, s.score]),
+      ) as Record<"matematica" | "linguagens" | "humanas" | "natureza", number>;
+      const weakest = [...plan.scores].sort((a, b) => a.score - b.score)[0];
+      const overall =
+        plan.scores.reduce((sum, s) => sum + s.score, 0) / plan.scores.length;
+
+      let recommendedSection: "aulas" | "redacao" | "simulados" = "aulas";
+      if (weakest.key === "linguagens" && weakest.score < 60) {
+        recommendedSection = "redacao";
+      } else if (overall >= 70) {
+        recommendedSection = "simulados";
+      } else {
+        recommendedSection = "aulas";
+      }
+
+      // Funil: diagnóstico concluído — segmentado pela seção que o aluno
+      // será empurrado em seguida (rastreia conversão até o premium por seção).
       trackFunnelStep("diagnostic_completed", {
-        context: "geral",
-        source: "diagnostico",
+        context: recommendedSection,
+        source: `diagnostico_${recommendedSection}`,
+        from: "/diagnostico",
         answersCount: Object.keys(next).length,
+        level: plan.level,
+        currentScore: plan.currentScore,
+        targetScore: plan.targetScore,
+        overallScore: Math.round(overall),
+        weakestArea: weakest.key,
+        weakestScore: weakest.score,
+        scoresByArea,
+        recommendedSection,
       });
+
       setTimeout(() => {
-        const plan = generatePlan(next);
         setPlan(plan, next);
         navigate({ to: "/resultado" });
       }, 1200);
