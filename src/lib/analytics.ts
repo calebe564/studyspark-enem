@@ -147,7 +147,7 @@ export async function trackFunnelStep(
       source: (props.source as string | undefined) ?? null,
       from_path,
       plan: (props.plan as string | undefined) ?? null,
-      metadata: extraMeta,
+      metadata: extraMeta as never,
     });
   } catch (err) {
     if (import.meta.env.DEV) {
