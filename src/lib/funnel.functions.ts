@@ -23,6 +23,12 @@ export interface FunnelContextSummary {
   rates: Partial<Record<FunnelStepName, number>>;
   /** Conversion rate global do landing até o checkout_completed (0..1). */
   overall: number;
+  /** Total de eventos checkout_failed no período. */
+  failures: number;
+  /** Failures por motivo (reason). */
+  failuresByReason: Record<string, number>;
+  /** Taxa de falha vs checkout_started (0..1). */
+  failureRate: number;
 }
 
 const InputSchema = z
@@ -55,7 +61,7 @@ export const getFunnelOverview = createServerFn({ method: "POST" })
 
     const { data: rows, error } = await supabaseAdmin
       .from("funnel_events")
-      .select("context, step")
+      .select("context, step, metadata")
       .gte("created_at", since);
 
     if (error) throw new Response(error.message, { status: 500 });
@@ -69,6 +75,9 @@ export const getFunnelOverview = createServerFn({ method: "POST" })
           counts: Object.fromEntries(STEPS.map((s) => [s, 0])) as Record<FunnelStepName, number>,
           rates: {},
           overall: 0,
+          failures: 0,
+          failuresByReason: {},
+          failureRate: 0,
         },
       ]),
     ) as Record<FunnelContext, FunnelContextSummary>;
@@ -77,6 +86,16 @@ export const getFunnelOverview = createServerFn({ method: "POST" })
       const ctx = (CONTEXTS as readonly string[]).includes(row.context)
         ? (row.context as FunnelContext)
         : "geral";
+
+      if (row.step === "checkout_failed") {
+        summaries[ctx].failures += 1;
+        const meta = (row.metadata ?? {}) as Record<string, unknown>;
+        const reason = typeof meta.reason === "string" ? meta.reason : "unknown";
+        summaries[ctx].failuresByReason[reason] =
+          (summaries[ctx].failuresByReason[reason] ?? 0) + 1;
+        continue;
+      }
+
       const step = (STEPS as readonly string[]).includes(row.step)
         ? (row.step as FunnelStepName)
         : null;
@@ -84,7 +103,7 @@ export const getFunnelOverview = createServerFn({ method: "POST" })
       summaries[ctx].counts[step] += 1;
     }
 
-    // Calcula rates entre etapas consecutivas + overall
+    // Calcula rates entre etapas consecutivas + overall + failure rate
     for (const ctx of CONTEXTS) {
       const counts = summaries[ctx].counts;
       for (let i = 1; i < STEPS.length; i++) {
@@ -95,6 +114,8 @@ export const getFunnelOverview = createServerFn({ method: "POST" })
       const start = counts.landing_view || counts.diagnostic_started;
       const end = counts.checkout_completed;
       summaries[ctx].overall = start > 0 ? end / start : 0;
+      summaries[ctx].failureRate =
+        counts.checkout_started > 0 ? summaries[ctx].failures / counts.checkout_started : 0;
     }
 
     return {

@@ -224,6 +224,29 @@ function FunnelCard({
           );
         })}
       </ul>
+
+      {summary.failures > 0 && (
+        <div className="mt-4 pt-3 border-t border-border/60">
+          <div className="flex items-center justify-between text-xs mb-2">
+            <span className="font-medium text-destructive">Falhas de checkout</span>
+            <span className="tabular-nums">
+              <span className="font-semibold">{summary.failures}</span>
+              <span className="ml-2 text-[11px] text-destructive">{pct(summary.failureRate)}</span>
+            </span>
+          </div>
+          <ul className="space-y-1 text-[11px] text-muted-foreground">
+            {Object.entries(summary.failuresByReason)
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 4)
+              .map(([reason, n]) => (
+                <li key={reason} className="flex justify-between">
+                  <span>{reason}</span>
+                  <span className="tabular-nums font-medium text-foreground">{n}</span>
+                </li>
+              ))}
+          </ul>
+        </div>
+      )}
     </Card>
   );
 }
