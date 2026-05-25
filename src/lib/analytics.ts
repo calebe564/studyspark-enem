@@ -30,7 +30,8 @@ export type FunnelStep =
   | "diagnostic_completed"
   | "premium_block_viewed"
   | "checkout_started"
-  | "checkout_completed";
+  | "checkout_completed"
+  | "checkout_failed";
 
 export interface BaseProps {
   /** Seção/feature de origem (aulas, redacao, simulados, premium, geral) */

@@ -64,6 +64,19 @@ function CheckoutReturn() {
 
     ranRef.current = true;
     (async () => {
+      const ctx = resolveContext(source);
+      const trackFailure = (reason: string, extra: Record<string, unknown> = {}) => {
+        trackFunnelStep("checkout_failed", {
+          context: ctx,
+          source: source ?? "checkout",
+          from,
+          plan,
+          sessionId,
+          reason,
+          ...extra,
+        });
+      };
+
       try {
         const result = await fetchStatus({
           data: { sessionId, environment: getStripeEnvironment() },
@@ -73,6 +86,10 @@ function CheckoutReturn() {
           const message = "Esta sessão de pagamento não pertence à sua conta.";
           setState({ kind: "error", message });
           toast.error(message);
+          trackFailure("session_mismatch", {
+            status: result.status,
+            paymentStatus: result.paymentStatus,
+          });
           setTimeout(() => navigate({ to: "/dashboard" }), 3000);
           return;
         }
@@ -84,7 +101,7 @@ function CheckoutReturn() {
         if (paid) {
           setState({ kind: "success" });
           track("checkout_completed", {
-            context: resolveContext(source),
+            context: ctx,
             source,
             from,
             plan,
@@ -93,7 +110,7 @@ function CheckoutReturn() {
           });
           // Funil: conversão final
           trackFunnelStep("checkout_completed", {
-            context: resolveContext(source),
+            context: ctx,
             source: source ?? "checkout",
             from,
             plan,
@@ -109,22 +126,38 @@ function CheckoutReturn() {
           toast("Pagamento ainda em processamento.", {
             description: "Vamos avisar você assim que for confirmado.",
           });
+          // Funil: usuário voltou sem concluir (provável cancelamento/abandono)
+          trackFailure("abandoned_open_session", {
+            status: result.status,
+            paymentStatus: result.paymentStatus,
+          });
           setTimeout(() => navigate({ to: "/dashboard" }), 3000);
           return;
         }
 
-        const message =
-          result.status === "expired"
-            ? "Esta sessão de pagamento expirou. Tente novamente."
-            : "Não conseguimos confirmar o pagamento.";
+        const isExpired = result.status === "expired";
+        const message = isExpired
+          ? "Esta sessão de pagamento expirou. Tente novamente."
+          : "Não conseguimos confirmar o pagamento.";
         setState({ kind: "error", message });
         toast.error(message);
+        trackFailure(
+          isExpired
+            ? "session_expired"
+            : result.paymentStatus === "unpaid"
+              ? "payment_unpaid"
+              : "payment_not_confirmed",
+          { status: result.status, paymentStatus: result.paymentStatus },
+        );
         setTimeout(() => navigate({ to: "/pricing" }), 3000);
       } catch (err) {
         const message =
           err instanceof Error ? err.message : "Erro ao verificar sua sessão de pagamento.";
         setState({ kind: "error", message });
         toast.error(message);
+        trackFailure("status_lookup_error", {
+          error: err instanceof Error ? err.message : String(err),
+        });
         setTimeout(() => navigate({ to: "/dashboard" }), 3000);
       }
     })();
