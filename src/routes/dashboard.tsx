@@ -1,4 +1,5 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -11,12 +12,28 @@ import {
 } from "lucide-react";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { useSubscription } from "@/hooks/useSubscription";
-import { StreakCard } from "@/components/StreakCard";
-import { DailyMissions } from "@/components/DailyMissions";
 import { XpLevelCard } from "@/components/XpLevelCard";
-import { ReviewsPreview } from "@/components/ReviewsPreview";
-import { SubscriptionCard } from "@/components/SubscriptionCard";
 import { RequireAuth } from "@/components/RequireAuth";
+
+// Heavy child cards loaded on demand to reduce TBT on initial dashboard paint.
+// SubscriptionCard pulls Stripe utilities; DailyMissions/ReviewsPreview/StreakCard
+// each ship their own state machines and localStorage logic.
+const SubscriptionCard = lazy(() =>
+  import("@/components/SubscriptionCard").then((m) => ({ default: m.SubscriptionCard })),
+);
+const DailyMissions = lazy(() =>
+  import("@/components/DailyMissions").then((m) => ({ default: m.DailyMissions })),
+);
+const ReviewsPreview = lazy(() =>
+  import("@/components/ReviewsPreview").then((m) => ({ default: m.ReviewsPreview })),
+);
+const StreakCard = lazy(() =>
+  import("@/components/StreakCard").then((m) => ({ default: m.StreakCard })),
+);
+
+function CardSkeleton({ className = "" }: { className?: string }) {
+  return <div className={`rounded-xl bg-muted/40 animate-pulse ${className}`} aria-hidden />;
+}
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -156,16 +173,22 @@ function Dashboard() {
         <div className="grid lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-5">
             {/* PLANO E ASSINATURA */}
-            <SubscriptionCard />
+            <Suspense fallback={<CardSkeleton className="h-32" />}>
+              <SubscriptionCard />
+            </Suspense>
 
             {/* XP & NÍVEL */}
             <XpLevelCard />
 
             {/* REVISÕES INTELIGENTES */}
-            <ReviewsPreview />
+            <Suspense fallback={<CardSkeleton className="h-40" />}>
+              <ReviewsPreview />
+            </Suspense>
 
             {/* 1. MISSÕES DIÁRIAS GAMIFICADAS */}
-            <DailyMissions />
+            <Suspense fallback={<CardSkeleton className="h-64" />}>
+              <DailyMissions />
+            </Suspense>
 
             {/* 2. AULAS LIBERADAS */}
             <Card className="p-6">
@@ -255,7 +278,9 @@ function Dashboard() {
           {/* SIDEBAR */}
           <div className="space-y-5">
             {/* STREAK */}
-            <StreakCard />
+            <Suspense fallback={<CardSkeleton className="h-48" />}>
+              <StreakCard />
+            </Suspense>
 
             {/* Progresso por área */}
             <Card className="p-6">
