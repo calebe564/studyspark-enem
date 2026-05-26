@@ -47,9 +47,9 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      // Preload das fontes críticas do hero (Sora 700 — headline; Inter 400 — body)
-      // para eliminar FOUT e melhorar LCP/Speed Index.
-      { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous" },
+      // Preload das fontes críticas do hero (Sora 700 — headline H1 = LCP; Inter 400 — body).
+      // fetchpriority="high" prioriza a fonte do LCP no Mobile, reduzindo o tempo até render do texto.
+      { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous", fetchpriority: "high" },
       { rel: "preload", as: "font", type: "font/woff2", href: interLatin400, crossOrigin: "anonymous" },
     ],
   }),
