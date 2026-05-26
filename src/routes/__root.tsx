@@ -2,6 +2,8 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
+import soraLatin700 from "@fontsource/sora/files/sora-latin-700-normal.woff2?url";
+import interLatin400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
 
 function NotFoundComponent() {
   return (
