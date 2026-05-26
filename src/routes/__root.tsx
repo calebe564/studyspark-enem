@@ -2,6 +2,8 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
+import soraLatin700 from "@fontsource/sora/files/sora-latin-700-normal.woff2?url";
+import interLatin400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
 
 function NotFoundComponent() {
   return (
@@ -45,6 +47,10 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      // Preload das fontes críticas do hero (Sora 700 — headline; Inter 400 — body)
+      // para eliminar FOUT e melhorar LCP/Speed Index.
+      { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous" },
+      { rel: "preload", as: "font", type: "font/woff2", href: interLatin400, crossOrigin: "anonymous" },
     ],
   }),
   shellComponent: RootShell,
