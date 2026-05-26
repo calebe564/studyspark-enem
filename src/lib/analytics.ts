@@ -80,6 +80,28 @@ function getSessionId(): string | null {
   }
 }
 
+/**
+ * Agenda trabalho não-crítico fora da thread principal de renderização.
+ * - Usa `requestIdleCallback` quando disponível (ocioso entre tasks).
+ * - Fallback para `setTimeout(fn, 0)` em browsers sem suporte (Safari).
+ * Eventos críticos (checkout_completed / checkout_failed) bypassam isso
+ * via `immediate: true` para garantir entrega antes de navegação.
+ */
+function scheduleIdle(fn: () => void, timeout = 2000) {
+  if (typeof window === "undefined") return;
+  const w = window as unknown as {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+  };
+  if (typeof w.requestIdleCallback === "function") {
+    w.requestIdleCallback(fn, { timeout });
+  } else {
+    setTimeout(fn, 0);
+  }
+}
+
+/** Eventos que NÃO podem ser deferidos (perderiam contexto após navegação). */
+const IMMEDIATE_STEPS = new Set<FunnelStep>(["checkout_completed", "checkout_failed"]);
+
 export function track(event: AnalyticsEvent, props: BaseProps = {}) {
   if (typeof window === "undefined") return; // SSR no-op
 
@@ -110,8 +132,9 @@ export function track(event: AnalyticsEvent, props: BaseProps = {}) {
 
 /**
  * Registra um passo do funil de conversão.
- * - Emite o evento genérico `funnel_step` (GTM/dataLayer)
- * - Persiste em `public.funnel_events` para o painel admin
+ * - Emite o evento genérico `funnel_step` (GTM/dataLayer) imediatamente (barato).
+ * - Persiste em `public.funnel_events` de forma deferida (idle) para não
+ *   competir com hidratação/LCP. Eventos críticos bypassam o defer.
  */
 export async function trackFunnelStep(
   step: FunnelStep,
@@ -121,39 +144,54 @@ export async function trackFunnelStep(
 
   const context = (props.context ?? resolveContext(props.source)) as string;
 
-  // 1) Camada client (GTM / listeners)
+  // 1) Camada client (síncrona, barata) — sempre imediata
   track("funnel_step", { ...props, context, step });
 
-  // 2) Persistência no Supabase (RLS permite insert anônimo)
-  try {
-    const { data: { user } } = await supabase.auth.getUser();
-    const session_id = getSessionId();
-    const from_path =
-      (typeof props.from === "string" && props.from) ||
-      (typeof window !== "undefined" ? window.location.pathname : null);
+  // 2) Persistência no Supabase — deferida quando possível
+  const persist = async () => {
+    try {
+      // getSession lê do storage (sem round-trip), ao contrário de getUser()
+      const { data: { session } } = await supabase.auth.getSession();
+      const session_id = getSessionId();
+      const from_path =
+        (typeof props.from === "string" && props.from) ||
+        (typeof window !== "undefined" ? window.location.pathname : null);
 
-    const { metadata, ...known } = props as BaseProps & { metadata?: Record<string, unknown> };
-    const extraMeta: Record<string, unknown> = { ...metadata };
-    for (const k of Object.keys(known)) {
-      if (!["context", "source", "from", "plan"].includes(k)) {
-        extraMeta[k] = (known as Record<string, unknown>)[k];
+      const { metadata, ...known } = props as BaseProps & { metadata?: Record<string, unknown> };
+      const extraMeta: Record<string, unknown> = { ...metadata };
+      for (const k of Object.keys(known)) {
+        if (!["context", "source", "from", "plan"].includes(k)) {
+          extraMeta[k] = (known as Record<string, unknown>)[k];
+        }
+      }
+
+      await supabase.from("funnel_events").insert({
+        user_id: session?.user?.id ?? null,
+        session_id,
+        context,
+        step,
+        source: (props.source as string | undefined) ?? null,
+        from_path,
+        plan: (props.plan as string | undefined) ?? null,
+        metadata: extraMeta as never,
+      });
+    } catch (err) {
+      if (import.meta.env.DEV) {
+        // eslint-disable-next-line no-console
+        console.warn("[analytics] funnel insert failed", err);
       }
     }
+  };
 
-    await supabase.from("funnel_events").insert({
-      user_id: user?.id ?? null,
-      session_id,
-      context,
-      step,
-      source: (props.source as string | undefined) ?? null,
-      from_path,
-      plan: (props.plan as string | undefined) ?? null,
-      metadata: extraMeta as never,
+  if (IMMEDIATE_STEPS.has(step)) {
+    // Checkout completed/failed: enviar imediatamente — usuário pode navegar.
+    await persist();
+  } else {
+    // Demais passos (landing_view, premium_block_viewed, etc.):
+    // adiar para idle para liberar a thread principal e melhorar TBT.
+    scheduleIdle(() => {
+      void persist();
     });
-  } catch (err) {
-    if (import.meta.env.DEV) {
-      // eslint-disable-next-line no-console
-      console.warn("[analytics] funnel insert failed", err);
-    }
   }
 }
+
