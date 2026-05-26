@@ -16,7 +16,7 @@ export interface PremiumLogRow {
   reason: string | null;
   is_admin: boolean;
   has_active_subscription: boolean;
-  metadata: Record<string, unknown>;
+  metadata: Record<string, any>;
 }
 
 export interface PremiumLogsResult {
@@ -51,7 +51,7 @@ async function ensureAdmin(userId: string) {
 export const listPremiumAccessLogs = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => InputSchema.parse(input ?? {}))
-  .handler(async ({ data, context }): Promise<PremiumLogsResult> => {
+  .handler(async ({ data, context }) => {
     await ensureAdmin(context.userId);
 
     // Resolve userQuery → user_ids via profiles (display_name) or raw uuid
@@ -122,7 +122,7 @@ export const listPremiumAccessLogs = createServerFn({ method: "POST" })
       new Set((recent ?? []).map((r) => r.resource).filter(Boolean)),
     ).sort();
 
-    return {
+    const result: PremiumLogsResult = {
       rows: (rows ?? []).map((r) => ({
         id: r.id,
         created_at: r.created_at,
@@ -133,11 +133,12 @@ export const listPremiumAccessLogs = createServerFn({ method: "POST" })
         reason: r.reason,
         is_admin: r.is_admin,
         has_active_subscription: r.has_active_subscription,
-        metadata: (r.metadata ?? {}) as Record<string, unknown>,
+        metadata: (r.metadata ?? {}) as Record<string, any>,
       })),
       total: count ?? 0,
       page: data.page,
       pageSize: data.pageSize,
       facets: { resources, outcomes: [...OUTCOMES] },
     };
+    return result;
   });
