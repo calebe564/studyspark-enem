@@ -29,6 +29,7 @@ const NAV: NavItem[] = [
   { to: "/admin/comunidade", label: "Comunidade", icon: MessageCircle },
   { to: "/admin/ia", label: "IA", icon: Sparkles },
   { to: "/admin/seguranca", label: "Segurança", icon: ShieldCheck },
+  { to: "/admin/premium-logs", label: "Logs Premium", icon: ShieldCheck },
   { to: "/admin/configuracoes", label: "Configurações", icon: Settings },
 ];
 
