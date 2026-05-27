@@ -4,7 +4,7 @@ import { useAdmin, logAdminAccess } from "@/hooks/useAdmin";
 import { supabase } from "@/integrations/supabase/client";
 import {
   LayoutDashboard, Users, BookOpen, FileText, PenLine, DollarSign,
-  BarChart3, MessageCircle, Sparkles, Settings, ShieldCheck, LogOut, Search, Bell, ChevronRight
+  BarChart3, MessageCircle, Sparkles, Settings, ShieldCheck, LogOut, Search, Bell, ChevronRight, AlertTriangle
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
@@ -30,6 +30,7 @@ const NAV: NavItem[] = [
   { to: "/admin/ia", label: "IA", icon: Sparkles },
   { to: "/admin/seguranca", label: "Segurança", icon: ShieldCheck },
   { to: "/admin/premium-logs", label: "Logs Premium", icon: ShieldCheck },
+  { to: "/admin/alertas", label: "Alertas", icon: AlertTriangle },
   { to: "/admin/configuracoes", label: "Configurações", icon: Settings },
 ];
 

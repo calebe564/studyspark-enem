@@ -134,6 +134,48 @@ export type Database = {
         }
         Relationships: []
       }
+      premium_access_alerts: {
+        Row: {
+          acknowledged_at: string | null
+          acknowledged_by: string | null
+          alert_key: string
+          alert_type: string
+          created_at: string
+          denied_count: number
+          id: string
+          metadata: Json
+          threshold: number
+          unique_users: number
+          window_minutes: number
+        }
+        Insert: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          alert_key: string
+          alert_type: string
+          created_at?: string
+          denied_count: number
+          id?: string
+          metadata?: Json
+          threshold: number
+          unique_users?: number
+          window_minutes: number
+        }
+        Update: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          alert_key?: string
+          alert_type?: string
+          created_at?: string
+          denied_count?: number
+          id?: string
+          metadata?: Json
+          threshold?: number
+          unique_users?: number
+          window_minutes?: number
+        }
+        Relationships: []
+      }
       premium_access_logs: {
         Row: {
           created_at: string
