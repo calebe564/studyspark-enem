@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { GraduationCap, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
+import { NortaIcon } from "@/components/Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { toast } from "sonner";
@@ -127,8 +128,11 @@ function AuthPage() {
       <main id="main-content">
       <section className="max-w-md mx-auto px-4 py-12">
         <Card className="p-8">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-cta flex items-center justify-center shadow-glow mb-4">
-            <GraduationCap className="w-7 h-7 text-white" />
+          <div className="flex flex-col items-center mb-4">
+            <NortaIcon size={56} />
+            <div className="mt-3 font-display tracking-[0.3em] text-[#c9a96e]" style={{ fontWeight: 200 }}>NORTA</div>
+            <div className="mt-1 h-px w-16 bg-[#c9a96e] opacity-60" />
+            <div className="mt-2 text-[9px] uppercase tracking-[0.6em] text-[#c9a96e] opacity-50">Plataforma de Estudos</div>
           </div>
           <h1 className="text-2xl font-bold text-center mb-1">
             {mode === "signin" ? "Entrar" : "Criar conta"}
