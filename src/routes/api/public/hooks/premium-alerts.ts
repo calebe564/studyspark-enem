@@ -133,7 +133,8 @@ async function detect() {
     if (recent) continue;
     const { error: insErr } = await supabaseAdmin
       .from("premium_access_alerts")
-      .insert(c);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      .insert(c as any);
     if (insErr) {
       console.error("[premium-alerts] insert failed", insErr, c);
       continue;

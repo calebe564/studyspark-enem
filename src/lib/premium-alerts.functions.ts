@@ -11,7 +11,7 @@ export type PremiumAlertRow = {
   unique_users: number;
   window_minutes: number;
   threshold: number;
-  metadata: Record<string, unknown>;
+  metadata: Record<string, unknown> | null;
   acknowledged_at: string | null;
   acknowledged_by: string | null;
   created_at: string;
@@ -53,7 +53,7 @@ export const listPremiumAlerts = createServerFn({ method: "POST" })
 
     const { data: rows, error } = await q;
     if (error) throw new Response(error.message, { status: 500 });
-    return { rows: (rows ?? []) as PremiumAlertRow[] };
+    return { rows: (rows ?? []) as unknown as PremiumAlertRow[] };
   });
 
 export const acknowledgePremiumAlert = createServerFn({ method: "POST" })

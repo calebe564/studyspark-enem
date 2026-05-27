@@ -56,8 +56,10 @@ import { Route as AdminConteudoRouteImport } from './routes/admin.conteudo'
 import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
 import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
 
 const SprintEnemRoute = SprintEnemRouteImport.update({
   id: '/sprint-enem',
@@ -294,6 +296,11 @@ const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
   path: '/analytics',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAlertasRoute = AdminAlertasRouteImport.update({
+  id: '/alertas',
+  path: '/alertas',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ApiAdminEnsureSeedRoute = ApiAdminEnsureSeedRouteImport.update({
   id: '/api/admin/ensure-seed',
   path: '/api/admin/ensure-seed',
@@ -303,6 +310,12 @@ const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
     path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicHooksPremiumAlertsRoute =
+  ApiPublicHooksPremiumAlertsRouteImport.update({
+    id: '/api/public/hooks/premium-alerts',
+    path: '/api/public/hooks/premium-alerts',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -340,6 +353,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
@@ -355,6 +369,7 @@ export interface FileRoutesByFullPath {
   '/checkout/return': typeof CheckoutReturnRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -390,6 +405,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
@@ -405,6 +421,7 @@ export interface FileRoutesByTo {
   '/checkout/return': typeof CheckoutReturnRoute
   '/admin': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -442,6 +459,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
@@ -457,6 +475,7 @@ export interface FileRoutesById {
   '/checkout/return': typeof CheckoutReturnRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -495,6 +514,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
     | '/admin/configuracoes'
@@ -510,6 +530,7 @@ export interface FileRouteTypes {
     | '/checkout/return'
     | '/admin/'
     | '/api/admin/ensure-seed'
+    | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -545,6 +566,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
     | '/admin/configuracoes'
@@ -560,6 +582,7 @@ export interface FileRouteTypes {
     | '/checkout/return'
     | '/admin'
     | '/api/admin/ensure-seed'
+    | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
@@ -596,6 +619,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
     | '/admin/configuracoes'
@@ -611,6 +635,7 @@ export interface FileRouteTypes {
     | '/checkout/return'
     | '/admin/'
     | '/api/admin/ensure-seed'
+    | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -650,6 +675,7 @@ export interface RootRouteChildren {
   SprintEnemRoute: typeof SprintEnemRoute
   AdminLoginRoute: typeof AdminLoginRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
+  ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -984,6 +1010,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAnalyticsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/alertas': {
+      id: '/admin/alertas'
+      path: '/alertas'
+      fullPath: '/admin/alertas'
+      preLoaderRoute: typeof AdminAlertasRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/api/admin/ensure-seed': {
       id: '/api/admin/ensure-seed'
       path: '/api/admin/ensure-seed'
@@ -998,10 +1031,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/hooks/premium-alerts': {
+      id: '/api/public/hooks/premium-alerts'
+      path: '/api/public/hooks/premium-alerts'
+      fullPath: '/api/public/hooks/premium-alerts'
+      preLoaderRoute: typeof ApiPublicHooksPremiumAlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AdminRouteChildren {
+  AdminAlertasRoute: typeof AdminAlertasRoute
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
   AdminComunidadeRoute: typeof AdminComunidadeRoute
   AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
@@ -1017,6 +1058,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAlertasRoute: AdminAlertasRoute,
   AdminAnalyticsRoute: AdminAnalyticsRoute,
   AdminComunidadeRoute: AdminComunidadeRoute,
   AdminConfiguracoesRoute: AdminConfiguracoesRoute,
@@ -1081,6 +1123,7 @@ const rootRouteChildren: RootRouteChildren = {
   SprintEnemRoute: SprintEnemRoute,
   AdminLoginRoute: AdminLoginRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
+  ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
