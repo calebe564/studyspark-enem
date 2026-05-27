@@ -15,7 +15,7 @@ import { useStudyPlan } from "@/hooks/useStudyPlan";
 export const Route = createFileRoute("/ranking")({
   head: () => ({
     meta: [
-      { title: "Ranking — Bom Estudo Enem" },
+      { title: "Ranking — Norta" },
       { name: "description", content: "Compare seu desempenho com outros alunos. Ranking semanal, mensal, XP e streak." },
     ],
   }),
@@ -111,7 +111,7 @@ function RankingPage() {
                 Hall da Fama
               </h1>
               <p className="opacity-90 max-w-xl">
-                Compare seu desempenho com a comunidade Bom Estudo. Quem estuda mais, sobe mais.
+                Compare seu desempenho com a comunidade Norta. Quem estuda mais, sobe mais.
               </p>
             </div>
             <div className="bg-white/15 backdrop-blur rounded-2xl p-5 min-w-[220px]">

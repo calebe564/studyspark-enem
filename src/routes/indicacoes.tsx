@@ -17,7 +17,7 @@ export const Route = createFileRoute("/indicacoes")({
   component: IndicacoesPage,
   head: () => ({
     meta: [
-      { title: "Indique e Ganhe — Bom Estudo" },
+      { title: "Indique e Ganhe — Norta" },
       { name: "description", content: "Convide amigos, ganhe XP, moedas e desbloqueie o plano Premium gratuitamente." },
     ],
   }),
@@ -93,7 +93,7 @@ function IndicacoesPage() {
     [state.code]
   );
 
-  const message = `Tô estudando pro ENEM no Bom Estudo e tá me ajudando muito! Use meu convite e ganhe bônus: ${link}`;
+  const message = `Tô estudando pro ENEM no Norta e tá me ajudando muito! Use meu convite e ganhe bônus: ${link}`;
 
   const nextTier = TIERS.find((t) => t.req > state.confirmed) ?? TIERS[TIERS.length - 1];
   const prevReq = TIERS.filter((t) => t.req <= state.confirmed).pop()?.req ?? 0;
@@ -114,7 +114,7 @@ function IndicacoesPage() {
 
   function nativeShare() {
     if (navigator.share) {
-      navigator.share({ title: "Bom Estudo", text: message, url: link }).catch(() => {});
+      navigator.share({ title: "Norta", text: message, url: link }).catch(() => {});
     } else {
       copyLink();
     }
@@ -250,7 +250,7 @@ function IndicacoesPage() {
                 label="E-mail"
                 icon={Mail}
                 color="bg-fuchsia-500 hover:bg-fuchsia-600"
-                href={`mailto:?subject=Bom Estudo Enem&body=${encodeURIComponent(message)}`}
+                href={`mailto:?subject=Norta&body=${encodeURIComponent(message)}`}
               />
             </div>
 

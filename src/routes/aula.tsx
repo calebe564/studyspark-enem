@@ -20,9 +20,9 @@ import { getPremiumLesson } from "@/lib/lessons.functions";
 export const Route = createFileRoute("/aula")({
   head: () => ({
     meta: [
-      { title: "Player de Aula — Bom Estudo" },
+      { title: "Player de Aula — Norta" },
       { name: "description", content: "Player premium com velocidade, anotações, bookmarks, comentários e materiais." },
-      { property: "og:title", content: "Player de Aula — Bom Estudo" },
+      { property: "og:title", content: "Player de Aula — Norta" },
       { property: "og:description", content: "Assista, anote e domine cada aula com o player premium." },
     ],
   }),

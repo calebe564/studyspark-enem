@@ -10,8 +10,8 @@ export const Route = createFileRoute("/marca")({
   component: MarcaPage,
   head: () => ({
     meta: [
-      { title: "Identidade Bom Estudo · Be. — A marca da aprovação" },
-      { name: "description", content: "Conheça a identidade oficial do Bom Estudo: mascote Be., linguagem própria, slogans e o estilo que une a comunidade rumo à aprovação." },
+      { title: "Identidade Norta · Be. — A marca da aprovação" },
+      { name: "description", content: "Conheça a identidade oficial do Norta: mascote Be., linguagem própria, slogans e o estilo que une a comunidade rumo à aprovação." },
     ],
   }),
 });
@@ -21,7 +21,7 @@ const slogans = [
   { text: "A gente não estuda sozinho.", tag: "Comunidade" },
   { text: "Cada questão é um passo.", tag: "Evolução" },
   { text: "Inteligência que vira aprovação.", tag: "Premium" },
-  { text: "Bom Estudo. A casa de quem passa.", tag: "Pertencimento" },
+  { text: "Norta. A casa de quem passa.", tag: "Pertencimento" },
   { text: "Foco no que importa. Resto a gente cuida.", tag: "Clareza" },
 ];
 
@@ -78,7 +78,7 @@ export default function MarcaPage() {
                 <span className="text-gradient">quem passa.</span>
               </h1>
               <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-xl">
-                Bom Estudo não é cursinho. É um <strong className="text-foreground">movimento</strong>. Uma comunidade de quem decidiu que esse ano a vaga é nossa.
+                Norta não é cursinho. É um <strong className="text-foreground">movimento</strong>. Uma comunidade de quem decidiu que esse ano a vaga é nossa.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button size="lg" className="bg-gradient-cta shadow-glow">Entrar pra Comunidade</Button>
@@ -200,7 +200,7 @@ export default function MarcaPage() {
               <div className="font-display text-4xl md:text-7xl font-black text-white leading-[0.95] max-w-4xl">
                 "{slogans[picked].text}"
               </div>
-              <div className="mt-8 text-xs tracking-[0.3em] text-slate-500">— BOM ESTUDO · BE. {String(picked+1).padStart(2,"0")}/{String(slogans.length).padStart(2,"0")}</div>
+              <div className="mt-8 text-xs tracking-[0.3em] text-slate-500">— NORTA · BE. {String(picked+1).padStart(2,"0")}/{String(slogans.length).padStart(2,"0")}</div>
             </div>
           </Card>
 

@@ -20,7 +20,7 @@ export const Route = createFileRoute("/auth")({
   }),
   head: () => ({
     meta: [
-      { title: "Entrar — Bom Estudo Enem" },
+      { title: "Entrar — Norta" },
       { name: "description", content: "Entre para salvar seu plano de estudos personalizado." },
     ],
   }),

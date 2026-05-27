@@ -64,7 +64,7 @@ export const Route = createFileRoute("/metas")({
   component: MetasPage,
   head: () => ({
     meta: [
-      { title: "Metas — Bom Estudo" },
+      { title: "Metas — Norta" },
       { name: "description", content: "Defina metas diárias, semanais, mensais e acompanhe sua evolução." },
     ],
   }),

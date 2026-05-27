@@ -9,7 +9,7 @@ export function Footer() {
             <div className="w-8 h-8 rounded-lg bg-gradient-cta flex items-center justify-center">
               <GraduationCap className="w-4 h-4 text-white" />
             </div>
-            Bom Estudo <span className="text-gradient">Enem</span>
+            Norta <span className="text-gradient">Enem</span>
           </div>
           <p className="text-sm text-muted-foreground">A plataforma gamificada que transforma a sua preparação para o ENEM.</p>
         </div>
@@ -33,7 +33,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border/50 py-6 text-center text-sm text-muted-foreground">
-        © 2026 Bom Estudo Enem. Feito com 💜 para você passar.
+        © 2026 Norta. Feito com 💜 para você passar.
       </div>
     </footer>
   );

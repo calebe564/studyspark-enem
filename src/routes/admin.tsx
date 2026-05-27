@@ -11,7 +11,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
   head: () => ({
     meta: [
-      { title: "Admin · Bom Estudo" },
+      { title: "Admin · Norta" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
@@ -65,7 +65,7 @@ function AdminLayout() {
             <ShieldCheck className="w-5 h-5 text-white" />
           </div>
           <div>
-            <div className="text-[10px] tracking-[0.25em] text-white/40 font-bold">BOM ESTUDO</div>
+            <div className="text-[10px] tracking-[0.25em] text-white/40 font-bold">NORTA</div>
             <div className="font-display font-bold text-sm">Admin Console</div>
           </div>
         </div>

@@ -16,7 +16,7 @@ import {
 export const Route = createFileRoute("/conquistas")({
   head: () => ({
     meta: [
-      { title: "Conquistas — Bom Estudo Enem" },
+      { title: "Conquistas — Norta" },
       { name: "description", content: "Colecione badges e conquistas pelo seu progresso nos estudos." },
     ],
   }),
