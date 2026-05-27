@@ -11,7 +11,8 @@ export type PremiumAlertRow = {
   unique_users: number;
   window_minutes: number;
   threshold: number;
-  metadata: Record<string, unknown> | null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  metadata: Record<string, any> | null;
   acknowledged_at: string | null;
   acknowledged_by: string | null;
   created_at: string;
