@@ -38,7 +38,7 @@ function CardSkeleton({ className = "" }: { className?: string }) {
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — Bom Estudo Enem" },
+      { title: "Dashboard — Norta" },
       { name: "description", content: "Acompanhe seu progresso, missões diárias e plano de estudos." },
     ],
   }),

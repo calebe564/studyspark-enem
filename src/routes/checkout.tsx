@@ -33,7 +33,7 @@ export const Route = createFileRoute("/checkout")({
   }),
   head: () => ({
     meta: [
-      { title: "Checkout Seguro | Bom Estudo Premium" },
+      { title: "Checkout Seguro | Norta Premium" },
       { name: "description", content: "Garanta sua vaga premium com pagamento 100% seguro." },
     ],
   }),
@@ -111,7 +111,7 @@ function CheckoutPage() {
       <header className="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex items-center justify-between">
         <Link to="/" className="font-display font-bold flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-gradient-cta flex items-center justify-center text-white text-xs font-bold">BE</div>
-          Bom Estudo
+          Norta
         </Link>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Lock className="w-3.5 h-3.5" /> Checkout seguro
@@ -205,7 +205,7 @@ function CheckoutPage() {
                   </Badge>
                 </div>
                 <div className="text-xs uppercase tracking-wider opacity-90">Plano anual</div>
-                <h3 className="font-display font-bold text-2xl mt-1">Bom Estudo Elite</h3>
+                <h3 className="font-display font-bold text-2xl mt-1">Norta Elite</h3>
                 <p className="text-sm opacity-90 mt-1">Acesso completo até a aprovação</p>
               </div>
 

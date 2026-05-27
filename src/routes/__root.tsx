@@ -32,21 +32,22 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Bom Estudo Enem — Plano de estudos personalizado para o ENEM" },
+      { title: "Norta — Plano de estudos personalizado para o ENEM" },
       { name: "description", content: "Plataforma gamificada que cria seu plano de estudos personalizado para o ENEM. Diagnóstico, simulados, ranking e muito mais." },
-      { name: "author", content: "Bom Estudo Enem" },
-      { property: "og:title", content: "Bom Estudo Enem — Plano de estudos personalizado para o ENEM" },
+      { name: "author", content: "Norta" },
+      { property: "og:title", content: "Norta — Plano de estudos personalizado para o ENEM" },
       { property: "og:description", content: "Plataforma gamificada que cria seu plano de estudos personalizado para o ENEM. Diagnóstico, simulados, ranking e muito mais." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Bom Estudo Enem — Plano de estudos personalizado para o ENEM" },
+      { name: "twitter:title", content: "Norta — Plano de estudos personalizado para o ENEM" },
       { name: "twitter:description", content: "Plataforma gamificada que cria seu plano de estudos personalizado para o ENEM. Diagnóstico, simulados, ranking e muito mais." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b71d6f32-8581-4ed0-814b-41e856ff61a0/id-preview-afd1c769--b46d44cb-49ab-4266-a589-791c50002c1d.lovable.app-1778552358940.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b71d6f32-8581-4ed0-814b-41e856ff61a0/id-preview-afd1c769--b46d44cb-49ab-4266-a589-791c50002c1d.lovable.app-1778552358940.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       // Preload das fontes críticas do hero (Sora 700 — headline H1 = LCP; Inter 400 — body).
       // fetchpriority="high" prioriza a fonte do LCP no Mobile, reduzindo o tempo até render do texto.
       { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous", fetchpriority: "high" },

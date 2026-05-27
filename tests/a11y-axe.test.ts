@@ -70,7 +70,7 @@ async function runAxe(html: string, label: string) {
 const shellOpen = `
   <a href="#main-content" class="sr-only">Pular para o conteúdo principal</a>
   <header><nav aria-label="Principal">
-    <a href="/" aria-label="Início">Bom Estudo Enem</a>
+    <a href="/" aria-label="Início">Norta</a>
     <a href="/busca" aria-label="Buscar">🔍</a>
   </nav></header>
   <main id="main-content">

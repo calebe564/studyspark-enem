@@ -60,7 +60,7 @@ export const Route = createFileRoute("/simulados")({
   ),
   head: () => ({
     meta: [
-      { title: "Simulados ENEM — Bom Estudo" },
+      { title: "Simulados ENEM — Norta" },
       { name: "description", content: "Faça simulados estilo ENEM com cronômetro real, cálculo TRI e análise detalhada." },
     ],
   }),

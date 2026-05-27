@@ -1,34 +1,119 @@
-import { GraduationCap } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 /**
- * Logo oficial da marca Bom Estudo Enem.
+ * NORTA — Marca oficial.
  *
- * Design minimalista: o nome é escrito em sans-serif moderna (Sora) com cor
- * azul-marinho sofisticada. Um ícone sutil de chapéu de formatura (Lucide)
- * flutua acima da letra "O" de "Bom", simulando um logotipo institucional
- * de educação.
+ * Composição: ícone geométrico de "N" em linhas finas com eixos cartesianos
+ * sutis ao fundo e um ponto dourado proeminente no topo do eixo vertical
+ * (o "north point"). Wordmark em ultralight com letter-spacing amplo.
  */
-export function Logo({ className = "" }: { className?: string }) {
+
+const GOLD = "#c9a96e";
+const GOLD_LIGHT = "#e8c97e";
+
+type NortaIconProps = {
+  size?: number;
+  variant?: "dark" | "light";
+  className?: string;
+};
+
+export function NortaIcon({ size = 28, variant = "dark", className = "" }: NortaIconProps) {
+  const stroke = variant === "light" ? "#0d0c0b" : GOLD;
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 40 40"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+      role="img"
+    >
+      {/* Eixos cartesianos sutis */}
+      <line x1="4" y1="20" x2="36" y2="20" stroke={GOLD} strokeWidth="1" opacity="0.18" strokeLinecap="round" />
+      <line x1="20" y1="4" x2="20" y2="36" stroke={GOLD} strokeWidth="1" opacity="0.18" strokeLinecap="round" />
+
+      {/* Pontos dourados nas extremidades dos eixos (baixa opacidade) */}
+      <circle cx="4" cy="20" r="0.9" fill={GOLD} opacity="0.55" />
+      <circle cx="36" cy="20" r="0.9" fill={GOLD} opacity="0.55" />
+      <circle cx="20" cy="36" r="0.9" fill={GOLD} opacity="0.55" />
+
+      {/* "N" geométrico minimalista — linhas finas */}
+      <path
+        d="M 9 30 L 9 10 L 31 30 L 31 10"
+        stroke={stroke}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+
+      {/* Vértices superiores do N — círculos dourados ligeiramente maiores */}
+      <circle cx="9" cy="10" r="1.6" fill={GOLD} />
+      <circle cx="31" cy="10" r="1.6" fill={GOLD} />
+
+      {/* North point — círculo dourado proeminente no topo do eixo vertical */}
+      <circle cx="20" cy="4" r="2.6" fill={GOLD_LIGHT} />
+      <circle cx="20" cy="4" r="2.6" fill={GOLD} opacity="0.6" />
+    </svg>
+  );
+}
+
+type LogoProps = {
+  className?: string;
+  showTagline?: boolean;
+  variant?: "dark" | "light";
+  iconSize?: number;
+};
+
+export function Logo({
+  className = "",
+  showTagline = false,
+  variant = "dark",
+  iconSize = 30,
+}: LogoProps) {
+  const wordColor = variant === "light" ? "#0d0c0b" : GOLD;
+  const lineColor = variant === "light" ? "#0d0c0b" : GOLD;
+
   return (
     <Link
       to="/"
-      className={`flex items-center gap-2 shrink-0 min-w-0 ${className}`}
-      aria-label="Bom Estudo Enem — Página inicial"
+      className={`flex items-center gap-3 shrink-0 min-w-0 ${className}`}
+      aria-label="Norta — Página inicial"
     >
-      {/* Wordmark com chapéu sobre o "O" */}
-      <span className="relative font-display font-bold text-base lg:text-lg tracking-tight text-[#8ab4d9]">
-        {/* Ícone de formatura sutil acima do "O" de "Bom" */}
-        <span className="absolute -top-[13px] left-[11px] lg:left-[13px] pointer-events-none">
-          <GraduationCap
-            className="w-3 h-3 lg:w-[14px] lg:h-[14px] text-[#8ab4d9]"
-            strokeWidth={2.2}
-            aria-hidden="true"
-          />
+      <NortaIcon size={iconSize} variant={variant} />
+      <span className="flex flex-col leading-none">
+        <span
+          className="font-display"
+          style={{
+            color: wordColor,
+            fontWeight: 200,
+            letterSpacing: "0.2em",
+            fontSize: "1.05rem",
+          }}
+        >
+          NORTA
         </span>
-
-        <span className="text-[#8ab4d9]">Bom Estudo </span>
-        <span className="text-[#c9a84c]">Enem</span>
+        {showTagline && (
+          <>
+            <span
+              aria-hidden="true"
+              className="mt-1.5 block h-px w-full"
+              style={{ background: lineColor, opacity: 0.6 }}
+            />
+            <span
+              className="mt-1.5 text-[9px] uppercase"
+              style={{
+                color: wordColor,
+                opacity: 0.5,
+                letterSpacing: "0.6em",
+                fontWeight: 300,
+              }}
+            >
+              Plataforma de Estudos
+            </span>
+          </>
+        )}
       </span>
     </Link>
   );

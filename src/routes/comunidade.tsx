@@ -18,7 +18,7 @@ export const Route = createFileRoute("/comunidade")({
   component: ComunidadePage,
   head: () => ({
     meta: [
-      { title: "Comunidade | Bom Estudo" },
+      { title: "Comunidade | Norta" },
       { name: "description", content: "Conecte-se com outros alunos: grupos de estudo, feed de progresso, desafios e ranking social." },
     ],
   }),

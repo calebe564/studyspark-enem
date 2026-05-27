@@ -50,7 +50,7 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(22);
-  doc.text("Bom Estudo", M, 40);
+  doc.text("Norta", M, 40);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.setTextColor(200, 200, 210);
@@ -248,7 +248,7 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(130, 130, 140);
-    doc.text("Bom Estudo · A casa de quem passa.", M, H - 24);
+    doc.text("Norta · A casa de quem passa.", M, H - 24);
     doc.text(`Página ${p} de ${pages}`, W - M, H - 24, { align: "right" });
   }
 

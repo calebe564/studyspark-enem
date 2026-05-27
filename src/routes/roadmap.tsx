@@ -15,7 +15,7 @@ export const Route = createFileRoute("/roadmap")({
   component: RoadmapPage,
   head: () => ({
     meta: [
-      { title: "Roadmap da Aprovação | Bom Estudo" },
+      { title: "Roadmap da Aprovação | Norta" },
       { name: "description", content: "Sua jornada visual até a aprovação no ENEM, com checkpoints, metas e desbloqueios." },
     ],
   }),

@@ -12,7 +12,7 @@ import { trackFunnelStep } from "@/lib/analytics";
 export const Route = createFileRoute("/diagnostico")({
   head: () => ({
     meta: [
-      { title: "Teste de nível — Bom Estudo Enem" },
+      { title: "Teste de nível — Norta" },
       { name: "description", content: "Faça o teste rápido e descubra seu nível atual no ENEM." },
     ],
   }),

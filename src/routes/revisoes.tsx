@@ -21,7 +21,7 @@ import {
 export const Route = createFileRoute("/revisoes")({
   head: () => ({
     meta: [
-      { title: "Revisões inteligentes — Bom Estudo Enem" },
+      { title: "Revisões inteligentes — Norta" },
       { name: "description", content: "Sistema de revisão automática com curva do esquecimento, calendário e prioridade por matéria fraca." },
     ],
   }),

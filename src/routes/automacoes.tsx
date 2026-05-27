@@ -15,7 +15,7 @@ import {
 export const Route = createFileRoute("/automacoes")({
   head: () => ({
     meta: [
-      { title: "Automações Email & WhatsApp | Bom Estudo" },
+      { title: "Automações Email & WhatsApp | Norta" },
       { name: "description", content: "Automações inteligentes de email e WhatsApp: recuperar abandono, lembrar revisões, avisar streak, vender premium e enviar motivação." },
       { property: "og:title", content: "Automações Email & WhatsApp" },
       { property: "og:description", content: "Aumente retenção e conversão com mensagens personalizadas e segmentadas." },

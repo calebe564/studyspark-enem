@@ -31,7 +31,7 @@ export const Route = createFileRoute("/performance")({
   component: PerformancePage,
   head: () => ({
     meta: [
-      { title: "Performance — Bom Estudo" },
+      { title: "Performance — Norta" },
       { name: "description", content: "Acompanhe sua evolução com gráficos detalhados de desempenho." },
     ],
   }),
