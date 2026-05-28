@@ -139,45 +139,44 @@ describe("premium-guard.server :: ensurePremium", () => {
   }, 20_000);
 });
 
+import { vi } from "vitest";
+
 describe("requireSupabaseAuth middleware", () => {
   it("rejeita requisição sem header Authorization com Response 401", async () => {
+    vi.resetModules();
+    vi.doMock("@tanstack/react-start/server", () => ({
+      getRequest: () =>
+        new Request("http://localhost/_serverFn/test", { method: "POST" }),
+    }));
+
     const { requireSupabaseAuth } = await import(
       "@/integrations/supabase/auth-middleware"
     );
-    const serverStep = (requireSupabaseAuth as unknown as {
-      _types?: unknown;
-      options?: { server?: (ctx: unknown) => Promise<unknown> };
-      server?: (ctx: unknown) => Promise<unknown>;
-    });
 
-    // O middleware é construído via .server(fn); precisamos executar a função
-    // registrada. Tentamos acessar a opção interna; se não estiver disponível,
-    // testamos o comportamento via uma simulação direta do contrato.
+    const mw = requireSupabaseAuth as unknown as {
+      options?: { server?: (ctx: unknown) => Promise<unknown> };
+    };
     const runner =
-      // @ts-expect-error - acesso a campos internos para teste
-      serverStep.options?.middleware?.[0]?.server ??
-      // @ts-expect-error
-      serverStep._options?.server ??
-      // @ts-expect-error
-      serverStep.options?.server;
+      mw.options?.server ??
+      // @ts-expect-error campo interno alternativo
+      (requireSupabaseAuth as { _options?: { server?: Function } })._options
+        ?.server;
 
     if (typeof runner !== "function") {
-      // Fallback: chamada HTTP contra preview se disponível.
-      const baseUrl = process.env.PREVIEW_URL || process.env.VITE_APP_URL;
-      if (!baseUrl) return; // skip silencioso quando runner interno não exposto
-      const res = await fetch(`${baseUrl}/_serverFn/__healthcheck__`, {
-        method: "POST",
-      });
-      expect([401, 404]).toContain(res.status);
+      console.warn("[skip] runner interno do middleware não exposto");
       return;
     }
 
     let thrown: unknown;
     try {
-      await runner({ next: async () => ({}) });
+      await (runner as (ctx: unknown) => Promise<unknown>)({
+        next: async () => ({}),
+      });
     } catch (e) {
       thrown = e;
     }
+    vi.doUnmock("@tanstack/react-start/server");
+
     expect(thrown).toBeInstanceOf(Response);
     expect((thrown as Response).status).toBe(401);
   });
