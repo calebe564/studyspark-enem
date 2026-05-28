@@ -19,6 +19,7 @@ import {
 import { cn } from "@/lib/utils";
 import { RequireAuth } from "@/components/RequireAuth";
 import { PremiumGate } from "@/components/PremiumGate";
+import { Premium402Notice, isPremium402Error } from "@/components/Premium402Notice";
 
 type Stage = "intro" | "exam" | "result";
 type GradedQuestion = {
@@ -72,6 +73,8 @@ function SimuladosPage() {
 
   const [questions, setQuestions] = useState<PublicSimQuestion[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [premiumBlocked, setPremiumBlocked] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [stage, setStage] = useState<Stage>("intro");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [current, setCurrent] = useState(0);
@@ -93,14 +96,21 @@ function SimuladosPage() {
   // Fetch questions from premium-gated server fn
   useEffect(() => {
     let cancelled = false;
+    setLoadError(null);
+    setPremiumBlocked(false);
     fetchQuestions()
       .then((res) => { if (!cancelled) setQuestions(res.questions); })
       .catch((err) => {
-        console.error("Falha ao carregar simulado", err);
-        if (!cancelled) setLoadError("Não foi possível carregar o simulado. Recarregue a página.");
+        if (cancelled) return;
+        if (isPremium402Error(err)) {
+          setPremiumBlocked(true);
+        } else {
+          console.error("Falha ao carregar simulado", err);
+          setLoadError("Não foi possível carregar o simulado. Recarregue a página.");
+        }
       });
     return () => { cancelled = true; };
-  }, [fetchQuestions]);
+  }, [fetchQuestions, reloadKey]);
 
   async function finishExam() {
     if (!questions || grading) return;
@@ -171,6 +181,23 @@ function SimuladosPage() {
 
   function answer(qid: string, letter: string) {
     setAnswers((a) => ({ ...a, [qid]: letter }));
+  }
+
+  if (premiumBlocked) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="max-w-2xl mx-auto px-4 py-12">
+          <div className="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 ring-1 ring-white/10 overflow-hidden">
+            <Premium402Notice
+              context="os simulados completos"
+              source="simulados_402"
+              onRetry={() => setReloadKey((k) => k + 1)}
+            />
+          </div>
+        </main>
+      </div>
+    );
   }
 
   if (loadError) {

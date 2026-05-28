@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { RequireAuth } from "@/components/RequireAuth";
 import { PremiumGate } from "@/components/PremiumGate";
 import { getPremiumLesson } from "@/lib/lessons.functions";
+import { Premium402Notice, isPremium402Error } from "@/components/Premium402Notice";
 
 export const Route = createFileRoute("/aula")({
   head: () => ({
@@ -246,15 +247,24 @@ function AulaPage() {
                   playsInline
                 />
               ) : lessonQuery.isError ? (
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-white/90 gap-3 px-6 text-center">
-                  <AlertTriangle className="w-8 h-8 text-amber-400" aria-hidden="true" />
-                  <p className="text-sm max-w-sm">
-                    Não foi possível carregar esta aula. Verifique sua conexão e tente novamente.
-                  </p>
-                  <Button size="sm" variant="secondary" onClick={() => lessonQuery.refetch()}>
-                    Tentar novamente
-                  </Button>
-                </div>
+                isPremium402Error(lessonQuery.error) ? (
+                  <Premium402Notice
+                    variant="overlay"
+                    context="esta aula completa"
+                    source="aula_402"
+                    onRetry={() => lessonQuery.refetch()}
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-white/90 gap-3 px-6 text-center">
+                    <AlertTriangle className="w-8 h-8 text-amber-400" aria-hidden="true" />
+                    <p className="text-sm max-w-sm">
+                      Não foi possível carregar esta aula. Verifique sua conexão e tente novamente.
+                    </p>
+                    <Button size="sm" variant="secondary" onClick={() => lessonQuery.refetch()}>
+                      Tentar novamente
+                    </Button>
+                  </div>
+                )
               ) : (
                 <div
                   className="absolute inset-0 flex items-center justify-center text-white/80"
