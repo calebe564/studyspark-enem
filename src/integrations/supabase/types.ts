@@ -360,6 +360,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      purge_old_premium_access_logs: {
+        Args: { retention_days?: number }
+        Returns: number
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
