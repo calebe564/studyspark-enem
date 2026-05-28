@@ -19,6 +19,7 @@ import {
 import { cn } from "@/lib/utils";
 import { RequireAuth } from "@/components/RequireAuth";
 import { PremiumGate } from "@/components/PremiumGate";
+import { Premium402Notice, isPremium402Error } from "@/components/Premium402Notice";
 
 type Stage = "intro" | "exam" | "result";
 type GradedQuestion = {
