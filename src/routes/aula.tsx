@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { RequireAuth } from "@/components/RequireAuth";
 import { PremiumGate } from "@/components/PremiumGate";
 import { getPremiumLesson } from "@/lib/lessons.functions";
+import { Premium402Notice, isPremium402Error } from "@/components/Premium402Notice";
 
 export const Route = createFileRoute("/aula")({
   head: () => ({
