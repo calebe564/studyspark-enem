@@ -96,14 +96,21 @@ function SimuladosPage() {
   // Fetch questions from premium-gated server fn
   useEffect(() => {
     let cancelled = false;
+    setLoadError(null);
+    setPremiumBlocked(false);
     fetchQuestions()
       .then((res) => { if (!cancelled) setQuestions(res.questions); })
       .catch((err) => {
-        console.error("Falha ao carregar simulado", err);
-        if (!cancelled) setLoadError("Não foi possível carregar o simulado. Recarregue a página.");
+        if (cancelled) return;
+        if (isPremium402Error(err)) {
+          setPremiumBlocked(true);
+        } else {
+          console.error("Falha ao carregar simulado", err);
+          setLoadError("Não foi possível carregar o simulado. Recarregue a página.");
+        }
       });
     return () => { cancelled = true; };
-  }, [fetchQuestions]);
+  }, [fetchQuestions, reloadKey]);
 
   async function finishExam() {
     if (!questions || grading) return;
