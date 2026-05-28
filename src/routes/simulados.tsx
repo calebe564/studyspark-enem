@@ -73,6 +73,8 @@ function SimuladosPage() {
 
   const [questions, setQuestions] = useState<PublicSimQuestion[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [premiumBlocked, setPremiumBlocked] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [stage, setStage] = useState<Stage>("intro");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [current, setCurrent] = useState(0);
