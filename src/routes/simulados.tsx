@@ -183,6 +183,23 @@ function SimuladosPage() {
     setAnswers((a) => ({ ...a, [qid]: letter }));
   }
 
+  if (premiumBlocked) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="max-w-2xl mx-auto px-4 py-12">
+          <div className="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 ring-1 ring-white/10 overflow-hidden">
+            <Premium402Notice
+              context="os simulados completos"
+              source="simulados_402"
+              onRetry={() => setReloadKey((k) => k + 1)}
+            />
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   if (loadError) {
     return (
       <div className="min-h-screen bg-background">
