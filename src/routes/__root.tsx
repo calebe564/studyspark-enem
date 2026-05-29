@@ -1,9 +1,11 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
+import { CustomCursor } from "@/components/CustomCursor";
 
 import appCss from "../styles.css?url";
-import soraLatin700 from "@fontsource/sora/files/sora-latin-700-normal.woff2?url";
+import playfairLatin400 from "@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2?url";
 import interLatin400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
+
 
 function NotFoundComponent() {
   return (
@@ -48,10 +50,10 @@ export const Route = createRootRoute({
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      // Preload das fontes críticas do hero (Sora 700 — headline H1 = LCP; Inter 400 — body).
-      // fetchpriority="high" prioriza a fonte do LCP no Mobile, reduzindo o tempo até render do texto.
-      { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous", fetchpriority: "high" },
+      // Preload critical fonts — Playfair Display (display headings/LCP) and Inter 400 (body).
+      { rel: "preload", as: "font", type: "font/woff2", href: playfairLatin400, crossOrigin: "anonymous", fetchpriority: "high" },
       { rel: "preload", as: "font", type: "font/woff2", href: interLatin400, crossOrigin: "anonymous" },
+
     ],
   }),
   shellComponent: RootShell,
@@ -107,6 +109,8 @@ function RootComponent() {
       </nav>
       <Outlet />
       <Toaster richColors position="top-center" />
+      <CustomCursor />
+
     </>
   );
 }
