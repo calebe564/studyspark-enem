@@ -132,7 +132,7 @@ function AuthPage() {
             <LogoStacked iconSize={56} />
           </div>
 
-          </div>
+
           <h1 className="text-2xl font-bold text-center mb-1">
             {mode === "signin" ? "Entrar" : "Criar conta"}
           </h1>
