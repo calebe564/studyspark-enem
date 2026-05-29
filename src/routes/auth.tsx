@@ -128,9 +128,11 @@ function AuthPage() {
       <Navbar />
       <main id="main-content">
       <section className="max-w-md mx-auto px-4 py-12">
+        <Card className="p-8">
           <div className="flex flex-col items-center mb-6">
             <LogoStacked iconSize={56} />
           </div>
+
 
 
           <h1 className="text-2xl font-bold text-center mb-1">
