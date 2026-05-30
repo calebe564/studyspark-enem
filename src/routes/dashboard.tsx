@@ -378,18 +378,18 @@ function Dashboard() {
 
 function BigStat({ icon: Icon, value, label, ariaLabel }: { icon: typeof Flame; value: string | number; label: string; ariaLabel?: string }) {
   return (
-    <div className="bg-white/15 backdrop-blur rounded-2xl p-3 text-center border border-white/20" aria-label={ariaLabel}>
-      <Icon className="w-5 h-5 mx-auto mb-1" aria-hidden="true" />
-      <div className="font-bold text-lg leading-tight">{value}</div>
-      <div className="text-[10px] uppercase tracking-wide opacity-80">{label}</div>
+    <div className="bg-background/40 backdrop-blur rounded-md p-4 text-center border border-border/60" aria-label={ariaLabel}>
+      <Icon className="w-4 h-4 mx-auto mb-2 text-gold" aria-hidden="true" />
+      <div className="font-display text-xl font-light leading-tight">{value}</div>
+      <div className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground mt-1">{label}</div>
     </div>
   );
 }
 
 function SectionHeader({ icon: Icon, title, right }: { icon: typeof Flame; title: string; right?: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between mb-4">
-      <h3 className="font-bold text-lg flex items-center gap-2"><Icon className="w-5 h-5 text-primary" /> {title}</h3>
+    <div className="flex items-center justify-between mb-5">
+      <h3 className="font-display text-xl font-light flex items-center gap-2.5"><Icon className="w-4 h-4 text-gold" /> {title}</h3>
       {right}
     </div>
   );
