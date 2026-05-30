@@ -311,11 +311,11 @@ function Dashboard() {
                 {ranking.map((r) => (
                   <div key={r.n} className={`flex items-center justify-between p-2 rounded-lg ${r.you ? "bg-gradient-card border border-primary/30" : ""}`}>
                     <div className="flex items-center gap-3">
-                      <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
-                        r.p === 1 ? "bg-warning/20 text-warning" :
-                        r.p === 2 ? "bg-muted text-foreground" :
-                        r.p === 3 ? "bg-orange-500/20 text-orange-600" :
-                        r.you ? "bg-primary text-primary-foreground" : "bg-muted"
+                      <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs ${
+                        r.p === 1 ? "bg-gold/15 text-gold border border-gold/30" :
+                        r.p === 2 ? "bg-muted text-foreground border border-border" :
+                        r.p === 3 ? "bg-accent text-gold/80 border border-gold/20" :
+                        r.you ? "bg-gold text-primary-foreground" : "bg-muted text-muted-foreground"
                       }`}>{r.p === 1 ? <Award className="w-4 h-4" /> : r.p}</div>
                       <div>
                         <div className="text-sm font-medium">{r.n}</div>
