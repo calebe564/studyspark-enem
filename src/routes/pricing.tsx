@@ -144,48 +144,48 @@ function Pricing() {
             return (
               <Card
                 key={p.key}
-                className={`relative p-6 md:p-7 flex flex-col transition-all ${
+                className={`relative p-7 md:p-8 flex flex-col transition-all ${
                   p.highlight
-                    ? "border-2 border-primary shadow-glow md:scale-105 md:-translate-y-2 bg-gradient-card"
-                    : "hover:border-primary/30"
+                    ? "border border-gold/60 md:-translate-y-3 bg-gradient-card shadow-card"
+                    : "border-border/60 hover:border-gold/40"
                 }`}
               >
                 {p.badge && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                    <Badge className="bg-gradient-cta text-white shadow-glow px-3 py-1">
-                      <Star className="w-3 h-3 mr-1 fill-current" /> {p.badge}
-                    </Badge>
+                    <span className="bg-gold text-primary-foreground text-[9px] tracking-[0.3em] uppercase px-3 py-1.5 rounded-sm inline-flex items-center gap-1.5">
+                      <Star className="w-2.5 h-2.5 fill-current" /> {p.badge}
+                    </span>
                   </div>
                 )}
 
-                <div className="flex items-center gap-2 mb-2">
-                  <p.icon className={`w-5 h-5 ${p.highlight ? "text-primary" : "text-muted-foreground"}`} />
-                  <h3 className="font-bold text-xl">{p.name}</h3>
+                <div className="flex items-center gap-2 mb-3">
+                  <p.icon className={`w-4 h-4 ${p.highlight ? "text-gold" : "text-muted-foreground"}`} />
+                  <span className="section-label !text-[10px] !tracking-[0.4em]">{p.name}</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-5">{p.tagline}</p>
+                <p className="font-display text-xl font-light mb-6 leading-snug">{p.tagline}</p>
 
-                <div className="mb-2 min-h-[110px]">
+                <div className="mb-6 min-h-[110px]">
                   {p.monthly === 0 ? (
-                    <div className="text-4xl font-display font-bold">R$ 0</div>
+                    <div className="font-display text-5xl font-light">R$ 0</div>
                   ) : (
                     <>
                       <div className="flex items-baseline gap-1">
-                        <span className="text-4xl font-display font-bold">
+                        <span className="font-display text-5xl font-light">
                           R$ {fmt(p.monthly)}
                         </span>
-                        <span className="text-sm text-muted-foreground">/mês</span>
+                        <span className="text-xs text-muted-foreground uppercase tracking-widest ml-2">/mês</span>
                       </div>
                       {annual ? (
-                        <div className="text-xs text-muted-foreground mt-1">
+                        <div className="text-xs text-muted-foreground mt-2 font-light">
                           R$ {fmt(p.annualTotal)} cobrado anualmente
                         </div>
                       ) : (
-                        <div className="text-xs text-muted-foreground mt-1">
+                        <div className="text-xs text-muted-foreground mt-2 font-light">
                           ou R$ {fmt(p.annualTotal)}/ano à vista
                         </div>
                       )}
                       {economy > 0 && annual && (
-                        <div className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-success bg-success/10 px-2 py-1 rounded-full">
+                        <div className="mt-3 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.25em] text-gold border border-gold/30 px-2.5 py-1 rounded-sm">
                           <TrendingDown className="w-3 h-3" /> Economize R$ {economy} no ano
                         </div>
                       )}
@@ -194,23 +194,23 @@ function Pricing() {
                 </div>
 
                 <Button
-                  className={`w-full mt-3 ${p.highlight ? "bg-gradient-cta shadow-glow" : ""}`}
-                  variant={p.highlight ? "default" : p.key === "free" ? "outline" : "secondary"}
+                  className="w-full"
+                  variant={p.highlight ? "default" : "outline"}
                   size="lg"
                   asChild
                 >
                   <Link to={p.ctaTo}>{p.cta}</Link>
                 </Button>
 
-                <div className="mt-6 space-y-2.5 flex-1">
+                <div className="mt-8 pt-6 border-t border-border/40 space-y-3 flex-1">
                   {p.features.map((f) => (
-                    <div key={f.label} className="flex items-start gap-2 text-sm">
+                    <div key={f.label} className="flex items-start gap-2.5 text-sm font-light">
                       {f.included ? (
-                        <Check className="w-4 h-4 text-success shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-gold shrink-0 mt-1" />
                       ) : (
-                        <X className="w-4 h-4 text-muted-foreground/40 shrink-0 mt-0.5" />
+                        <X className="w-3.5 h-3.5 text-muted-foreground/40 shrink-0 mt-1" />
                       )}
-                      <span className={f.included ? "" : "text-muted-foreground/60 line-through"}>
+                      <span className={f.included ? "" : "text-muted-foreground/50 line-through"}>
                         {f.label}
                       </span>
                     </div>
