@@ -1,12 +1,11 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import {
-  Lock, Crown, Check, Sparkles, ShieldCheck, Flame, ArrowRight,
+  Lock, Crown, Sparkles, ShieldCheck, Flame, ArrowRight,
   Zap, GraduationCap, FileText, PenLine, BookOpen, AlertTriangle,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { DEFAULT_PLAN, type CheckoutPlanKey } from "@/lib/checkout-plans";
 import { track, trackFunnelStep, resolveContext } from "@/lib/analytics";
 
