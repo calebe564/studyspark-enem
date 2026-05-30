@@ -3,7 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+
 import { Check, X, Sparkles, Zap, Crown, Star, TrendingDown, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 
