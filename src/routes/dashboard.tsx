@@ -119,39 +119,39 @@ function Dashboard() {
   ].sort((a, b) => b.xp - a.xp).map((r, i) => ({ ...r, p: i + 1 }));
 
   return (
-    <div className="min-h-screen bg-muted/20">
+    <div className="min-h-screen bg-gradient-mesh">
       <Navbar />
       <main id="main-content">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-10 space-y-6">
-        {/* HERO STATS */}
-        <Card className="p-6 md:p-8 bg-gradient-cta text-white shadow-glow relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-glow opacity-40" />
-          <div className="relative grid md:grid-cols-[1fr_auto] gap-6 items-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-12 space-y-6">
+        {/* HERO STATS — editorial */}
+        <Card className="p-6 md:p-10 bg-gradient-card border-border/60 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-glow opacity-60 pointer-events-none" />
+          <div className="relative grid md:grid-cols-[1fr_auto] gap-8 items-center">
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <Badge className="bg-white/20 text-white border-white/30 backdrop-blur">
-                  {isPremium ? <><Crown className="w-3 h-3 mr-1" /> PREMIUM</> : "PLANO FREE"}
-                </Badge>
-              </div>
-              <h1 className="text-2xl md:text-4xl font-display font-bold mb-1">
-                Olá, {user?.user_metadata?.display_name || user?.email?.split("@")[0] || "Estudante"} 👋
+              <span className="section-label mb-4">
+                {isPremium ? "Norta · Membro Premium" : "Norta · Plano Free"}
+              </span>
+              <h1 className="font-display text-3xl md:text-5xl font-light mb-2 leading-tight">
+                Olá, <em className="italic-gold">{user?.user_metadata?.display_name || user?.email?.split("@")[0] || "Estudante"}</em>
               </h1>
-              <p className="opacity-90 mb-4">Nível {plan.level} · meta {plan.targetScore} pts no ENEM</p>
+              <p className="text-muted-foreground font-light mb-6">
+                Nível {plan.level} — meta de <span className="text-foreground">{plan.targetScore}</span> pontos no ENEM
+              </p>
 
               <div className="space-y-2 max-w-md">
-                <div className="flex justify-between text-xs opacity-90">
+                <div className="flex justify-between text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
                   <span>Nível {plan.userLevel}</span>
                   <span>{xpToNext} XP até o próximo</span>
                 </div>
                 <div
-                  className="h-3 rounded-full bg-white/20 overflow-hidden"
+                  className="h-px w-full bg-border/60 overflow-hidden"
                   role="progressbar"
                   aria-valuenow={Math.round(levelPct)}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-label={`Progresso do nível ${plan.userLevel}: ${Math.round(levelPct)}% concluído, faltam ${xpToNext} XP para o próximo nível`}
                 >
-                  <div className="h-full bg-white rounded-full transition-all" style={{ width: `${levelPct}%` }} />
+                  <div className="h-full bg-gold transition-all" style={{ width: `${levelPct}%` }} />
                 </div>
               </div>
             </div>
@@ -311,11 +311,11 @@ function Dashboard() {
                 {ranking.map((r) => (
                   <div key={r.n} className={`flex items-center justify-between p-2 rounded-lg ${r.you ? "bg-gradient-card border border-primary/30" : ""}`}>
                     <div className="flex items-center gap-3">
-                      <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
-                        r.p === 1 ? "bg-warning/20 text-warning" :
-                        r.p === 2 ? "bg-muted text-foreground" :
-                        r.p === 3 ? "bg-orange-500/20 text-orange-600" :
-                        r.you ? "bg-primary text-primary-foreground" : "bg-muted"
+                      <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs ${
+                        r.p === 1 ? "bg-gold/15 text-gold border border-gold/30" :
+                        r.p === 2 ? "bg-muted text-foreground border border-border" :
+                        r.p === 3 ? "bg-accent text-gold/80 border border-gold/20" :
+                        r.you ? "bg-gold text-primary-foreground" : "bg-muted text-muted-foreground"
                       }`}>{r.p === 1 ? <Award className="w-4 h-4" /> : r.p}</div>
                       <div>
                         <div className="text-sm font-medium">{r.n}</div>
@@ -351,17 +351,20 @@ function Dashboard() {
             </Card>
 
             {!isPremium && (
-              <Card className="p-6 bg-gradient-card border-2 border-primary/20">
-                <div className="flex items-start gap-3 mb-3">
-                  <Crown className="w-6 h-6 text-warning shrink-0" />
-                  <div>
-                    <div className="font-bold mb-1">Vire Premium</div>
-                    <p className="text-sm text-muted-foreground">Desbloqueie todas as aulas, simulados ENEM e correção de redação por IA.</p>
-                  </div>
+              <Card className="p-6 bg-gradient-card border border-gold/30 relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-glow opacity-50 pointer-events-none" />
+                <div className="relative">
+                  <span className="section-label mb-3">Premium</span>
+                  <h3 className="font-display text-xl font-light mb-2">
+                    Acesse a <em className="italic-gold">rota completa</em>
+                  </h3>
+                  <p className="text-sm text-muted-foreground font-light mb-5">
+                    Aulas completas, simulados ENEM e correção de redação por IA.
+                  </p>
+                  <Button className="w-full" asChild>
+                    <Link to="/pricing">Ver planos</Link>
+                  </Button>
                 </div>
-                <Button className="w-full bg-gradient-cta shadow-glow" asChild>
-                  <Link to="/pricing">Ver planos</Link>
-                </Button>
               </Card>
             )}
           </div>
@@ -375,18 +378,18 @@ function Dashboard() {
 
 function BigStat({ icon: Icon, value, label, ariaLabel }: { icon: typeof Flame; value: string | number; label: string; ariaLabel?: string }) {
   return (
-    <div className="bg-white/15 backdrop-blur rounded-2xl p-3 text-center border border-white/20" aria-label={ariaLabel}>
-      <Icon className="w-5 h-5 mx-auto mb-1" aria-hidden="true" />
-      <div className="font-bold text-lg leading-tight">{value}</div>
-      <div className="text-[10px] uppercase tracking-wide opacity-80">{label}</div>
+    <div className="bg-background/40 backdrop-blur rounded-md p-4 text-center border border-border/60" aria-label={ariaLabel}>
+      <Icon className="w-4 h-4 mx-auto mb-2 text-gold" aria-hidden="true" />
+      <div className="font-display text-xl font-light leading-tight">{value}</div>
+      <div className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground mt-1">{label}</div>
     </div>
   );
 }
 
 function SectionHeader({ icon: Icon, title, right }: { icon: typeof Flame; title: string; right?: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between mb-4">
-      <h3 className="font-bold text-lg flex items-center gap-2"><Icon className="w-5 h-5 text-primary" /> {title}</h3>
+    <div className="flex items-center justify-between mb-5">
+      <h3 className="font-display text-xl font-light flex items-center gap-2.5"><Icon className="w-4 h-4 text-gold" /> {title}</h3>
       {right}
     </div>
   );

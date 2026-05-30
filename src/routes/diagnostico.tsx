@@ -90,43 +90,44 @@ function Diagnostico() {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gradient-mesh">
       <Navbar />
       <main id="main-content">
-      <section className="max-w-2xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <section className="max-w-2xl mx-auto px-4 sm:px-6 py-12 md:py-20">
         {generating ? (
-          <Card className="p-12 text-center">
-            <div className="w-20 h-20 mx-auto rounded-3xl bg-gradient-cta flex items-center justify-center shadow-glow mb-6 animate-[float_2s_ease-in-out_infinite]">
-              <Brain className="w-10 h-10 text-white" />
+          <Card className="p-12 text-center bg-gradient-card border-border/60">
+            <span className="section-label justify-center mb-6">Norta · Diagnóstico</span>
+            <div className="w-16 h-16 mx-auto rounded-full border border-gold/40 flex items-center justify-center mb-6 north-glow">
+              <Brain className="w-7 h-7 text-gold" />
             </div>
-            <h2 className="text-2xl font-bold mb-2">Gerando seu plano personalizado...</h2>
-            <p className="text-muted-foreground">Analisando suas respostas com IA 🧠</p>
-            <div className="mt-6 h-2 rounded-full bg-muted overflow-hidden max-w-xs mx-auto">
-              <div className="h-full bg-gradient-cta animate-[fade-up_1.2s_ease-out]" style={{ width: "100%" }} />
-            </div>
+            <h2 className="font-display text-3xl font-light mb-2">
+              Compondo seu <em className="italic-gold">plano</em>
+            </h2>
+            <p className="text-muted-foreground font-light">Analisando suas respostas e calibrando sua rota.</p>
+            <div className="mt-8 h-px w-32 mx-auto bg-gold/40" />
           </Card>
         ) : (
           <>
-            <div className="mb-6">
-              <div className="flex items-center justify-between text-sm mb-2">
-                <span className="font-medium">Pergunta {step + 1} de {total}</span>
-                <span className="text-muted-foreground">{progress}%</span>
+            <div className="mb-8">
+              <div className="flex items-center justify-between mb-3">
+                <span className="section-label">Pergunta {step + 1} / {total}</span>
+                <span className="text-xs text-muted-foreground tracking-widest">{progress}%</span>
               </div>
-              <div className="h-2 rounded-full bg-muted overflow-hidden">
-                <div className="h-full rounded-full bg-gradient-cta transition-all duration-500" style={{ width: `${((step + 1) / total) * 100}%` }} />
+              <div className="h-px w-full bg-border/60 overflow-hidden">
+                <div className="h-full bg-gold transition-all duration-500" style={{ width: `${((step + 1) / total) * 100}%` }} />
               </div>
             </div>
 
-            <Card className="p-6 md:p-8 animate-[fade-up_0.4s_ease-out]" key={q.id}>
-              <div className="flex items-center gap-2 mb-4 flex-wrap">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold" style={{ background: areaInfo.color.replace(")", " / 0.12)"), color: areaInfo.color }}>
+            <Card className="p-6 md:p-10 hero-rise bg-gradient-card border-border/60" key={q.id}>
+              <div className="flex items-center gap-3 mb-6 flex-wrap">
+                <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-gold">
                   <Sparkles className="w-3 h-3" /> {areaInfo.name}
-                </div>
-                <span className={`text-xs font-semibold px-2 py-1 rounded-full ${q.difficulty === "facil" ? "bg-success/15 text-success" : q.difficulty === "medio" ? "bg-warning/15 text-warning-foreground" : "bg-destructive/15 text-destructive"}`}>
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground border-l border-border/60 pl-3">
                   {q.difficulty === "facil" ? "Fácil" : q.difficulty === "medio" ? "Médio" : "Difícil"}
                 </span>
               </div>
-              <h2 className="text-2xl font-bold mb-6">{q.question}</h2>
+              <h2 className="font-display text-2xl md:text-3xl font-light leading-tight mb-8">{q.question}</h2>
               <div className="space-y-2" role="radiogroup" aria-label={`Opções da pergunta ${step + 1}`}>
                 {q.options.map((o, i) => {
                   const selected = answers[q.id] === o.weight;
@@ -137,23 +138,23 @@ function Diagnostico() {
                     role="radio"
                     aria-checked={selected}
                     onClick={() => choose(o.weight)}
-                    className={`w-full text-left p-4 rounded-xl border-2 transition-all hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${selected ? "border-primary bg-accent" : "border-border"}`}
+                    className={`group w-full text-left p-4 rounded-md border transition-all hover:border-gold/60 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold ${selected ? "border-gold bg-accent/60" : "border-border/60"}`}
                   >
-                    <div className="flex items-center gap-3">
-                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold ${selected ? "bg-primary border-primary text-primary-foreground" : "border-muted-foreground/30"}`}>
+                    <div className="flex items-center gap-4">
+                      <div className={`w-7 h-7 rounded-full border flex items-center justify-center text-[11px] tracking-widest transition-colors ${selected ? "bg-gold border-gold text-primary-foreground" : "border-border/60 text-muted-foreground group-hover:border-gold/60"}`}>
                         {String.fromCharCode(65 + i)}
                       </div>
-                      <span className="font-medium">{o.label}</span>
+                      <span className="font-light">{o.label}</span>
                     </div>
                   </button>
                   );
                 })}
               </div>
-              <div className="flex justify-between mt-6">
+              <div className="flex justify-between items-center mt-8 pt-6 border-t border-border/40">
                 <Button variant="ghost" onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0}>
                   <ChevronLeft className="w-4 h-4 mr-1" /> Voltar
                 </Button>
-                <span className="text-xs text-muted-foreground self-center">Selecione uma opção para avançar</span>
+                <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground self-center">Selecione para avançar <ChevronRight className="inline w-3 h-3 ml-1" /></span>
               </div>
             </Card>
           </>
