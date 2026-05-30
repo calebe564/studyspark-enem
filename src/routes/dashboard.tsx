@@ -119,39 +119,39 @@ function Dashboard() {
   ].sort((a, b) => b.xp - a.xp).map((r, i) => ({ ...r, p: i + 1 }));
 
   return (
-    <div className="min-h-screen bg-muted/20">
+    <div className="min-h-screen bg-gradient-mesh">
       <Navbar />
       <main id="main-content">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-10 space-y-6">
-        {/* HERO STATS */}
-        <Card className="p-6 md:p-8 bg-gradient-cta text-white shadow-glow relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-glow opacity-40" />
-          <div className="relative grid md:grid-cols-[1fr_auto] gap-6 items-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-12 space-y-6">
+        {/* HERO STATS — editorial */}
+        <Card className="p-6 md:p-10 bg-gradient-card border-border/60 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-glow opacity-60 pointer-events-none" />
+          <div className="relative grid md:grid-cols-[1fr_auto] gap-8 items-center">
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <Badge className="bg-white/20 text-white border-white/30 backdrop-blur">
-                  {isPremium ? <><Crown className="w-3 h-3 mr-1" /> PREMIUM</> : "PLANO FREE"}
-                </Badge>
-              </div>
-              <h1 className="text-2xl md:text-4xl font-display font-bold mb-1">
-                Olá, {user?.user_metadata?.display_name || user?.email?.split("@")[0] || "Estudante"} 👋
+              <span className="section-label mb-4">
+                {isPremium ? "Norta · Membro Premium" : "Norta · Plano Free"}
+              </span>
+              <h1 className="font-display text-3xl md:text-5xl font-light mb-2 leading-tight">
+                Olá, <em className="italic-gold">{user?.user_metadata?.display_name || user?.email?.split("@")[0] || "Estudante"}</em>
               </h1>
-              <p className="opacity-90 mb-4">Nível {plan.level} · meta {plan.targetScore} pts no ENEM</p>
+              <p className="text-muted-foreground font-light mb-6">
+                Nível {plan.level} — meta de <span className="text-foreground">{plan.targetScore}</span> pontos no ENEM
+              </p>
 
               <div className="space-y-2 max-w-md">
-                <div className="flex justify-between text-xs opacity-90">
+                <div className="flex justify-between text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
                   <span>Nível {plan.userLevel}</span>
                   <span>{xpToNext} XP até o próximo</span>
                 </div>
                 <div
-                  className="h-3 rounded-full bg-white/20 overflow-hidden"
+                  className="h-px w-full bg-border/60 overflow-hidden"
                   role="progressbar"
                   aria-valuenow={Math.round(levelPct)}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-label={`Progresso do nível ${plan.userLevel}: ${Math.round(levelPct)}% concluído, faltam ${xpToNext} XP para o próximo nível`}
                 >
-                  <div className="h-full bg-white rounded-full transition-all" style={{ width: `${levelPct}%` }} />
+                  <div className="h-full bg-gold transition-all" style={{ width: `${levelPct}%` }} />
                 </div>
               </div>
             </div>
