@@ -90,89 +90,90 @@ export function PremiumLockScreen({
     <Wrapper
       className={
         variant === "page"
-          ? "min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-10 bg-gradient-to-br from-background via-background to-primary/5"
+          ? "min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 bg-gradient-mesh"
           : "py-6"
       }
     >
       <Card
-        className="relative w-full max-w-3xl overflow-hidden border-2 border-primary/30 shadow-glow"
+        className="relative w-full max-w-3xl overflow-hidden border border-gold/30 bg-gradient-card shadow-card"
         role="region"
         aria-label="Conteúdo bloqueado — assine o Premium"
       >
-        {/* Glow header */}
-        <div className="relative bg-gradient-cta text-white px-6 py-8 sm:px-10 sm:py-10 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-glow opacity-40 pointer-events-none" />
+        {/* Editorial header */}
+        <div className="relative px-6 py-10 sm:px-12 sm:py-14 overflow-hidden border-b border-border/60">
+          <div className="absolute inset-0 bg-gradient-glow opacity-70 pointer-events-none" />
           <div className="relative text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/15 backdrop-blur mb-4 animate-scale-in">
-              {icon ?? <Lock className="w-8 h-8" aria-hidden="true" />}
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full border border-gold/40 bg-background/40 backdrop-blur mb-6 north-glow">
+              {icon ?? <Lock className="w-6 h-6 text-gold" aria-hidden="true" />}
             </div>
 
-            <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
-              <Badge className="bg-white/20 text-white border-white/30 backdrop-blur">
-                <AlertTriangle className="w-3 h-3 mr-1" /> ACESSO BLOQUEADO
-              </Badge>
+            <div className="flex items-center justify-center gap-3 flex-wrap mb-5">
+              <span className="section-label">
+                <AlertTriangle className="w-3 h-3" /> Acesso bloqueado
+              </span>
               {context && (
-                <Badge variant="outline" className="border-white/40 text-white">
+                <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground border-l border-border/60 pl-3">
                   {context}
-                </Badge>
+                </span>
               )}
             </div>
 
-            <h1 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl leading-tight mb-3">
-              {title}
+            <h1 className="font-display font-light text-3xl sm:text-4xl md:text-5xl leading-[1.1] mb-4">
+              {title.includes("Premium") ? (
+                <>
+                  {title.split("Premium")[0]}
+                  <em className="italic-gold">Premium</em>
+                  {title.split("Premium")[1]}
+                </>
+              ) : title}
             </h1>
-            <p className="text-white/90 text-sm sm:text-base max-w-xl mx-auto">
+            <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto font-light">
               {description}
             </p>
           </div>
         </div>
 
-        <div className="px-6 py-7 sm:px-10 sm:py-8 bg-card">
+        <div className="px-6 py-8 sm:px-12 sm:py-10">
           {/* Benefits grid */}
           <div
-            className="grid sm:grid-cols-2 gap-x-5 gap-y-3 mb-6"
+            className="grid sm:grid-cols-2 gap-x-8 gap-y-4 mb-8"
             aria-label="Benefícios do Premium"
           >
             {DEFAULT_BENEFITS.map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-start gap-2.5 text-sm">
-                <div className="mt-0.5 w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                  <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
+              <div key={text} className="flex items-start gap-3 text-sm font-light">
+                <div className="mt-0.5 w-7 h-7 rounded-full border border-gold/30 bg-background/40 flex items-center justify-center shrink-0">
+                  <Icon className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
                 </div>
-                <span className="leading-snug">
-                  <Check className="inline w-3.5 h-3.5 text-emerald-500 mr-0.5 align-[-2px]" aria-hidden="true" />
-                  {text}
-                </span>
+                <span className="leading-snug pt-1">{text}</span>
               </div>
             ))}
           </div>
 
+          <div className="gold-rule mb-8" />
+
           {/* Trust strip */}
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-6 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1">
-              <Flame className="w-3.5 h-3.5 text-warning" aria-hidden="true" />
-              Oferta por tempo limitado
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-8 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <Flame className="w-3 h-3 text-gold" aria-hidden="true" />
+              Oferta limitada
             </span>
-            <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" />
-              7 dias de garantia
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-3 h-3 text-gold" aria-hidden="true" />
+              Garantia 7 dias
             </span>
-            <span className="inline-flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5">
+              <Sparkles className="w-3 h-3 text-gold" aria-hidden="true" />
               Cancele quando quiser
             </span>
           </div>
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-3">
-            <Button
-              size="lg"
-              asChild
-              className="flex-1 bg-gradient-cta shadow-glow hover:opacity-90 text-base h-12 sm:h-14 animate-[pulse-glow_2.5s_ease-in-out_infinite]"
-            >
+            <Button size="lg" asChild className="flex-1 h-12 sm:h-14">
               <Link to="/checkout" search={checkoutSearch} onClick={handleUpgradeClick}>
-                <Crown className="w-5 h-5 mr-1.5" aria-hidden="true" />
+                <Crown className="w-4 h-4 mr-2" aria-hidden="true" />
                 Desbloquear agora
-                <ArrowRight className="w-5 h-5 ml-1.5" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild className="h-12 sm:h-14">
@@ -180,8 +181,8 @@ export function PremiumLockScreen({
             </Button>
           </div>
 
-          <p className="text-center text-[11px] text-muted-foreground mt-4">
-            Pagamento 100% seguro processado por Stripe · Você pode cancelar a qualquer momento
+          <p className="text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground mt-6">
+            Pagamento seguro · Stripe · Cancele a qualquer momento
           </p>
         </div>
       </Card>
