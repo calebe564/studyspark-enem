@@ -4,6 +4,7 @@ import { CustomCursor } from "@/components/CustomCursor";
 
 import appCss from "../styles.css?url";
 import playfairLatin400 from "@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2?url";
+import interLatin200 from "@fontsource/inter/files/inter-latin-200-normal.woff2?url";
 import interLatin400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
 
 
@@ -50,8 +51,9 @@ export const Route = createRootRoute({
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      // Preload critical fonts — Playfair Display (display headings/LCP) and Inter 400 (body).
+      // Preload critical fonts — Playfair Display (display headings/LCP), Inter 200 (NORTA wordmark) and Inter 400 (body).
       { rel: "preload", as: "font", type: "font/woff2", href: playfairLatin400, crossOrigin: "anonymous", fetchpriority: "high" },
+      { rel: "preload", as: "font", type: "font/woff2", href: interLatin200, crossOrigin: "anonymous", fetchpriority: "high" },
       { rel: "preload", as: "font", type: "font/woff2", href: interLatin400, crossOrigin: "anonymous" },
 
     ],
