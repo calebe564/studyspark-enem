@@ -102,36 +102,34 @@ function Pricing() {
   const fmt = (v: number) => v.toFixed(2).replace(".", ",");
 
   return (
-    <div className="min-h-screen bg-muted/20">
+    <div className="min-h-screen bg-gradient-mesh">
       <Navbar />
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
         {/* Header */}
-        <div className="text-center mb-10">
-          <Badge variant="outline" className="mb-4 border-primary/40 text-primary">
-            <Flame className="w-3 h-3 mr-1" /> + de 12.400 alunos estudando agora
-          </Badge>
-          <h1 className="text-3xl md:text-5xl font-display font-bold mb-4">
-            Escolha o plano que vai te <span className="text-gradient">aprovar</span>
+        <div className="text-center mb-14">
+          <span className="section-label justify-center mb-6">Norta · Planos</span>
+          <h1 className="font-display text-4xl md:text-6xl font-light mb-5 leading-[1.05]">
+            Escolha a rota que vai te <em className="italic-gold">aprovar</em>
           </h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto font-light">
             Comece grátis hoje. Cancele quando quiser. Sem letras miúdas.
           </p>
 
           {/* Toggle anual/mensal */}
-          <div className="inline-flex items-center gap-2 mt-6 p-1 bg-card border rounded-full shadow-card">
+          <div className="inline-flex items-center gap-1 mt-8 p-1 bg-card border border-border/60 rounded-md">
             <button
               onClick={() => setAnnual(false)}
-              className={`px-4 py-2 text-sm rounded-full transition-all ${!annual ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+              className={`px-5 py-2 text-xs uppercase tracking-[0.25em] rounded-sm transition-all ${!annual ? "bg-gold text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
             >
               Mensal
             </button>
             <button
               onClick={() => setAnnual(true)}
-              className={`px-4 py-2 text-sm rounded-full transition-all flex items-center gap-2 ${annual ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+              className={`px-5 py-2 text-xs uppercase tracking-[0.25em] rounded-sm transition-all flex items-center gap-2 ${annual ? "bg-gold text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
             >
               Anual
-              <Badge className="bg-success text-white text-[10px]">ECONOMIZE</Badge>
+              <span className="text-[9px] tracking-[0.2em] text-gold-light bg-background/30 px-1.5 py-0.5 rounded">−25%</span>
             </button>
           </div>
         </div>
