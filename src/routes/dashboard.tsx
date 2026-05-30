@@ -351,17 +351,20 @@ function Dashboard() {
             </Card>
 
             {!isPremium && (
-              <Card className="p-6 bg-gradient-card border-2 border-primary/20">
-                <div className="flex items-start gap-3 mb-3">
-                  <Crown className="w-6 h-6 text-warning shrink-0" />
-                  <div>
-                    <div className="font-bold mb-1">Vire Premium</div>
-                    <p className="text-sm text-muted-foreground">Desbloqueie todas as aulas, simulados ENEM e correção de redação por IA.</p>
-                  </div>
+              <Card className="p-6 bg-gradient-card border border-gold/30 relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-glow opacity-50 pointer-events-none" />
+                <div className="relative">
+                  <span className="section-label mb-3">Premium</span>
+                  <h3 className="font-display text-xl font-light mb-2">
+                    Acesse a <em className="italic-gold">rota completa</em>
+                  </h3>
+                  <p className="text-sm text-muted-foreground font-light mb-5">
+                    Aulas completas, simulados ENEM e correção de redação por IA.
+                  </p>
+                  <Button className="w-full" asChild>
+                    <Link to="/pricing">Ver planos</Link>
+                  </Button>
                 </div>
-                <Button className="w-full bg-gradient-cta shadow-glow" asChild>
-                  <Link to="/pricing">Ver planos</Link>
-                </Button>
               </Card>
             )}
           </div>
