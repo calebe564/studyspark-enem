@@ -222,30 +222,31 @@ function Pricing() {
         </div>
 
         {/* Garantias */}
-        <div className="grid sm:grid-cols-3 gap-4 mt-10 max-w-4xl mx-auto text-center">
+        <div className="grid sm:grid-cols-3 gap-4 mt-16 max-w-4xl mx-auto">
           {[
             { icon: ShieldCheck, t: "7 dias de garantia", d: "Não gostou? Devolvemos 100%." },
             { icon: Zap, t: "Cancele quando quiser", d: "Sem fidelidade. Sem multa." },
             { icon: Crown, t: "Aprovação garantida", d: "Não passou? +6 meses grátis." },
           ].map((g) => (
-            <div key={g.t} className="p-4">
-              <g.icon className="w-6 h-6 text-primary mx-auto mb-2" />
-              <div className="font-semibold text-sm">{g.t}</div>
-              <div className="text-xs text-muted-foreground">{g.d}</div>
+            <div key={g.t} className="p-5 text-center border border-border/40 rounded-md bg-card/40">
+              <g.icon className="w-4 h-4 text-gold mx-auto mb-3" />
+              <div className="font-display text-base font-light mb-1">{g.t}</div>
+              <div className="text-xs text-muted-foreground font-light">{g.d}</div>
             </div>
           ))}
         </div>
 
         {/* Comparativo */}
-        <Card className="mt-12 p-6 md:p-8 overflow-x-auto">
-          <h2 className="font-bold text-xl mb-5 text-center">Compare lado a lado</h2>
+        <Card className="mt-16 p-6 md:p-10 overflow-x-auto bg-gradient-card border-border/60">
+          <span className="section-label justify-center mb-2 w-full">Comparativo</span>
+          <h2 className="font-display text-2xl font-light mb-8 text-center">Lado a lado</h2>
           <table className="w-full text-sm min-w-[560px]">
             <thead>
-              <tr className="border-b">
-                <th className="text-left py-3 font-medium text-muted-foreground">Recurso</th>
-                <th className="py-3 font-semibold">Free</th>
-                <th className="py-3 font-semibold text-primary">Focus</th>
-                <th className="py-3 font-semibold">Elite</th>
+              <tr className="border-b border-border/60">
+                <th className="text-left py-4 text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-normal">Recurso</th>
+                <th className="py-4 text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-normal">Free</th>
+                <th className="py-4 text-[10px] uppercase tracking-[0.3em] text-gold font-normal">Focus</th>
+                <th className="py-4 text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-normal">Elite</th>
               </tr>
             </thead>
             <tbody>
@@ -261,11 +262,11 @@ function Pricing() {
                 ["Mentoria 1:1", "—", "—", "Sim"],
                 ["Grupo VIP", "—", "—", "Sim"],
               ].map((row) => (
-                <tr key={row[0]} className="border-b last:border-0">
-                  <td className="py-3 text-muted-foreground">{row[0]}</td>
-                  <td className="py-3 text-center">{row[1]}</td>
-                  <td className="py-3 text-center font-semibold bg-primary/5">{row[2]}</td>
-                  <td className="py-3 text-center">{row[3]}</td>
+                <tr key={row[0]} className="border-b border-border/30 last:border-0">
+                  <td className="py-3.5 text-muted-foreground font-light">{row[0]}</td>
+                  <td className="py-3.5 text-center font-light text-muted-foreground">{row[1]}</td>
+                  <td className="py-3.5 text-center bg-gold/[0.03]">{row[2]}</td>
+                  <td className="py-3.5 text-center font-light">{row[3]}</td>
                 </tr>
               ))}
             </tbody>
@@ -273,13 +274,16 @@ function Pricing() {
         </Card>
 
         {/* CTA final */}
-        <div className="text-center mt-12">
-          <h3 className="text-2xl font-bold mb-3">Sua aprovação começa agora</h3>
-          <p className="text-muted-foreground mb-5">
+        <div className="text-center mt-20">
+          <span className="section-label justify-center mb-5">Sua jornada</span>
+          <h3 className="font-display text-3xl md:text-4xl font-light mb-4">
+            Comece <em className="italic-gold">agora</em>
+          </h3>
+          <p className="text-muted-foreground font-light mb-7 max-w-md mx-auto">
             Mais de 12 mil alunos já estão estudando hoje. Não fique para trás.
           </p>
-          <Button size="lg" className="bg-gradient-cta shadow-glow text-lg px-8" asChild>
-            <Link to="/diagnostico">Começar agora</Link>
+          <Button size="lg" asChild>
+            <Link to="/diagnostico">Fazer diagnóstico</Link>
           </Button>
         </div>
       </section>
