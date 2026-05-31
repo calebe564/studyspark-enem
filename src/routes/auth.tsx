@@ -72,9 +72,10 @@ function AuthPage() {
   const canSubmit = captchaReady || captchaDegraded;
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
+    supabase.auth.getSession().then(async ({ data }) => {
       if (data.session) {
-        navigate({ to: safeRedirect ?? "/dashboard" });
+        const dest = await resolvePostLoginDestination(safeRedirect);
+        navigate({ to: dest as never });
       }
     });
   }, [navigate, safeRedirect]);
