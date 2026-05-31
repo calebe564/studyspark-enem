@@ -14,6 +14,18 @@ import { toast } from "sonner";
 import { TurnstileWidget, type TurnstileStatus } from "@/components/TurnstileWidget";
 import { useServerFn } from "@tanstack/react-start";
 import { verifyTurnstileToken } from "@/lib/turnstile.functions";
+import { getMyRoles } from "@/lib/roles.functions";
+import { defaultDashboardFor } from "@/lib/roles";
+
+async function resolvePostLoginDestination(fallback?: string): Promise<string> {
+  if (fallback) return fallback;
+  try {
+    const res = await getMyRoles();
+    return defaultDashboardFor(res.primary);
+  } catch {
+    return "/dashboard";
+  }
+}
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>) => ({
