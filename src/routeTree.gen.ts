@@ -34,6 +34,7 @@ import { Route as EventosRouteImport } from './routes/eventos'
 import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
 import { Route as DashboardProfessorRouteImport } from './routes/dashboard-professor'
 import { Route as DashboardAlunoRouteImport } from './routes/dashboard-aluno'
+import { Route as DashboardAdminRouteImport } from './routes/dashboard-admin'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ConquistasRouteImport } from './routes/conquistas'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
@@ -187,6 +188,11 @@ const DashboardProfessorRoute = DashboardProfessorRouteImport.update({
 const DashboardAlunoRoute = DashboardAlunoRouteImport.update({
   id: '/dashboard-aluno',
   path: '/dashboard-aluno',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardAdminRoute = DashboardAdminRouteImport.update({
+  id: '/dashboard-admin',
+  path: '/dashboard-admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -349,6 +355,7 @@ export interface FileRoutesByFullPath {
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
+  '/dashboard-admin': typeof DashboardAdminRoute
   '/dashboard-aluno': typeof DashboardAlunoRoute
   '/dashboard-professor': typeof DashboardProfessorRoute
   '/diagnostico': typeof DiagnosticoRoute
@@ -404,6 +411,7 @@ export interface FileRoutesByTo {
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
+  '/dashboard-admin': typeof DashboardAdminRoute
   '/dashboard-aluno': typeof DashboardAlunoRoute
   '/dashboard-professor': typeof DashboardProfessorRoute
   '/diagnostico': typeof DiagnosticoRoute
@@ -461,6 +469,7 @@ export interface FileRoutesById {
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
+  '/dashboard-admin': typeof DashboardAdminRoute
   '/dashboard-aluno': typeof DashboardAlunoRoute
   '/dashboard-professor': typeof DashboardProfessorRoute
   '/diagnostico': typeof DiagnosticoRoute
@@ -519,6 +528,7 @@ export interface FileRouteTypes {
     | '/comunidade'
     | '/conquistas'
     | '/dashboard'
+    | '/dashboard-admin'
     | '/dashboard-aluno'
     | '/dashboard-professor'
     | '/diagnostico'
@@ -574,6 +584,7 @@ export interface FileRouteTypes {
     | '/comunidade'
     | '/conquistas'
     | '/dashboard'
+    | '/dashboard-admin'
     | '/dashboard-aluno'
     | '/dashboard-professor'
     | '/diagnostico'
@@ -630,6 +641,7 @@ export interface FileRouteTypes {
     | '/comunidade'
     | '/conquistas'
     | '/dashboard'
+    | '/dashboard-admin'
     | '/dashboard-aluno'
     | '/dashboard-professor'
     | '/diagnostico'
@@ -687,6 +699,7 @@ export interface RootRouteChildren {
   ComunidadeRoute: typeof ComunidadeRoute
   ConquistasRoute: typeof ConquistasRoute
   DashboardRoute: typeof DashboardRoute
+  DashboardAdminRoute: typeof DashboardAdminRoute
   DashboardAlunoRoute: typeof DashboardAlunoRoute
   DashboardProfessorRoute: typeof DashboardProfessorRoute
   DiagnosticoRoute: typeof DiagnosticoRoute
@@ -893,6 +906,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard-aluno'
       fullPath: '/dashboard-aluno'
       preLoaderRoute: typeof DashboardAlunoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard-admin': {
+      id: '/dashboard-admin'
+      path: '/dashboard-admin'
+      fullPath: '/dashboard-admin'
+      preLoaderRoute: typeof DashboardAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -1159,6 +1179,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComunidadeRoute: ComunidadeRoute,
   ConquistasRoute: ConquistasRoute,
   DashboardRoute: DashboardRoute,
+  DashboardAdminRoute: DashboardAdminRoute,
   DashboardAlunoRoute: DashboardAlunoRoute,
   DashboardProfessorRoute: DashboardProfessorRoute,
   DiagnosticoRoute: DiagnosticoRoute,
