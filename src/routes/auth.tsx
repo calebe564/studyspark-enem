@@ -121,7 +121,8 @@ function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         toast.success("Bem-vindo de volta!");
-        navigate({ to: safeRedirect ?? "/dashboard" });
+        const dest = await resolvePostLoginDestination(safeRedirect);
+        navigate({ to: dest as never });
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Erro ao autenticar");
