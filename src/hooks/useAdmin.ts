@@ -22,10 +22,9 @@ export function useAdmin() {
         .from("user_roles")
         .select("role")
         .eq("user_id", user.id)
-        .eq("role", "admin")
-        .maybeSingle();
+        .in("role", ["admin", "super_admin"]);
       if (cancelled) return;
-      setIsAdmin(!!data && !error);
+      setIsAdmin(!!data && data.length > 0 && !error);
       setChecking(false);
     }
     check();
