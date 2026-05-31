@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
 import { Route as SprintEnemRouteImport } from './routes/sprint-enem'
 import { Route as SimuladosRouteImport } from './routes/simulados'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -61,6 +62,11 @@ import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensur
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
 
+const UnauthorizedRoute = UnauthorizedRouteImport.update({
+  id: '/unauthorized',
+  path: '/unauthorized',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SprintEnemRoute = SprintEnemRouteImport.update({
   id: '/sprint-enem',
   path: '/sprint-enem',
@@ -353,6 +359,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -405,6 +412,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -459,6 +467,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -514,6 +523,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -566,6 +576,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -619,6 +630,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -673,6 +685,7 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   SimuladosRoute: typeof SimuladosRoute
   SprintEnemRoute: typeof SprintEnemRoute
+  UnauthorizedRoute: typeof UnauthorizedRoute
   AdminLoginRoute: typeof AdminLoginRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
   ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
@@ -681,6 +694,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/unauthorized': {
+      id: '/unauthorized'
+      path: '/unauthorized'
+      fullPath: '/unauthorized'
+      preLoaderRoute: typeof UnauthorizedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sprint-enem': {
       id: '/sprint-enem'
       path: '/sprint-enem'
@@ -1121,6 +1141,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   SimuladosRoute: SimuladosRoute,
   SprintEnemRoute: SprintEnemRoute,
+  UnauthorizedRoute: UnauthorizedRoute,
   AdminLoginRoute: AdminLoginRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
   ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,
