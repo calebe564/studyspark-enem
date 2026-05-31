@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
 import { Route as SprintEnemRouteImport } from './routes/sprint-enem'
 import { Route as SimuladosRouteImport } from './routes/simulados'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -31,6 +32,9 @@ import { Route as IaRouteImport } from './routes/ia'
 import { Route as FocoRouteImport } from './routes/foco'
 import { Route as EventosRouteImport } from './routes/eventos'
 import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
+import { Route as DashboardProfessorRouteImport } from './routes/dashboard-professor'
+import { Route as DashboardAlunoRouteImport } from './routes/dashboard-aluno'
+import { Route as DashboardAdminRouteImport } from './routes/dashboard-admin'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ConquistasRouteImport } from './routes/conquistas'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
@@ -61,6 +65,11 @@ import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensur
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
 
+const UnauthorizedRoute = UnauthorizedRouteImport.update({
+  id: '/unauthorized',
+  path: '/unauthorized',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SprintEnemRoute = SprintEnemRouteImport.update({
   id: '/sprint-enem',
   path: '/sprint-enem',
@@ -169,6 +178,21 @@ const EventosRoute = EventosRouteImport.update({
 const DiagnosticoRoute = DiagnosticoRouteImport.update({
   id: '/diagnostico',
   path: '/diagnostico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardProfessorRoute = DashboardProfessorRouteImport.update({
+  id: '/dashboard-professor',
+  path: '/dashboard-professor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardAlunoRoute = DashboardAlunoRouteImport.update({
+  id: '/dashboard-aluno',
+  path: '/dashboard-aluno',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardAdminRoute = DashboardAdminRouteImport.update({
+  id: '/dashboard-admin',
+  path: '/dashboard-admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -331,6 +355,9 @@ export interface FileRoutesByFullPath {
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
+  '/dashboard-admin': typeof DashboardAdminRoute
+  '/dashboard-aluno': typeof DashboardAlunoRoute
+  '/dashboard-professor': typeof DashboardProfessorRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/eventos': typeof EventosRoute
   '/foco': typeof FocoRoute
@@ -353,6 +380,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -383,6 +411,9 @@ export interface FileRoutesByTo {
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
+  '/dashboard-admin': typeof DashboardAdminRoute
+  '/dashboard-aluno': typeof DashboardAlunoRoute
+  '/dashboard-professor': typeof DashboardProfessorRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/eventos': typeof EventosRoute
   '/foco': typeof FocoRoute
@@ -405,6 +436,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -437,6 +469,9 @@ export interface FileRoutesById {
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
   '/dashboard': typeof DashboardRoute
+  '/dashboard-admin': typeof DashboardAdminRoute
+  '/dashboard-aluno': typeof DashboardAlunoRoute
+  '/dashboard-professor': typeof DashboardProfessorRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/eventos': typeof EventosRoute
   '/foco': typeof FocoRoute
@@ -459,6 +494,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -492,6 +528,9 @@ export interface FileRouteTypes {
     | '/comunidade'
     | '/conquistas'
     | '/dashboard'
+    | '/dashboard-admin'
+    | '/dashboard-aluno'
+    | '/dashboard-professor'
     | '/diagnostico'
     | '/eventos'
     | '/foco'
@@ -514,6 +553,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -544,6 +584,9 @@ export interface FileRouteTypes {
     | '/comunidade'
     | '/conquistas'
     | '/dashboard'
+    | '/dashboard-admin'
+    | '/dashboard-aluno'
+    | '/dashboard-professor'
     | '/diagnostico'
     | '/eventos'
     | '/foco'
@@ -566,6 +609,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -597,6 +641,9 @@ export interface FileRouteTypes {
     | '/comunidade'
     | '/conquistas'
     | '/dashboard'
+    | '/dashboard-admin'
+    | '/dashboard-aluno'
+    | '/dashboard-professor'
     | '/diagnostico'
     | '/eventos'
     | '/foco'
@@ -619,6 +666,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -651,6 +699,9 @@ export interface RootRouteChildren {
   ComunidadeRoute: typeof ComunidadeRoute
   ConquistasRoute: typeof ConquistasRoute
   DashboardRoute: typeof DashboardRoute
+  DashboardAdminRoute: typeof DashboardAdminRoute
+  DashboardAlunoRoute: typeof DashboardAlunoRoute
+  DashboardProfessorRoute: typeof DashboardProfessorRoute
   DiagnosticoRoute: typeof DiagnosticoRoute
   EventosRoute: typeof EventosRoute
   FocoRoute: typeof FocoRoute
@@ -673,6 +724,7 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   SimuladosRoute: typeof SimuladosRoute
   SprintEnemRoute: typeof SprintEnemRoute
+  UnauthorizedRoute: typeof UnauthorizedRoute
   AdminLoginRoute: typeof AdminLoginRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
   ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
@@ -681,6 +733,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/unauthorized': {
+      id: '/unauthorized'
+      path: '/unauthorized'
+      fullPath: '/unauthorized'
+      preLoaderRoute: typeof UnauthorizedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sprint-enem': {
       id: '/sprint-enem'
       path: '/sprint-enem'
@@ -833,6 +892,27 @@ declare module '@tanstack/react-router' {
       path: '/diagnostico'
       fullPath: '/diagnostico'
       preLoaderRoute: typeof DiagnosticoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard-professor': {
+      id: '/dashboard-professor'
+      path: '/dashboard-professor'
+      fullPath: '/dashboard-professor'
+      preLoaderRoute: typeof DashboardProfessorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard-aluno': {
+      id: '/dashboard-aluno'
+      path: '/dashboard-aluno'
+      fullPath: '/dashboard-aluno'
+      preLoaderRoute: typeof DashboardAlunoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard-admin': {
+      id: '/dashboard-admin'
+      path: '/dashboard-admin'
+      fullPath: '/dashboard-admin'
+      preLoaderRoute: typeof DashboardAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -1099,6 +1179,9 @@ const rootRouteChildren: RootRouteChildren = {
   ComunidadeRoute: ComunidadeRoute,
   ConquistasRoute: ConquistasRoute,
   DashboardRoute: DashboardRoute,
+  DashboardAdminRoute: DashboardAdminRoute,
+  DashboardAlunoRoute: DashboardAlunoRoute,
+  DashboardProfessorRoute: DashboardProfessorRoute,
   DiagnosticoRoute: DiagnosticoRoute,
   EventosRoute: EventosRoute,
   FocoRoute: FocoRoute,
@@ -1121,6 +1204,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   SimuladosRoute: SimuladosRoute,
   SprintEnemRoute: SprintEnemRoute,
+  UnauthorizedRoute: UnauthorizedRoute,
   AdminLoginRoute: AdminLoginRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
   ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,

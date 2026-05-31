@@ -14,6 +14,18 @@ import { toast } from "sonner";
 import { TurnstileWidget, type TurnstileStatus } from "@/components/TurnstileWidget";
 import { useServerFn } from "@tanstack/react-start";
 import { verifyTurnstileToken } from "@/lib/turnstile.functions";
+import { getMyRoles } from "@/lib/roles.functions";
+import { defaultDashboardFor } from "@/lib/roles";
+
+async function resolvePostLoginDestination(fallback?: string): Promise<string> {
+  if (fallback) return fallback;
+  try {
+    const res = await getMyRoles();
+    return defaultDashboardFor(res.primary);
+  } catch {
+    return "/dashboard";
+  }
+}
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -60,9 +72,10 @@ function AuthPage() {
   const canSubmit = captchaReady || captchaDegraded;
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
+    supabase.auth.getSession().then(async ({ data }) => {
       if (data.session) {
-        navigate({ to: safeRedirect ?? "/dashboard" });
+        const dest = await resolvePostLoginDestination(safeRedirect);
+        navigate({ to: dest as never });
       }
     });
   }, [navigate, safeRedirect]);
@@ -108,7 +121,8 @@ function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         toast.success("Bem-vindo de volta!");
-        navigate({ to: safeRedirect ?? "/dashboard" });
+        const dest = await resolvePostLoginDestination(safeRedirect);
+        navigate({ to: dest as never });
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Erro ao autenticar");

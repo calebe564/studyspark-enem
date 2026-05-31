@@ -1,0 +1,78 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { RoleGuard } from "@/components/RoleGuard";
+import { useRoles } from "@/hooks/useRoles";
+import { GraduationCap, BookOpen, PenLine, BarChart3, Users } from "lucide-react";
+
+export const Route = createFileRoute("/dashboard-professor")({
+  component: TeacherDashboard,
+  head: () => ({
+    meta: [
+      { title: "Painel do Professor · Norta" },
+      { name: "robots", content: "noindex,nofollow" },
+    ],
+  }),
+});
+
+function TeacherDashboard() {
+  return (
+    <RoleGuard allow={["super_admin", "admin", "teacher"]}>
+      <TeacherContent />
+    </RoleGuard>
+  );
+}
+
+function TeacherContent() {
+  const { user, primary } = useRoles();
+  return (
+    <main className="min-h-screen bg-[#070A14] text-white">
+      <div className="max-w-6xl mx-auto px-6 py-10 space-y-8">
+        <header className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 grid place-items-center">
+            <GraduationCap className="w-6 h-6" />
+          </div>
+          <div>
+            <div className="text-[11px] tracking-[0.25em] text-white/40 font-bold">
+              ÁREA DO PROFESSOR
+            </div>
+            <h1 className="text-2xl font-display font-bold">
+              Olá, {user?.email}
+            </h1>
+            <div className="text-xs text-emerald-400 mt-1">
+              Papel ativo: {primary}
+            </div>
+          </div>
+        </header>
+
+        <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <Card icon={BookOpen} title="Aulas" desc="Gerenciar trilhas e videoaulas" to="/admin/conteudo" />
+          <Card icon={PenLine} title="Redações" desc="Corrigir redações enviadas" to="/admin/redacoes" />
+          <Card icon={Users} title="Alunos" desc="Acompanhar progresso" to="/admin/usuarios" />
+          <Card icon={BarChart3} title="Desempenho" desc="Estatísticas e relatórios" to="/admin/analytics" />
+        </section>
+      </div>
+    </main>
+  );
+}
+
+function Card({
+  icon: Icon,
+  title,
+  desc,
+  to,
+}: {
+  icon: typeof BookOpen;
+  title: string;
+  desc: string;
+  to: string;
+}) {
+  return (
+    <Link
+      to={to as never}
+      className="group p-5 rounded-xl bg-white/[0.03] border border-white/5 hover:border-white/15 hover:bg-white/[0.05] transition"
+    >
+      <Icon className="w-5 h-5 text-fuchsia-400 mb-3" />
+      <div className="font-semibold text-sm">{title}</div>
+      <div className="text-xs text-white/50 mt-1">{desc}</div>
+    </Link>
+  );
+}

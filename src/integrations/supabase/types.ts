@@ -236,6 +236,48 @@ export type Database = {
         }
         Relationships: []
       }
+      role_access_logs: {
+        Row: {
+          created_at: string
+          id: string
+          ip_address: string | null
+          metadata: Json
+          outcome: string
+          reason: string | null
+          required_roles: string[]
+          resource: string
+          user_agent: string | null
+          user_id: string | null
+          user_roles: string[]
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json
+          outcome: string
+          reason?: string | null
+          required_roles: string[]
+          resource: string
+          user_agent?: string | null
+          user_id?: string | null
+          user_roles?: string[]
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json
+          outcome?: string
+          reason?: string | null
+          required_roles?: string[]
+          resource?: string
+          user_agent?: string | null
+          user_id?: string | null
+          user_roles?: string[]
+        }
+        Relationships: []
+      }
       stripe_webhook_events: {
         Row: {
           created_at: string
@@ -352,7 +394,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_primary_role: {
+        Args: { _user_id: string }
+        Returns: Database["public"]["Enums"]["app_role"]
+      }
       has_active_subscription: { Args: { _user_id: string }; Returns: boolean }
+      has_any_role: {
+        Args: {
+          _roles: Database["public"]["Enums"]["app_role"][]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -367,7 +420,13 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "moderator" | "user" | "super_admin"
+      app_role:
+        | "admin"
+        | "moderator"
+        | "user"
+        | "super_admin"
+        | "student"
+        | "teacher"
       subscription_status:
         | "active"
         | "inactive"
@@ -501,7 +560,14 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "moderator", "user", "super_admin"],
+      app_role: [
+        "admin",
+        "moderator",
+        "user",
+        "super_admin",
+        "student",
+        "teacher",
+      ],
       subscription_status: [
         "active",
         "inactive",
