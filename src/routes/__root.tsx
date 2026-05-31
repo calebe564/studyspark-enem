@@ -123,7 +123,6 @@ function RootComponent() {
       </nav>
       <Outlet />
       <Toaster richColors position="top-center" />
-      </>
     </QueryClientProvider>
   );
 }
