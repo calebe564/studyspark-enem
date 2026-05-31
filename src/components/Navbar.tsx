@@ -50,9 +50,11 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
+import { useRoles } from "@/hooks/useRoles";
 import { NotificationBell } from "@/components/NotificationBell";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Logo } from "@/components/Logo";
+import { ShieldCheck } from "lucide-react";
 
 type MoreItem = {
   to: string;
@@ -236,6 +238,7 @@ export function Navbar() {
   const [toolQuery, setToolQuery] = useState("");
   const [mobileToolQuery, setMobileToolQuery] = useState("");
   const { user, signOut } = useAuth();
+  const { isAdmin, isSuperAdmin } = useRoles();
 
   // Refs para gerenciar foco no menu de Ferramentas (acessibilidade WAI-ARIA).
   const toolsTriggerRef = useRef<HTMLButtonElement>(null);
@@ -514,11 +517,23 @@ export function Navbar() {
                     </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-56">
-                    <DropdownMenuLabel className="truncate">{user.email}</DropdownMenuLabel>
+                    <DropdownMenuLabel className="truncate">
+                      {user.email}
+                      {isSuperAdmin && (
+                        <span className="ml-2 text-[9px] font-bold uppercase tracking-wider text-[#c9a96e]">Super</span>
+                      )}
+                    </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
                       <Link to="/perfil" className="cursor-pointer"><User className="w-4 h-4 mr-2" /> Meu Perfil</Link>
                     </DropdownMenuItem>
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/admin" className="cursor-pointer text-[#c9a96e] focus:text-[#c9a96e]">
+                          <ShieldCheck className="w-4 h-4 mr-2" /> Painel Admin
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => signOut()} className="cursor-pointer text-destructive focus:text-destructive">
                       <LogOut className="w-4 h-4 mr-2" /> Sair
