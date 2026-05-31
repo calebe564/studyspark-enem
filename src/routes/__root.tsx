@@ -76,8 +76,22 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
+  // QueryClient instanciado por render-tree (SSR-safe: nunca compartilhado entre requests).
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 60 * 1000,
+            refetchOnWindowFocus: false,
+          },
+        },
+      }),
+  );
+
   return (
-    <>
+    <QueryClientProvider client={queryClient}>
+      <></>
       {/* Skip links — visíveis ao foco para usuários de teclado/leitor de tela. */}
       <nav aria-label="Atalhos de acessibilidade" className="sr-only focus-within:not-sr-only">
         <ul className="focus-within:fixed focus-within:top-3 focus-within:left-3 focus-within:right-3 focus-within:z-[100] focus-within:flex focus-within:flex-wrap focus-within:gap-2 sm:focus-within:right-auto">
