@@ -368,6 +368,63 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_applications: {
+        Row: {
+          created_at: string
+          education: string
+          experience_summary: string
+          experience_years: number
+          full_name: string
+          id: string
+          links: Json
+          resume_url: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          specialty: string
+          status: Database["public"]["Enums"]["teacher_application_status"]
+          updated_at: string
+          user_id: string
+          video_url: string | null
+        }
+        Insert: {
+          created_at?: string
+          education: string
+          experience_summary: string
+          experience_years?: number
+          full_name: string
+          id?: string
+          links?: Json
+          resume_url?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          specialty: string
+          status?: Database["public"]["Enums"]["teacher_application_status"]
+          updated_at?: string
+          user_id: string
+          video_url?: string | null
+        }
+        Update: {
+          created_at?: string
+          education?: string
+          experience_summary?: string
+          experience_years?: number
+          full_name?: string
+          id?: string
+          links?: Json
+          resume_url?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          specialty?: string
+          status?: Database["public"]["Enums"]["teacher_application_status"]
+          updated_at?: string
+          user_id?: string
+          video_url?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -433,6 +490,11 @@ export type Database = {
         | "past_due"
         | "canceled"
         | "trialing"
+      teacher_application_status:
+        | "em_analise"
+        | "aprovado"
+        | "rejeitado"
+        | "suspenso"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -574,6 +636,12 @@ export const Constants = {
         "past_due",
         "canceled",
         "trialing",
+      ],
+      teacher_application_status: [
+        "em_analise",
+        "aprovado",
+        "rejeitado",
+        "suspenso",
       ],
     },
   },
