@@ -527,6 +527,11 @@ export function Navbar() {
                     <DropdownMenuItem asChild>
                       <Link to="/perfil" className="cursor-pointer"><User className="w-4 h-4 mr-2" /> Meu Perfil</Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to="/aplicar-professor" className="cursor-pointer">
+                        <GraduationCap className="w-4 h-4 mr-2" /> Aplicar para Professor
+                      </Link>
+                    </DropdownMenuItem>
                     {isAdmin && (
                       <DropdownMenuItem asChild>
                         <Link to="/admin" className="cursor-pointer text-[#c9a96e] focus:text-[#c9a96e]">
