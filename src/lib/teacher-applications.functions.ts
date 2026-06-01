@@ -1,0 +1,201 @@
+// Server functions para o sistema de candidatura a professor.
+// Aluno: pode criar/atualizar/visualizar sua candidatura, fazer upload
+// de currículo e vídeo de apresentação. Admin: lista, aprova, rejeita,
+// suspende. A aprovação concede o papel `teacher` via trigger no DB.
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { ensureAdmin } from "./role-guard.server";
+
+const STATUS = z.enum(["em_analise", "aprovado", "rejeitado", "suspenso"]);
+
+const applicationInput = z.object({
+  full_name: z.string().trim().min(2).max(120),
+  specialty: z.string().trim().min(2).max(120),
+  experience_years: z.number().int().min(0).max(80),
+  experience_summary: z.string().trim().min(20).max(2000),
+  education: z.string().trim().min(2).max(500),
+  resume_url: z.string().url().max(500).nullable().optional(),
+  video_url: z.string().url().max(500).nullable().optional(),
+  links: z.record(z.string(), z.string().url().max(500)).optional(),
+});
+
+export type TeacherApplication = {
+  id: string;
+  user_id: string;
+  full_name: string;
+  specialty: string;
+  experience_years: number;
+  experience_summary: string;
+  education: string;
+  resume_url: string | null;
+  video_url: string | null;
+  links: Record<string, string>;
+  status: "em_analise" | "aprovado" | "rejeitado" | "suspenso";
+  review_notes: string | null;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+  updated_at: string;
+  email?: string | null;
+};
+
+export const getMyApplication = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data, error } = await supabaseAdmin
+      .from("teacher_applications")
+      .select("*")
+      .eq("user_id", context.userId)
+      .maybeSingle();
+    if (error) throw new Response(error.message, { status: 500 });
+    return { application: (data as TeacherApplication | null) ?? null };
+  });
+
+export const upsertMyApplication = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => applicationInput.parse(d))
+  .handler(async ({ context, data }) => {
+    // Bloqueia alterações se já estiver aprovado / rejeitado / suspenso
+    const { data: existing } = await supabaseAdmin
+      .from("teacher_applications")
+      .select("status")
+      .eq("user_id", context.userId)
+      .maybeSingle();
+    if (existing && existing.status !== "em_analise") {
+      throw new Response(
+        "Sua candidatura já foi avaliada e não pode ser editada.",
+        { status: 409 },
+      );
+    }
+    const payload = {
+      user_id: context.userId,
+      full_name: data.full_name,
+      specialty: data.specialty,
+      experience_years: data.experience_years,
+      experience_summary: data.experience_summary,
+      education: data.education,
+      resume_url: data.resume_url ?? null,
+      video_url: data.video_url ?? null,
+      links: data.links ?? {},
+      status: "em_analise" as const,
+    };
+    const { data: row, error } = await supabaseAdmin
+      .from("teacher_applications")
+      .upsert(payload, { onConflict: "user_id" })
+      .select("*")
+      .single();
+    if (error) throw new Response(error.message, { status: 500 });
+    return { application: row as TeacherApplication };
+  });
+
+export const createUploadUrl = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        kind: z.enum(["resume", "video"]),
+        filename: z.string().min(1).max(160).regex(/^[\w.\-]+$/),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    const path = `${context.userId}/${data.kind}-${Date.now()}-${data.filename}`;
+    const { data: signed, error } = await supabaseAdmin.storage
+      .from("teacher-applications")
+      .createSignedUploadUrl(path);
+    if (error) throw new Response(error.message, { status: 500 });
+    return { path, token: signed.token, signedUrl: signed.signedUrl };
+  });
+
+export const getSignedFileUrl = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z.object({ path: z.string().min(1).max(500) }).parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    // Owner ou admin
+    const isOwner = data.path.startsWith(`${context.userId}/`);
+    if (!isOwner) {
+      await ensureAdmin(context.userId, { resource: "teacher:files:read" });
+    }
+    const { data: signed, error } = await supabaseAdmin.storage
+      .from("teacher-applications")
+      .createSignedUrl(data.path, 60 * 10);
+    if (error) throw new Response(error.message, { status: 500 });
+    return { url: signed.signedUrl };
+  });
+
+// ============ ADMIN ============
+
+export const listTeacherApplications = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        status: STATUS.optional(),
+        search: z.string().trim().max(120).optional(),
+      })
+      .parse(d ?? {}),
+  )
+  .handler(async ({ context, data }) => {
+    await ensureAdmin(context.userId, { resource: "teacher:applications:list" });
+    let query = supabaseAdmin
+      .from("teacher_applications")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(200);
+    if (data.status) query = query.eq("status", data.status);
+    if (data.search) query = query.ilike("full_name", `%${data.search}%`);
+    const { data: rows, error } = await query;
+    if (error) throw new Response(error.message, { status: 500 });
+
+    // Anexar e-mail
+    const ids = (rows ?? []).map((r) => r.user_id);
+    const emails = new Map<string, string | null>();
+    if (ids.length) {
+      const { data: users } = await supabaseAdmin.auth.admin.listUsers({
+        page: 1,
+        perPage: 1000,
+      });
+      users?.users.forEach((u) => emails.set(u.id, u.email ?? null));
+    }
+    return {
+      applications: (rows ?? []).map((r) => ({
+        ...(r as TeacherApplication),
+        email: emails.get(r.user_id) ?? null,
+      })),
+    };
+  });
+
+export const reviewTeacherApplication = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        application_id: z.string().uuid(),
+        status: STATUS,
+        review_notes: z.string().trim().max(2000).optional(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await ensureAdmin(context.userId, {
+      resource: "teacher:applications:review",
+      metadata: { status: data.status },
+    });
+    const { data: row, error } = await supabaseAdmin
+      .from("teacher_applications")
+      .update({
+        status: data.status,
+        review_notes: data.review_notes ?? null,
+        reviewed_by: context.userId,
+        reviewed_at: new Date().toISOString(),
+      })
+      .eq("id", data.application_id)
+      .select("*")
+      .single();
+    if (error) throw new Response(error.message, { status: 500 });
+    return { application: row as TeacherApplication };
+  });

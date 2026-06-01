@@ -4,7 +4,7 @@ import { useAdmin, logAdminAccess } from "@/hooks/useAdmin";
 import { supabase } from "@/integrations/supabase/client";
 import {
   LayoutDashboard, Users, BookOpen, FileText, PenLine, DollarSign,
-  BarChart3, MessageCircle, Sparkles, Settings, ShieldCheck, LogOut, Search, Bell, ChevronRight, AlertTriangle
+  BarChart3, MessageCircle, Sparkles, Settings, ShieldCheck, LogOut, Search, Bell, ChevronRight, AlertTriangle, GraduationCap
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
@@ -21,6 +21,7 @@ type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; exact?
 const NAV: NavItem[] = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/admin/usuarios", label: "Usuários", icon: Users },
+  { to: "/admin/professores", label: "Professores", icon: GraduationCap },
   { to: "/admin/conteudo", label: "Conteúdo", icon: BookOpen },
   { to: "/admin/simulados", label: "Simulados", icon: FileText },
   { to: "/admin/redacoes", label: "Redações", icon: PenLine },

@@ -44,6 +44,7 @@ import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as AutomacoesRouteImport } from './routes/automacoes'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AulaRouteImport } from './routes/aula'
+import { Route as AplicarProfessorRouteImport } from './routes/aplicar-professor'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
@@ -53,6 +54,7 @@ import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
 import { Route as AdminSimuladosRouteImport } from './routes/admin.simulados'
 import { Route as AdminSegurancaRouteImport } from './routes/admin.seguranca'
 import { Route as AdminRedacoesRouteImport } from './routes/admin.redacoes'
+import { Route as AdminProfessoresRouteImport } from './routes/admin.professores'
 import { Route as AdminPremiumLogsRouteImport } from './routes/admin.premium-logs'
 import { Route as AdminIaRouteImport } from './routes/admin.ia'
 import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
@@ -240,6 +242,11 @@ const AulaRoute = AulaRouteImport.update({
   path: '/aula',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AplicarProfessorRoute = AplicarProfessorRouteImport.update({
+  id: '/aplicar-professor',
+  path: '/aplicar-professor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -283,6 +290,11 @@ const AdminSegurancaRoute = AdminSegurancaRouteImport.update({
 const AdminRedacoesRoute = AdminRedacoesRouteImport.update({
   id: '/redacoes',
   path: '/redacoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProfessoresRoute = AdminProfessoresRouteImport.update({
+  id: '/professores',
+  path: '/professores',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminPremiumLogsRoute = AdminPremiumLogsRouteImport.update({
@@ -346,6 +358,7 @@ const ApiPublicHooksPremiumAlertsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/aplicar-professor': typeof AplicarProfessorRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/automacoes': typeof AutomacoesRoute
@@ -389,6 +402,7 @@ export interface FileRoutesByFullPath {
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
+  '/admin/professores': typeof AdminProfessoresRoute
   '/admin/redacoes': typeof AdminRedacoesRoute
   '/admin/seguranca': typeof AdminSegurancaRoute
   '/admin/simulados': typeof AdminSimuladosRoute
@@ -402,6 +416,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aplicar-professor': typeof AplicarProfessorRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/automacoes': typeof AutomacoesRoute
@@ -445,6 +460,7 @@ export interface FileRoutesByTo {
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
+  '/admin/professores': typeof AdminProfessoresRoute
   '/admin/redacoes': typeof AdminRedacoesRoute
   '/admin/seguranca': typeof AdminSegurancaRoute
   '/admin/simulados': typeof AdminSimuladosRoute
@@ -460,6 +476,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/aplicar-professor': typeof AplicarProfessorRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/automacoes': typeof AutomacoesRoute
@@ -503,6 +520,7 @@ export interface FileRoutesById {
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
+  '/admin/professores': typeof AdminProfessoresRoute
   '/admin/redacoes': typeof AdminRedacoesRoute
   '/admin/seguranca': typeof AdminSegurancaRoute
   '/admin/simulados': typeof AdminSimuladosRoute
@@ -519,6 +537,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/aplicar-professor'
     | '/aula'
     | '/auth'
     | '/automacoes'
@@ -562,6 +581,7 @@ export interface FileRouteTypes {
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/premium-logs'
+    | '/admin/professores'
     | '/admin/redacoes'
     | '/admin/seguranca'
     | '/admin/simulados'
@@ -575,6 +595,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/aplicar-professor'
     | '/aula'
     | '/auth'
     | '/automacoes'
@@ -618,6 +639,7 @@ export interface FileRouteTypes {
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/premium-logs'
+    | '/admin/professores'
     | '/admin/redacoes'
     | '/admin/seguranca'
     | '/admin/simulados'
@@ -632,6 +654,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/aplicar-professor'
     | '/aula'
     | '/auth'
     | '/automacoes'
@@ -675,6 +698,7 @@ export interface FileRouteTypes {
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/premium-logs'
+    | '/admin/professores'
     | '/admin/redacoes'
     | '/admin/seguranca'
     | '/admin/simulados'
@@ -690,6 +714,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  AplicarProfessorRoute: typeof AplicarProfessorRoute
   AulaRoute: typeof AulaRoute
   AuthRoute: typeof AuthRoute
   AutomacoesRoute: typeof AutomacoesRoute
@@ -978,6 +1003,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AulaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aplicar-professor': {
+      id: '/aplicar-professor'
+      path: '/aplicar-professor'
+      fullPath: '/aplicar-professor'
+      preLoaderRoute: typeof AplicarProfessorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin': {
       id: '/admin'
       path: '/admin'
@@ -1039,6 +1071,13 @@ declare module '@tanstack/react-router' {
       path: '/redacoes'
       fullPath: '/admin/redacoes'
       preLoaderRoute: typeof AdminRedacoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/professores': {
+      id: '/admin/professores'
+      path: '/professores'
+      fullPath: '/admin/professores'
+      preLoaderRoute: typeof AdminProfessoresRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/premium-logs': {
@@ -1130,6 +1169,7 @@ interface AdminRouteChildren {
   AdminFinanceiroRoute: typeof AdminFinanceiroRoute
   AdminIaRoute: typeof AdminIaRoute
   AdminPremiumLogsRoute: typeof AdminPremiumLogsRoute
+  AdminProfessoresRoute: typeof AdminProfessoresRoute
   AdminRedacoesRoute: typeof AdminRedacoesRoute
   AdminSegurancaRoute: typeof AdminSegurancaRoute
   AdminSimuladosRoute: typeof AdminSimuladosRoute
@@ -1146,6 +1186,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminFinanceiroRoute: AdminFinanceiroRoute,
   AdminIaRoute: AdminIaRoute,
   AdminPremiumLogsRoute: AdminPremiumLogsRoute,
+  AdminProfessoresRoute: AdminProfessoresRoute,
   AdminRedacoesRoute: AdminRedacoesRoute,
   AdminSegurancaRoute: AdminSegurancaRoute,
   AdminSimuladosRoute: AdminSimuladosRoute,
@@ -1170,6 +1211,7 @@ const CheckoutRouteWithChildren = CheckoutRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  AplicarProfessorRoute: AplicarProfessorRoute,
   AulaRoute: AulaRoute,
   AuthRoute: AuthRoute,
   AutomacoesRoute: AutomacoesRoute,
