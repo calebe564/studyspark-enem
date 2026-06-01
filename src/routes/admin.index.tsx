@@ -1,160 +1,317 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { TrendingUp, TrendingDown, Users, DollarSign, Activity, Sparkles, ArrowUpRight, Zap, BookOpen, Trophy } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { useMemo, useState } from "react";
+import {
+  TrendingUp, TrendingDown, Users, DollarSign, Activity, Sparkles,
+  ArrowUpRight, Crown, UserPlus, AlertTriangle, Loader2,
+} from "lucide-react";
+import { getAdminOverview, type AdminOverview } from "@/lib/admin-stats.functions";
 
 export const Route = createFileRoute("/admin/")({
   component: AdminDashboard,
 });
 
-const KPIS = [
-  { label: "MRR", value: "R$ 487.230", trend: 12.4, icon: DollarSign, color: "from-emerald-400 to-cyan-500" },
-  { label: "Usuários ativos", value: "82.421", trend: 8.1, icon: Users, color: "from-fuchsia-500 to-violet-500" },
-  { label: "Taxa de conversão", value: "4.82%", trend: 1.3, icon: Activity, color: "from-amber-400 to-orange-500" },
-  { label: "Engajamento IA", value: "61.7%", trend: -2.1, icon: Sparkles, color: "from-cyan-400 to-blue-500" },
+const RANGES = [
+  { label: "7D", value: 7 },
+  { label: "30D", value: 30 },
+  { label: "90D", value: 90 },
 ];
 
+function fmtBRL(cents: number) {
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
+    cents / 100,
+  );
+}
+function fmtNum(n: number) {
+  return new Intl.NumberFormat("pt-BR").format(n);
+}
+function fmtPct(n: number, digits = 1) {
+  const v = Number.isFinite(n) ? n : 0;
+  return `${v >= 0 ? "" : ""}${v.toFixed(digits)}%`;
+}
+
 function AdminDashboard() {
-  const [bars, setBars] = useState<number[]>(Array(14).fill(0));
-  useEffect(() => {
-    const target = [42, 58, 71, 65, 80, 92, 76, 88, 95, 102, 88, 110, 124, 118];
-    let frame = 0;
-    const id = setInterval(() => {
-      frame++;
-      setBars(target.map((t) => (frame >= 30 ? t : Math.round(t * (frame / 30)))));
-      if (frame >= 30) clearInterval(id);
-    }, 30);
-    return () => clearInterval(id);
-  }, []);
-  const max = Math.max(...bars, 1);
+  const fetchOverview = useServerFn(getAdminOverview);
+  const [range, setRange] = useState(30);
+
+  const { data, isLoading, isError, error, isFetching, refetch } = useQuery({
+    queryKey: ["admin", "overview", range],
+    queryFn: () => fetchOverview({ data: { rangeDays: range } }),
+  });
+
+  const kpis = useMemo(() => buildKpis(data), [data]);
 
   return (
     <div className="p-8 space-y-8">
       <div className="flex items-end justify-between flex-wrap gap-4">
         <div>
-          <div className="text-[10px] tracking-[0.3em] text-fuchsia-400 font-bold mb-2">VISÃO GERAL · TEMPO REAL</div>
-          <h1 className="font-display text-3xl font-black">Boa noite, Admin.</h1>
-          <p className="text-white/40 text-sm mt-1">Tudo operando. Aqui está o que aconteceu nas últimas 24h.</p>
-        </div>
-        <div className="flex items-center gap-2 text-xs">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Sistemas operacionais
+          <div className="text-[10px] tracking-[0.3em] text-fuchsia-400 font-bold mb-2">
+            VISÃO GERAL · TEMPO REAL
           </div>
+          <h1 className="font-display text-3xl font-black">Painel administrativo</h1>
+          <p className="text-white/40 text-sm mt-1">
+            Dados ao vivo da plataforma — usuários, receita e saúde do produto.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-white/[0.04] border border-white/10">
+            {RANGES.map((r) => (
+              <button
+                key={r.value}
+                onClick={() => setRange(r.value)}
+                className={`px-3 py-1.5 text-[11px] font-bold rounded-md transition ${
+                  range === r.value
+                    ? "bg-white/[0.08] text-white"
+                    : "text-white/50 hover:text-white"
+                }`}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={() => refetch()}
+            disabled={isFetching}
+            className="px-3 py-1.5 text-[11px] font-bold rounded-lg bg-white/[0.04] border border-white/10 text-white/70 hover:text-white disabled:opacity-50"
+          >
+            {isFetching ? <Loader2 className="w-3 h-3 animate-spin" /> : "Atualizar"}
+          </button>
         </div>
       </div>
 
-      {/* KPI grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {KPIS.map((k) => (
-          <div key={k.label} className="relative rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 p-5 overflow-hidden group">
-            <div className={`absolute -top-12 -right-12 w-32 h-32 rounded-full bg-gradient-to-br ${k.color} opacity-20 blur-2xl group-hover:opacity-40 transition`} />
-            <div className="relative flex items-start justify-between mb-4">
-              <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${k.color} grid place-items-center`}>
-                <k.icon className="w-4 h-4 text-white" />
-              </div>
-              <div className={`flex items-center gap-0.5 text-[11px] font-bold ${k.trend >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
-                {k.trend >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                {k.trend >= 0 ? "+" : ""}{k.trend}%
-              </div>
+      {isLoading && (
+        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-12 text-center text-white/50">
+          <Loader2 className="w-5 h-5 animate-spin inline mr-2" /> Carregando métricas…
+        </div>
+      )}
+
+      {isError && (
+        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-6 flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
+          <div>
+            <div className="font-bold">Não foi possível carregar o painel</div>
+            <div className="text-sm text-white/50">
+              {error instanceof Error ? error.message : "Erro desconhecido"}
             </div>
-            <div className="font-display text-2xl font-black tracking-tight">{k.value}</div>
-            <div className="text-[11px] text-white/40 mt-0.5">{k.label}</div>
+          </div>
+        </div>
+      )}
+
+      {data && (
+        <>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {kpis.map((k) => (
+              <div
+                key={k.label}
+                className="relative rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 p-5 overflow-hidden group"
+              >
+                <div
+                  className={`absolute -top-12 -right-12 w-32 h-32 rounded-full bg-gradient-to-br ${k.color} opacity-20 blur-2xl group-hover:opacity-40 transition`}
+                />
+                <div className="relative flex items-start justify-between mb-4">
+                  <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${k.color} grid place-items-center`}>
+                    <k.icon className="w-4 h-4 text-white" />
+                  </div>
+                  {k.trend !== undefined && (
+                    <div
+                      className={`flex items-center gap-0.5 text-[11px] font-bold ${
+                        k.trend >= 0 ? "text-emerald-400" : "text-rose-400"
+                      }`}
+                    >
+                      {k.trend >= 0 ? (
+                        <TrendingUp className="w-3 h-3" />
+                      ) : (
+                        <TrendingDown className="w-3 h-3" />
+                      )}
+                      {fmtPct(k.trend)}
+                    </div>
+                  )}
+                </div>
+                <div className="font-display text-2xl font-black tracking-tight">{k.value}</div>
+                <div className="text-[11px] text-white/40 mt-0.5">{k.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-4">
+            <SignupsChart data={data} />
+            <PlansBreakdown data={data} />
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-4">
+            <RecentSignups data={data} />
+            <HealthCard data={data} />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function buildKpis(d: AdminOverview | undefined) {
+  if (!d) return [];
+  return [
+    {
+      label: "MRR estimado",
+      value: fmtBRL(d.totals.mrrCents),
+      icon: DollarSign,
+      color: "from-emerald-400 to-cyan-500",
+      trend: d.trends.subsGrowthPct,
+    },
+    {
+      label: "Usuários totais",
+      value: fmtNum(d.totals.users),
+      icon: Users,
+      color: "from-fuchsia-500 to-violet-500",
+      trend: d.trends.usersGrowthPct,
+    },
+    {
+      label: "Assinaturas ativas",
+      value: fmtNum(d.totals.activeSubscriptions),
+      icon: Crown,
+      color: "from-amber-400 to-orange-500",
+      trend: d.trends.subsGrowthPct,
+    },
+    {
+      label: "Retenção",
+      value: fmtPct(d.trends.retentionPct, 1),
+      icon: Activity,
+      color: "from-cyan-400 to-blue-500",
+      trend: -d.trends.churnPct,
+    },
+  ];
+}
+
+function SignupsChart({ data }: { data: AdminOverview }) {
+  const series = data.series.signupsDaily;
+  const max = Math.max(1, ...series.map((s) => s.count));
+  return (
+    <div className="lg:col-span-2 rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 p-6">
+      <div className="flex items-end justify-between mb-6">
+        <div>
+          <div className="font-display font-black text-lg">Novos cadastros</div>
+          <div className="text-xs text-white/40">
+            {fmtNum(data.totals.newUsersInRange)} no período · {fmtNum(data.totals.newSubsInRange)} novas assinaturas
+          </div>
+        </div>
+        <div className="flex items-center gap-1.5 text-[10px] text-white/40">
+          <span className="w-2 h-2 rounded-sm bg-gradient-to-br from-fuchsia-500 to-cyan-400" />
+          Cadastros / dia
+        </div>
+      </div>
+      <div className="h-48 flex items-end gap-1">
+        {series.map((s) => (
+          <div key={s.day} className="flex-1 flex flex-col items-center justify-end h-full" title={`${s.day}: ${s.count}`}>
+            <div
+              className="w-full rounded-t-md bg-gradient-to-t from-fuchsia-500/80 via-violet-500/80 to-cyan-400/80 transition-all hover:opacity-100"
+              style={{ height: `${(s.count / max) * 100}%`, minHeight: 2 }}
+            />
           </div>
         ))}
       </div>
+    </div>
+  );
+}
 
-      {/* Chart + side */}
-      <div className="grid lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 p-6">
-          <div className="flex items-end justify-between mb-6">
-            <div>
-              <div className="font-display font-black text-lg">Receita · últimos 14 dias</div>
-              <div className="text-xs text-white/40">Total bruto: R$ 138.420 (+18.4% vs. período anterior)</div>
+function PlansBreakdown({ data }: { data: AdminOverview }) {
+  const total = data.plans.reduce((s, p) => s + p.count, 0) || 1;
+  return (
+    <div className="rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 p-6">
+      <div className="font-display font-black text-lg mb-4">Planos ativos</div>
+      {data.plans.length === 0 ? (
+        <div className="text-sm text-white/40">Nenhuma assinatura ativa ainda.</div>
+      ) : (
+        data.plans.map((p) => (
+          <div key={p.plan} className="mb-4 last:mb-0">
+            <div className="flex items-center justify-between text-xs mb-1.5">
+              <span className="text-white/60">{p.plan || "premium"}</span>
+              <span className="font-bold">{fmtNum(p.count)}</span>
             </div>
-            <div className="flex items-center gap-1 text-[10px]">
-              {["7D","14D","30D","90D"].map((p, i) => (
-                <button key={p} className={`px-2.5 py-1 rounded-md ${i===1 ? "bg-white/[0.08] text-white" : "text-white/40 hover:text-white"}`}>{p}</button>
-              ))}
+            <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400"
+                style={{ width: `${(p.count / total) * 100}%` }}
+              />
             </div>
           </div>
-          <div className="h-48 flex items-end gap-1.5">
-            {bars.map((v, i) => (
-              <div key={i} className="flex-1 flex flex-col items-center justify-end h-full">
-                <div
-                  className="w-full rounded-t-md bg-gradient-to-t from-fuchsia-500/80 via-violet-500/80 to-cyan-400/80 transition-all duration-500 hover:opacity-100"
-                  style={{ height: `${(v / max) * 100}%`, minHeight: 4 }}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
+        ))
+      )}
+    </div>
+  );
+}
 
-        <div className="rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 p-6">
-          <div className="font-display font-black text-lg mb-4">Saúde da plataforma</div>
-          {[
-            { l: "API latência", v: "84ms", color: "emerald" },
-            { l: "Edge functions", v: "ok", color: "emerald" },
-            { l: "Fila de IA", v: "12 jobs", color: "amber" },
-            { l: "Erros (1h)", v: "0", color: "emerald" },
-          ].map((s) => (
-            <div key={s.l} className="flex items-center justify-between py-2.5 border-b border-white/5 last:border-0">
-              <div className="flex items-center gap-2 text-sm text-white/70">
-                <span className={`w-1.5 h-1.5 rounded-full ${s.color === "emerald" ? "bg-emerald-400" : "bg-amber-400"} ${s.color==="emerald"?"animate-pulse":""}`} />
-                {s.l}
-              </div>
-              <div className="text-sm font-mono">{s.v}</div>
-            </div>
-          ))}
-        </div>
+function RecentSignups({ data }: { data: AdminOverview }) {
+  return (
+    <div className="rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 p-6">
+      <div className="flex items-center justify-between mb-4">
+        <div className="font-display font-black text-lg">Cadastros recentes</div>
+        <a href="/admin/usuarios" className="text-[11px] text-white/50 hover:text-white flex items-center gap-1">
+          Ver todos <ArrowUpRight className="w-3 h-3" />
+        </a>
       </div>
-
-      {/* Activity feed */}
-      <div className="grid lg:grid-cols-2 gap-4">
-        <div className="rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 p-6">
-          <div className="flex items-center justify-between mb-4">
-            <div className="font-display font-black text-lg">Atividade recente</div>
-            <button className="text-[11px] text-white/50 hover:text-white flex items-center gap-1">Ver tudo <ArrowUpRight className="w-3 h-3" /></button>
-          </div>
-          <div className="space-y-3">
-            {[
-              { i: Users, t: "Novo upgrade Premium", s: "Mariana S. — R$ 47/mês", c: "fuchsia" },
-              { i: Trophy, t: "Aprovação registrada", s: "Lucas P. · UFRJ Medicina", c: "amber" },
-              { i: BookOpen, t: "Conteúdo publicado", s: "Aula #218 · Função quadrática", c: "cyan" },
-              { i: Zap, t: "Pico de uso de IA", s: "+340% em redações nas últimas 2h", c: "violet" },
-            ].map((a, i) => (
-              <div key={i} className="flex items-start gap-3 p-3 rounded-lg hover:bg-white/[0.03] transition">
-                <div className={`w-8 h-8 rounded-lg bg-${a.c}-500/15 border border-${a.c}-500/30 grid place-items-center shrink-0`}>
-                  <a.i className={`w-4 h-4 text-${a.c}-400`} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium">{a.t}</div>
-                  <div className="text-xs text-white/40">{a.s}</div>
-                </div>
-                <div className="text-[10px] text-white/30">há {i + 2}min</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 p-6">
-          <div className="font-display font-black text-lg mb-4">Top métricas da semana</div>
-          {[
-            { l: "Tempo médio de estudo", v: "1h 47min", p: 78 },
-            { l: "Taxa de retenção D7", v: "64%", p: 64 },
-            { l: "Conclusão de simulados", v: "82%", p: 82 },
-            { l: "NPS dos alunos", v: "9.1", p: 91 },
-          ].map((m) => (
-            <div key={m.l} className="mb-4 last:mb-0">
-              <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="text-white/60">{m.l}</span>
-                <span className="font-bold">{m.v}</span>
-              </div>
-              <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
-                <div className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-all duration-1000" style={{ width: `${m.p}%` }} />
-              </div>
+      <div className="space-y-2">
+        {data.recent.length === 0 && (
+          <div className="text-sm text-white/40">Nenhum cadastro recente.</div>
+        )}
+        {data.recent.map((r) => (
+          <div key={r.id} className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-white/[0.03]">
+            <div className="w-8 h-8 rounded-lg bg-fuchsia-500/15 border border-fuchsia-500/30 grid place-items-center shrink-0">
+              <UserPlus className="w-4 h-4 text-fuchsia-400" />
             </div>
-          ))}
-        </div>
+            <div className="flex-1 min-w-0">
+              <div className="text-sm font-medium truncate">
+                {r.display_name || "Aluno sem nome"}
+              </div>
+              <div className="text-[11px] text-white/40 font-mono truncate">{r.id}</div>
+            </div>
+            <div className="text-[10px] text-white/30 shrink-0">
+              {new Date(r.created_at).toLocaleDateString("pt-BR")}
+            </div>
+          </div>
+        ))}
       </div>
+    </div>
+  );
+}
+
+function HealthCard({ data }: { data: AdminOverview }) {
+  const items = [
+    { l: "Churn no período", v: fmtPct(data.trends.churnPct, 2), good: data.trends.churnPct < 5 },
+    {
+      l: "Crescimento de usuários",
+      v: fmtPct(data.trends.usersGrowthPct, 1),
+      good: data.trends.usersGrowthPct >= 0,
+    },
+    {
+      l: "Crescimento de assinaturas",
+      v: fmtPct(data.trends.subsGrowthPct, 1),
+      good: data.trends.subsGrowthPct >= 0,
+    },
+    {
+      l: "Cancelamentos no período",
+      v: fmtNum(data.totals.canceledLastPeriod),
+      good: data.totals.canceledLastPeriod < 10,
+    },
+  ];
+  return (
+    <div className="rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 p-6">
+      <div className="font-display font-black text-lg mb-4 flex items-center gap-2">
+        <Sparkles className="w-4 h-4 text-fuchsia-400" /> Saúde do negócio
+      </div>
+      {items.map((s) => (
+        <div key={s.l} className="flex items-center justify-between py-2.5 border-b border-white/5 last:border-0">
+          <div className="flex items-center gap-2 text-sm text-white/70">
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                s.good ? "bg-emerald-400 animate-pulse" : "bg-amber-400"
+              }`}
+            />
+            {s.l}
+          </div>
+          <div className="text-sm font-mono">{s.v}</div>
+        </div>
+      ))}
     </div>
   );
 }
