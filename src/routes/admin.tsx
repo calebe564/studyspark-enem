@@ -4,7 +4,7 @@ import { useAdmin, logAdminAccess } from "@/hooks/useAdmin";
 import { supabase } from "@/integrations/supabase/client";
 import {
   LayoutDashboard, Users, BookOpen, FileText, PenLine, DollarSign,
-  BarChart3, MessageCircle, Sparkles, Settings, ShieldCheck, LogOut, Search, Bell, ChevronRight, AlertTriangle
+  BarChart3, MessageCircle, Sparkles, Settings, ShieldCheck, LogOut, Search, Bell, ChevronRight, AlertTriangle, GraduationCap
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
