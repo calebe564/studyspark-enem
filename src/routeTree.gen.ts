@@ -54,6 +54,7 @@ import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
 import { Route as AdminSimuladosRouteImport } from './routes/admin.simulados'
 import { Route as AdminSegurancaRouteImport } from './routes/admin.seguranca'
 import { Route as AdminRedacoesRouteImport } from './routes/admin.redacoes'
+import { Route as AdminProfessoresRouteImport } from './routes/admin.professores'
 import { Route as AdminPremiumLogsRouteImport } from './routes/admin.premium-logs'
 import { Route as AdminIaRouteImport } from './routes/admin.ia'
 import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
@@ -291,6 +292,11 @@ const AdminRedacoesRoute = AdminRedacoesRouteImport.update({
   path: '/redacoes',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminProfessoresRoute = AdminProfessoresRouteImport.update({
+  id: '/professores',
+  path: '/professores',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminPremiumLogsRoute = AdminPremiumLogsRouteImport.update({
   id: '/premium-logs',
   path: '/premium-logs',
@@ -396,6 +402,7 @@ export interface FileRoutesByFullPath {
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
+  '/admin/professores': typeof AdminProfessoresRoute
   '/admin/redacoes': typeof AdminRedacoesRoute
   '/admin/seguranca': typeof AdminSegurancaRoute
   '/admin/simulados': typeof AdminSimuladosRoute
@@ -453,6 +460,7 @@ export interface FileRoutesByTo {
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
+  '/admin/professores': typeof AdminProfessoresRoute
   '/admin/redacoes': typeof AdminRedacoesRoute
   '/admin/seguranca': typeof AdminSegurancaRoute
   '/admin/simulados': typeof AdminSimuladosRoute
@@ -512,6 +520,7 @@ export interface FileRoutesById {
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
+  '/admin/professores': typeof AdminProfessoresRoute
   '/admin/redacoes': typeof AdminRedacoesRoute
   '/admin/seguranca': typeof AdminSegurancaRoute
   '/admin/simulados': typeof AdminSimuladosRoute
@@ -572,6 +581,7 @@ export interface FileRouteTypes {
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/premium-logs'
+    | '/admin/professores'
     | '/admin/redacoes'
     | '/admin/seguranca'
     | '/admin/simulados'
@@ -629,6 +639,7 @@ export interface FileRouteTypes {
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/premium-logs'
+    | '/admin/professores'
     | '/admin/redacoes'
     | '/admin/seguranca'
     | '/admin/simulados'
@@ -687,6 +698,7 @@ export interface FileRouteTypes {
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/premium-logs'
+    | '/admin/professores'
     | '/admin/redacoes'
     | '/admin/seguranca'
     | '/admin/simulados'
@@ -1061,6 +1073,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRedacoesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/professores': {
+      id: '/admin/professores'
+      path: '/professores'
+      fullPath: '/admin/professores'
+      preLoaderRoute: typeof AdminProfessoresRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/premium-logs': {
       id: '/admin/premium-logs'
       path: '/premium-logs'
@@ -1150,6 +1169,7 @@ interface AdminRouteChildren {
   AdminFinanceiroRoute: typeof AdminFinanceiroRoute
   AdminIaRoute: typeof AdminIaRoute
   AdminPremiumLogsRoute: typeof AdminPremiumLogsRoute
+  AdminProfessoresRoute: typeof AdminProfessoresRoute
   AdminRedacoesRoute: typeof AdminRedacoesRoute
   AdminSegurancaRoute: typeof AdminSegurancaRoute
   AdminSimuladosRoute: typeof AdminSimuladosRoute
@@ -1166,6 +1186,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminFinanceiroRoute: AdminFinanceiroRoute,
   AdminIaRoute: AdminIaRoute,
   AdminPremiumLogsRoute: AdminPremiumLogsRoute,
+  AdminProfessoresRoute: AdminProfessoresRoute,
   AdminRedacoesRoute: AdminRedacoesRoute,
   AdminSegurancaRoute: AdminSegurancaRoute,
   AdminSimuladosRoute: AdminSimuladosRoute,
