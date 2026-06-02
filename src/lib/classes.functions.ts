@@ -76,6 +76,9 @@ export const createClass = createServerFn({ method: "POST" })
         subject: data.subject ?? null,
         plan_slug: data.plan_slug ?? null,
         max_students: data.max_students ?? null,
+        // invite_code é gerado pelo trigger BEFORE INSERT — passamos placeholder
+        // para satisfazer o type gerado (NOT NULL).
+        invite_code: "______",
       })
       .select("*")
       .single();
