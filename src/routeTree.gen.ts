@@ -17,6 +17,7 @@ import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as RevisoesRouteImport } from './routes/revisoes'
 import { Route as ResultadoRouteImport } from './routes/resultado'
 import { Route as ResponsavelRouteImport } from './routes/responsavel'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RedacaoRouteImport } from './routes/redacao'
 import { Route as RecompensasRouteImport } from './routes/recompensas'
 import { Route as RankingRouteImport } from './routes/ranking'
@@ -109,6 +110,11 @@ const ResultadoRoute = ResultadoRouteImport.update({
 const ResponsavelRoute = ResponsavelRouteImport.update({
   id: '/responsavel',
   path: '/responsavel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RedacaoRoute = RedacaoRouteImport.update({
@@ -413,6 +419,7 @@ export interface FileRoutesByFullPath {
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/responsavel': typeof ResponsavelRoute
   '/resultado': typeof ResultadoRoute
   '/revisoes': typeof RevisoesRoute
@@ -475,6 +482,7 @@ export interface FileRoutesByTo {
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/responsavel': typeof ResponsavelRoute
   '/resultado': typeof ResultadoRoute
   '/revisoes': typeof RevisoesRoute
@@ -539,6 +547,7 @@ export interface FileRoutesById {
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/responsavel': typeof ResponsavelRoute
   '/resultado': typeof ResultadoRoute
   '/revisoes': typeof RevisoesRoute
@@ -604,6 +613,7 @@ export interface FileRouteTypes {
     | '/ranking'
     | '/recompensas'
     | '/redacao'
+    | '/reset-password'
     | '/responsavel'
     | '/resultado'
     | '/revisoes'
@@ -666,6 +676,7 @@ export interface FileRouteTypes {
     | '/ranking'
     | '/recompensas'
     | '/redacao'
+    | '/reset-password'
     | '/responsavel'
     | '/resultado'
     | '/revisoes'
@@ -729,6 +740,7 @@ export interface FileRouteTypes {
     | '/ranking'
     | '/recompensas'
     | '/redacao'
+    | '/reset-password'
     | '/responsavel'
     | '/resultado'
     | '/revisoes'
@@ -793,6 +805,7 @@ export interface RootRouteChildren {
   RankingRoute: typeof RankingRoute
   RecompensasRoute: typeof RecompensasRoute
   RedacaoRoute: typeof RedacaoRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ResponsavelRoute: typeof ResponsavelRoute
   ResultadoRoute: typeof ResultadoRoute
   RevisoesRoute: typeof RevisoesRoute
@@ -864,6 +877,13 @@ declare module '@tanstack/react-router' {
       path: '/responsavel'
       fullPath: '/responsavel'
       preLoaderRoute: typeof ResponsavelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/redacao': {
@@ -1345,6 +1365,7 @@ const rootRouteChildren: RootRouteChildren = {
   RankingRoute: RankingRoute,
   RecompensasRoute: RecompensasRoute,
   RedacaoRoute: RedacaoRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ResponsavelRoute: ResponsavelRoute,
   ResultadoRoute: ResultadoRoute,
   RevisoesRoute: RevisoesRoute,
