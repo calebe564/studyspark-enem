@@ -42,7 +42,7 @@ function Pricing() {
       tagline: "Comece sua jornada hoje, sem pagar nada.",
       monthly: 0,
       annualTotal: 0,
-      ctaTo: "/diagnostico",
+      ctaTo: "/auth",
       cta: "Começar grátis",
       features: [
         { label: "Teste inicial de nível", included: true },

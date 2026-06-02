@@ -196,6 +196,26 @@ function AuthPage() {
           >
             {mode === "signin" ? "Ainda não tem conta? Criar conta" : "Já tem conta? Entrar"}
           </button>
+
+          {mode === "signin" && (
+            <button
+              type="button"
+              onClick={async () => {
+                if (!email) {
+                  toast.error("Digite seu e-mail acima para receber o link.");
+                  return;
+                }
+                const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                  redirectTo: `${window.location.origin}/reset-password`,
+                });
+                if (error) toast.error(error.message);
+                else toast.success("Enviamos um link de recuperação para seu e-mail.");
+              }}
+              className="text-xs text-center w-full mt-2 text-muted-foreground hover:text-primary underline"
+            >
+              Esqueci minha senha
+            </button>
+          )}
         </Card>
         <p className="text-xs text-muted-foreground text-center mt-4">
           Quer só testar? <Link to="/diagnostico" className="text-primary underline">Fazer diagnóstico sem login</Link>
