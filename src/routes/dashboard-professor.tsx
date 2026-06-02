@@ -44,9 +44,9 @@ function TeacherContent() {
         </header>
 
         <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <Card icon={Users} title="Minhas turmas" desc="Criar turmas e compartilhar códigos" to="/dashboard-professor/turmas" />
           <Card icon={BookOpen} title="Aulas" desc="Gerenciar trilhas e videoaulas" to="/admin/conteudo" />
           <Card icon={PenLine} title="Redações" desc="Corrigir redações enviadas" to="/admin/redacoes" />
-          <Card icon={Users} title="Alunos" desc="Acompanhar progresso" to="/admin/usuarios" />
           <Card icon={BarChart3} title="Desempenho" desc="Estatísticas e relatórios" to="/admin/analytics" />
         </section>
       </div>
