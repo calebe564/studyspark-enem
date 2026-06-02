@@ -50,6 +50,83 @@ export type Database = {
         }
         Relationships: []
       }
+      class_members: {
+        Row: {
+          class_id: string
+          id: string
+          joined_at: string
+          joined_via: string
+          role: Database["public"]["Enums"]["class_member_role"]
+          user_id: string
+        }
+        Insert: {
+          class_id: string
+          id?: string
+          joined_at?: string
+          joined_via?: string
+          role?: Database["public"]["Enums"]["class_member_role"]
+          user_id: string
+        }
+        Update: {
+          class_id?: string
+          id?: string
+          joined_at?: string
+          joined_via?: string
+          role?: Database["public"]["Enums"]["class_member_role"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_members_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      classes: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          invite_code: string
+          is_active: boolean
+          max_students: number | null
+          name: string
+          owner_id: string
+          plan_slug: string | null
+          subject: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          invite_code: string
+          is_active?: boolean
+          max_students?: number | null
+          name: string
+          owner_id: string
+          plan_slug?: string | null
+          subject?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          invite_code?: string
+          is_active?: boolean
+          max_students?: number | null
+          name?: string
+          owner_id?: string
+          plan_slug?: string | null
+          subject?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       diagnostic_attempts: {
         Row: {
           answers: Json
@@ -451,6 +528,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      auto_enroll_user_in_plan_classes: {
+        Args: { _plan_slug: string; _user_id: string }
+        Returns: number
+      }
+      generate_class_invite_code: { Args: never; Returns: string }
       get_primary_role: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"]
@@ -470,6 +552,14 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_class_member: {
+        Args: { _class_id: string; _user_id: string }
+        Returns: boolean
+      }
+      is_class_teacher: {
+        Args: { _class_id: string; _user_id: string }
+        Returns: boolean
+      }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
       purge_old_premium_access_logs: {
         Args: { retention_days?: number }
@@ -484,6 +574,7 @@ export type Database = {
         | "super_admin"
         | "student"
         | "teacher"
+      class_member_role: "teacher" | "assistant" | "student"
       subscription_status:
         | "active"
         | "inactive"
@@ -630,6 +721,7 @@ export const Constants = {
         "student",
         "teacher",
       ],
+      class_member_role: ["teacher", "assistant", "student"],
       subscription_status: [
         "active",
         "inactive",

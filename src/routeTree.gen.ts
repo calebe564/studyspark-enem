@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
+import { Route as TurmasRouteImport } from './routes/turmas'
 import { Route as SprintEnemRouteImport } from './routes/sprint-enem'
 import { Route as SimuladosRouteImport } from './routes/simulados'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -48,6 +49,8 @@ import { Route as AplicarProfessorRouteImport } from './routes/aplicar-professor
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
+import { Route as DashboardProfessorTurmasRouteImport } from './routes/dashboard-professor.turmas'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
@@ -63,6 +66,7 @@ import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configura
 import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
+import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
@@ -70,6 +74,11 @@ import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/pu
 const UnauthorizedRoute = UnauthorizedRouteImport.update({
   id: '/unauthorized',
   path: '/unauthorized',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TurmasRoute = TurmasRouteImport.update({
+  id: '/turmas',
+  path: '/turmas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SprintEnemRoute = SprintEnemRouteImport.update({
@@ -262,6 +271,17 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const TurmaCodeRoute = TurmaCodeRouteImport.update({
+  id: '/turma/$code',
+  path: '/turma/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardProfessorTurmasRoute =
+  DashboardProfessorTurmasRouteImport.update({
+    id: '/turmas',
+    path: '/turmas',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
 const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   id: '/return',
   path: '/return',
@@ -337,6 +357,12 @@ const AdminAlertasRoute = AdminAlertasRouteImport.update({
   path: '/alertas',
   getParentRoute: () => AdminRoute,
 } as any)
+const DashboardProfessorTurmasIdRoute =
+  DashboardProfessorTurmasIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => DashboardProfessorTurmasRoute,
+  } as any)
 const ApiAdminEnsureSeedRoute = ApiAdminEnsureSeedRouteImport.update({
   id: '/api/admin/ensure-seed',
   path: '/api/admin/ensure-seed',
@@ -370,7 +396,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/dashboard-admin': typeof DashboardAdminRoute
   '/dashboard-aluno': typeof DashboardAlunoRoute
-  '/dashboard-professor': typeof DashboardProfessorRoute
+  '/dashboard-professor': typeof DashboardProfessorRouteWithChildren
   '/diagnostico': typeof DiagnosticoRoute
   '/eventos': typeof EventosRoute
   '/foco': typeof FocoRoute
@@ -393,6 +419,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -409,8 +436,11 @@ export interface FileRoutesByFullPath {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
+  '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -428,7 +458,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/dashboard-admin': typeof DashboardAdminRoute
   '/dashboard-aluno': typeof DashboardAlunoRoute
-  '/dashboard-professor': typeof DashboardProfessorRoute
+  '/dashboard-professor': typeof DashboardProfessorRouteWithChildren
   '/diagnostico': typeof DiagnosticoRoute
   '/eventos': typeof EventosRoute
   '/foco': typeof FocoRoute
@@ -451,6 +481,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -467,8 +498,11 @@ export interface FileRoutesByTo {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
+  '/turma/$code': typeof TurmaCodeRoute
   '/admin': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -488,7 +522,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/dashboard-admin': typeof DashboardAdminRoute
   '/dashboard-aluno': typeof DashboardAlunoRoute
-  '/dashboard-professor': typeof DashboardProfessorRoute
+  '/dashboard-professor': typeof DashboardProfessorRouteWithChildren
   '/diagnostico': typeof DiagnosticoRoute
   '/eventos': typeof EventosRoute
   '/foco': typeof FocoRoute
@@ -511,6 +545,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -527,8 +562,11 @@ export interface FileRoutesById {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin_/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
+  '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -572,6 +610,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/turmas'
     | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
@@ -588,8 +627,11 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin/login'
     | '/checkout/return'
+    | '/dashboard-professor/turmas'
+    | '/turma/$code'
     | '/admin/'
     | '/api/admin/ensure-seed'
+    | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -630,6 +672,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/turmas'
     | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
@@ -646,8 +689,11 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin/login'
     | '/checkout/return'
+    | '/dashboard-professor/turmas'
+    | '/turma/$code'
     | '/admin'
     | '/api/admin/ensure-seed'
+    | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/webhook'
   id:
@@ -689,6 +735,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/turmas'
     | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
@@ -705,8 +752,11 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin_/login'
     | '/checkout/return'
+    | '/dashboard-professor/turmas'
+    | '/turma/$code'
     | '/admin/'
     | '/api/admin/ensure-seed'
+    | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
@@ -726,7 +776,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   DashboardAdminRoute: typeof DashboardAdminRoute
   DashboardAlunoRoute: typeof DashboardAlunoRoute
-  DashboardProfessorRoute: typeof DashboardProfessorRoute
+  DashboardProfessorRoute: typeof DashboardProfessorRouteWithChildren
   DiagnosticoRoute: typeof DiagnosticoRoute
   EventosRoute: typeof EventosRoute
   FocoRoute: typeof FocoRoute
@@ -749,8 +799,10 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   SimuladosRoute: typeof SimuladosRoute
   SprintEnemRoute: typeof SprintEnemRoute
+  TurmasRoute: typeof TurmasRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  TurmaCodeRoute: typeof TurmaCodeRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
   ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -763,6 +815,13 @@ declare module '@tanstack/react-router' {
       path: '/unauthorized'
       fullPath: '/unauthorized'
       preLoaderRoute: typeof UnauthorizedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/turmas': {
+      id: '/turmas'
+      path: '/turmas'
+      fullPath: '/turmas'
+      preLoaderRoute: typeof TurmasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sprint-enem': {
@@ -1031,6 +1090,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/turma/$code': {
+      id: '/turma/$code'
+      path: '/turma/$code'
+      fullPath: '/turma/$code'
+      preLoaderRoute: typeof TurmaCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard-professor/turmas': {
+      id: '/dashboard-professor/turmas'
+      path: '/turmas'
+      fullPath: '/dashboard-professor/turmas'
+      preLoaderRoute: typeof DashboardProfessorTurmasRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
     '/checkout/return': {
       id: '/checkout/return'
       path: '/return'
@@ -1136,6 +1209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAlertasRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/dashboard-professor/turmas/$id': {
+      id: '/dashboard-professor/turmas/$id'
+      path: '/$id'
+      fullPath: '/dashboard-professor/turmas/$id'
+      preLoaderRoute: typeof DashboardProfessorTurmasIdRouteImport
+      parentRoute: typeof DashboardProfessorTurmasRoute
+    }
     '/api/admin/ensure-seed': {
       id: '/api/admin/ensure-seed'
       path: '/api/admin/ensure-seed'
@@ -1208,6 +1288,31 @@ const CheckoutRouteWithChildren = CheckoutRoute._addFileChildren(
   CheckoutRouteChildren,
 )
 
+interface DashboardProfessorTurmasRouteChildren {
+  DashboardProfessorTurmasIdRoute: typeof DashboardProfessorTurmasIdRoute
+}
+
+const DashboardProfessorTurmasRouteChildren: DashboardProfessorTurmasRouteChildren =
+  {
+    DashboardProfessorTurmasIdRoute: DashboardProfessorTurmasIdRoute,
+  }
+
+const DashboardProfessorTurmasRouteWithChildren =
+  DashboardProfessorTurmasRoute._addFileChildren(
+    DashboardProfessorTurmasRouteChildren,
+  )
+
+interface DashboardProfessorRouteChildren {
+  DashboardProfessorTurmasRoute: typeof DashboardProfessorTurmasRouteWithChildren
+}
+
+const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
+  DashboardProfessorTurmasRoute: DashboardProfessorTurmasRouteWithChildren,
+}
+
+const DashboardProfessorRouteWithChildren =
+  DashboardProfessorRoute._addFileChildren(DashboardProfessorRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
@@ -1223,7 +1328,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   DashboardAdminRoute: DashboardAdminRoute,
   DashboardAlunoRoute: DashboardAlunoRoute,
-  DashboardProfessorRoute: DashboardProfessorRoute,
+  DashboardProfessorRoute: DashboardProfessorRouteWithChildren,
   DiagnosticoRoute: DiagnosticoRoute,
   EventosRoute: EventosRoute,
   FocoRoute: FocoRoute,
@@ -1246,8 +1351,10 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   SimuladosRoute: SimuladosRoute,
   SprintEnemRoute: SprintEnemRoute,
+  TurmasRoute: TurmasRoute,
   UnauthorizedRoute: UnauthorizedRoute,
   AdminLoginRoute: AdminLoginRoute,
+  TurmaCodeRoute: TurmaCodeRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
   ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
@@ -1255,12 +1362,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

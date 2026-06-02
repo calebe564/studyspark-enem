@@ -1,0 +1,239 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { toast } from "sonner";
+import { RoleGuard } from "@/components/RoleGuard";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
+import { Users, Plus, Copy, ExternalLink, BookOpen, Tag } from "lucide-react";
+import { createClass, listMyOwnedClasses } from "@/lib/classes.functions";
+
+export const Route = createFileRoute("/dashboard-professor/turmas")({
+  component: () => (
+    <RoleGuard allow={["super_admin", "admin", "teacher"]}>
+      <TurmasPage />
+    </RoleGuard>
+  ),
+  head: () => ({
+    meta: [
+      { title: "Minhas turmas · Professor" },
+      { name: "robots", content: "noindex,nofollow" },
+    ],
+  }),
+});
+
+function TurmasPage() {
+  const fetchList = useServerFn(listMyOwnedClasses);
+  const { data, isLoading } = useQuery({
+    queryKey: ["my-owned-classes"],
+    queryFn: () => fetchList(),
+  });
+
+  return (
+    <main className="min-h-screen bg-[#070A14] text-white">
+      <div className="max-w-6xl mx-auto px-6 py-10 space-y-8">
+        <header className="flex items-end justify-between gap-4">
+          <div>
+            <div className="text-[11px] tracking-[0.25em] text-white/40 font-bold">ÁREA DO PROFESSOR</div>
+            <h1 className="text-3xl font-display font-bold mt-1">Minhas turmas</h1>
+            <p className="text-sm text-white/50 mt-1">Crie turmas, compartilhe códigos e gerencie alunos.</p>
+          </div>
+          <CreateClassDialog />
+        </header>
+
+        {isLoading ? (
+          <div className="text-white/40 text-sm">Carregando…</div>
+        ) : !data?.classes.length ? (
+          <EmptyState />
+        ) : (
+          <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {data.classes.map((c) => (
+              <ClassCard key={c.id} cls={c} />
+            ))}
+          </section>
+        )}
+      </div>
+    </main>
+  );
+}
+
+function EmptyState() {
+  return (
+    <div className="p-10 rounded-2xl border border-white/10 bg-white/[0.02] text-center">
+      <BookOpen className="w-10 h-10 mx-auto text-emerald-400" />
+      <div className="font-semibold mt-3">Nenhuma turma ainda</div>
+      <div className="text-sm text-white/50 mt-1">
+        Crie sua primeira turma para começar a receber alunos.
+      </div>
+    </div>
+  );
+}
+
+function ClassCard({
+  cls,
+}: {
+  cls: Awaited<ReturnType<typeof listMyOwnedClasses>>["classes"][number];
+}) {
+  return (
+    <div className="p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition space-y-3">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <div className="font-semibold truncate">{cls.name}</div>
+          {cls.subject ? (
+            <div className="text-xs text-white/50 mt-0.5 truncate">{cls.subject}</div>
+          ) : null}
+        </div>
+        {cls.is_active ? (
+          <Badge className="bg-emerald-500/15 text-emerald-300 border-emerald-500/30">Ativa</Badge>
+        ) : (
+          <Badge variant="secondary">Inativa</Badge>
+        )}
+      </div>
+
+      <div className="flex items-center gap-2 text-xs text-white/60">
+        <Users className="w-3.5 h-3.5" /> {cls.student_count} aluno{cls.student_count === 1 ? "" : "s"}
+        {cls.plan_slug ? (
+          <span className="ml-2 inline-flex items-center gap-1 text-cyan-300">
+            <Tag className="w-3.5 h-3.5" /> {cls.plan_slug}
+          </span>
+        ) : null}
+      </div>
+
+      <CodeBlock code={cls.invite_code} />
+
+      <div className="flex gap-2 pt-1">
+        <Button asChild variant="secondary" size="sm" className="flex-1">
+          <Link to="/dashboard-professor/turmas/$id" params={{ id: cls.id }}>
+            Gerenciar
+          </Link>
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function CodeBlock({ code }: { code: string }) {
+  const inviteUrl = typeof window !== "undefined" ? `${window.location.origin}/turma/${code}` : `/turma/${code}`;
+  return (
+    <div className="rounded-lg bg-black/40 border border-white/10 p-3 space-y-2">
+      <div className="flex items-center justify-between">
+        <div>
+          <div className="text-[10px] uppercase tracking-widest text-white/40">Código</div>
+          <div className="font-mono text-xl tracking-[0.25em] font-bold">{code}</div>
+        </div>
+        <div className="flex gap-1">
+          <Button
+            size="icon"
+            variant="ghost"
+            onClick={() => {
+              navigator.clipboard.writeText(code);
+              toast.success("Código copiado");
+            }}
+            aria-label="Copiar código"
+          >
+            <Copy className="w-4 h-4" />
+          </Button>
+          <Button
+            size="icon"
+            variant="ghost"
+            onClick={() => {
+              navigator.clipboard.writeText(inviteUrl);
+              toast.success("Link copiado");
+            }}
+            aria-label="Copiar link"
+          >
+            <ExternalLink className="w-4 h-4" />
+          </Button>
+        </div>
+      </div>
+      <div className="text-[11px] text-white/40 truncate font-mono">{inviteUrl}</div>
+    </div>
+  );
+}
+
+function CreateClassDialog() {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [subject, setSubject] = useState("");
+  const [description, setDescription] = useState("");
+  const [planSlug, setPlanSlug] = useState("");
+  const qc = useQueryClient();
+  const fn = useServerFn(createClass);
+
+  const m = useMutation({
+    mutationFn: () =>
+      fn({
+        data: {
+          name: name.trim(),
+          subject: subject.trim() || null,
+          description: description.trim() || null,
+          plan_slug: planSlug.trim() ? planSlug.trim().toLowerCase() : null,
+        },
+      }),
+    onSuccess: () => {
+      toast.success("Turma criada!");
+      setOpen(false);
+      setName("");
+      setSubject("");
+      setDescription("");
+      setPlanSlug("");
+      qc.invalidateQueries({ queryKey: ["my-owned-classes"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button className="bg-emerald-500 hover:bg-emerald-400 text-black">
+          <Plus className="w-4 h-4 mr-2" /> Nova turma
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="bg-[#0B1020] border-white/10 text-white">
+        <DialogHeader>
+          <DialogTitle>Criar turma</DialogTitle>
+        </DialogHeader>
+        <div className="space-y-4">
+          <div>
+            <Label>Nome da turma *</Label>
+            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex: Medicina ENEM 2026" />
+          </div>
+          <div>
+            <Label>Matéria / Área</Label>
+            <Input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Ex: Biologia, Redação…" />
+          </div>
+          <div>
+            <Label>Descrição</Label>
+            <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />
+          </div>
+          <div>
+            <Label>Vincular a um plano (matrícula automática)</Label>
+            <Input
+              value={planSlug}
+              onChange={(e) => setPlanSlug(e.target.value)}
+              placeholder="Ex: medicina, engenharia, direito"
+            />
+            <p className="text-[11px] text-white/40 mt-1">
+              Quando um aluno comprar o plano com este identificador, será matriculado automaticamente.
+            </p>
+          </div>
+        </div>
+        <DialogFooter>
+          <Button variant="ghost" onClick={() => setOpen(false)}>Cancelar</Button>
+          <Button
+            onClick={() => m.mutate()}
+            disabled={!name.trim() || m.isPending}
+            className="bg-emerald-500 hover:bg-emerald-400 text-black"
+          >
+            {m.isPending ? "Criando…" : "Criar turma"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
