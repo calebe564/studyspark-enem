@@ -133,6 +133,33 @@ async function handleSubscriptionCreated(subscription: any, env: StripeEnv) {
     { onConflict: "stripe_subscription_id" },
   );
   if (error) throw new Error(`upsert subscriptions failed: ${error.message}`);
+
+  // Auto-matrícula em turmas vinculadas ao plano comprado.
+  // O slug do plano pode vir em metadata.plan_slug (preferencial) ou no
+  // lookup_key do preço (fallback).
+  const planSlug =
+    (subscription.metadata?.plan_slug as string | undefined) ||
+    (item?.price?.lookup_key as string | undefined) ||
+    null;
+  if (planSlug) {
+    const { data: enrolled, error: rpcErr } = await getSupabase().rpc(
+      "auto_enroll_user_in_plan_classes",
+      { _user_id: userId, _plan_slug: planSlug },
+    );
+    if (rpcErr) {
+      log("warn", "auto_enroll_failed", {
+        user_id: userId,
+        plan_slug: planSlug,
+        error: rpcErr.message,
+      });
+    } else {
+      log("info", "auto_enrolled_in_classes", {
+        user_id: userId,
+        plan_slug: planSlug,
+        count: enrolled ?? 0,
+      });
+    }
+  }
   return { ok: true as const };
 }
 
