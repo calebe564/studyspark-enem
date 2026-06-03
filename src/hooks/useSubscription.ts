@@ -57,28 +57,51 @@ export function useSubscription() {
       });
     }
 
-    const channel = user
-      ? supabase
-          .channel(`subscription:${user.id}:${Math.random().toString(36).slice(2)}`)
-          .on(
-            "postgres_changes",
-            {
-              event: "*",
-              schema: "public",
-              table: "subscriptions",
-              filter: `user_id=eq.${user.id}`,
-            },
-            () => {
-              // Re-run env-filtered query (filter only supports a single column).
-              fetchSubscription().catch(() => undefined);
-            },
-          )
-          .subscribe()
-      : null;
+    if (!user) return () => { cancelled = true; };
+
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+    let pollId: ReturnType<typeof setInterval> | null = null;
+
+    const startPolling = () => {
+      if (pollId) return;
+      // Fallback: refetch every 60s when realtime is unavailable
+      pollId = setInterval(() => {
+        fetchSubscription().catch(() => undefined);
+      }, 60_000);
+    };
+
+    try {
+      channel = supabase
+        .channel(`subscription:${user.id}:${Math.random().toString(36).slice(2)}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "subscriptions",
+            filter: `user_id=eq.${user.id}`,
+          },
+          () => {
+            fetchSubscription().catch(() => undefined);
+          },
+        )
+        .subscribe((status) => {
+          if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+            // Realtime indisponível — usa polling como fallback
+            startPolling();
+          }
+        });
+    } catch (err) {
+      console.warn("[useSubscription] realtime indisponível, usando polling", err);
+      startPolling();
+    }
 
     return () => {
       cancelled = true;
-      if (channel) supabase.removeChannel(channel);
+      if (channel) {
+        try { supabase.removeChannel(channel); } catch { /* noop */ }
+      }
+      if (pollId) clearInterval(pollId);
     };
   }, [user, authLoading, fetchSubscription]);
 
