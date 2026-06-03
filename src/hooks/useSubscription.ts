@@ -59,7 +59,7 @@ export function useSubscription() {
 
     const channel = user
       ? supabase
-          .channel(`subscription:${user.id}`)
+          .channel(`subscription:${user.id}:${Math.random().toString(36).slice(2)}`)
           .on(
             "postgres_changes",
             {
