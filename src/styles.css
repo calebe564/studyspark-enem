@@ -2,9 +2,32 @@
 @source "../src";
 @import "tw-animate-css";
 
-@import "@fontsource/sora/700.css";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/600.css";
+/* Fontes auto-hospedadas. Os woff2 são preloaded em src/routes/__root.tsx
+   (sora-700 com fetchpriority=high para o LCP, inter-400 padrão).
+   Evitamos @import "@fontsource/*.css" porque cada um adiciona uma
+   requisição CSS render-blocking e baixa o mesmo woff2 duas vezes. */
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("@fontsource/sora/files/sora-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/inter/files/inter-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/inter/files/inter-latin-600-normal.woff2") format("woff2");
+}
+
 
 @custom-variant dark (&:is(.dark *));
 
