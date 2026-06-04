@@ -502,6 +502,33 @@ export type Database = {
         }
         Relationships: []
       }
+      user_progress: {
+        Row: {
+          last_xp_date: string | null
+          level: number
+          streak_days: number
+          updated_at: string
+          user_id: string
+          xp_total: number
+        }
+        Insert: {
+          last_xp_date?: string | null
+          level?: number
+          streak_days?: number
+          updated_at?: string
+          user_id: string
+          xp_total?: number
+        }
+        Update: {
+          last_xp_date?: string | null
+          level?: number
+          streak_days?: number
+          updated_at?: string
+          user_id?: string
+          xp_total?: number
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -520,6 +547,36 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      xp_events: {
+        Row: {
+          area: string | null
+          created_at: string
+          id: string
+          metadata: Json
+          source: string
+          user_id: string
+          xp: number
+        }
+        Insert: {
+          area?: string | null
+          created_at?: string
+          id?: string
+          metadata?: Json
+          source: string
+          user_id: string
+          xp: number
+        }
+        Update: {
+          area?: string | null
+          created_at?: string
+          id?: string
+          metadata?: Json
+          source?: string
+          user_id?: string
+          xp?: number
         }
         Relationships: []
       }
