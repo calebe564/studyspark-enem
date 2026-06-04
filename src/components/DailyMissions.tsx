@@ -9,6 +9,8 @@ import {
 import { cn } from "@/lib/utils";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { awardXp } from "@/lib/xp.functions";
 
 const MISSIONS_KEY = "bee-daily-missions-v1";
 const COINS_KEY = "bee-coins-v1";
