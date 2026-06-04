@@ -78,6 +78,7 @@ export function DailyMissions() {
   const [completing, setCompleting] = useState<string | null>(null);
   const [coinPulse, setCoinPulse] = useState(false);
   const { addXp } = useStudyPlan();
+  const award = useServerFn(awardXp);
 
   useEffect(() => { saveMissions(data); }, [data]);
   useEffect(() => { saveCoins(coins); }, [coins]);
