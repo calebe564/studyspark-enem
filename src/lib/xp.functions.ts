@@ -22,7 +22,7 @@ export const awardXp = createServerFn({ method: "POST" })
       source: data.source,
       area: data.area ?? null,
       xp: data.xp,
-      metadata: data.metadata ?? {},
+      metadata: (data.metadata ?? {}) as never,
     });
     if (error) throw new Error(error.message);
     return { ok: true };
