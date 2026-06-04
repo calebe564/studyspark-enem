@@ -114,6 +114,7 @@ export function DailyMissions() {
       if (willBeDone === total) {
         setTimeout(() => {
           addXp(300);
+          void award({ data: { source: "streak", xp: 300 } }).catch(() => undefined);
           setCoins((c) => c + 50);
           toast.success("🏆 Todas as missões do dia concluídas!", {
             description: "Bônus diário: +300 XP e +50 moedas.",
