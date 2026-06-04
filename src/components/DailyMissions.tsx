@@ -100,6 +100,7 @@ export function DailyMissions() {
       }));
       setCoins((c) => c + m.coins);
       addXp(m.xp);
+      void award({ data: { source: "mission", xp: m.xp } }).catch(() => undefined);
       setCoinPulse(true);
       setTimeout(() => setCoinPulse(false), 1000);
       toast.success(`Missão concluída! 🎯`, {
