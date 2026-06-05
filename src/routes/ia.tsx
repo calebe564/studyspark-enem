@@ -28,10 +28,16 @@ export const Route = createFileRoute("/ia")({
   ),
 });
 
-type Msg = { role: "user" | "assistant"; content: string };
+type ContentPart = { type: "text"; text: string } | { type: "image_url"; image_url: { url: string } };
+type Msg = { role: "user" | "assistant"; content: string | ContentPart[] };
+
+const MAX_IMAGES = 4;
+const MAX_IMG_BYTES = 6 * 1024 * 1024;
 
 const SUGGESTIONS = [
-  { icon: Brain, label: "Explicar uma questão errada", prompt: "Errei uma questão de função do 1º grau. Pode explicar como resolver f(x) = 2x + 3 quando x = 5?" },
+  { icon: ScanLine, label: "Escanear uma questão", prompt: "Vou enviar uma foto de questão. Resolva passo a passo." },
+  { icon: Camera, label: "Corrigir minha redação", prompt: "Vou enviar a foto da minha redação manuscrita. Transcreva e corrija pelas 5 competências." },
+  { icon: Brain, label: "Explicar conteúdo difícil", prompt: "Errei muitas questões de função do 1º grau. Pode explicar como resolver f(x) = 2x + 3 quando x = 5?" },
   { icon: TrendingDown, label: "Detectar pontos fracos", prompt: "Tenho errado muitas questões de matemática e ciências da natureza. Quais podem ser meus pontos fracos?" },
   { icon: Calendar, label: "Criar plano de estudo", prompt: "Crie um plano de estudo de 7 dias focado em redação e matemática para o ENEM." },
   { icon: Lightbulb, label: "Recomendar revisões", prompt: "O que devo revisar primeiro se quero subir minha nota em humanas?" },
