@@ -162,8 +162,13 @@ async function buildUserContext(req: Request): Promise<
 
 const MAX_MESSAGES = 50;
 const MAX_MESSAGE_CHARS = 4000;
+const MAX_IMAGES_PER_MSG = 4;
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024; // ~8MB por imagem (data URL base64)
 
-type SafeMessage = { role: "user" | "assistant"; content: string };
+type TextPart = { type: "text"; text: string };
+type ImagePart = { type: "image_url"; image_url: { url: string } };
+type ContentPart = TextPart | ImagePart;
+type SafeMessage = { role: "user" | "assistant"; content: string | ContentPart[] };
 
 function validateMessages(input: unknown): SafeMessage[] | null {
   if (!Array.isArray(input)) return null;
@@ -174,11 +179,56 @@ function validateMessages(input: unknown): SafeMessage[] | null {
     const role = (m as { role?: unknown }).role;
     const content = (m as { content?: unknown }).content;
     if (role !== "user" && role !== "assistant") return null;
-    if (typeof content !== "string") return null;
-    if (content.length === 0 || content.length > MAX_MESSAGE_CHARS) return null;
-    out.push({ role, content });
+
+    // String simples
+    if (typeof content === "string") {
+      if (content.length === 0 || content.length > MAX_MESSAGE_CHARS) return null;
+      out.push({ role, content });
+      continue;
+    }
+
+    // Multimodal (apenas user)
+    if (Array.isArray(content) && role === "user") {
+      const parts: ContentPart[] = [];
+      let imgCount = 0;
+      let textLen = 0;
+      for (const p of content) {
+        if (!p || typeof p !== "object") return null;
+        const t = (p as { type?: unknown }).type;
+        if (t === "text") {
+          const tx = (p as { text?: unknown }).text;
+          if (typeof tx !== "string") return null;
+          if (tx.length > MAX_MESSAGE_CHARS) return null;
+          textLen += tx.length;
+          parts.push({ type: "text", text: tx });
+        } else if (t === "image_url") {
+          const url = (p as { image_url?: { url?: unknown } }).image_url?.url;
+          if (typeof url !== "string") return null;
+          // aceita data: URLs (base64) ou https
+          if (!url.startsWith("data:image/") && !url.startsWith("https://")) return null;
+          if (url.length > MAX_IMAGE_BYTES) return null;
+          imgCount++;
+          if (imgCount > MAX_IMAGES_PER_MSG) return null;
+          parts.push({ type: "image_url", image_url: { url } });
+        } else {
+          return null;
+        }
+      }
+      if (parts.length === 0) return null;
+      if (textLen > MAX_MESSAGE_CHARS) return null;
+      out.push({ role, content: parts });
+      continue;
+    }
+
+    return null;
   }
   return out;
+}
+
+function hasImages(messages: SafeMessage[]): boolean {
+  return messages.some((m) =>
+    Array.isArray(m.content) && m.content.some((p) => p.type === "image_url")
+  );
 }
 
 serve(async (req) => {
@@ -213,6 +263,17 @@ serve(async (req) => {
     }
     const userContext = authResult.context;
 
+    const visionMode = hasImages(safeMessages);
+    const visionPrompt = visionMode
+      ? `\n\nMODO VISÃO ATIVO — o aluno enviou imagem(ns). Aja como um híbrido de ChatGPT Vision + Google Lens + Photomath:
+1. **OCR avançado**: extraia TODO o texto legível (enunciados, alternativas, fórmulas, manuscritos de redação).
+2. **Reconheça gráficos/tabelas/diagramas**: descreva eixos, valores, tendências e relação com a pergunta.
+3. **Se for questão de prova**: identifique área (Mat/CN/CH/LC), resolva passo a passo mostrando o raciocínio, indique alternativa correta e por que as outras estão erradas.
+4. **Se for redação manuscrita ou impressa**: transcreva, aplique as 5 competências do ENEM, dê nota estimada e sugestões.
+5. **Se a imagem estiver borrada/cortada**: diga objetivamente o que não dá pra ler e peça uma foto melhor.
+Sempre comece confirmando brevemente o que você viu na imagem antes de responder.`
+      : "";
+
     const response = await fetch(
       "https://ai.gateway.lovable.dev/v1/chat/completions",
       {
@@ -222,9 +283,9 @@ serve(async (req) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-3-flash-preview",
+          model: visionMode ? "google/gemini-2.5-flash" : "google/gemini-3-flash-preview",
           messages: [
-            { role: "system", content: BASE_PROMPT },
+            { role: "system", content: BASE_PROMPT + visionPrompt },
             { role: "system", content: userContext },
             ...safeMessages,
           ],

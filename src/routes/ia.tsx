@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   Sparkles, Send, Bot, User, Brain, Target, Lightbulb,
-  TrendingDown, Calendar, Loader2,
+  TrendingDown, Calendar, Loader2, ImagePlus, Camera, X, ScanLine,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -28,34 +28,78 @@ export const Route = createFileRoute("/ia")({
   ),
 });
 
-type Msg = { role: "user" | "assistant"; content: string };
+type ContentPart = { type: "text"; text: string } | { type: "image_url"; image_url: { url: string } };
+type Msg = { role: "user" | "assistant"; content: string | ContentPart[] };
+
+const MAX_IMAGES = 4;
+const MAX_IMG_BYTES = 6 * 1024 * 1024;
 
 const SUGGESTIONS = [
-  { icon: Brain, label: "Explicar uma questão errada", prompt: "Errei uma questão de função do 1º grau. Pode explicar como resolver f(x) = 2x + 3 quando x = 5?" },
+  { icon: ScanLine, label: "Escanear uma questão", prompt: "Vou enviar uma foto de questão. Resolva passo a passo." },
+  { icon: Camera, label: "Corrigir minha redação", prompt: "Vou enviar a foto da minha redação manuscrita. Transcreva e corrija pelas 5 competências." },
+  { icon: Brain, label: "Explicar conteúdo difícil", prompt: "Errei muitas questões de função do 1º grau. Pode explicar como resolver f(x) = 2x + 3 quando x = 5?" },
   { icon: TrendingDown, label: "Detectar pontos fracos", prompt: "Tenho errado muitas questões de matemática e ciências da natureza. Quais podem ser meus pontos fracos?" },
   { icon: Calendar, label: "Criar plano de estudo", prompt: "Crie um plano de estudo de 7 dias focado em redação e matemática para o ENEM." },
   { icon: Lightbulb, label: "Recomendar revisões", prompt: "O que devo revisar primeiro se quero subir minha nota em humanas?" },
 ];
 
+function fileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result as string);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(file);
+  });
+}
+
 function IAPage() {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
+  const [images, setImages] = useState<string[]>([]); // data URLs
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
-  const send = async (text: string) => {
-    const trimmed = text.trim();
-    if (!trimmed || isLoading) return;
+  const handleFiles = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const remaining = MAX_IMAGES - images.length;
+    if (remaining <= 0) {
+      toast.error(`Máximo de ${MAX_IMAGES} imagens por mensagem.`);
+      return;
+    }
+    const picked = Array.from(files).slice(0, remaining);
+    const newImgs: string[] = [];
+    for (const f of picked) {
+      if (!f.type.startsWith("image/")) { toast.error("Apenas imagens."); continue; }
+      if (f.size > MAX_IMG_BYTES) { toast.error(`${f.name}: imagem maior que 6MB.`); continue; }
+      try { newImgs.push(await fileToDataUrl(f)); } catch { toast.error("Erro ao ler imagem."); }
+    }
+    if (newImgs.length) setImages((prev) => [...prev, ...newImgs]);
+  };
 
-    const userMsg: Msg = { role: "user", content: trimmed };
+  const send = async (text: string, attachedImages: string[] = images) => {
+    const trimmed = text.trim();
+    if ((!trimmed && attachedImages.length === 0) || isLoading) return;
+
+    const userMsg: Msg = attachedImages.length > 0
+      ? {
+          role: "user",
+          content: [
+            ...(trimmed ? [{ type: "text" as const, text: trimmed }] : [{ type: "text" as const, text: "Analise esta imagem." }]),
+            ...attachedImages.map((url) => ({ type: "image_url" as const, image_url: { url } })),
+          ],
+        }
+      : { role: "user", content: trimmed };
     const newMessages = [...messages, userMsg];
     setMessages(newMessages);
     setInput("");
+    setImages([]);
     setIsLoading(true);
 
     const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/study-ai`;
@@ -226,13 +270,32 @@ function IAPage() {
                     ? "bg-primary text-primary-foreground rounded-tr-sm"
                     : "bg-card border border-border rounded-tl-sm",
                 )}>
-                  {m.role === "assistant" ? (
-                    <div className="prose prose-sm max-w-none dark:prose-invert prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0 prose-headings:mt-2 prose-headings:mb-1">
-                      <ReactMarkdown>{m.content || "..."}</ReactMarkdown>
-                    </div>
-                  ) : (
-                    <p className="text-sm whitespace-pre-wrap leading-relaxed">{m.content}</p>
-                  )}
+                  {(() => {
+                    const text = typeof m.content === "string"
+                      ? m.content
+                      : m.content.filter((p) => p.type === "text").map((p) => (p as { text: string }).text).join("\n");
+                    const imgs = typeof m.content === "string"
+                      ? []
+                      : m.content.filter((p) => p.type === "image_url").map((p) => (p as { image_url: { url: string } }).image_url.url);
+                    return (
+                      <>
+                        {imgs.length > 0 && (
+                          <div className={cn("flex flex-wrap gap-2", text && "mb-2")}>
+                            {imgs.map((u, k) => (
+                              <img key={k} src={u} alt="Anexo" className="max-w-[160px] max-h-40 rounded-lg border border-border/40 object-cover" />
+                            ))}
+                          </div>
+                        )}
+                        {m.role === "assistant" ? (
+                          <div className="prose prose-sm max-w-none dark:prose-invert prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0 prose-headings:mt-2 prose-headings:mb-1">
+                            <ReactMarkdown>{text || "..."}</ReactMarkdown>
+                          </div>
+                        ) : (
+                          text && <p className="text-sm whitespace-pre-wrap leading-relaxed">{text}</p>
+                        )}
+                      </>
+                    );
+                  })()}
                 </div>
               </div>
             ))
@@ -255,10 +318,72 @@ function IAPage() {
       {/* Composer */}
       <div className="border-t border-border/50 bg-background/80 backdrop-blur sticky bottom-0">
         <div className="max-w-4xl mx-auto px-4 py-3">
+          {images.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-2 p-2 rounded-xl border border-dashed border-primary/30 bg-primary/5">
+              {images.map((u, i) => (
+                <div key={i} className="relative group">
+                  <img src={u} alt={`anexo ${i + 1}`} className="w-16 h-16 rounded-lg object-cover border border-border" />
+                  <button
+                    type="button"
+                    onClick={() => setImages((prev) => prev.filter((_, k) => k !== i))}
+                    className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-background border border-border shadow flex items-center justify-center hover:bg-destructive hover:text-white transition-colors"
+                    aria-label="Remover imagem"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              ))}
+              <span className="self-center text-[11px] text-muted-foreground px-1">{images.length}/{MAX_IMAGES} imagem(ns) · A Lume vai ler texto, fórmulas e gráficos.</span>
+            </div>
+          )}
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            multiple
+            className="hidden"
+            onChange={(e) => { handleFiles(e.target.files); e.target.value = ""; }}
+          />
+          <input
+            ref={cameraInputRef}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="hidden"
+            onChange={(e) => { handleFiles(e.target.files); e.target.value = ""; }}
+          />
+
           <form
             onSubmit={(e) => { e.preventDefault(); send(input); }}
             className="flex items-end gap-2"
           >
+            <div className="flex gap-1 pb-1">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="rounded-xl h-[42px] w-[42px] shrink-0 text-muted-foreground hover:text-primary"
+                onClick={() => cameraInputRef.current?.click()}
+                disabled={isLoading}
+                aria-label="Tirar foto"
+                title="Tirar foto (escanear questão/redação)"
+              >
+                <Camera className="w-5 h-5" />
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="rounded-xl h-[42px] w-[42px] shrink-0 text-muted-foreground hover:text-primary"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isLoading}
+                aria-label="Enviar imagem"
+                title="Enviar imagem"
+              >
+                <ImagePlus className="w-5 h-5" />
+              </Button>
+            </div>
             <div className="flex-1 relative">
               <textarea
                 ref={inputRef}
@@ -270,7 +395,7 @@ function IAPage() {
                     send(input);
                   }
                 }}
-                placeholder="Pergunte sobre uma questão, peça um plano, descreva sua dificuldade..."
+                placeholder={images.length > 0 ? "Pergunte algo sobre a imagem (opcional)..." : "Pergunte, peça um plano, ou envie a foto de uma questão/redação..."}
                 rows={1}
                 className="w-full resize-none rounded-2xl border-2 border-border bg-card px-4 py-3 pr-12 text-sm focus:outline-none focus:border-primary/60 transition-colors max-h-32"
                 disabled={isLoading}
@@ -278,7 +403,7 @@ function IAPage() {
             </div>
             <Button
               type="submit"
-              disabled={!input.trim() || isLoading}
+              disabled={(!input.trim() && images.length === 0) || isLoading}
               size="lg"
               className="rounded-2xl shrink-0 h-[50px] w-[50px] p-0 bg-gradient-to-br from-primary to-fuchsia-500 hover:opacity-90 shadow-md shadow-primary/20"
             >
