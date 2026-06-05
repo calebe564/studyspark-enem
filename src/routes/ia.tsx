@@ -43,25 +43,63 @@ const SUGGESTIONS = [
   { icon: Lightbulb, label: "Recomendar revisões", prompt: "O que devo revisar primeiro se quero subir minha nota em humanas?" },
 ];
 
+function fileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result as string);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(file);
+  });
+}
+
 function IAPage() {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
+  const [images, setImages] = useState<string[]>([]); // data URLs
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
-  const send = async (text: string) => {
-    const trimmed = text.trim();
-    if (!trimmed || isLoading) return;
+  const handleFiles = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const remaining = MAX_IMAGES - images.length;
+    if (remaining <= 0) {
+      toast.error(`Máximo de ${MAX_IMAGES} imagens por mensagem.`);
+      return;
+    }
+    const picked = Array.from(files).slice(0, remaining);
+    const newImgs: string[] = [];
+    for (const f of picked) {
+      if (!f.type.startsWith("image/")) { toast.error("Apenas imagens."); continue; }
+      if (f.size > MAX_IMG_BYTES) { toast.error(`${f.name}: imagem maior que 6MB.`); continue; }
+      try { newImgs.push(await fileToDataUrl(f)); } catch { toast.error("Erro ao ler imagem."); }
+    }
+    if (newImgs.length) setImages((prev) => [...prev, ...newImgs]);
+  };
 
-    const userMsg: Msg = { role: "user", content: trimmed };
+  const send = async (text: string, attachedImages: string[] = images) => {
+    const trimmed = text.trim();
+    if ((!trimmed && attachedImages.length === 0) || isLoading) return;
+
+    const userMsg: Msg = attachedImages.length > 0
+      ? {
+          role: "user",
+          content: [
+            ...(trimmed ? [{ type: "text" as const, text: trimmed }] : [{ type: "text" as const, text: "Analise esta imagem." }]),
+            ...attachedImages.map((url) => ({ type: "image_url" as const, image_url: { url } })),
+          ],
+        }
+      : { role: "user", content: trimmed };
     const newMessages = [...messages, userMsg];
     setMessages(newMessages);
     setInput("");
+    setImages([]);
     setIsLoading(true);
 
     const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/study-ai`;
