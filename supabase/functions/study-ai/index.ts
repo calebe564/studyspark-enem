@@ -263,6 +263,17 @@ serve(async (req) => {
     }
     const userContext = authResult.context;
 
+    const visionMode = hasImages(safeMessages);
+    const visionPrompt = visionMode
+      ? `\n\nMODO VISÃO ATIVO — o aluno enviou imagem(ns). Aja como um híbrido de ChatGPT Vision + Google Lens + Photomath:
+1. **OCR avançado**: extraia TODO o texto legível (enunciados, alternativas, fórmulas, manuscritos de redação).
+2. **Reconheça gráficos/tabelas/diagramas**: descreva eixos, valores, tendências e relação com a pergunta.
+3. **Se for questão de prova**: identifique área (Mat/CN/CH/LC), resolva passo a passo mostrando o raciocínio, indique alternativa correta e por que as outras estão erradas.
+4. **Se for redação manuscrita ou impressa**: transcreva, aplique as 5 competências do ENEM, dê nota estimada e sugestões.
+5. **Se a imagem estiver borrada/cortada**: diga objetivamente o que não dá pra ler e peça uma foto melhor.
+Sempre comece confirmando brevemente o que você viu na imagem antes de responder.`
+      : "";
+
     const response = await fetch(
       "https://ai.gateway.lovable.dev/v1/chat/completions",
       {
@@ -272,9 +283,9 @@ serve(async (req) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-3-flash-preview",
+          model: visionMode ? "google/gemini-2.5-flash" : "google/gemini-3-flash-preview",
           messages: [
-            { role: "system", content: BASE_PROMPT },
+            { role: "system", content: BASE_PROMPT + visionPrompt },
             { role: "system", content: userContext },
             ...safeMessages,
           ],
