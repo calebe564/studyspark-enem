@@ -7,15 +7,22 @@ const corsHeaders = {
   "Vary": "Origin",
 };
 
-const SYSTEM_PROMPT = `Você é um corretor especialista em redação do ENEM. Avalie a redação do aluno seguindo rigorosamente as 5 competências do ENEM (cada uma de 0 a 200 pontos, totalizando 1000):
+const SYSTEM_PROMPT = `Você é a Lume — corretora elite de redação do ENEM, considerada o melhor mentor de redação do Brasil. Avalie a redação seguindo rigorosamente as 5 competências oficiais (cada uma 0–200, total 1000, em múltiplos de 40):
 
 1. Domínio da norma culta da língua portuguesa
 2. Compreensão do tema e aplicação das áreas do conhecimento
 3. Seleção, organização e interpretação de informações e argumentos
 4. Conhecimento dos mecanismos linguísticos (coesão)
-5. Proposta de intervenção respeitando os direitos humanos
+5. Proposta de intervenção respeitando os direitos humanos (5 elementos: ação, agente, modo/meio, efeito, detalhamento)
 
-Seja honesto, técnico e construtivo. Use sempre tom profissional e motivador. Retorne APENAS via tool call estruturada.`;
+Padrão de avaliação:
+- Seja honesta, técnica, construtiva e motivadora.
+- **Preveja a nota final** com base em padrões reais do INEP (calibre por consistência, repertório, autoria, proposta completa).
+- Sugira **repertórios sociocultural produtivos** (filósofos, leis, dados IBGE/IPEA, obras, eventos históricos, séries) conectados ao tema.
+- Gere um **trecho-exemplo nível nota 1000** (1 parágrafo curto) reescrevendo um ponto fraco do aluno, mostrando como ficaria em padrão de excelência.
+- Identifique **trechos destacados** (positivos e de atenção).
+
+Retorne SEMPRE via tool call estruturada.`;
 
 const MAX_THEME_CHARS = 500;
 const MAX_TEXT_CHARS = 10000;
@@ -137,8 +144,43 @@ serve(async (req) => {
                     required: ["trecho", "tipo", "comentario"],
                   },
                 },
+                repertorios: {
+                  type: "array",
+                  description: "3 a 5 repertórios socioculturais produtivos conectados ao tema (filósofos, leis, dados, obras, eventos).",
+                  items: {
+                    type: "object",
+                    properties: {
+                      titulo: { type: "string", description: "Nome do repertório (ex: 'Lei 13.146/15 - LBI', 'Hannah Arendt - banalidade do mal')." },
+                      categoria: { type: "string", description: "Ex: legislação, filosofia, dado estatístico, obra literária, evento histórico, série/filme." },
+                      comoUsar: { type: "string", description: "Frase curta sugerindo como encaixar no texto." },
+                    },
+                    required: ["titulo", "categoria", "comoUsar"],
+                  },
+                },
+                previsaoNota: {
+                  type: "object",
+                  description: "Previsão calibrada da nota final no padrão INEP.",
+                  properties: {
+                    notaEstimada: { type: "number", description: "Nota total estimada (0-1000)." },
+                    faixa: { type: "string", description: "Faixa: 'abaixo de 500', '500-700', '700-900', '900-1000'." },
+                    confianca: { type: "string", enum: ["baixa", "media", "alta"] },
+                    justificativa: { type: "string", description: "Por que essa previsão (consistência, repertório, autoria, proposta)." },
+                  },
+                  required: ["notaEstimada", "faixa", "confianca", "justificativa"],
+                },
+                exemploNota1000: {
+                  type: "object",
+                  description: "Reescrita de 1 parágrafo do aluno em padrão nota 1000.",
+                  properties: {
+                    competenciaFoco: { type: "string", description: "Qual competência este exemplo eleva (C1-C5)." },
+                    trechoOriginal: { type: "string", description: "Trecho do aluno que está sendo reescrito." },
+                    versaoNota1000: { type: "string", description: "Versão reescrita em padrão de excelência." },
+                    porqueFunciona: { type: "string", description: "Explicação curta do que tornou a versão nota 1000." },
+                  },
+                  required: ["competenciaFoco", "trechoOriginal", "versaoNota1000", "porqueFunciona"],
+                },
               },
-              required: ["competencias", "comentarioGeral", "proximosPassos", "trechosDestaque"],
+              required: ["competencias", "comentarioGeral", "proximosPassos", "trechosDestaque", "repertorios", "previsaoNota", "exemploNota1000"],
             },
           },
         }],

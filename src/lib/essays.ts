@@ -14,11 +14,34 @@ export type Trecho = {
   comentario: string;
 };
 
+export type Repertorio = {
+  titulo: string;
+  categoria: string;
+  comoUsar: string;
+};
+
+export type PrevisaoNota = {
+  notaEstimada: number;
+  faixa: string;
+  confianca: "baixa" | "media" | "alta";
+  justificativa: string;
+};
+
+export type ExemploNota1000 = {
+  competenciaFoco: string;
+  trechoOriginal: string;
+  versaoNota1000: string;
+  porqueFunciona: string;
+};
+
 export type Correction = {
   competencias: Competencia[];
   comentarioGeral: string;
   proximosPassos: string[];
   trechosDestaque: Trecho[];
+  repertorios?: Repertorio[];
+  previsaoNota?: PrevisaoNota;
+  exemploNota1000?: ExemploNota1000;
   notaTotal: number;
 };
 
