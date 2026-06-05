@@ -162,8 +162,13 @@ async function buildUserContext(req: Request): Promise<
 
 const MAX_MESSAGES = 50;
 const MAX_MESSAGE_CHARS = 4000;
+const MAX_IMAGES_PER_MSG = 4;
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024; // ~8MB por imagem (data URL base64)
 
-type SafeMessage = { role: "user" | "assistant"; content: string };
+type TextPart = { type: "text"; text: string };
+type ImagePart = { type: "image_url"; image_url: { url: string } };
+type ContentPart = TextPart | ImagePart;
+type SafeMessage = { role: "user" | "assistant"; content: string | ContentPart[] };
 
 function validateMessages(input: unknown): SafeMessage[] | null {
   if (!Array.isArray(input)) return null;
@@ -174,11 +179,56 @@ function validateMessages(input: unknown): SafeMessage[] | null {
     const role = (m as { role?: unknown }).role;
     const content = (m as { content?: unknown }).content;
     if (role !== "user" && role !== "assistant") return null;
-    if (typeof content !== "string") return null;
-    if (content.length === 0 || content.length > MAX_MESSAGE_CHARS) return null;
-    out.push({ role, content });
+
+    // String simples
+    if (typeof content === "string") {
+      if (content.length === 0 || content.length > MAX_MESSAGE_CHARS) return null;
+      out.push({ role, content });
+      continue;
+    }
+
+    // Multimodal (apenas user)
+    if (Array.isArray(content) && role === "user") {
+      const parts: ContentPart[] = [];
+      let imgCount = 0;
+      let textLen = 0;
+      for (const p of content) {
+        if (!p || typeof p !== "object") return null;
+        const t = (p as { type?: unknown }).type;
+        if (t === "text") {
+          const tx = (p as { text?: unknown }).text;
+          if (typeof tx !== "string") return null;
+          if (tx.length > MAX_MESSAGE_CHARS) return null;
+          textLen += tx.length;
+          parts.push({ type: "text", text: tx });
+        } else if (t === "image_url") {
+          const url = (p as { image_url?: { url?: unknown } }).image_url?.url;
+          if (typeof url !== "string") return null;
+          // aceita data: URLs (base64) ou https
+          if (!url.startsWith("data:image/") && !url.startsWith("https://")) return null;
+          if (url.length > MAX_IMAGE_BYTES) return null;
+          imgCount++;
+          if (imgCount > MAX_IMAGES_PER_MSG) return null;
+          parts.push({ type: "image_url", image_url: { url } });
+        } else {
+          return null;
+        }
+      }
+      if (parts.length === 0) return null;
+      if (textLen > MAX_MESSAGE_CHARS) return null;
+      out.push({ role, content: parts });
+      continue;
+    }
+
+    return null;
   }
   return out;
+}
+
+function hasImages(messages: SafeMessage[]): boolean {
+  return messages.some((m) =>
+    Array.isArray(m.content) && m.content.some((p) => p.type === "image_url")
+  );
 }
 
 serve(async (req) => {
