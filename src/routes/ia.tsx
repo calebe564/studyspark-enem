@@ -270,13 +270,32 @@ function IAPage() {
                     ? "bg-primary text-primary-foreground rounded-tr-sm"
                     : "bg-card border border-border rounded-tl-sm",
                 )}>
-                  {m.role === "assistant" ? (
-                    <div className="prose prose-sm max-w-none dark:prose-invert prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0 prose-headings:mt-2 prose-headings:mb-1">
-                      <ReactMarkdown>{m.content || "..."}</ReactMarkdown>
-                    </div>
-                  ) : (
-                    <p className="text-sm whitespace-pre-wrap leading-relaxed">{m.content}</p>
-                  )}
+                  {(() => {
+                    const text = typeof m.content === "string"
+                      ? m.content
+                      : m.content.filter((p) => p.type === "text").map((p) => (p as { text: string }).text).join("\n");
+                    const imgs = typeof m.content === "string"
+                      ? []
+                      : m.content.filter((p) => p.type === "image_url").map((p) => (p as { image_url: { url: string } }).image_url.url);
+                    return (
+                      <>
+                        {imgs.length > 0 && (
+                          <div className={cn("flex flex-wrap gap-2", text && "mb-2")}>
+                            {imgs.map((u, k) => (
+                              <img key={k} src={u} alt="Anexo" className="max-w-[160px] max-h-40 rounded-lg border border-border/40 object-cover" />
+                            ))}
+                          </div>
+                        )}
+                        {m.role === "assistant" ? (
+                          <div className="prose prose-sm max-w-none dark:prose-invert prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0 prose-headings:mt-2 prose-headings:mb-1">
+                            <ReactMarkdown>{text || "..."}</ReactMarkdown>
+                          </div>
+                        ) : (
+                          text && <p className="text-sm whitespace-pre-wrap leading-relaxed">{text}</p>
+                        )}
+                      </>
+                    );
+                  })()}
                 </div>
               </div>
             ))
