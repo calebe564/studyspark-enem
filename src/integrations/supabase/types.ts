@@ -50,6 +50,24 @@ export type Database = {
         }
         Relationships: []
       }
+      avatar_favorites: {
+        Row: {
+          avatar_id: string
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_id: string
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_id?: string
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       class_members: {
         Row: {
           class_id: string
@@ -295,6 +313,7 @@ export type Database = {
           created_at: string
           display_name: string | null
           id: string
+          selected_avatar: string
           updated_at: string
         }
         Insert: {
@@ -302,6 +321,7 @@ export type Database = {
           created_at?: string
           display_name?: string | null
           id: string
+          selected_avatar?: string
           updated_at?: string
         }
         Update: {
@@ -309,6 +329,7 @@ export type Database = {
           created_at?: string
           display_name?: string | null
           id?: string
+          selected_avatar?: string
           updated_at?: string
         }
         Relationships: []
