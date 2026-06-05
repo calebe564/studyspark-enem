@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   Sparkles, Send, Bot, User, Brain, Target, Lightbulb,
-  TrendingDown, Calendar, Loader2,
+  TrendingDown, Calendar, Loader2, ImagePlus, Camera, X, ScanLine,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
