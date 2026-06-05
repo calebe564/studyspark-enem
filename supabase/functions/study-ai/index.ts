@@ -74,7 +74,7 @@ async function buildUserContext(req: Request): Promise<
       auth: { persistSession: false },
     });
 
-    const [profileRes, subRes, attemptRes, rolesRes, subActiveRes] = await Promise.all([
+    const [profileRes, subRes, attemptRes, rolesRes, subActiveRes, progressRes, xpRes] = await Promise.all([
       admin.from("profiles").select("display_name, avatar_url, created_at")
         .eq("id", user.id).maybeSingle(),
       admin.from("subscriptions")
@@ -85,6 +85,10 @@ async function buildUserContext(req: Request): Promise<
         .eq("user_id", user.id).eq("is_latest", true).maybeSingle(),
       admin.from("user_roles").select("role").eq("user_id", user.id),
       admin.rpc("has_active_subscription", { _user_id: user.id }),
+      admin.from("user_progress").select("xp_total, level, streak_days, last_xp_date")
+        .eq("user_id", user.id).maybeSingle(),
+      admin.from("xp_events").select("source, area, xp, created_at")
+        .eq("user_id", user.id).order("created_at", { ascending: false }).limit(20),
     ]);
 
     const roles = (rolesRes.data ?? []).map((r) => r.role);
@@ -98,7 +102,24 @@ async function buildUserContext(req: Request): Promise<
     const firstName = getFirstName(displayName);
     const sub = subRes.data;
     const attempt = attemptRes.data;
+    const progress = progressRes.data;
+    const xpEvents = xpRes.data ?? [];
     const rolesStr = roles.join(", ") || "user";
+
+    // Aggregate XP por área dos últimos eventos
+    const xpByArea: Record<string, number> = {};
+    const xpBySource: Record<string, number> = {};
+    for (const e of xpEvents) {
+      if (e.area) xpByArea[e.area] = (xpByArea[e.area] ?? 0) + (e.xp ?? 0);
+      if (e.source) xpBySource[e.source] = (xpBySource[e.source] ?? 0) + (e.xp ?? 0);
+    }
+    const areaSummary = Object.entries(xpByArea)
+      .sort((a, b) => b[1] - a[1])
+      .map(([a, v]) => `${a}: ${v} XP`)
+      .join(" · ") || "(sem registros recentes por área)";
+    const sourceSummary = Object.entries(xpBySource)
+      .map(([s, v]) => `${s}: ${v} XP`)
+      .join(" · ") || "(nenhuma atividade recente)";
 
     const planSummary = attempt?.plan
       ? `Plano de estudo atual (resumo): ${
