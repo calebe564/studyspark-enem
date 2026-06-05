@@ -177,9 +177,12 @@ function PerfilPage() {
               </div>
             </div>
 
-            <div className="flex gap-2">
+            <div className="flex gap-2 flex-wrap">
               <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
                 <Edit3 className="w-4 h-4 mr-1" /> Editar
+              </Button>
+              <Button asChild variant="outline" size="sm" className="border-fuchsia-500/40 text-fuchsia-300 hover:bg-fuchsia-500/10">
+                <Link to="/avatares"><Sparkles className="w-4 h-4 mr-1" /> Trocar avatar</Link>
               </Button>
               <Button size="sm" className="bg-gradient-cta">
                 <Share2 className="w-4 h-4 mr-1" /> Compartilhar
