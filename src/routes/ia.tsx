@@ -318,10 +318,72 @@ function IAPage() {
       {/* Composer */}
       <div className="border-t border-border/50 bg-background/80 backdrop-blur sticky bottom-0">
         <div className="max-w-4xl mx-auto px-4 py-3">
+          {images.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-2 p-2 rounded-xl border border-dashed border-primary/30 bg-primary/5">
+              {images.map((u, i) => (
+                <div key={i} className="relative group">
+                  <img src={u} alt={`anexo ${i + 1}`} className="w-16 h-16 rounded-lg object-cover border border-border" />
+                  <button
+                    type="button"
+                    onClick={() => setImages((prev) => prev.filter((_, k) => k !== i))}
+                    className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-background border border-border shadow flex items-center justify-center hover:bg-destructive hover:text-white transition-colors"
+                    aria-label="Remover imagem"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              ))}
+              <span className="self-center text-[11px] text-muted-foreground px-1">{images.length}/{MAX_IMAGES} imagem(ns) · A Lume vai ler texto, fórmulas e gráficos.</span>
+            </div>
+          )}
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            multiple
+            className="hidden"
+            onChange={(e) => { handleFiles(e.target.files); e.target.value = ""; }}
+          />
+          <input
+            ref={cameraInputRef}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="hidden"
+            onChange={(e) => { handleFiles(e.target.files); e.target.value = ""; }}
+          />
+
           <form
             onSubmit={(e) => { e.preventDefault(); send(input); }}
             className="flex items-end gap-2"
           >
+            <div className="flex gap-1 pb-1">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="rounded-xl h-[42px] w-[42px] shrink-0 text-muted-foreground hover:text-primary"
+                onClick={() => cameraInputRef.current?.click()}
+                disabled={isLoading}
+                aria-label="Tirar foto"
+                title="Tirar foto (escanear questão/redação)"
+              >
+                <Camera className="w-5 h-5" />
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="rounded-xl h-[42px] w-[42px] shrink-0 text-muted-foreground hover:text-primary"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isLoading}
+                aria-label="Enviar imagem"
+                title="Enviar imagem"
+              >
+                <ImagePlus className="w-5 h-5" />
+              </Button>
+            </div>
             <div className="flex-1 relative">
               <textarea
                 ref={inputRef}
@@ -333,7 +395,7 @@ function IAPage() {
                     send(input);
                   }
                 }}
-                placeholder="Pergunte sobre uma questão, peça um plano, descreva sua dificuldade..."
+                placeholder={images.length > 0 ? "Pergunte algo sobre a imagem (opcional)..." : "Pergunte, peça um plano, ou envie a foto de uma questão/redação..."}
                 rows={1}
                 className="w-full resize-none rounded-2xl border-2 border-border bg-card px-4 py-3 pr-12 text-sm focus:outline-none focus:border-primary/60 transition-colors max-h-32"
                 disabled={isLoading}
@@ -341,7 +403,7 @@ function IAPage() {
             </div>
             <Button
               type="submit"
-              disabled={!input.trim() || isLoading}
+              disabled={(!input.trim() && images.length === 0) || isLoading}
               size="lg"
               className="rounded-2xl shrink-0 h-[50px] w-[50px] p-0 bg-gradient-to-br from-primary to-fuchsia-500 hover:opacity-90 shadow-md shadow-primary/20"
             >
