@@ -444,6 +444,67 @@ function ResultView({ essay, onBack }: { essay: EssayEntry; onBack: () => void }
         </Card>
       )}
 
+      {/* Previsão de nota TRI */}
+      {c.previsaoNota && (
+        <Card className="p-6 border-border/60 bg-gradient-to-br from-blue-500/10 via-background to-fuchsia-500/5">
+          <h3 className="font-display font-bold text-lg mb-3 flex items-center gap-2">
+            <TrendingUp className="w-5 h-5 text-blue-500" /> Previsão de nota oficial
+          </h3>
+          <div className="flex items-baseline gap-3 mb-2">
+            <span className="font-display font-bold text-4xl">{c.previsaoNota.notaEstimada}</span>
+            <span className="text-sm text-muted-foreground">/ 1000 · faixa {c.previsaoNota.faixa}</span>
+            <span className={`text-xs px-2 py-0.5 rounded-full ml-auto ${
+              c.previsaoNota.confianca === "alta" ? "bg-emerald-500/15 text-emerald-500"
+              : c.previsaoNota.confianca === "media" ? "bg-amber-500/15 text-amber-500"
+              : "bg-muted text-muted-foreground"
+            }`}>confiança {c.previsaoNota.confianca}</span>
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed">{c.previsaoNota.justificativa}</p>
+        </Card>
+      )}
+
+      {/* Repertórios sugeridos */}
+      {c.repertorios && c.repertorios.length > 0 && (
+        <Card className="p-6 border-border/60">
+          <h3 className="font-display font-bold text-lg mb-1 flex items-center gap-2">
+            <Library className="w-5 h-5 text-primary" /> Repertórios para usar
+          </h3>
+          <p className="text-xs text-muted-foreground mb-4">Conexões socioculturais que elevam a C2 e C3.</p>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {c.repertorios.map((r, i) => (
+              <div key={i} className="p-4 rounded-xl border border-border/60 bg-card/60">
+                <div className="flex items-start justify-between gap-2 mb-1">
+                  <p className="font-semibold text-sm">{r.titulo}</p>
+                  <span className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-primary/10 text-primary shrink-0">{r.categoria}</span>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">{r.comoUsar}</p>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {/* Exemplo nota 1000 */}
+      {c.exemploNota1000 && (
+        <Card className="p-6 border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-background to-background">
+          <h3 className="font-display font-bold text-lg mb-1 flex items-center gap-2">
+            <Crown className="w-5 h-5 text-emerald-500" /> Exemplo padrão nota 1000
+          </h3>
+          <p className="text-xs text-muted-foreground mb-4">Reescrita do seu trecho elevando a <strong>{c.exemploNota1000.competenciaFoco}</strong>.</p>
+          <div className="space-y-3">
+            <div className="p-3 rounded-lg border border-border/60 bg-muted/30">
+              <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">Seu trecho original</p>
+              <p className="text-sm font-serif italic">"{c.exemploNota1000.trechoOriginal}"</p>
+            </div>
+            <div className="p-3 rounded-lg border border-emerald-500/30 bg-emerald-500/5">
+              <p className="text-[11px] uppercase tracking-wide text-emerald-600 dark:text-emerald-400 mb-1">Versão nota 1000</p>
+              <p className="text-sm font-serif">{c.exemploNota1000.versaoNota1000}</p>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">💡 {c.exemploNota1000.porqueFunciona}</p>
+          </div>
+        </Card>
+      )}
+
       {/* Próximos passos */}
       <Card className="p-6 border-border/60 bg-gradient-to-br from-primary/5 to-fuchsia-500/5">
         <h3 className="font-display font-bold text-lg mb-4 flex items-center gap-2">
