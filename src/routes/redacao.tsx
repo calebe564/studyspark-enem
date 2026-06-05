@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   PenLine, Sparkles, Crown, TrendingUp, FileText, Trash2,
   CheckCircle2, AlertCircle, Loader2, ArrowLeft, Award, Target,
-  BarChart3, BookOpen, Lightbulb,
+  BarChart3, BookOpen, Lightbulb, Library,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Card } from "@/components/ui/card";
