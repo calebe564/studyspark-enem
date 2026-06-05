@@ -143,11 +143,15 @@ async function buildUserContext(req: Request): Promise<
           sub?.current_period_end ? `, expira em ${sub.current_period_end}` : ""
         }`,
         attempt
-          ? `- Diagnóstico mais recente: nível ${attempt.level}, score atual ${attempt.current_score}, meta ${attempt.target_score}, XP ${attempt.xp}, nível do usuário ${attempt.user_level} (em ${attempt.created_at}).`
+          ? `- Diagnóstico mais recente: nível ${attempt.level}, score atual ${attempt.current_score}, meta ${attempt.target_score} (em ${attempt.created_at}).`
           : "- Diagnóstico: ainda não realizado.",
+        `- Progresso: ${progress?.xp_total ?? 0} XP totais, nível ${progress?.level ?? 1}.`,
+        `- 🔥 Streak: ${progress?.streak_days ?? 0} dias consecutivos (último XP: ${progress?.last_xp_date ?? "nunca"}).`,
+        `- XP por área (últimos 20 eventos): ${areaSummary}`,
+        `- XP por fonte (últimos 20 eventos): ${sourceSummary}`,
         planSummary,
         "",
-        "Cumprimente o aluno pelo primeiro nome quando fizer sentido.",
+        "Cumprimente o aluno pelo primeiro nome quando fizer sentido. Mencione o streak quando relevante para motivar. Referencie XP por área para identificar pontos fortes/fracos.",
       ].join("\n"),
     };
   } catch (err) {
