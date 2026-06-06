@@ -17,6 +17,8 @@ export type AnalyticsEvent =
   | "premium_lock_viewed"
   | "upgrade_clicked"
   | "checkout_completed"
+  | "free_trial_expired_blocked"
+  | "free_trial_upgrade_clicked"
   // Funil
   | "funnel_step";
 
