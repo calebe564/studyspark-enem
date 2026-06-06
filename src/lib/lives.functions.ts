@@ -425,7 +425,7 @@ export const moderateMessage = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { supabase } = context;
-    const patch: Record<string, unknown> = {};
+    const patch: { is_pinned?: boolean; is_highlighted?: boolean } = {};
     if (typeof data.is_pinned === "boolean") patch.is_pinned = data.is_pinned;
     if (typeof data.is_highlighted === "boolean") patch.is_highlighted = data.is_highlighted;
     const { error } = await supabase.from("lesson_messages").update(patch).eq("id", data.id);
