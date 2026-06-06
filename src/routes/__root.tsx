@@ -123,6 +123,7 @@ function RootComponent() {
         </ul>
       </nav>
       <Outlet />
+      <FreeTrialOverlay />
       <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );
