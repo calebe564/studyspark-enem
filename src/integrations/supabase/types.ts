@@ -229,6 +229,119 @@ export type Database = {
         }
         Relationships: []
       }
+      lesson_messages: {
+        Row: {
+          body: string
+          created_at: string
+          emoji: string | null
+          id: string
+          is_highlighted: boolean
+          is_pinned: boolean
+          kind: string
+          lesson_id: string
+          user_id: string
+        }
+        Insert: {
+          body?: string
+          created_at?: string
+          emoji?: string | null
+          id?: string
+          is_highlighted?: boolean
+          is_pinned?: boolean
+          kind?: string
+          lesson_id: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          emoji?: string | null
+          id?: string
+          is_highlighted?: boolean
+          is_pinned?: boolean
+          kind?: string
+          lesson_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lesson_messages_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons_live"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lessons_live: {
+        Row: {
+          ai_processed_at: string | null
+          class_id: string | null
+          created_at: string
+          description: string | null
+          ended_at: string | null
+          flashcards: Json
+          id: string
+          is_public: boolean
+          owner_id: string
+          recording_mime: string | null
+          recording_path: string | null
+          recording_size: number | null
+          scheduled_at: string
+          started_at: string | null
+          status: Database["public"]["Enums"]["lesson_live_status"]
+          subject: string | null
+          summary: string | null
+          title: string
+          transcript: string | null
+          updated_at: string
+        }
+        Insert: {
+          ai_processed_at?: string | null
+          class_id?: string | null
+          created_at?: string
+          description?: string | null
+          ended_at?: string | null
+          flashcards?: Json
+          id?: string
+          is_public?: boolean
+          owner_id: string
+          recording_mime?: string | null
+          recording_path?: string | null
+          recording_size?: number | null
+          scheduled_at?: string
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["lesson_live_status"]
+          subject?: string | null
+          summary?: string | null
+          title: string
+          transcript?: string | null
+          updated_at?: string
+        }
+        Update: {
+          ai_processed_at?: string | null
+          class_id?: string | null
+          created_at?: string
+          description?: string | null
+          ended_at?: string | null
+          flashcards?: Json
+          id?: string
+          is_public?: boolean
+          owner_id?: string
+          recording_mime?: string | null
+          recording_path?: string | null
+          recording_size?: number | null
+          scheduled_at?: string
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["lesson_live_status"]
+          subject?: string | null
+          summary?: string | null
+          title?: string
+          transcript?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       premium_access_alerts: {
         Row: {
           acknowledged_at: string | null
@@ -610,6 +723,10 @@ export type Database = {
         Args: { _plan_slug: string; _user_id: string }
         Returns: number
       }
+      can_access_lesson: {
+        Args: { _lesson_id: string; _user_id: string }
+        Returns: boolean
+      }
       generate_class_invite_code: { Args: never; Returns: string }
       get_primary_role: {
         Args: { _user_id: string }
@@ -638,6 +755,10 @@ export type Database = {
         Args: { _class_id: string; _user_id: string }
         Returns: boolean
       }
+      is_lesson_owner: {
+        Args: { _lesson_id: string; _user_id: string }
+        Returns: boolean
+      }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
       purge_old_premium_access_logs: {
         Args: { retention_days?: number }
@@ -653,6 +774,7 @@ export type Database = {
         | "student"
         | "teacher"
       class_member_role: "teacher" | "assistant" | "student"
+      lesson_live_status: "scheduled" | "live" | "ended" | "cancelled"
       subscription_status:
         | "active"
         | "inactive"
@@ -800,6 +922,7 @@ export const Constants = {
         "teacher",
       ],
       class_member_role: ["teacher", "assistant", "student"],
+      lesson_live_status: ["scheduled", "live", "ended", "cancelled"],
       subscription_status: [
         "active",
         "inactive",
