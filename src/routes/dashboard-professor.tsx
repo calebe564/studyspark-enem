@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { RoleGuard } from "@/components/RoleGuard";
 import { useRoles } from "@/hooks/useRoles";
-import { GraduationCap, BookOpen, PenLine, BarChart3, Users } from "lucide-react";
+import { GraduationCap, BookOpen, PenLine, BarChart3, Users, Radio } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard-professor")({
   component: TeacherDashboard,
@@ -45,6 +45,7 @@ function TeacherContent() {
 
         <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Card icon={Users} title="Minhas turmas" desc="Criar turmas e compartilhar códigos" to="/dashboard-professor/turmas" />
+          <Card icon={Radio} title="Lives & Replays" desc="Agendar lives, gravar e gerar resumo IA" to="/dashboard-professor/lives" />
           <Card icon={BookOpen} title="Aulas" desc="Gerenciar trilhas e videoaulas" to="/admin/conteudo" />
           <Card icon={PenLine} title="Redações" desc="Corrigir redações enviadas" to="/admin/redacoes" />
           <Card icon={BarChart3} title="Desempenho" desc="Estatísticas e relatórios" to="/admin/analytics" />

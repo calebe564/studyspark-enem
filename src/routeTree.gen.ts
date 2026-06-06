@@ -29,6 +29,7 @@ import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
 import { Route as MetasRouteImport } from './routes/metas'
 import { Route as MarcaRouteImport } from './routes/marca'
+import { Route as LivesRouteImport } from './routes/lives'
 import { Route as IndicacoesRouteImport } from './routes/indicacoes'
 import { Route as IaRouteImport } from './routes/ia'
 import { Route as FocoRouteImport } from './routes/foco'
@@ -52,7 +53,9 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
+import { Route as LivesIdRouteImport } from './routes/lives.$id'
 import { Route as DashboardProfessorTurmasRouteImport } from './routes/dashboard-professor.turmas'
+import { Route as DashboardProfessorLivesRouteImport } from './routes/dashboard-professor.lives'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
@@ -173,6 +176,11 @@ const MarcaRoute = MarcaRouteImport.update({
   path: '/marca',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LivesRoute = LivesRouteImport.update({
+  id: '/lives',
+  path: '/lives',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndicacoesRoute = IndicacoesRouteImport.update({
   id: '/indicacoes',
   path: '/indicacoes',
@@ -288,12 +296,22 @@ const TurmaCodeRoute = TurmaCodeRouteImport.update({
   path: '/turma/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LivesIdRoute = LivesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => LivesRoute,
+} as any)
 const DashboardProfessorTurmasRoute =
   DashboardProfessorTurmasRouteImport.update({
     id: '/turmas',
     path: '/turmas',
     getParentRoute: () => DashboardProfessorRoute,
   } as any)
+const DashboardProfessorLivesRoute = DashboardProfessorLivesRouteImport.update({
+  id: '/lives',
+  path: '/lives',
+  getParentRoute: () => DashboardProfessorRoute,
+} as any)
 const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   id: '/return',
   path: '/return',
@@ -415,6 +433,7 @@ export interface FileRoutesByFullPath {
   '/foco': typeof FocoRoute
   '/ia': typeof IaRoute
   '/indicacoes': typeof IndicacoesRoute
+  '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
@@ -450,7 +469,9 @@ export interface FileRoutesByFullPath {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
+  '/lives/$id': typeof LivesIdRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
@@ -479,6 +500,7 @@ export interface FileRoutesByTo {
   '/foco': typeof FocoRoute
   '/ia': typeof IaRoute
   '/indicacoes': typeof IndicacoesRoute
+  '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
@@ -514,7 +536,9 @@ export interface FileRoutesByTo {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
+  '/lives/$id': typeof LivesIdRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
@@ -545,6 +569,7 @@ export interface FileRoutesById {
   '/foco': typeof FocoRoute
   '/ia': typeof IaRoute
   '/indicacoes': typeof IndicacoesRoute
+  '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
   '/notificacoes': typeof NotificacoesRoute
@@ -580,7 +605,9 @@ export interface FileRoutesById {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin_/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
+  '/lives/$id': typeof LivesIdRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
@@ -612,6 +639,7 @@ export interface FileRouteTypes {
     | '/foco'
     | '/ia'
     | '/indicacoes'
+    | '/lives'
     | '/marca'
     | '/metas'
     | '/notificacoes'
@@ -647,7 +675,9 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin/login'
     | '/checkout/return'
+    | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
+    | '/lives/$id'
     | '/turma/$code'
     | '/admin/'
     | '/api/admin/ensure-seed'
@@ -676,6 +706,7 @@ export interface FileRouteTypes {
     | '/foco'
     | '/ia'
     | '/indicacoes'
+    | '/lives'
     | '/marca'
     | '/metas'
     | '/notificacoes'
@@ -711,7 +742,9 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin/login'
     | '/checkout/return'
+    | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
+    | '/lives/$id'
     | '/turma/$code'
     | '/admin'
     | '/api/admin/ensure-seed'
@@ -741,6 +774,7 @@ export interface FileRouteTypes {
     | '/foco'
     | '/ia'
     | '/indicacoes'
+    | '/lives'
     | '/marca'
     | '/metas'
     | '/notificacoes'
@@ -776,7 +810,9 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin_/login'
     | '/checkout/return'
+    | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
+    | '/lives/$id'
     | '/turma/$code'
     | '/admin/'
     | '/api/admin/ensure-seed'
@@ -807,6 +843,7 @@ export interface RootRouteChildren {
   FocoRoute: typeof FocoRoute
   IaRoute: typeof IaRoute
   IndicacoesRoute: typeof IndicacoesRoute
+  LivesRoute: typeof LivesRouteWithChildren
   MarcaRoute: typeof MarcaRoute
   MetasRoute: typeof MetasRoute
   NotificacoesRoute: typeof NotificacoesRoute
@@ -976,6 +1013,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarcaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lives': {
+      id: '/lives'
+      path: '/lives'
+      fullPath: '/lives'
+      preLoaderRoute: typeof LivesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/indicacoes': {
       id: '/indicacoes'
       path: '/indicacoes'
@@ -1137,11 +1181,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TurmaCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lives/$id': {
+      id: '/lives/$id'
+      path: '/$id'
+      fullPath: '/lives/$id'
+      preLoaderRoute: typeof LivesIdRouteImport
+      parentRoute: typeof LivesRoute
+    }
     '/dashboard-professor/turmas': {
       id: '/dashboard-professor/turmas'
       path: '/turmas'
       fullPath: '/dashboard-professor/turmas'
       preLoaderRoute: typeof DashboardProfessorTurmasRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/lives': {
+      id: '/dashboard-professor/lives'
+      path: '/lives'
+      fullPath: '/dashboard-professor/lives'
+      preLoaderRoute: typeof DashboardProfessorLivesRouteImport
       parentRoute: typeof DashboardProfessorRoute
     }
     '/checkout/return': {
@@ -1343,15 +1401,27 @@ const DashboardProfessorTurmasRouteWithChildren =
   )
 
 interface DashboardProfessorRouteChildren {
+  DashboardProfessorLivesRoute: typeof DashboardProfessorLivesRoute
   DashboardProfessorTurmasRoute: typeof DashboardProfessorTurmasRouteWithChildren
 }
 
 const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
+  DashboardProfessorLivesRoute: DashboardProfessorLivesRoute,
   DashboardProfessorTurmasRoute: DashboardProfessorTurmasRouteWithChildren,
 }
 
 const DashboardProfessorRouteWithChildren =
   DashboardProfessorRoute._addFileChildren(DashboardProfessorRouteChildren)
+
+interface LivesRouteChildren {
+  LivesIdRoute: typeof LivesIdRoute
+}
+
+const LivesRouteChildren: LivesRouteChildren = {
+  LivesIdRoute: LivesIdRoute,
+}
+
+const LivesRouteWithChildren = LivesRoute._addFileChildren(LivesRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -1375,6 +1445,7 @@ const rootRouteChildren: RootRouteChildren = {
   FocoRoute: FocoRoute,
   IaRoute: IaRoute,
   IndicacoesRoute: IndicacoesRoute,
+  LivesRoute: LivesRouteWithChildren,
   MarcaRoute: MarcaRoute,
   MetasRoute: MetasRoute,
   NotificacoesRoute: NotificacoesRoute,
@@ -1404,12 +1475,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}
