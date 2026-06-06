@@ -234,7 +234,13 @@ export const finalizeRecording = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { supabase } = context;
-    const patch: Record<string, unknown> = {
+    const patch: {
+      recording_path: string;
+      recording_mime: string | null;
+      recording_size: number | null;
+      status?: LessonStatus;
+      ended_at?: string;
+    } = {
       recording_path: data.recording_path,
       recording_mime: data.recording_mime ?? null,
       recording_size: data.recording_size ?? null,
