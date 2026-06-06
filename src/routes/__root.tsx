@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/sonner";
+import { FreeTrialOverlay } from "@/components/FreeTrialOverlay";
 
 import appCss from "../styles.css?url";
 import soraLatin700 from "@fontsource/sora/files/sora-latin-700-normal.woff2?url";
