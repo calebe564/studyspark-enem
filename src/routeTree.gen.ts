@@ -55,6 +55,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
 import { Route as LivesIdRouteImport } from './routes/lives.$id'
 import { Route as DashboardProfessorTurmasRouteImport } from './routes/dashboard-professor.turmas'
+import { Route as DashboardProfessorLivesRouteImport } from './routes/dashboard-professor.lives'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
@@ -306,6 +307,11 @@ const DashboardProfessorTurmasRoute =
     path: '/turmas',
     getParentRoute: () => DashboardProfessorRoute,
   } as any)
+const DashboardProfessorLivesRoute = DashboardProfessorLivesRouteImport.update({
+  id: '/lives',
+  path: '/lives',
+  getParentRoute: () => DashboardProfessorRoute,
+} as any)
 const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   id: '/return',
   path: '/return',
@@ -463,6 +469,7 @@ export interface FileRoutesByFullPath {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/lives/$id': typeof LivesIdRoute
   '/turma/$code': typeof TurmaCodeRoute
@@ -529,6 +536,7 @@ export interface FileRoutesByTo {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/lives/$id': typeof LivesIdRoute
   '/turma/$code': typeof TurmaCodeRoute
@@ -597,6 +605,7 @@ export interface FileRoutesById {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin_/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/lives/$id': typeof LivesIdRoute
   '/turma/$code': typeof TurmaCodeRoute
@@ -666,6 +675,7 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin/login'
     | '/checkout/return'
+    | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
     | '/lives/$id'
     | '/turma/$code'
@@ -732,6 +742,7 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin/login'
     | '/checkout/return'
+    | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
     | '/lives/$id'
     | '/turma/$code'
@@ -799,6 +810,7 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin_/login'
     | '/checkout/return'
+    | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
     | '/lives/$id'
     | '/turma/$code'
@@ -1183,6 +1195,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfessorTurmasRouteImport
       parentRoute: typeof DashboardProfessorRoute
     }
+    '/dashboard-professor/lives': {
+      id: '/dashboard-professor/lives'
+      path: '/lives'
+      fullPath: '/dashboard-professor/lives'
+      preLoaderRoute: typeof DashboardProfessorLivesRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
     '/checkout/return': {
       id: '/checkout/return'
       path: '/return'
@@ -1382,10 +1401,12 @@ const DashboardProfessorTurmasRouteWithChildren =
   )
 
 interface DashboardProfessorRouteChildren {
+  DashboardProfessorLivesRoute: typeof DashboardProfessorLivesRoute
   DashboardProfessorTurmasRoute: typeof DashboardProfessorTurmasRouteWithChildren
 }
 
 const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
+  DashboardProfessorLivesRoute: DashboardProfessorLivesRoute,
   DashboardProfessorTurmasRoute: DashboardProfessorTurmasRouteWithChildren,
 }
 
