@@ -1,120 +1,200 @@
 import { Link } from "@tanstack/react-router";
 
 /**
- * NORTA — Marca oficial.
+ * BOM ESTUDO — Marca oficial.
  *
- * Composição: ícone geométrico de "N" em linhas finas com eixos cartesianos
- * sutis ao fundo e um ponto dourado proeminente no topo do eixo vertical
- * (o "north point"). Wordmark em ultralight com letter-spacing amplo.
+ * Wordmark moderno minimalista com chapéu de formatura integrado no "O" de "Bom",
+ * levemente inclinado. Paleta: azul escuro, branco e dourado suave.
+ *
+ * Componentes exportados:
+ *  - <BomEstudoIcon />   → ícone quadrado (favicon / mobile / avatar)
+ *  - <Logo />            → versão horizontal com wordmark
  */
 
-const GOLD = "#c9a96e";
-const GOLD_LIGHT = "#e8c97e";
+const NAVY = "#0A1A3A";       // azul escuro
+const NAVY_DEEP = "#050d1f";
+const WHITE = "#ffffff";
+const GOLD = "#D4B26A";       // dourado suave
+const GOLD_LIGHT = "#E9CC8A";
 
-type NortaIconProps = {
+/* -------------------------------------------------------------------------- */
+/*  Ícone — "O" com chapéu (usa-se como favicon / mobile / app icon)          */
+/* -------------------------------------------------------------------------- */
+
+type IconProps = {
   size?: number;
+  /** "dark" = fundo escuro (usa branco/dourado); "light" = fundo claro (usa navy/dourado) */
   variant?: "dark" | "light";
+  /** Se true, desenha um quadrado arredondado de fundo (modo app icon / favicon). */
+  withBackdrop?: boolean;
   className?: string;
 };
 
-export function NortaIcon({ size = 28, variant = "dark", className = "" }: NortaIconProps) {
-  const stroke = variant === "light" ? "#0d0c0b" : GOLD;
+export function BomEstudoIcon({
+  size = 32,
+  variant = "dark",
+  withBackdrop = false,
+  className = "",
+}: IconProps) {
+  const ring = variant === "light" ? NAVY : WHITE;
+
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 40 40"
+      viewBox="0 0 64 64"
       fill="none"
       className={className}
       aria-hidden="true"
       role="img"
     >
-      {/* Eixos cartesianos sutis */}
-      <line x1="4" y1="20" x2="36" y2="20" stroke={GOLD} strokeWidth="1" opacity="0.18" strokeLinecap="round" />
-      <line x1="20" y1="4" x2="20" y2="36" stroke={GOLD} strokeWidth="1" opacity="0.18" strokeLinecap="round" />
+      {withBackdrop && (
+        <>
+          <rect width="64" height="64" rx="14" fill={NAVY} />
+          <rect
+            width="64"
+            height="64"
+            rx="14"
+            fill="url(#beGrad)"
+            opacity="0.35"
+          />
+          <defs>
+            <linearGradient id="beGrad" x1="0" y1="0" x2="64" y2="64">
+              <stop offset="0%" stopColor={NAVY} />
+              <stop offset="100%" stopColor={NAVY_DEEP} />
+            </linearGradient>
+          </defs>
+        </>
+      )}
 
-      {/* Pontos dourados nas extremidades dos eixos (baixa opacidade) */}
-      <circle cx="4" cy="20" r="0.9" fill={GOLD} opacity="0.55" />
-      <circle cx="36" cy="20" r="0.9" fill={GOLD} opacity="0.55" />
-      <circle cx="20" cy="36" r="0.9" fill={GOLD} opacity="0.55" />
-
-      {/* "N" geométrico minimalista — linhas finas */}
-      <path
-        d="M 9 30 L 9 10 L 31 30 L 31 10"
-        stroke={stroke}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      {/* O — anel principal */}
+      <circle
+        cx="32"
+        cy="36"
+        r="16"
+        stroke={ring}
+        strokeWidth="3.25"
         fill="none"
       />
 
-      {/* Vértices superiores do N — círculos dourados ligeiramente maiores */}
-      <circle cx="9" cy="10" r="1.6" fill={GOLD} />
-      <circle cx="31" cy="10" r="1.6" fill={GOLD} />
-
-      {/* North point — círculo dourado proeminente no topo do eixo vertical */}
-      <circle cx="20" cy="4" r="2.6" fill={GOLD_LIGHT} />
-      <circle cx="20" cy="4" r="2.6" fill={GOLD} opacity="0.6" />
+      {/* Chapéu de formatura — levemente inclinado (~ -12°), integrado no topo do O */}
+      <g transform="rotate(-12 32 20)">
+        {/* Mortarboard (placa quadrada) */}
+        <path
+          d="M 32 10 L 52 18 L 32 26 L 12 18 Z"
+          fill={GOLD}
+        />
+        <path
+          d="M 32 10 L 52 18 L 32 26 L 12 18 Z"
+          fill={GOLD_LIGHT}
+          opacity="0.45"
+        />
+        {/* Base/cap (cilindro do chapéu) — fica encaixada no topo do O */}
+        <path
+          d="M 22 21 Q 32 28 42 21 L 42 25 Q 32 31 22 25 Z"
+          fill={GOLD}
+        />
+        {/* Borla (tassel) */}
+        <line
+          x1="46"
+          y1="18"
+          x2="50"
+          y2="30"
+          stroke={GOLD}
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <circle cx="50.5" cy="31.5" r="2" fill={GOLD_LIGHT} />
+        {/* Botão central da placa */}
+        <circle cx="32" cy="18" r="1.4" fill={NAVY} opacity="0.85" />
+      </g>
     </svg>
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Logo horizontal (com wordmark)                                            */
+/* -------------------------------------------------------------------------- */
+
 type LogoProps = {
   className?: string;
   showTagline?: boolean;
+  /** "dark" para fundos escuros (texto claro); "light" para fundos claros (texto navy) */
   variant?: "dark" | "light";
   iconSize?: number;
+  /** Se true, esconde o wordmark (somente ícone). Útil para mobile/colapsado. */
+  iconOnly?: boolean;
 };
 
 export function Logo({
   className = "",
   showTagline = false,
   variant = "dark",
-  iconSize = 30,
+  iconSize = 34,
+  iconOnly = false,
 }: LogoProps) {
-  const wordColor = variant === "light" ? "#0d0c0b" : GOLD;
-  const lineColor = variant === "light" ? "#0d0c0b" : GOLD;
+  const wordPrimary = variant === "light" ? NAVY : WHITE;
+  const wordSecondary = variant === "light" ? NAVY : "#E6ECF7";
+  const accent = GOLD;
+  const lineColor = variant === "light" ? NAVY : WHITE;
 
   return (
     <Link
       to="/"
       className={`flex items-center gap-3 shrink-0 min-w-0 ${className}`}
-      aria-label="Norta — Página inicial"
+      aria-label="Bom Estudo — Página inicial"
     >
-      <NortaIcon size={iconSize} variant={variant} />
-      <span className="flex flex-col leading-none">
-        <span
-          className="font-display"
-          style={{
-            color: wordColor,
-            fontWeight: 200,
-            letterSpacing: "0.2em",
-            fontSize: "1.05rem",
-          }}
-        >
-          NORTA
-        </span>
-        {showTagline && (
-          <>
+      <BomEstudoIcon size={iconSize} variant={variant} />
+
+      {!iconOnly && (
+        <span className="flex flex-col leading-none">
+          <span
+            className="font-display flex items-baseline gap-1.5"
+            style={{
+              fontWeight: 600,
+              letterSpacing: "-0.01em",
+              fontSize: "1.15rem",
+            }}
+          >
+            <span style={{ color: wordPrimary }}>Bom</span>
+            <span style={{ color: wordSecondary, fontWeight: 300 }}>Estudo</span>
             <span
               aria-hidden="true"
-              className="mt-1.5 block h-px w-full"
-              style={{ background: lineColor, opacity: 0.6 }}
-            />
-            <span
-              className="mt-1.5 text-[9px] uppercase"
+              className="inline-block"
               style={{
-                color: wordColor,
-                opacity: 0.5,
-                letterSpacing: "0.6em",
-                fontWeight: 300,
+                width: 4,
+                height: 4,
+                borderRadius: 9999,
+                background: accent,
+                transform: "translateY(-2px)",
               }}
-            >
-              Plataforma de Estudos
-            </span>
-          </>
-        )}
-      </span>
+            />
+          </span>
+          {showTagline && (
+            <>
+              <span
+                aria-hidden="true"
+                className="mt-1.5 block h-px w-full"
+                style={{ background: lineColor, opacity: 0.25 }}
+              />
+              <span
+                className="mt-1.5 text-[9px] uppercase"
+                style={{
+                  color: wordPrimary,
+                  opacity: 0.55,
+                  letterSpacing: "0.45em",
+                  fontWeight: 400,
+                }}
+              >
+                Aprovação ENEM
+              </span>
+            </>
+          )}
+        </span>
+      )}
     </Link>
   );
 }
+
+/* Compat: alguns lugares ainda importam NortaIcon — mantém alias. */
+export const NortaIcon = BomEstudoIcon;
