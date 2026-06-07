@@ -142,22 +142,21 @@ export function Logo({
     <Link
       to="/"
       className={`flex items-center gap-3 shrink-0 min-w-0 ${className}`}
-      aria-label="Bom Estudo — Página inicial"
+      aria-label="Norta — Página inicial"
     >
       <BomEstudoIcon size={iconSize} variant={variant} />
 
       {!iconOnly && (
         <span className="flex flex-col leading-none">
           <span
-            className="font-display flex items-baseline gap-1.5"
+            className="font-display flex items-baseline gap-1"
             style={{
               fontWeight: 600,
-              letterSpacing: "-0.01em",
-              fontSize: "1.15rem",
+              letterSpacing: "0.18em",
+              fontSize: "1.05rem",
             }}
           >
-            <span style={{ color: wordPrimary }}>Bom</span>
-            <span style={{ color: wordSecondary, fontWeight: 300 }}>Estudo</span>
+            <span style={{ color: wordPrimary }}>NORTA</span>
             <span
               aria-hidden="true"
               className="inline-block"
@@ -193,6 +192,7 @@ export function Logo({
         </span>
       )}
     </Link>
+
   );
 }
 
