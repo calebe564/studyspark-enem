@@ -528,6 +528,131 @@ export type Database = {
         }
         Relationships: []
       }
+      study_plans: {
+        Row: {
+          ai_meta: Json
+          available_days: string[]
+          created_at: string
+          daily_minutes: number
+          exam_date: string | null
+          goal_course: string | null
+          goal_university: string | null
+          id: string
+          intensity: string
+          routine_notes: string | null
+          status: string
+          strong_subjects: string[]
+          target_score: number | null
+          updated_at: string
+          user_id: string
+          weak_subjects: string[]
+        }
+        Insert: {
+          ai_meta?: Json
+          available_days?: string[]
+          created_at?: string
+          daily_minutes?: number
+          exam_date?: string | null
+          goal_course?: string | null
+          goal_university?: string | null
+          id?: string
+          intensity?: string
+          routine_notes?: string | null
+          status?: string
+          strong_subjects?: string[]
+          target_score?: number | null
+          updated_at?: string
+          user_id: string
+          weak_subjects?: string[]
+        }
+        Update: {
+          ai_meta?: Json
+          available_days?: string[]
+          created_at?: string
+          daily_minutes?: number
+          exam_date?: string | null
+          goal_course?: string | null
+          goal_university?: string | null
+          id?: string
+          intensity?: string
+          routine_notes?: string | null
+          status?: string
+          strong_subjects?: string[]
+          target_score?: number | null
+          updated_at?: string
+          user_id?: string
+          weak_subjects?: string[]
+        }
+        Relationships: []
+      }
+      study_tasks: {
+        Row: {
+          area: string | null
+          completed_at: string | null
+          created_at: string
+          difficulty: string | null
+          duration_minutes: number
+          id: string
+          kind: string
+          notes: string | null
+          plan_id: string
+          priority: number
+          scheduled_date: string
+          start_time: string | null
+          status: string
+          topic: string
+          updated_at: string
+          user_id: string
+          xp_reward: number
+        }
+        Insert: {
+          area?: string | null
+          completed_at?: string | null
+          created_at?: string
+          difficulty?: string | null
+          duration_minutes?: number
+          id?: string
+          kind?: string
+          notes?: string | null
+          plan_id: string
+          priority?: number
+          scheduled_date: string
+          start_time?: string | null
+          status?: string
+          topic: string
+          updated_at?: string
+          user_id: string
+          xp_reward?: number
+        }
+        Update: {
+          area?: string | null
+          completed_at?: string | null
+          created_at?: string
+          difficulty?: string | null
+          duration_minutes?: number
+          id?: string
+          kind?: string
+          notes?: string | null
+          plan_id?: string
+          priority?: number
+          scheduled_date?: string
+          start_time?: string | null
+          status?: string
+          topic?: string
+          updated_at?: string
+          user_id?: string
+          xp_reward?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "study_tasks_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "study_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscriptions: {
         Row: {
           cancel_at_period_end: boolean | null
@@ -635,6 +760,53 @@ export type Database = {
           video_url?: string | null
         }
         Relationships: []
+      }
+      tri_predictions: {
+        Row: {
+          advice: string | null
+          approval_chance: number
+          created_at: string
+          id: string
+          plan_id: string | null
+          predicted_score: number
+          strengths: Json
+          trend: string | null
+          user_id: string
+          weak_topics: Json
+        }
+        Insert: {
+          advice?: string | null
+          approval_chance: number
+          created_at?: string
+          id?: string
+          plan_id?: string | null
+          predicted_score: number
+          strengths?: Json
+          trend?: string | null
+          user_id: string
+          weak_topics?: Json
+        }
+        Update: {
+          advice?: string | null
+          approval_chance?: number
+          created_at?: string
+          id?: string
+          plan_id?: string | null
+          predicted_score?: number
+          strengths?: Json
+          trend?: string | null
+          user_id?: string
+          weak_topics?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tri_predictions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "study_plans"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_progress: {
         Row: {
