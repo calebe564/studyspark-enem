@@ -5,17 +5,30 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 // Same-origin validation for Stripe return_url to prevent open-redirect abuse.
 // Accepts only URLs whose origin matches the current request's Origin/Referer/Host,
-// or an explicit APP_URL allowlist via env.
+// or an explicit APP_URL allowlist via env. Also blocks dangerous schemes like javascript:.
 function assertSameOriginReturnUrl(url: string) {
+  const trimmed = url.trim();
+  if (trimmed.length === 0) throw new Error("Invalid returnUrl: empty");
+  if (/[\x00-\x1f\x7f]/.test(trimmed)) throw new Error("Invalid returnUrl: contains control characters");
+
   let parsed: URL;
   try {
-    parsed = new URL(url);
+    parsed = new URL(trimmed);
   } catch {
-    throw new Error("Invalid returnUrl");
+    throw new Error("Invalid returnUrl: malformed URL");
+  }
+
+  const dangerousSchemes = new Set(["javascript:", "data:", "blob:", "file:", "ftp:", "vbscript:"]);
+  if (dangerousSchemes.has(parsed.protocol)) {
+    throw new Error("Invalid returnUrl: unsafe URL scheme");
   }
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-    throw new Error("Invalid returnUrl");
+    throw new Error("Invalid returnUrl: unsupported URL scheme");
   }
+  if (parsed.username || parsed.password) {
+    throw new Error("Invalid returnUrl: credentials not allowed");
+  }
+
   const allowedOrigins = new Set<string>();
   const appUrl = process.env.APP_URL;
   if (appUrl) {
