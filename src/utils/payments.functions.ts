@@ -88,6 +88,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
     if (typeof data.returnUrl !== "string" || data.returnUrl.length > 2048) {
       throw new Error("Invalid returnUrl");
     }
+    assertSameOriginReturnUrl(data.returnUrl);
     if (data.quantity !== undefined && (!Number.isInteger(data.quantity) || data.quantity < 1 || data.quantity > 100)) {
       throw new Error("Invalid quantity");
     }
