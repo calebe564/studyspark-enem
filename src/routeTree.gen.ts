@@ -73,6 +73,7 @@ import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
+import { Route as ComunidadeGSlugRouteImport } from './routes/comunidade.g.$slug'
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
@@ -399,6 +400,11 @@ const DashboardProfessorTurmasIdRoute =
     path: '/$id',
     getParentRoute: () => DashboardProfessorTurmasRoute,
   } as any)
+const ComunidadeGSlugRoute = ComunidadeGSlugRouteImport.update({
+  id: '/g/$slug',
+  path: '/g/$slug',
+  getParentRoute: () => ComunidadeRoute,
+} as any)
 const ApiAdminEnsureSeedRoute = ApiAdminEnsureSeedRouteImport.update({
   id: '/api/admin/ensure-seed',
   path: '/api/admin/ensure-seed',
@@ -428,7 +434,7 @@ export interface FileRoutesByFullPath {
   '/busca': typeof BuscaRoute
   '/certificados': typeof CertificadosRoute
   '/checkout': typeof CheckoutRouteWithChildren
-  '/comunidade': typeof ComunidadeRoute
+  '/comunidade': typeof ComunidadeRouteWithChildren
   '/conquistas': typeof ConquistasRoute
   '/cronograma': typeof CronogramaRoute
   '/dashboard': typeof DashboardRoute
@@ -482,6 +488,7 @@ export interface FileRoutesByFullPath {
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -496,7 +503,7 @@ export interface FileRoutesByTo {
   '/busca': typeof BuscaRoute
   '/certificados': typeof CertificadosRoute
   '/checkout': typeof CheckoutRouteWithChildren
-  '/comunidade': typeof ComunidadeRoute
+  '/comunidade': typeof ComunidadeRouteWithChildren
   '/conquistas': typeof ConquistasRoute
   '/cronograma': typeof CronogramaRoute
   '/dashboard': typeof DashboardRoute
@@ -550,6 +557,7 @@ export interface FileRoutesByTo {
   '/turma/$code': typeof TurmaCodeRoute
   '/admin': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -566,7 +574,7 @@ export interface FileRoutesById {
   '/busca': typeof BuscaRoute
   '/certificados': typeof CertificadosRoute
   '/checkout': typeof CheckoutRouteWithChildren
-  '/comunidade': typeof ComunidadeRoute
+  '/comunidade': typeof ComunidadeRouteWithChildren
   '/conquistas': typeof ConquistasRoute
   '/cronograma': typeof CronogramaRoute
   '/dashboard': typeof DashboardRoute
@@ -620,6 +628,7 @@ export interface FileRoutesById {
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
+  '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -691,6 +700,7 @@ export interface FileRouteTypes {
     | '/turma/$code'
     | '/admin/'
     | '/api/admin/ensure-seed'
+    | '/comunidade/g/$slug'
     | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/webhook'
@@ -759,6 +769,7 @@ export interface FileRouteTypes {
     | '/turma/$code'
     | '/admin'
     | '/api/admin/ensure-seed'
+    | '/comunidade/g/$slug'
     | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/webhook'
@@ -828,6 +839,7 @@ export interface FileRouteTypes {
     | '/turma/$code'
     | '/admin/'
     | '/api/admin/ensure-seed'
+    | '/comunidade/g/$slug'
     | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/webhook'
@@ -844,7 +856,7 @@ export interface RootRouteChildren {
   BuscaRoute: typeof BuscaRoute
   CertificadosRoute: typeof CertificadosRoute
   CheckoutRoute: typeof CheckoutRouteWithChildren
-  ComunidadeRoute: typeof ComunidadeRoute
+  ComunidadeRoute: typeof ComunidadeRouteWithChildren
   ConquistasRoute: typeof ConquistasRoute
   CronogramaRoute: typeof CronogramaRoute
   DashboardRoute: typeof DashboardRoute
@@ -1334,6 +1346,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfessorTurmasIdRouteImport
       parentRoute: typeof DashboardProfessorTurmasRoute
     }
+    '/comunidade/g/$slug': {
+      id: '/comunidade/g/$slug'
+      path: '/g/$slug'
+      fullPath: '/comunidade/g/$slug'
+      preLoaderRoute: typeof ComunidadeGSlugRouteImport
+      parentRoute: typeof ComunidadeRoute
+    }
     '/api/admin/ensure-seed': {
       id: '/api/admin/ensure-seed'
       path: '/api/admin/ensure-seed'
@@ -1406,6 +1425,18 @@ const CheckoutRouteWithChildren = CheckoutRoute._addFileChildren(
   CheckoutRouteChildren,
 )
 
+interface ComunidadeRouteChildren {
+  ComunidadeGSlugRoute: typeof ComunidadeGSlugRoute
+}
+
+const ComunidadeRouteChildren: ComunidadeRouteChildren = {
+  ComunidadeGSlugRoute: ComunidadeGSlugRoute,
+}
+
+const ComunidadeRouteWithChildren = ComunidadeRoute._addFileChildren(
+  ComunidadeRouteChildren,
+)
+
 interface DashboardProfessorTurmasRouteChildren {
   DashboardProfessorTurmasIdRoute: typeof DashboardProfessorTurmasIdRoute
 }
@@ -1454,7 +1485,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuscaRoute: BuscaRoute,
   CertificadosRoute: CertificadosRoute,
   CheckoutRoute: CheckoutRouteWithChildren,
-  ComunidadeRoute: ComunidadeRoute,
+  ComunidadeRoute: ComunidadeRouteWithChildren,
   ConquistasRoute: ConquistasRoute,
   CronogramaRoute: CronogramaRoute,
   DashboardRoute: DashboardRoute,
