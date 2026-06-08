@@ -112,7 +112,7 @@ export const getActivePlan = createServerFn({ method: "POST" })
       .limit(1)
       .maybeSingle();
 
-    if (!plan) return { plan: null as StudyPlan | null, tasks: [] as StudyTask[], prediction: null as TriPrediction | null };
+    if (!plan) return { plan: null, tasks: [] as never[], prediction: null };
 
     const today = new Date();
     const from = new Date(today);
