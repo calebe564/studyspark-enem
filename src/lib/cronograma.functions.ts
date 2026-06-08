@@ -606,7 +606,7 @@ export const updatePlanSettings = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
-    const patch: Record<string, unknown> = {};
+    const patch: { status?: "active" | "paused" | "archived"; intensity?: "leve" | "normal" | "intenso"; daily_minutes?: number } = {};
     if (data.status) patch.status = data.status;
     if (data.intensity) patch.intensity = data.intensity;
     if (data.daily_minutes) patch.daily_minutes = data.daily_minutes;
