@@ -49,7 +49,7 @@ export const getMyApplication = createServerFn({ method: "GET" })
       .select("*")
       .eq("user_id", context.userId)
       .maybeSingle();
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
     return { application: (data as TeacherApplication | null) ?? null };
   });
 
@@ -86,7 +86,7 @@ export const upsertMyApplication = createServerFn({ method: "POST" })
       .upsert(payload, { onConflict: "user_id" })
       .select("*")
       .single();
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
     return { application: row as TeacherApplication };
   });
 
@@ -105,7 +105,7 @@ export const createUploadUrl = createServerFn({ method: "POST" })
     const { data: signed, error } = await supabaseAdmin.storage
       .from("teacher-applications")
       .createSignedUploadUrl(path);
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
     return { path, token: signed.token, signedUrl: signed.signedUrl };
   });
 
@@ -123,7 +123,7 @@ export const getSignedFileUrl = createServerFn({ method: "POST" })
     const { data: signed, error } = await supabaseAdmin.storage
       .from("teacher-applications")
       .createSignedUrl(data.path, 60 * 10);
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
     return { url: signed.signedUrl };
   });
 
@@ -149,7 +149,7 @@ export const listTeacherApplications = createServerFn({ method: "POST" })
     if (data.status) query = query.eq("status", data.status);
     if (data.search) query = query.ilike("full_name", `%${data.search}%`);
     const { data: rows, error } = await query;
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
 
     // Anexar e-mail
     const ids = (rows ?? []).map((r) => r.user_id);
@@ -196,6 +196,6 @@ export const reviewTeacherApplication = createServerFn({ method: "POST" })
       .eq("id", data.application_id)
       .select("*")
       .single();
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
     return { application: row as TeacherApplication };
   });
