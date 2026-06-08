@@ -39,6 +39,7 @@ import { Route as DashboardProfessorRouteImport } from './routes/dashboard-profe
 import { Route as DashboardAlunoRouteImport } from './routes/dashboard-aluno'
 import { Route as DashboardAdminRouteImport } from './routes/dashboard-admin'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as CronogramaRouteImport } from './routes/cronograma'
 import { Route as ConquistasRouteImport } from './routes/conquistas'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as CheckoutRouteImport } from './routes/checkout'
@@ -224,6 +225,11 @@ const DashboardAdminRoute = DashboardAdminRouteImport.update({
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CronogramaRoute = CronogramaRouteImport.update({
+  id: '/cronograma',
+  path: '/cronograma',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConquistasRoute = ConquistasRouteImport.update({
@@ -424,6 +430,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
+  '/cronograma': typeof CronogramaRoute
   '/dashboard': typeof DashboardRoute
   '/dashboard-admin': typeof DashboardAdminRoute
   '/dashboard-aluno': typeof DashboardAlunoRoute
@@ -491,6 +498,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
+  '/cronograma': typeof CronogramaRoute
   '/dashboard': typeof DashboardRoute
   '/dashboard-admin': typeof DashboardAdminRoute
   '/dashboard-aluno': typeof DashboardAlunoRoute
@@ -560,6 +568,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRoute
   '/conquistas': typeof ConquistasRoute
+  '/cronograma': typeof CronogramaRoute
   '/dashboard': typeof DashboardRoute
   '/dashboard-admin': typeof DashboardAdminRoute
   '/dashboard-aluno': typeof DashboardAlunoRoute
@@ -630,6 +639,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/comunidade'
     | '/conquistas'
+    | '/cronograma'
     | '/dashboard'
     | '/dashboard-admin'
     | '/dashboard-aluno'
@@ -697,6 +707,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/comunidade'
     | '/conquistas'
+    | '/cronograma'
     | '/dashboard'
     | '/dashboard-admin'
     | '/dashboard-aluno'
@@ -765,6 +776,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/comunidade'
     | '/conquistas'
+    | '/cronograma'
     | '/dashboard'
     | '/dashboard-admin'
     | '/dashboard-aluno'
@@ -834,6 +846,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRouteWithChildren
   ComunidadeRoute: typeof ComunidadeRoute
   ConquistasRoute: typeof ConquistasRoute
+  CronogramaRoute: typeof CronogramaRoute
   DashboardRoute: typeof DashboardRoute
   DashboardAdminRoute: typeof DashboardAdminRoute
   DashboardAlunoRoute: typeof DashboardAlunoRoute
@@ -1081,6 +1094,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cronograma': {
+      id: '/cronograma'
+      path: '/cronograma'
+      fullPath: '/cronograma'
+      preLoaderRoute: typeof CronogramaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/conquistas': {
@@ -1436,6 +1456,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRouteWithChildren,
   ComunidadeRoute: ComunidadeRoute,
   ConquistasRoute: ConquistasRoute,
+  CronogramaRoute: CronogramaRoute,
   DashboardRoute: DashboardRoute,
   DashboardAdminRoute: DashboardAdminRoute,
   DashboardAlunoRoute: DashboardAlunoRoute,
