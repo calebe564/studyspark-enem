@@ -436,7 +436,7 @@ function CreatePostDialog({ defaultGroupId }: { defaultGroupId?: string | null }
           <div>
             <Label>Tipo</Label>
             <div className="flex gap-2 mt-1 flex-wrap">
-              {(Object.keys(KIND_META) as Array<keyof typeof KIND_META>).map((k) => {
+              {(["discussion", "question", "resource", "achievement"] as const).map((k) => {
                 const K = KIND_META[k]; const I = K.icon;
                 return (
                   <Button key={k} type="button" size="sm" variant={kind === k ? "default" : "outline"} onClick={() => setKind(k)}>
