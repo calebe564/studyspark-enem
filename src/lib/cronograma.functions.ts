@@ -299,7 +299,7 @@ Cada tarefa tem 25–60 min. Use sempre português do Brasil.`,
 
     await supabase
       .from("study_plans")
-      .update({ ai_meta: { resumo: ai.resumo ?? "", gerado_em: new Date().toISOString() } })
+      .update({ ai_meta: { resumo: String(ai.resumo ?? ""), gerado_em: new Date().toISOString() } as never })
       .eq("id", plan.id);
 
     return { planId: plan.id, totalTasks: rows.length, resumo: String(ai.resumo ?? "") };
