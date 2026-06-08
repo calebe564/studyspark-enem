@@ -21,7 +21,7 @@ export type StudyPlan = {
   strong_subjects: string[];
   available_days: string[];
   status: "active" | "paused" | "archived";
-  ai_meta: Record<string, unknown>;
+  ai_meta: Record<string, unknown> | null;
   created_at: string;
   updated_at: string;
 };
