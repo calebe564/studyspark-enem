@@ -164,6 +164,7 @@ export const createPortalSession = createServerFn({ method: "POST" })
     if (data.returnUrl !== undefined && (typeof data.returnUrl !== "string" || data.returnUrl.length > 2048)) {
       throw new Error("Invalid returnUrl");
     }
+    if (data.returnUrl) assertSameOriginReturnUrl(data.returnUrl);
     return data;
   })
   .handler(async ({ data, context }) => {
