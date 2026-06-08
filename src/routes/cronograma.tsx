@@ -250,7 +250,11 @@ function PlanView({ data }: { data: PlanData }) {
     onError: (e) => toast.error(e instanceof Error ? e.message : "Erro"),
   });
   const settingsM = useMutation({
-    mutationFn: (p: Parameters<typeof updateSettings>[0]["data"]) => updateSettings({ data: p }),
+    mutationFn: (p: {
+      status?: "active" | "paused" | "archived";
+      intensity?: "leve" | "normal" | "intenso";
+      daily_minutes?: number;
+    }) => updateSettings({ data: p }),
     onSuccess: () => invalidate(),
   });
 
