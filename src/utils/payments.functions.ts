@@ -1,6 +1,48 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 import { type StripeEnv, createStripeClient } from "@/lib/stripe.server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+
+// Same-origin validation for Stripe return_url to prevent open-redirect abuse.
+// Accepts only URLs whose origin matches the current request's Origin/Referer/Host,
+// or an explicit APP_URL allowlist via env.
+function assertSameOriginReturnUrl(url: string) {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error("Invalid returnUrl");
+  }
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    throw new Error("Invalid returnUrl");
+  }
+  const allowedOrigins = new Set<string>();
+  const appUrl = process.env.APP_URL;
+  if (appUrl) {
+    try {
+      allowedOrigins.add(new URL(appUrl).origin);
+    } catch { /* ignore */ }
+  }
+  try {
+    const req = getRequest();
+    const origin = req?.headers.get("origin");
+    const referer = req?.headers.get("referer");
+    const host = req?.headers.get("host");
+    const proto = req?.headers.get("x-forwarded-proto") ?? "https";
+    if (origin) {
+      try { allowedOrigins.add(new URL(origin).origin); } catch { /* ignore */ }
+    }
+    if (referer) {
+      try { allowedOrigins.add(new URL(referer).origin); } catch { /* ignore */ }
+    }
+    if (host) {
+      try { allowedOrigins.add(new URL(`${proto}://${host}`).origin); } catch { /* ignore */ }
+    }
+  } catch { /* getRequest may be unavailable */ }
+  if (!allowedOrigins.has(parsed.origin)) {
+    throw new Error("Invalid returnUrl: cross-origin not allowed");
+  }
+}
 
 async function resolveOrCreateCustomer(
   stripe: ReturnType<typeof createStripeClient>,
