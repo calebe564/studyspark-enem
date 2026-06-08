@@ -156,10 +156,20 @@ export const Route = createFileRoute("/api/public/hooks/premium-alerts")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        // Validate Supabase anon key (standard pg_cron pattern).
-        const apiKey = request.headers.get("apikey");
-        const expected = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY;
-        if (!apiKey || !expected || apiKey !== expected) {
+        // Require a dedicated server-only secret (Authorization: Bearer <secret>
+        // or `x-hook-secret` header). The Supabase anon/publishable key is
+        // embedded in the client bundle, so it cannot gate this endpoint.
+        const expected = process.env.PREMIUM_ALERTS_HOOK_SECRET;
+        if (!expected) {
+          console.error("[premium-alerts] PREMIUM_ALERTS_HOOK_SECRET not set");
+          return new Response("Unauthorized", { status: 401 });
+        }
+        const auth = request.headers.get("authorization") ?? "";
+        const bearer = auth.toLowerCase().startsWith("bearer ")
+          ? auth.slice(7).trim()
+          : null;
+        const provided = bearer ?? request.headers.get("x-hook-secret");
+        if (!provided || provided !== expected) {
           return new Response("Unauthorized", { status: 401 });
         }
         try {
