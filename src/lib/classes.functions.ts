@@ -82,7 +82,7 @@ export const createClass = createServerFn({ method: "POST" })
       })
       .select("*")
       .single();
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 });
     return { class: row as ClassRow };
   });
 
@@ -96,7 +96,7 @@ export const listMyOwnedClasses = createServerFn({ method: "GET" })
       .select("*")
       .eq("owner_id", context.userId)
       .order("created_at", { ascending: false });
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 });
 
     // Anexa contagem de membros (excluindo o próprio dono).
     const ids = (data ?? []).map((c) => c.id);
@@ -128,7 +128,7 @@ export const listMyEnrolledClasses = createServerFn({ method: "GET" })
       .select("class_id, role, joined_at, joined_via")
       .eq("user_id", context.userId)
       .eq("role", "student");
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 });
     const classIds = (members ?? []).map((m) => m.class_id as string);
     if (!classIds.length) return { classes: [] as Array<ClassRow & { joined_at: string }> };
     const { data: classes, error: cErr } = await supabaseAdmin
@@ -137,7 +137,7 @@ export const listMyEnrolledClasses = createServerFn({ method: "GET" })
       .in("id", classIds)
       .eq("is_active", true)
       .order("created_at", { ascending: false });
-    if (cErr) throw new Response(cErr.message, { status: 500 });
+    if (cErr) console.error("[server-fn] db error", cErr); throw new Response("Operação falhou. Tente novamente.", { status: 500 });
     const byId = new Map((classes ?? []).map((c) => [c.id, c as ClassRow]));
     return {
       classes: (members ?? [])
@@ -161,7 +161,7 @@ export const getClassDetail = createServerFn({ method: "POST" })
       .select("*")
       .eq("id", data.class_id)
       .maybeSingle();
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 });
     if (!cls) throw new Response("Turma não encontrada", { status: 404 });
 
     // Autorização: dono, membro ou admin.
@@ -305,7 +305,7 @@ export const joinClassByInviteCode = createServerFn({ method: "POST" })
       )
       .select("*")
       .maybeSingle();
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 });
     return { membership: row as ClassMemberRow | null, class_id: cls.id as string };
   });
 
@@ -330,7 +330,7 @@ export const regenerateInviteCode = createServerFn({ method: "POST" })
       if (!isAdmin) throw new Response("Sem permissão", { status: 403 });
     }
     const { data: codeRow, error: rpcErr } = await supabaseAdmin.rpc("generate_class_invite_code");
-    if (rpcErr) throw new Response(rpcErr.message, { status: 500 });
+    if (rpcErr) console.error("[server-fn] db error", rpcErr); throw new Response("Operação falhou. Tente novamente.", { status: 500 });
     const newCode = codeRow as unknown as string;
     const { data: updated, error } = await supabaseAdmin
       .from("classes")
@@ -338,7 +338,7 @@ export const regenerateInviteCode = createServerFn({ method: "POST" })
       .eq("id", data.class_id)
       .select("invite_code")
       .single();
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 });
     return { invite_code: updated.invite_code as string };
   });
 
@@ -385,7 +385,7 @@ export const updateClass = createServerFn({ method: "POST" })
       .eq("id", class_id)
       .select("*")
       .single();
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 });
     return { class: row as ClassRow };
   });
 
@@ -417,7 +417,7 @@ export const removeMember = createServerFn({ method: "POST" })
       .delete()
       .eq("class_id", data.class_id)
       .eq("user_id", data.user_id);
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 });
     return { ok: true };
   });
 
@@ -430,6 +430,6 @@ export const leaveClass = createServerFn({ method: "POST" })
       .delete()
       .eq("class_id", data.class_id)
       .eq("user_id", context.userId);
-    if (error) throw new Response(error.message, { status: 500 });
+    if (error) console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 });
     return { ok: true };
   });
