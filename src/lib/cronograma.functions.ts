@@ -588,7 +588,7 @@ e um conselho curto e motivador. Seja realista e baseado em dados.`,
       console.error("[cronograma] predict insert", error);
       throw new Error("Não foi possível salvar a previsão.");
     }
-    return row as TriPrediction;
+    return row as unknown as TriPrediction;
   });
 
 // ---------------- PAUSE / RESUME / INTENSITY ----------------
