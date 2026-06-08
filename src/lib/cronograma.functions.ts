@@ -138,9 +138,9 @@ export const getActivePlan = createServerFn({ method: "POST" })
       .maybeSingle();
 
     return {
-      plan: plan as unknown as StudyPlan,
-      tasks: (tasks ?? []) as unknown as StudyTask[],
-      prediction: (prediction ?? null) as unknown as TriPrediction | null,
+      plan,
+      tasks: tasks ?? [],
+      prediction: prediction ?? null,
     };
   });
 
