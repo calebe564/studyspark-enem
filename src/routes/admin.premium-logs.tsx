@@ -15,6 +15,7 @@ import {
 import {
   ShieldCheck, Loader2, AlertTriangle, RefreshCw, Search, X,
   CheckCircle2, XCircle, Crown, Plus, Braces,
+  ArrowUp, ArrowDown,
 } from "lucide-react";
 import { listPremiumAccessLogs, type PremiumMetaFilter } from "@/lib/premium-logs.functions";
 
@@ -25,6 +26,8 @@ export const Route = createFileRoute("/admin/premium-logs")({
 
 type MetaFilter = { key: string; op: PremiumMetaFilter["op"]; value: string };
 
+type SortColumn = "created_at" | "user_id" | "resource" | "outcome";
+
 type Filters = {
   userQuery: string;
   resource: string;
@@ -34,9 +37,11 @@ type Filters = {
   metadataFilters: MetaFilter[];
   page: number;
   pageSize: number;
+  sortColumn: SortColumn;
+  sortDirection: "asc" | "desc";
 };
 
-const EMPTY: Filters = { userQuery: "", resource: "", outcome: "", from: "", to: "", metadataFilters: [], page: 1, pageSize: 50 };
+const EMPTY: Filters = { userQuery: "", resource: "", outcome: "", from: "", to: "", metadataFilters: [], page: 1, pageSize: 50, sortColumn: "created_at", sortDirection: "desc" };
 
 function toIso(local: string): string | undefined {
   if (!local) return undefined;
@@ -74,6 +79,8 @@ function AdminPremiumLogs() {
             })),
           page: applied.page,
           pageSize: applied.pageSize,
+          sortColumn: applied.sortColumn,
+          sortDirection: applied.sortDirection,
         },
       }),
     placeholderData: keepPreviousData,
