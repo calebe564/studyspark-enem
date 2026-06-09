@@ -129,7 +129,22 @@ function Inner() {
     }
   }
 
-  if (isLoading) return <PageShell><div className="text-white/60 text-sm">Carregando…</div></PageShell>;
+  async function openFile(kind: "resume" | "video") {
+    const stored = kind === "resume" ? form.resume_url : form.video_url;
+    if (!stored) return;
+    const path = stored.replace(/^https:\/\/storage\.local\//, "");
+    try {
+      const { url } = await signView({ data: { path } });
+      window.open(url, "_blank", "noopener,noreferrer");
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  }
+
+  function clearFile(kind: "resume" | "video") {
+    setForm((f) => ({ ...f, [kind === "resume" ? "resume_url" : "video_url"]: "" }));
+    toast.info(`${kind === "resume" ? "Currículo" : "Vídeo"} removido. Envie um novo e salve.`);
+  }
 
   return (
     <PageShell>
