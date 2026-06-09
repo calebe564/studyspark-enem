@@ -99,6 +99,37 @@ function AdminPremiumLogs() {
   function goToPage(p: number) {
     setApplied((prev) => ({ ...prev, page: Math.min(Math.max(1, p), totalPages) }));
   }
+  function toggleSort(column: SortColumn) {
+    setApplied((prev) => {
+      if (prev.sortColumn === column) {
+        return { ...prev, sortDirection: prev.sortDirection === "asc" ? "desc" : "asc", page: 1 };
+      }
+      return { ...prev, sortColumn: column, sortDirection: "asc", page: 1 };
+    });
+    setDraft((prev) => {
+      if (prev.sortColumn === column) {
+        return { ...prev, sortDirection: prev.sortDirection === "asc" ? "desc" : "asc", page: 1 };
+      }
+      return { ...prev, sortColumn: column, sortDirection: "asc", page: 1 };
+    });
+  }
+
+  const SortIcon = ({ column }: { column: SortColumn }) => {
+    if (applied.sortColumn !== column) return <ArrowUp className="w-3 h-3 text-white/20" />;
+    return applied.sortDirection === "asc"
+      ? <ArrowUp className="w-3 h-3 text-fuchsia-400" />
+      : <ArrowDown className="w-3 h-3 text-fuchsia-400" />;
+  };
+
+  const headerBtn = (column: SortColumn, label: string, className = "") => (
+    <button
+      onClick={() => toggleSort(column)}
+      className={`flex items-center gap-1 hover:text-white transition-colors ${className}`}
+    >
+      {label}
+      <SortIcon column={column} />
+    </button>
+  );
 
   return (
     <div className="space-y-6 p-6">
@@ -290,10 +321,10 @@ function AdminPremiumLogs() {
               <Table>
                 <TableHeader>
                   <TableRow className="border-white/5 hover:bg-transparent">
-                    <TableHead className="w-[170px]">Data</TableHead>
-                    <TableHead>Usuário</TableHead>
-                    <TableHead>Recurso</TableHead>
-                    <TableHead className="w-[120px]">Resultado</TableHead>
+                    <TableHead className="w-[170px]">{headerBtn("created_at", "Data")}</TableHead>
+                    <TableHead>{headerBtn("user_id", "Usuário")}</TableHead>
+                    <TableHead>{headerBtn("resource", "Recurso")}</TableHead>
+                    <TableHead className="w-[120px]">{headerBtn("outcome", "Resultado")}</TableHead>
                     <TableHead>Motivo</TableHead>
                     <TableHead className="w-[80px]">Flags</TableHead>
                   </TableRow>
