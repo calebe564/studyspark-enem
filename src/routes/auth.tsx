@@ -84,6 +84,18 @@ function AuthPage() {
   }, [navigate, safeRedirect]);
 
 
+  const tryClaimInvite = async () => {
+    const code = getPendingInvite();
+    if (!code) return;
+    try {
+      const r = await claimInvite({ data: { code, device_hash: getDeviceHash() } });
+      if (r?.ok) {
+        clearPendingInvite();
+        toast.success("Convite ativado! +100 XP creditados ao seu padrinho 🎉");
+      }
+    } catch { /* silencioso */ }
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!canSubmit) {
