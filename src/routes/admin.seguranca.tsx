@@ -112,7 +112,7 @@ interface LogRow {
         let q = supabase
           .from("admin_access_logs")
           .select("*")
-          .order("created_at", { ascending: false });
+          .order(sortColumn, { ascending: sortDirection === "asc" });
         if (statusFilter !== "all") q = q.eq("status", statusFilter);
         if (actionFilter !== "all") q = q.eq("action", actionFilter);
         if (emailQuery.trim()) q = q.ilike("email", `%${emailQuery.trim()}%`);
