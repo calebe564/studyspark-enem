@@ -169,9 +169,9 @@ export const claimReferral = createServerFn({ method: "POST" })
     const { data: regId, error: regErr } = await supabaseAdmin.rpc("register_referral", {
       _code: code,
       _invited_user: userId,
-      _ip: ip,
-      _device: data.device_hash ?? null,
-      _ua: ua,
+      _ip: ip ?? "",
+      _device: data.device_hash ?? "",
+      _ua: ua ?? "",
     });
     if (regErr) throw regErr;
     if (!regId) return { ok: false, reason: "invalid_code" };
