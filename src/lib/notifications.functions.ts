@@ -245,7 +245,7 @@ export const createSmartNotification = createServerFn({ method: "POST" })
       .select("*")
       .single();
     if (error) throw error;
-    return { ok: true, notification: inserted as DbNotification };
+    return { ok: true, notification: inserted as unknown as DbNotification };
   });
 
 export const unreadCount = createServerFn({ method: "GET" })
