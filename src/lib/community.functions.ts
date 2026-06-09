@@ -396,7 +396,10 @@ export const createPost = createServerFn({ method: "POST" })
       throw new Error("Não foi possível publicar.");
     }
     // +XP for posting (silent fail)
-    await supabase.from("xp_events").insert({ user_id: userId, source: "community_post", xp: 10 });
+    {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      await supabaseAdmin.from("xp_events").insert({ user_id: userId, source: "community_post", xp: 10 });
+    }
     return { post: row, moderation: mod };
   });
 
