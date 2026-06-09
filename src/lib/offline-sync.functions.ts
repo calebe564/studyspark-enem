@@ -39,7 +39,7 @@ export const syncOfflineQueue = createServerFn({ method: "POST" })
             client_op_id: op.client_op_id,
             user_id: userId,
             op_type: op.op_type,
-            payload: op.payload as Record<string, unknown>,
+            payload: op.payload as never,
           });
 
         if (logErr) {
@@ -63,7 +63,7 @@ export const syncOfflineQueue = createServerFn({ method: "POST" })
               xp,
               source: String(payload.source ?? "offline"),
               area: payload.area ? String(payload.area) : null,
-              metadata: (payload.metadata as Record<string, unknown>) ?? {},
+              metadata: (payload.metadata as never) ?? {},
             });
             break;
           }
