@@ -8,9 +8,10 @@ import {
   getMyApplication,
   upsertMyApplication,
   createUploadUrl,
+  getSignedFileUrl,
 } from "@/lib/teacher-applications.functions";
 import { toast } from "sonner";
-import { GraduationCap, Upload, CheckCircle2, Clock, XCircle, ShieldAlert } from "lucide-react";
+import { GraduationCap, Upload, CheckCircle2, Clock, XCircle, ShieldAlert, FileText, Video, ExternalLink, X } from "lucide-react";
 
 export const Route = createFileRoute("/aplicar-professor")({
   component: ApplyTeacherPage,
