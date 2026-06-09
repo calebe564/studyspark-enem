@@ -156,13 +156,9 @@ export const claimReferral = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     // pegar IP/UA via headers
-    const { getRequest } = await import("@tanstack/react-start/server");
-    const req = getRequest();
-    const ip =
-      req.headers.get("cf-connecting-ip") ??
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-      null;
-    const ua = req.headers.get("user-agent")?.slice(0, 500) ?? null;
+    const { getRequestHeader, getRequestIP } = await import("@tanstack/react-start/server");
+    const ip = getRequestIP({ xForwardedFor: true }) ?? "";
+    const ua = (getRequestHeader("user-agent") ?? "").slice(0, 500);
 
     const code = data.code.toUpperCase();
     // register (cria pendente ou flag fraude)
