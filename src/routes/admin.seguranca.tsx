@@ -17,6 +17,8 @@ import {
   X,
   FileJson,
   Info,
+  ArrowUp,
+  ArrowDown,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/seguranca")({
