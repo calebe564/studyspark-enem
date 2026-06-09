@@ -122,6 +122,7 @@ function RootComponent() {
           </li>
         </ul>
       </nav>
+      <SmartNotificationsBoot />
       <Outlet />
       <FreeTrialOverlay />
       <Toaster richColors position="top-center" />
