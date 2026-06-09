@@ -13,6 +13,7 @@ import {
   ChevronRight,
   Globe,
   Monitor,
+  Download,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/seguranca")({
