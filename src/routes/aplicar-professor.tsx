@@ -239,18 +239,25 @@ function Inner() {
           <FileUpload
             label="Currículo (PDF)"
             accept="application/pdf"
+            kind="resume"
             disabled={readOnly}
             value={form.resume_url}
             onPick={(file) => handleUpload("resume", file)}
+            onView={() => openFile("resume")}
+            onClear={() => clearFile("resume")}
           />
           <FileUpload
             label="Vídeo de apresentação"
             accept="video/*"
+            kind="video"
             disabled={readOnly}
             value={form.video_url}
             onPick={(file) => handleUpload("video", file)}
+            onView={() => openFile("video")}
+            onClear={() => clearFile("video")}
           />
         </div>
+
 
         {!readOnly && (
           <button
