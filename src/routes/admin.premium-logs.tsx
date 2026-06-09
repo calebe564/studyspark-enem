@@ -14,14 +14,16 @@ import {
 } from "@/components/ui/table";
 import {
   ShieldCheck, Loader2, AlertTriangle, RefreshCw, Search, X,
-  CheckCircle2, XCircle, Crown,
+  CheckCircle2, XCircle, Crown, Plus, Braces,
 } from "lucide-react";
-import { listPremiumAccessLogs } from "@/lib/premium-logs.functions";
+import { listPremiumAccessLogs, type PremiumMetaFilter } from "@/lib/premium-logs.functions";
 
 export const Route = createFileRoute("/admin/premium-logs")({
   component: AdminPremiumLogs,
   head: () => ({ meta: [{ title: "Logs Premium · Admin" }] }),
 });
+
+type MetaFilter = { key: string; op: PremiumMetaFilter["op"]; value: string };
 
 type Filters = {
   userQuery: string;
@@ -29,11 +31,12 @@ type Filters = {
   outcome: "" | "allowed" | "denied";
   from: string; // yyyy-mm-ddTHH:mm
   to: string;
+  metadataFilters: MetaFilter[];
   page: number;
   pageSize: number;
 };
 
-const EMPTY: Filters = { userQuery: "", resource: "", outcome: "", from: "", to: "", page: 1, pageSize: 50 };
+const EMPTY: Filters = { userQuery: "", resource: "", outcome: "", from: "", to: "", metadataFilters: [], page: 1, pageSize: 50 };
 
 function toIso(local: string): string | undefined {
   if (!local) return undefined;
@@ -62,6 +65,13 @@ function AdminPremiumLogs() {
           outcome: applied.outcome || undefined,
           from: toIso(applied.from),
           to: toIso(applied.to),
+          metadataFilters: applied.metadataFilters
+            .filter((m) => m.key.trim().length > 0)
+            .map((m) => ({
+              key: m.key.trim(),
+              op: m.op,
+              value: m.op === "exists" || m.op === "missing" ? undefined : m.value,
+            })),
           page: applied.page,
           pageSize: applied.pageSize,
         },
@@ -161,6 +171,92 @@ function AdminPremiumLogs() {
               onChange={(e) => setDraft({ ...draft, to: e.target.value })} />
           </div>
         </div>
+
+        {/* Metadata key/value filters */}
+        <div className="mt-4 border-t border-white/5 pt-4">
+          <div className="flex items-center justify-between mb-2">
+            <label className="text-xs text-white/60 flex items-center gap-1.5">
+              <Braces className="w-3.5 h-3.5 text-fuchsia-400" />
+              Filtros de metadata
+              <span className="text-white/30">— ex.: <code className="text-white/50">lesson_id</code>, <code className="text-white/50">plan</code>, <code className="text-white/50">source</code></span>
+            </label>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                setDraft({
+                  ...draft,
+                  metadataFilters: [...draft.metadataFilters, { key: "", op: "eq", value: "" }],
+                })
+              }
+            >
+              <Plus className="w-3.5 h-3.5 mr-1" /> Adicionar
+            </Button>
+          </div>
+          {draft.metadataFilters.length === 0 ? (
+            <p className="text-xs text-white/40 italic">
+              Nenhum filtro de metadata. Adicione um para buscar por chaves/valores específicos no JSON.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {draft.metadataFilters.map((mf, idx) => {
+                const needsValue = mf.op !== "exists" && mf.op !== "missing";
+                return (
+                  <div key={idx} className="grid gap-2 sm:grid-cols-[1fr_140px_1fr_auto] items-center">
+                    <Input
+                      value={mf.key}
+                      placeholder="chave (ex.: lesson_id)"
+                      onChange={(e) => {
+                        const next = [...draft.metadataFilters];
+                        next[idx] = { ...mf, key: e.target.value };
+                        setDraft({ ...draft, metadataFilters: next });
+                      }}
+                    />
+                    <Select
+                      value={mf.op}
+                      onValueChange={(v) => {
+                        const next = [...draft.metadataFilters];
+                        next[idx] = { ...mf, op: v as MetaFilter["op"] };
+                        setDraft({ ...draft, metadataFilters: next });
+                      }}
+                    >
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="eq">= igual</SelectItem>
+                        <SelectItem value="neq">≠ diferente</SelectItem>
+                        <SelectItem value="ilike">contém</SelectItem>
+                        <SelectItem value="exists">existe</SelectItem>
+                        <SelectItem value="missing">não existe</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <Input
+                      value={mf.value}
+                      disabled={!needsValue}
+                      placeholder={needsValue ? "valor" : "—"}
+                      onChange={(e) => {
+                        const next = [...draft.metadataFilters];
+                        next[idx] = { ...mf, value: e.target.value };
+                        setDraft({ ...draft, metadataFilters: next });
+                      }}
+                    />
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => {
+                        const next = draft.metadataFilters.filter((_, i) => i !== idx);
+                        setDraft({ ...draft, metadataFilters: next });
+                      }}
+                      aria-label="Remover filtro"
+                    >
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
         <div className="flex items-center gap-2 mt-4">
           <Button onClick={apply} size="sm"><Search className="w-4 h-4 mr-2" /> Filtrar</Button>
           <Button onClick={reset} size="sm" variant="ghost"><X className="w-4 h-4 mr-2" /> Limpar</Button>
