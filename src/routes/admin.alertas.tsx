@@ -7,7 +7,13 @@ import {
   acknowledgePremiumAlert,
   type PremiumAlertRow,
 } from "@/lib/premium-alerts.functions";
-import { AlertTriangle, CheckCircle2, RefreshCw, Filter } from "lucide-react";
+import {
+  listPremiumBlocks,
+  revokePremiumBlock,
+  extendPremiumBlock,
+  type PremiumBlockRow,
+} from "@/lib/premium-blocks.functions";
+import { AlertTriangle, CheckCircle2, RefreshCw, Filter, ShieldOff, Plus } from "lucide-react";
 
 export const Route = createFileRoute("/admin/alertas")({
   component: AlertsPage,
