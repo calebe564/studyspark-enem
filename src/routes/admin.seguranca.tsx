@@ -98,27 +98,29 @@ function AdminSecurity() {
   async function exportCsv() {
     setExporting(true);
     try {
-      let q = supabase
-        .from("admin_access_logs")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (statusFilter !== "all") q = q.eq("status", statusFilter);
-      if (actionFilter !== "all") q = q.eq("action", actionFilter);
-      if (emailQuery.trim()) q = q.ilike("email", `%${emailQuery.trim()}%`);
-      if (from) q = q.gte("created_at", new Date(from).toISOString());
-      if (to) {
-        const end = new Date(to);
-        end.setHours(23, 59, 59, 999);
-        q = q.lte("created_at", end.toISOString());
-      }
+      const buildQuery = () => {
+        let q = supabase
+          .from("admin_access_logs")
+          .select("*")
+          .order("created_at", { ascending: false });
+        if (statusFilter !== "all") q = q.eq("status", statusFilter);
+        if (actionFilter !== "all") q = q.eq("action", actionFilter);
+        if (emailQuery.trim()) q = q.ilike("email", `%${emailQuery.trim()}%`);
+        if (from) q = q.gte("created_at", new Date(from).toISOString());
+        if (to) {
+          const end = new Date(to);
+          end.setHours(23, 59, 59, 999);
+          q = q.lte("created_at", end.toISOString());
+        }
+        return q;
+      };
 
       // paginate in chunks of 1000 to bypass default row limit
       const all: LogRow[] = [];
       const CHUNK = 1000;
       let offset = 0;
       while (true) {
-        const { data, error } = await q.range(offset, offset + CHUNK - 1);
+        const { data, error } = await buildQuery().range(offset, offset + CHUNK - 1);
         if (error) throw error;
         const rows = (data ?? []) as LogRow[];
         all.push(...rows);
