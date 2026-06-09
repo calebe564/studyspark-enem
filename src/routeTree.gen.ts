@@ -25,6 +25,7 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as PasskeysRouteImport } from './routes/passkeys'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
 import { Route as MissoesRouteImport } from './routes/missoes'
@@ -161,6 +162,11 @@ const PerformanceRoute = PerformanceRouteImport.update({
 const PerfilRoute = PerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PasskeysRoute = PasskeysRouteImport.update({
+  id: '/passkeys',
+  path: '/passkeys',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OnboardingRoute = OnboardingRouteImport.update({
@@ -483,6 +489,7 @@ export interface FileRoutesByFullPath {
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
+  '/passkeys': typeof PasskeysRoute
   '/perfil': typeof PerfilRoute
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
@@ -557,6 +564,7 @@ export interface FileRoutesByTo {
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
+  '/passkeys': typeof PasskeysRoute
   '/perfil': typeof PerfilRoute
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
@@ -633,6 +641,7 @@ export interface FileRoutesById {
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
+  '/passkeys': typeof PasskeysRoute
   '/perfil': typeof PerfilRoute
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
@@ -710,6 +719,7 @@ export interface FileRouteTypes {
     | '/missoes'
     | '/notificacoes'
     | '/onboarding'
+    | '/passkeys'
     | '/perfil'
     | '/performance'
     | '/premium'
@@ -784,6 +794,7 @@ export interface FileRouteTypes {
     | '/missoes'
     | '/notificacoes'
     | '/onboarding'
+    | '/passkeys'
     | '/perfil'
     | '/performance'
     | '/premium'
@@ -859,6 +870,7 @@ export interface FileRouteTypes {
     | '/missoes'
     | '/notificacoes'
     | '/onboarding'
+    | '/passkeys'
     | '/perfil'
     | '/performance'
     | '/premium'
@@ -935,6 +947,7 @@ export interface RootRouteChildren {
   MissoesRoute: typeof MissoesRoute
   NotificacoesRoute: typeof NotificacoesRoute
   OnboardingRoute: typeof OnboardingRoute
+  PasskeysRoute: typeof PasskeysRoute
   PerfilRoute: typeof PerfilRoute
   PerformanceRoute: typeof PerformanceRoute
   PremiumRoute: typeof PremiumRoute
@@ -1073,6 +1086,13 @@ declare module '@tanstack/react-router' {
       path: '/perfil'
       fullPath: '/perfil'
       preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/passkeys': {
+      id: '/passkeys'
+      path: '/passkeys'
+      fullPath: '/passkeys'
+      preLoaderRoute: typeof PasskeysRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/onboarding': {
@@ -1604,6 +1624,7 @@ const rootRouteChildren: RootRouteChildren = {
   MissoesRoute: MissoesRoute,
   NotificacoesRoute: NotificacoesRoute,
   OnboardingRoute: OnboardingRoute,
+  PasskeysRoute: PasskeysRoute,
   PerfilRoute: PerfilRoute,
   PerformanceRoute: PerformanceRoute,
   PremiumRoute: PremiumRoute,
@@ -1632,3 +1653,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
