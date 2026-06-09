@@ -444,6 +444,99 @@ export type Database = {
         }
         Relationships: []
       }
+      courses: {
+        Row: {
+          avg_rating: number
+          cover_url: string | null
+          created_at: string
+          description: string | null
+          duration_minutes: number
+          id: string
+          is_bestseller: boolean
+          is_featured: boolean
+          is_free: boolean
+          language: string
+          level: string
+          original_price_cents: number | null
+          price_cents: number
+          published_at: string | null
+          rating_count: number
+          requirements: string[]
+          slug: string
+          status: string
+          subject: string
+          subtitle: string | null
+          tags: string[]
+          teacher_id: string
+          title: string
+          total_lessons: number
+          total_students: number
+          trailer_url: string | null
+          updated_at: string
+          what_you_learn: string[]
+        }
+        Insert: {
+          avg_rating?: number
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          duration_minutes?: number
+          id?: string
+          is_bestseller?: boolean
+          is_featured?: boolean
+          is_free?: boolean
+          language?: string
+          level?: string
+          original_price_cents?: number | null
+          price_cents?: number
+          published_at?: string | null
+          rating_count?: number
+          requirements?: string[]
+          slug: string
+          status?: string
+          subject: string
+          subtitle?: string | null
+          tags?: string[]
+          teacher_id: string
+          title: string
+          total_lessons?: number
+          total_students?: number
+          trailer_url?: string | null
+          updated_at?: string
+          what_you_learn?: string[]
+        }
+        Update: {
+          avg_rating?: number
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          duration_minutes?: number
+          id?: string
+          is_bestseller?: boolean
+          is_featured?: boolean
+          is_free?: boolean
+          language?: string
+          level?: string
+          original_price_cents?: number | null
+          price_cents?: number
+          published_at?: string | null
+          rating_count?: number
+          requirements?: string[]
+          slug?: string
+          status?: string
+          subject?: string
+          subtitle?: string | null
+          tags?: string[]
+          teacher_id?: string
+          title?: string
+          total_lessons?: number
+          total_students?: number
+          trailer_url?: string | null
+          updated_at?: string
+          what_you_learn?: string[]
+        }
+        Relationships: []
+      }
       diagnostic_attempts: {
         Row: {
           answers: Json
@@ -1205,6 +1298,75 @@ export type Database = {
           updated_at?: string
           user_id?: string
           video_url?: string | null
+        }
+        Relationships: []
+      }
+      teacher_profiles: {
+        Row: {
+          avatar_url: string | null
+          avg_rating: number
+          badges: string[]
+          bio: string | null
+          cover_url: string | null
+          created_at: string
+          display_name: string
+          headline: string | null
+          is_featured: boolean
+          ranking_score: number
+          rating_count: number
+          slug: string
+          social_instagram: string | null
+          social_linkedin: string | null
+          social_youtube: string | null
+          specialties: string[]
+          total_courses: number
+          total_students: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          avg_rating?: number
+          badges?: string[]
+          bio?: string | null
+          cover_url?: string | null
+          created_at?: string
+          display_name: string
+          headline?: string | null
+          is_featured?: boolean
+          ranking_score?: number
+          rating_count?: number
+          slug: string
+          social_instagram?: string | null
+          social_linkedin?: string | null
+          social_youtube?: string | null
+          specialties?: string[]
+          total_courses?: number
+          total_students?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          avg_rating?: number
+          badges?: string[]
+          bio?: string | null
+          cover_url?: string | null
+          created_at?: string
+          display_name?: string
+          headline?: string | null
+          is_featured?: boolean
+          ranking_score?: number
+          rating_count?: number
+          slug?: string
+          social_instagram?: string | null
+          social_linkedin?: string | null
+          social_youtube?: string | null
+          specialties?: string[]
+          total_courses?: number
+          total_students?: number
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
