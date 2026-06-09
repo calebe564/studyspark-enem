@@ -30,12 +30,21 @@ export interface PremiumLogsResult {
   };
 }
 
+const META_KEY_RE = /^[A-Za-z0-9_][A-Za-z0-9_.\-]{0,63}$/;
+const MetaFilterSchema = z.object({
+  key: z.string().trim().regex(META_KEY_RE, "Chave inválida"),
+  op: z.enum(["eq", "ilike", "neq", "exists", "missing"]).default("eq"),
+  value: z.string().trim().max(200).optional(),
+});
+export type PremiumMetaFilter = z.infer<typeof MetaFilterSchema>;
+
 const InputSchema = z.object({
   userQuery: z.string().trim().max(120).optional(),
   resource: z.string().trim().max(200).optional(),
   outcome: z.enum(OUTCOMES).optional(),
   from: z.string().datetime().optional(),
   to: z.string().datetime().optional(),
+  metadataFilters: z.array(MetaFilterSchema).max(10).optional(),
   page: z.number().int().min(1).max(1000).default(1),
   pageSize: z.number().int().min(10).max(200).default(50),
 });
