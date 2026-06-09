@@ -77,6 +77,7 @@ import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configura
 import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
+import { Route as AuthenticatedPasskeysRouteImport } from './routes/_authenticated/passkeys'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
 import { Route as ComunidadeGSlugRouteImport } from './routes/comunidade.g.$slug'
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
@@ -424,6 +425,11 @@ const AdminAlertasRoute = AdminAlertasRouteImport.update({
   path: '/alertas',
   getParentRoute: () => AdminRoute,
 } as any)
+const AuthenticatedPasskeysRoute = AuthenticatedPasskeysRouteImport.update({
+  id: '/_authenticated/passkeys',
+  path: '/passkeys',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardProfessorTurmasIdRoute =
   DashboardProfessorTurmasIdRouteImport.update({
     id: '/$id',
@@ -499,6 +505,7 @@ export interface FileRoutesByFullPath {
   '/sprint-enem': typeof SprintEnemRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
+  '/passkeys': typeof AuthenticatedPasskeysRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -573,6 +580,7 @@ export interface FileRoutesByTo {
   '/sprint-enem': typeof SprintEnemRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
+  '/passkeys': typeof AuthenticatedPasskeysRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -649,6 +657,7 @@ export interface FileRoutesById {
   '/sprint-enem': typeof SprintEnemRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
+  '/_authenticated/passkeys': typeof AuthenticatedPasskeysRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -726,6 +735,7 @@ export interface FileRouteTypes {
     | '/sprint-enem'
     | '/turmas'
     | '/unauthorized'
+    | '/passkeys'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -800,6 +810,7 @@ export interface FileRouteTypes {
     | '/sprint-enem'
     | '/turmas'
     | '/unauthorized'
+    | '/passkeys'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -875,6 +886,7 @@ export interface FileRouteTypes {
     | '/sprint-enem'
     | '/turmas'
     | '/unauthorized'
+    | '/_authenticated/passkeys'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -951,6 +963,7 @@ export interface RootRouteChildren {
   SprintEnemRoute: typeof SprintEnemRoute
   TurmasRoute: typeof TurmasRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
+  AuthenticatedPasskeysRoute: typeof AuthenticatedPasskeysRoute
   AdminLoginRoute: typeof AdminLoginRoute
   CursoSlugRoute: typeof CursoSlugRoute
   InviteCodeRoute: typeof InviteCodeRoute
@@ -1439,6 +1452,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAlertasRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_authenticated/passkeys': {
+      id: '/_authenticated/passkeys'
+      path: '/passkeys'
+      fullPath: '/passkeys'
+      preLoaderRoute: typeof AuthenticatedPasskeysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard-professor/turmas/$id': {
       id: '/dashboard-professor/turmas/$id'
       path: '/$id'
@@ -1620,6 +1640,7 @@ const rootRouteChildren: RootRouteChildren = {
   SprintEnemRoute: SprintEnemRoute,
   TurmasRoute: TurmasRoute,
   UnauthorizedRoute: UnauthorizedRoute,
+  AuthenticatedPasskeysRoute: AuthenticatedPasskeysRoute,
   AdminLoginRoute: AdminLoginRoute,
   CursoSlugRoute: CursoSlugRoute,
   InviteCodeRoute: InviteCodeRoute,
