@@ -64,10 +64,18 @@ function Inner() {
   const upsertApp = useServerFn(upsertMyApplication);
   const signUpload = useServerFn(createUploadUrl);
   const signView = useServerFn(getSignedFileUrl);
+  const recordFile = useServerFn(recordApplicationFile);
+  const listFiles = useServerFn(listMyApplicationFiles);
 
   const { data, isLoading } = useQuery({
     queryKey: ["my-teacher-application"],
     queryFn: () => fetchApp(),
+  });
+
+  const filesQuery = useQuery({
+    queryKey: ["my-teacher-application-files"],
+    queryFn: () => listFiles(),
+    enabled: !!data?.application,
   });
 
   const app = data?.application ?? null;
