@@ -280,6 +280,7 @@ export const claimMission = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ missionId: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: mission, error } = await supabase
       .from("event_missions")
       .select("*")
@@ -291,18 +292,19 @@ export const claimMission = createServerFn({ method: "POST" })
     if (mission.status === "completed") return { ok: true, alreadyClaimed: true };
 
     const now = new Date().toISOString();
-    const { error: upErr } = await supabase
+    const { error: upErr } = await supabaseAdmin
       .from("event_missions")
       .update({
         status: "completed",
         progress: mission.target,
         completed_at: now,
       })
-      .eq("id", mission.id);
+      .eq("id", mission.id)
+      .eq("user_id", userId);
     if (upErr) throw new Error(upErr.message);
 
     // Award XP via xp_events (trigger updates user_progress)
-    await supabase.from("xp_events").insert({
+    await supabaseAdmin.from("xp_events").insert({
       user_id: userId,
       xp: mission.xp_reward,
       source: "mission",
@@ -317,16 +319,17 @@ export const claimMission = createServerFn({ method: "POST" })
       .eq("user_id", userId)
       .maybeSingle();
     if (participant) {
-      await supabase
+      await supabaseAdmin
         .from("event_participants")
         .update({
           score: participant.score + mission.xp_reward,
           missions_done: participant.missions_done + 1,
           last_activity_at: now,
         })
-        .eq("id", participant.id);
+        .eq("id", participant.id)
+        .eq("user_id", userId);
     } else {
-      await supabase.from("event_participants").insert({
+      await supabaseAdmin.from("event_participants").insert({
         event_id: mission.event_id,
         user_id: userId,
         score: mission.xp_reward,

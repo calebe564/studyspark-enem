@@ -2,6 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
+const ALLOWED_XP_SOURCES = ["mission", "streak", "simulado", "challenge", "study", "cronograma", "offline"] as const;
+type AllowedXpSource = (typeof ALLOWED_XP_SOURCES)[number];
+
 const OpSchema = z.object({
   client_op_id: z.string().uuid(),
   op_type: z.enum(["xp_event", "task_complete", "task_status", "answer_submit"]),
@@ -58,10 +61,17 @@ export const syncOfflineQueue = createServerFn({ method: "POST" })
             const payload = op.payload as { xp?: number; source?: string; area?: string; metadata?: unknown };
             const xp = Math.max(0, Math.min(10000, Number(payload.xp ?? 0)));
             if (xp <= 0) break;
-            await supabase.from("xp_events").insert({
+            const rawSource = String(payload.source ?? "offline");
+            if (!(ALLOWED_XP_SOURCES as readonly string[]).includes(rawSource)) {
+              results.push({ client_op_id: op.client_op_id, ok: false, reason: "invalid_source" });
+              continue;
+            }
+            const source = rawSource as AllowedXpSource;
+            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+            await supabaseAdmin.from("xp_events").insert({
               user_id: userId,
               xp,
-              source: String(payload.source ?? "offline"),
+              source,
               area: payload.area ? String(payload.area) : null,
               metadata: (payload.metadata as never) ?? {},
             });
