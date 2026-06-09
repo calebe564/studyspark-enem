@@ -55,8 +55,10 @@ function AlertDetailPage() {
   const { alertId } = Route.useParams();
   const detail = useServerFn(getPremiumAlertDetail);
   const ack = useServerFn(acknowledgePremiumAlert);
+  const block = useServerFn(createPremiumBlock);
   const qc = useQueryClient();
   const [limit, setLimit] = useState(200);
+  const [ttl, setTtl] = useState(60);
 
   const { data, isLoading, refetch, isFetching, error } = useQuery({
     queryKey: ["premium-alert-detail", alertId, limit],
@@ -68,6 +70,25 @@ function AlertDetailPage() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["premium-alert-detail", alertId] });
       qc.invalidateQueries({ queryKey: ["premium-alerts"] });
+    },
+  });
+
+  const blockMut = useMutation({
+    mutationFn: () => {
+      if (!data) throw new Error("alerta não carregado");
+      const a = data.alert;
+      return block({
+        data: {
+          keyType: a.alert_type === "ip_spike" ? "ip" : "resource",
+          key: a.alert_key,
+          ttlMinutes: ttl,
+          reason: `manual_block: pico ${a.alert_type} (${a.denied_count} negadas em ${a.window_minutes} min)`,
+          alertId: a.id,
+        },
+      });
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["premium-blocks"] });
     },
   });
 
