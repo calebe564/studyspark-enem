@@ -1516,6 +1516,44 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_application_files: {
+        Row: {
+          application_id: string
+          created_at: string
+          filename: string
+          id: string
+          kind: string
+          path: string
+          user_id: string
+        }
+        Insert: {
+          application_id: string
+          created_at?: string
+          filename: string
+          id?: string
+          kind: string
+          path: string
+          user_id: string
+        }
+        Update: {
+          application_id?: string
+          created_at?: string
+          filename?: string
+          id?: string
+          kind?: string
+          path?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_application_files_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "teacher_applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       teacher_applications: {
         Row: {
           created_at: string

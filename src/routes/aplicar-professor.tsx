@@ -9,9 +9,12 @@ import {
   upsertMyApplication,
   createUploadUrl,
   getSignedFileUrl,
+  recordApplicationFile,
+  listMyApplicationFiles,
+  type TeacherApplicationFile,
 } from "@/lib/teacher-applications.functions";
 import { toast } from "sonner";
-import { GraduationCap, Upload, CheckCircle2, Clock, XCircle, ShieldAlert, FileText, Video, ExternalLink, X } from "lucide-react";
+import { GraduationCap, Upload, CheckCircle2, Clock, XCircle, ShieldAlert, FileText, Video, ExternalLink, X, History } from "lucide-react";
 
 export const Route = createFileRoute("/aplicar-professor")({
   component: ApplyTeacherPage,
@@ -61,10 +64,18 @@ function Inner() {
   const upsertApp = useServerFn(upsertMyApplication);
   const signUpload = useServerFn(createUploadUrl);
   const signView = useServerFn(getSignedFileUrl);
+  const recordFile = useServerFn(recordApplicationFile);
+  const listFiles = useServerFn(listMyApplicationFiles);
 
   const { data, isLoading } = useQuery({
     queryKey: ["my-teacher-application"],
     queryFn: () => fetchApp(),
+  });
+
+  const filesQuery = useQuery({
+    queryKey: ["my-teacher-application-files"],
+    queryFn: () => listFiles(),
+    enabled: !!data?.application,
   });
 
   const app = data?.application ?? null;
@@ -119,11 +130,24 @@ function Inner() {
         .from("teacher-applications")
         .uploadToSignedUrl(path, token, file, { contentType: file.type });
       if (error) throw error;
-      const publicPath = path;
-      // Para uso interno, guardamos o caminho como pseudo-URL storage://
-      const stored = `https://storage.local/${publicPath}`;
+      const stored = `https://storage.local/${path}`;
       setForm((f) => ({ ...f, [kind === "resume" ? "resume_url" : "video_url"]: stored }));
+      try {
+        await recordFile({ data: { kind, path, filename: file.name } });
+        qc.invalidateQueries({ queryKey: ["my-teacher-application-files"] });
+      } catch (err) {
+        console.warn("[teacher-application] history record failed", err);
+      }
       toast.success(`${kind === "resume" ? "Currículo" : "Vídeo"} enviado.`);
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  }
+
+  async function openStoredPath(path: string) {
+    try {
+      const { url } = await signView({ data: { path } });
+      window.open(url, "_blank", "noopener,noreferrer");
     } catch (e) {
       toast.error((e as Error).message);
     }
@@ -132,13 +156,7 @@ function Inner() {
   async function openFile(kind: "resume" | "video") {
     const stored = kind === "resume" ? form.resume_url : form.video_url;
     if (!stored) return;
-    const path = stored.replace(/^https:\/\/storage\.local\//, "");
-    try {
-      const { url } = await signView({ data: { path } });
-      window.open(url, "_blank", "noopener,noreferrer");
-    } catch (e) {
-      toast.error((e as Error).message);
-    }
+    await openStoredPath(stored.replace(/^https:\/\/storage\.local\//, ""));
   }
 
   function clearFile(kind: "resume" | "video") {
@@ -257,6 +275,16 @@ function Inner() {
             onClear={() => clearFile("video")}
           />
         </div>
+
+        {app && (
+          <VersionHistory
+            files={filesQuery.data?.files ?? []}
+            loading={filesQuery.isLoading}
+            onOpen={openStoredPath}
+          />
+        )}
+
+
 
 
         {!readOnly && (
@@ -438,3 +466,84 @@ function StatusBanner({
     </div>
   );
 }
+
+function VersionHistory({
+  files,
+  loading,
+  onOpen,
+}: {
+  files: TeacherApplicationFile[];
+  loading: boolean;
+  onOpen: (path: string) => void;
+}) {
+  const groups: Array<{ kind: "resume" | "video"; label: string; icon: typeof FileText }> = [
+    { kind: "resume", label: "Currículo", icon: FileText },
+    { kind: "video", label: "Vídeo", icon: Video },
+  ];
+  const fmt = (iso: string) =>
+    new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+
+  return (
+    <section className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+      <header className="flex items-center gap-2 mb-3">
+        <History className="w-4 h-4 text-fuchsia-400" />
+        <h2 className="text-sm font-display font-bold">Histórico de reenvios</h2>
+      </header>
+      {loading ? (
+        <div className="text-xs text-white/40">Carregando…</div>
+      ) : files.length === 0 ? (
+        <div className="text-xs text-white/40">
+          Nenhum reenvio registrado ainda. Cada vez que você trocar o currículo ou o vídeo,
+          a versão aparece aqui com data e link.
+        </div>
+      ) : (
+        <div className="grid sm:grid-cols-2 gap-4">
+          {groups.map((g) => {
+            const list = files.filter((f) => f.kind === g.kind);
+            const Icon = g.icon;
+            return (
+              <div key={g.kind} className="space-y-2">
+                <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-white/50">
+                  <Icon className="w-3.5 h-3.5" /> {g.label}
+                  <span className="text-white/30">· {list.length}</span>
+                </div>
+                {list.length === 0 ? (
+                  <div className="text-[11px] text-white/30 italic">Sem versões.</div>
+                ) : (
+                  <ol className="space-y-1.5">
+                    {list.map((f, idx) => (
+                      <li
+                        key={f.id}
+                        className="flex items-center justify-between gap-2 rounded-md bg-white/[0.03] border border-white/5 px-2.5 py-1.5"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs text-white/85 truncate" title={f.filename}>
+                            {idx === 0 && (
+                              <span className="inline-block mr-1.5 px-1.5 py-0.5 text-[9px] uppercase tracking-wider bg-emerald-500/20 text-emerald-200 rounded">
+                                atual
+                              </span>
+                            )}
+                            {f.filename}
+                          </div>
+                          <div className="text-[10px] text-white/40">{fmt(f.created_at)}</div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onOpen(f.path)}
+                          className="shrink-0 inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-md bg-white/5 hover:bg-white/10 text-white/80"
+                        >
+                          <ExternalLink className="w-3 h-3" /> Ver
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
