@@ -2,6 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
+const ALLOWED_XP_SOURCES = ["mission", "streak", "simulado", "challenge", "study", "cronograma", "offline"] as const;
+type AllowedXpSource = (typeof ALLOWED_XP_SOURCES)[number];
+
 const OpSchema = z.object({
   client_op_id: z.string().uuid(),
   op_type: z.enum(["xp_event", "task_complete", "task_status", "answer_submit"]),
