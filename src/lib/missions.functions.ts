@@ -305,8 +305,8 @@ export const claimMission = createServerFn({ method: "POST" })
     await supabase.from("xp_events").insert({
       user_id: userId,
       xp: mission.xp_reward,
-      source: "event_mission",
-      reason: `Missão concluída: ${mission.title}`,
+      source: "mission",
+      metadata: { kind: "event_mission", mission_id: mission.id, title: mission.title },
     });
 
     // Increment participant score
