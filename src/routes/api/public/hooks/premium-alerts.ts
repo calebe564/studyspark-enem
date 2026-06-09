@@ -143,7 +143,7 @@ async function detect() {
   }> = [];
 
   for (const c of candidates) {
-    const recent = await hasRecentAlert(c.alert_type, c.alert_key);
+    const recent = await hasRecentAlert(c.alert_type, c.alert_key, COOLDOWN_MINUTES);
     if (recent) continue;
     const { data: inserted, error: insErr } = await supabaseAdmin
       .from("premium_access_alerts")
