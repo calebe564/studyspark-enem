@@ -834,6 +834,54 @@ export type Database = {
         }
         Relationships: []
       }
+      notifications: {
+        Row: {
+          body: string
+          created_at: string
+          cta_label: string | null
+          cta_to: string | null
+          icon: string | null
+          id: string
+          metadata: Json
+          priority: string
+          read: boolean
+          read_at: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          cta_label?: string | null
+          cta_to?: string | null
+          icon?: string | null
+          id?: string
+          metadata?: Json
+          priority?: string
+          read?: boolean
+          read_at?: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          cta_label?: string | null
+          cta_to?: string | null
+          icon?: string | null
+          id?: string
+          metadata?: Json
+          priority?: string
+          read?: boolean
+          read_at?: string | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       premium_access_alerts: {
         Row: {
           acknowledged_at: string | null

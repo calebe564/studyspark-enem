@@ -3,6 +3,12 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/sonner";
 import { FreeTrialOverlay } from "@/components/FreeTrialOverlay";
+import { useSmartNotificationsTrigger } from "@/hooks/useSmartNotificationsTrigger";
+
+function SmartNotificationsBoot() {
+  useSmartNotificationsTrigger();
+  return null;
+}
 
 import appCss from "../styles.css?url";
 import soraLatin700 from "@fontsource/sora/files/sora-latin-700-normal.woff2?url";
@@ -122,6 +128,7 @@ function RootComponent() {
           </li>
         </ul>
       </nav>
+      <SmartNotificationsBoot />
       <Outlet />
       <FreeTrialOverlay />
       <Toaster richColors position="top-center" />
