@@ -207,7 +207,36 @@ interface LogRow {
     setFrom("");
     setTo("");
     setPage(0);
+    setSortColumn("created_at");
+    setSortDirection("desc");
   }
+
+  function toggleSort(column: SortColumn) {
+    if (sortColumn === column) {
+      setSortDirection((d) => (d === "asc" ? "desc" : "asc"));
+    } else {
+      setSortColumn(column);
+      setSortDirection("asc");
+    }
+    setPage(0);
+  }
+
+  const SortIcon = ({ column }: { column: SortColumn }) => {
+    if (sortColumn !== column) return <ArrowUp className="w-3 h-3 text-white/20" />;
+    return sortDirection === "asc"
+      ? <ArrowUp className="w-3 h-3 text-fuchsia-400" />
+      : <ArrowDown className="w-3 h-3 text-fuchsia-400" />;
+  };
+
+  const headerBtn = (column: SortColumn, label: string, className = "") => (
+    <button
+      onClick={() => toggleSort(column)}
+      className={`flex items-center gap-1 hover:text-white transition-colors ${className}`}
+    >
+      {label}
+      <SortIcon column={column} />
+    </button>
+  );
 
   return (
     <div className="p-8 space-y-8">
@@ -342,12 +371,12 @@ interface LogRow {
           <table className="w-full text-sm">
             <thead>
               <tr className="text-[10px] tracking-widest text-white/40 bg-white/[0.02]">
-                <th className="text-left px-6 py-3 font-medium">EVENTO</th>
-                <th className="text-left px-4 py-3 font-medium">EMAIL</th>
-                <th className="text-left px-4 py-3 font-medium">STATUS</th>
-                <th className="text-left px-4 py-3 font-medium">IP</th>
-                <th className="text-left px-4 py-3 font-medium">USER AGENT</th>
-                <th className="text-right px-6 py-3 font-medium">QUANDO</th>
+                <th className="text-left px-6 py-3 font-medium">{headerBtn("action", "EVENTO")}</th>
+                <th className="text-left px-4 py-3 font-medium">{headerBtn("email", "EMAIL")}</th>
+                <th className="text-left px-4 py-3 font-medium">{headerBtn("status", "STATUS")}</th>
+                <th className="text-left px-4 py-3 font-medium">{headerBtn("ip_address", "IP")}</th>
+                <th className="text-left px-4 py-3 font-medium">{headerBtn("user_agent", "USER AGENT")}</th>
+                <th className="text-right px-6 py-3 font-medium">{headerBtn("created_at", "QUANDO")}</th>
               </tr>
             </thead>
             <tbody>
