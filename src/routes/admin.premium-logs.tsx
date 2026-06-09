@@ -14,14 +14,16 @@ import {
 } from "@/components/ui/table";
 import {
   ShieldCheck, Loader2, AlertTriangle, RefreshCw, Search, X,
-  CheckCircle2, XCircle, Crown,
+  CheckCircle2, XCircle, Crown, Plus, Braces,
 } from "lucide-react";
-import { listPremiumAccessLogs } from "@/lib/premium-logs.functions";
+import { listPremiumAccessLogs, type PremiumMetaFilter } from "@/lib/premium-logs.functions";
 
 export const Route = createFileRoute("/admin/premium-logs")({
   component: AdminPremiumLogs,
   head: () => ({ meta: [{ title: "Logs Premium · Admin" }] }),
 });
+
+type MetaFilter = { key: string; op: PremiumMetaFilter["op"]; value: string };
 
 type Filters = {
   userQuery: string;
@@ -29,11 +31,12 @@ type Filters = {
   outcome: "" | "allowed" | "denied";
   from: string; // yyyy-mm-ddTHH:mm
   to: string;
+  metadataFilters: MetaFilter[];
   page: number;
   pageSize: number;
 };
 
-const EMPTY: Filters = { userQuery: "", resource: "", outcome: "", from: "", to: "", page: 1, pageSize: 50 };
+const EMPTY: Filters = { userQuery: "", resource: "", outcome: "", from: "", to: "", metadataFilters: [], page: 1, pageSize: 50 };
 
 function toIso(local: string): string | undefined {
   if (!local) return undefined;
