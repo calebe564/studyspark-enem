@@ -11,6 +11,7 @@ import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { awardXp } from "@/lib/xp.functions";
+import { awardXpResilient } from "@/lib/offline-actions";
 
 const MISSIONS_KEY = "bee-daily-missions-v1";
 const COINS_KEY = "bee-coins-v1";
@@ -100,7 +101,7 @@ export function DailyMissions() {
       }));
       setCoins((c) => c + m.coins);
       addXp(m.xp);
-      void award({ data: { source: "mission", xp: m.xp } }).catch(() => undefined);
+      void awardXpResilient(award, { source: "mission", xp: m.xp }).catch(() => undefined);
       setCoinPulse(true);
       setTimeout(() => setCoinPulse(false), 1000);
       toast.success(`Missão concluída! 🎯`, {
@@ -114,7 +115,7 @@ export function DailyMissions() {
       if (willBeDone === total) {
         setTimeout(() => {
           addXp(300);
-          void award({ data: { source: "streak", xp: 300 } }).catch(() => undefined);
+          void awardXpResilient(award, { source: "streak", xp: 300 }).catch(() => undefined);
           setCoins((c) => c + 50);
           toast.success("🏆 Todas as missões do dia concluídas!", {
             description: "Bônus diário: +300 XP e +50 moedas.",
