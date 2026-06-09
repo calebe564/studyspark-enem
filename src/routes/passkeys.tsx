@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { PasskeysManager } from "@/components/PasskeysManager";
 import { ChevronLeft } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/passkeys")({
+export const Route = createFileRoute("/passkeys")({
   head: () => ({
     meta: [
       { title: "Passkeys — Login biométrico" },
