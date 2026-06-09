@@ -29,6 +29,7 @@ import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
 import { Route as MissoesRouteImport } from './routes/missoes'
 import { Route as MetasRouteImport } from './routes/metas'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as MarcaRouteImport } from './routes/marca'
 import { Route as LivesRouteImport } from './routes/lives'
 import { Route as IndicacoesRouteImport } from './routes/indicacoes'
@@ -55,9 +56,11 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
+import { Route as ProfessorSlugRouteImport } from './routes/professor.$slug'
 import { Route as LivesIdRouteImport } from './routes/lives.$id'
 import { Route as DashboardProfessorTurmasRouteImport } from './routes/dashboard-professor.turmas'
 import { Route as DashboardProfessorLivesRouteImport } from './routes/dashboard-professor.lives'
+import { Route as CursoSlugRouteImport } from './routes/curso.$slug'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
@@ -177,6 +180,11 @@ const MissoesRoute = MissoesRouteImport.update({
 const MetasRoute = MetasRouteImport.update({
   id: '/metas',
   path: '/metas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarcaRoute = MarcaRouteImport.update({
@@ -309,6 +317,11 @@ const TurmaCodeRoute = TurmaCodeRouteImport.update({
   path: '/turma/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfessorSlugRoute = ProfessorSlugRouteImport.update({
+  id: '/professor/$slug',
+  path: '/professor/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LivesIdRoute = LivesIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -324,6 +337,11 @@ const DashboardProfessorLivesRoute = DashboardProfessorLivesRouteImport.update({
   id: '/lives',
   path: '/lives',
   getParentRoute: () => DashboardProfessorRoute,
+} as any)
+const CursoSlugRoute = CursoSlugRouteImport.update({
+  id: '/curso/$slug',
+  path: '/curso/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   id: '/return',
@@ -454,6 +472,7 @@ export interface FileRoutesByFullPath {
   '/indicacoes': typeof IndicacoesRoute
   '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
+  '/marketplace': typeof MarketplaceRoute
   '/metas': typeof MetasRoute
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
@@ -489,9 +508,11 @@ export interface FileRoutesByFullPath {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/lives/$id': typeof LivesIdRoute
+  '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
@@ -524,6 +545,7 @@ export interface FileRoutesByTo {
   '/indicacoes': typeof IndicacoesRoute
   '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
+  '/marketplace': typeof MarketplaceRoute
   '/metas': typeof MetasRoute
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
@@ -559,9 +581,11 @@ export interface FileRoutesByTo {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/lives/$id': typeof LivesIdRoute
+  '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
@@ -596,6 +620,7 @@ export interface FileRoutesById {
   '/indicacoes': typeof IndicacoesRoute
   '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
+  '/marketplace': typeof MarketplaceRoute
   '/metas': typeof MetasRoute
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
@@ -631,9 +656,11 @@ export interface FileRoutesById {
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin_/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/lives/$id': typeof LivesIdRoute
+  '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
@@ -669,6 +696,7 @@ export interface FileRouteTypes {
     | '/indicacoes'
     | '/lives'
     | '/marca'
+    | '/marketplace'
     | '/metas'
     | '/missoes'
     | '/notificacoes'
@@ -704,9 +732,11 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin/login'
     | '/checkout/return'
+    | '/curso/$slug'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
     | '/lives/$id'
+    | '/professor/$slug'
     | '/turma/$code'
     | '/admin/'
     | '/api/admin/ensure-seed'
@@ -739,6 +769,7 @@ export interface FileRouteTypes {
     | '/indicacoes'
     | '/lives'
     | '/marca'
+    | '/marketplace'
     | '/metas'
     | '/missoes'
     | '/notificacoes'
@@ -774,9 +805,11 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin/login'
     | '/checkout/return'
+    | '/curso/$slug'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
     | '/lives/$id'
+    | '/professor/$slug'
     | '/turma/$code'
     | '/admin'
     | '/api/admin/ensure-seed'
@@ -810,6 +843,7 @@ export interface FileRouteTypes {
     | '/indicacoes'
     | '/lives'
     | '/marca'
+    | '/marketplace'
     | '/metas'
     | '/missoes'
     | '/notificacoes'
@@ -845,9 +879,11 @@ export interface FileRouteTypes {
     | '/admin/usuarios'
     | '/admin_/login'
     | '/checkout/return'
+    | '/curso/$slug'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
     | '/lives/$id'
+    | '/professor/$slug'
     | '/turma/$code'
     | '/admin/'
     | '/api/admin/ensure-seed'
@@ -882,6 +918,7 @@ export interface RootRouteChildren {
   IndicacoesRoute: typeof IndicacoesRoute
   LivesRoute: typeof LivesRouteWithChildren
   MarcaRoute: typeof MarcaRoute
+  MarketplaceRoute: typeof MarketplaceRoute
   MetasRoute: typeof MetasRoute
   MissoesRoute: typeof MissoesRoute
   NotificacoesRoute: typeof NotificacoesRoute
@@ -903,6 +940,8 @@ export interface RootRouteChildren {
   TurmasRoute: typeof TurmasRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  CursoSlugRoute: typeof CursoSlugRoute
+  ProfessorSlugRoute: typeof ProfessorSlugRoute
   TurmaCodeRoute: typeof TurmaCodeRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
   ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
@@ -1049,6 +1088,13 @@ declare module '@tanstack/react-router' {
       path: '/metas'
       fullPath: '/metas'
       preLoaderRoute: typeof MetasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marca': {
@@ -1233,6 +1279,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TurmaCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/professor/$slug': {
+      id: '/professor/$slug'
+      path: '/professor/$slug'
+      fullPath: '/professor/$slug'
+      preLoaderRoute: typeof ProfessorSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lives/$id': {
       id: '/lives/$id'
       path: '/$id'
@@ -1253,6 +1306,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard-professor/lives'
       preLoaderRoute: typeof DashboardProfessorLivesRouteImport
       parentRoute: typeof DashboardProfessorRoute
+    }
+    '/curso/$slug': {
+      id: '/curso/$slug'
+      path: '/curso/$slug'
+      fullPath: '/curso/$slug'
+      preLoaderRoute: typeof CursoSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/checkout/return': {
       id: '/checkout/return'
@@ -1519,6 +1579,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndicacoesRoute: IndicacoesRoute,
   LivesRoute: LivesRouteWithChildren,
   MarcaRoute: MarcaRoute,
+  MarketplaceRoute: MarketplaceRoute,
   MetasRoute: MetasRoute,
   MissoesRoute: MissoesRoute,
   NotificacoesRoute: NotificacoesRoute,
@@ -1540,6 +1601,8 @@ const rootRouteChildren: RootRouteChildren = {
   TurmasRoute: TurmasRoute,
   UnauthorizedRoute: UnauthorizedRoute,
   AdminLoginRoute: AdminLoginRoute,
+  CursoSlugRoute: CursoSlugRoute,
+  ProfessorSlugRoute: ProfessorSlugRoute,
   TurmaCodeRoute: TurmaCodeRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
   ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,

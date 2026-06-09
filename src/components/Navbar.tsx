@@ -127,6 +127,7 @@ const toolCategories: ToolCategory[] = [
     key: "extras",
     label: "EXTRAS",
     items: [
+      { to: "/marketplace", label: "Marketplace", icon: ShoppingBag, badge: { text: "NEW", className: BADGE.new } },
       { to: "/recompensas", label: "Loja", icon: Store, badge: { text: "XP", className: BADGE.pro } },
       { to: "/comunidade", label: "Comunidade", icon: Users },
       { to: "/automacoes", label: "Automações", icon: Workflow, badge: { text: "AUTO", className: BADGE.auto } },
