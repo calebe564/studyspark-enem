@@ -119,37 +119,23 @@ export const beginLoginPasskey = createServerFn({ method: "POST" })
   .inputValidator((d: { email?: string }) => d)
   .handler(async ({ data }) => {
     const db = await admin();
-    const email = (data.email ?? "").toLowerCase().trim();
+    const email = (data.email ?? "").toLowerCase().trim().slice(0, 320) || null;
 
-    let allowCredentials: { id: string; transports?: AuthenticatorTransport[] }[] = [];
-    let userId: string | null = null;
-
-    if (email) {
-      const { data: list } = await db.auth.admin.listUsers();
-      const user = list?.users?.find((u: any) => (u.email ?? "").toLowerCase() === email);
-      if (user) {
-        userId = user.id;
-        const { data: creds } = await db
-          .from("webauthn_credentials")
-          .select("credential_id, transports")
-          .eq("user_id", user.id);
-        allowCredentials = (creds ?? []).map((c) => ({
-          id: c.credential_id,
-          transports: (c.transports ?? undefined) as AuthenticatorTransport[] | undefined,
-        }));
-      }
-    }
-
+    // SECURITY: Do NOT enumerate users by email here.
+    // WebAuthn discoverable credentials (resident keys) let the authenticator
+    // surface the right passkey without us revealing whether the email exists.
+    // The client passes `email` only so we can correlate the challenge row;
+    // we never confirm or deny that the email is registered.
     const options = await generateAuthenticationOptions({
       rpID: getRpId(),
       userVerification: "preferred",
-      allowCredentials,
+      // allowCredentials intentionally omitted — rely on discoverable creds.
     });
 
     await db.from("webauthn_challenges").insert({
       challenge: options.challenge,
-      email: email || null,
-      user_id: userId,
+      email,
+      user_id: null,
       kind: "authentication",
     });
 
