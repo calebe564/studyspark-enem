@@ -109,6 +109,68 @@ export const createUploadUrl = createServerFn({ method: "POST" })
     return { path, token: signed.token, signedUrl: signed.signedUrl };
   });
 
+export type TeacherApplicationFile = {
+  id: string;
+  application_id: string;
+  user_id: string;
+  kind: "resume" | "video";
+  path: string;
+  filename: string;
+  created_at: string;
+};
+
+export const recordApplicationFile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        kind: z.enum(["resume", "video"]),
+        path: z.string().min(1).max(500),
+        filename: z.string().min(1).max(200),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    if (!data.path.startsWith(`${context.userId}/`)) {
+      throw new Response("Forbidden", { status: 403 });
+    }
+    const { data: app, error: appErr } = await supabaseAdmin
+      .from("teacher_applications")
+      .select("id, status")
+      .eq("user_id", context.userId)
+      .maybeSingle();
+    if (appErr) { console.error("[server-fn] db error", appErr); throw new Response("Operação falhou.", { status: 500 }); }
+    if (!app) throw new Response("Candidatura não encontrada.", { status: 404 });
+    if (app.status !== "em_analise") {
+      throw new Response("Candidatura não pode receber novos arquivos.", { status: 409 });
+    }
+    const { error } = await supabaseAdmin
+      .from("teacher_application_files")
+      .insert({
+        application_id: app.id,
+        user_id: context.userId,
+        kind: data.kind,
+        path: data.path,
+        filename: data.filename,
+      });
+    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou.", { status: 500 }); }
+    return { ok: true };
+  });
+
+export const listMyApplicationFiles = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data, error } = await supabaseAdmin
+      .from("teacher_application_files")
+      .select("*")
+      .eq("user_id", context.userId)
+      .order("created_at", { ascending: false })
+      .limit(100);
+    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou.", { status: 500 }); }
+    return { files: (data ?? []) as TeacherApplicationFile[] };
+  });
+
+
 export const getSignedFileUrl = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) =>
