@@ -1,12 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/sonner";
 import { FreeTrialOverlay } from "@/components/FreeTrialOverlay";
 import { useSmartNotificationsTrigger } from "@/hooks/useSmartNotificationsTrigger";
+import { registerPwa } from "@/lib/pwa-register";
 
 function SmartNotificationsBoot() {
   useSmartNotificationsTrigger();
+  return null;
+}
+
+function PwaBoot() {
+  useEffect(() => {
+    void registerPwa();
+  }, []);
   return null;
 }
 
@@ -57,6 +65,8 @@ export const Route = createRootRoute({
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       // Preload das fontes críticas do hero (Sora 700 — headline H1 = LCP; Inter 400 — body).
       // fetchpriority="high" prioriza a fonte do LCP no Mobile, reduzindo o tempo até render do texto.
       { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous", fetchpriority: "high" },
@@ -129,6 +139,7 @@ function RootComponent() {
         </ul>
       </nav>
       <SmartNotificationsBoot />
+      <PwaBoot />
       <Outlet />
       <FreeTrialOverlay />
       <Toaster richColors position="top-center" />
