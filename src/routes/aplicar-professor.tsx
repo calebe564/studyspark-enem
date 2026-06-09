@@ -130,11 +130,24 @@ function Inner() {
         .from("teacher-applications")
         .uploadToSignedUrl(path, token, file, { contentType: file.type });
       if (error) throw error;
-      const publicPath = path;
-      // Para uso interno, guardamos o caminho como pseudo-URL storage://
-      const stored = `https://storage.local/${publicPath}`;
+      const stored = `https://storage.local/${path}`;
       setForm((f) => ({ ...f, [kind === "resume" ? "resume_url" : "video_url"]: stored }));
+      try {
+        await recordFile({ data: { kind, path, filename: file.name } });
+        qc.invalidateQueries({ queryKey: ["my-teacher-application-files"] });
+      } catch (err) {
+        console.warn("[teacher-application] history record failed", err);
+      }
       toast.success(`${kind === "resume" ? "Currículo" : "Vídeo"} enviado.`);
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  }
+
+  async function openStoredPath(path: string) {
+    try {
+      const { url } = await signView({ data: { path } });
+      window.open(url, "_blank", "noopener,noreferrer");
     } catch (e) {
       toast.error((e as Error).message);
     }
@@ -143,13 +156,7 @@ function Inner() {
   async function openFile(kind: "resume" | "video") {
     const stored = kind === "resume" ? form.resume_url : form.video_url;
     if (!stored) return;
-    const path = stored.replace(/^https:\/\/storage\.local\//, "");
-    try {
-      const { url } = await signView({ data: { path } });
-      window.open(url, "_blank", "noopener,noreferrer");
-    } catch (e) {
-      toast.error((e as Error).message);
-    }
+    await openStoredPath(stored.replace(/^https:\/\/storage\.local\//, ""));
   }
 
   function clearFile(kind: "resume" | "video") {
