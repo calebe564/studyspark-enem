@@ -111,7 +111,7 @@ function AuthPage() {
         }
       }
       if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
+        const { data: signUpData, error } = await supabase.auth.signUp({
           email, password,
           options: {
             emailRedirectTo: window.location.origin,
@@ -119,10 +119,15 @@ function AuthPage() {
           },
         });
         if (error) throw error;
+        // Se sessão já está ativa (email auto-confirmado), reivindica indicação
+        if (signUpData.session) {
+          await tryClaimInvite();
+        }
         toast.success("Conta criada! Verifique seu e-mail.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        await tryClaimInvite();
         toast.success("Bem-vindo de volta!");
         const dest = await resolvePostLoginDestination(safeRedirect);
         navigate({ to: dest as never });
