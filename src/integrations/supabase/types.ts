@@ -489,6 +489,106 @@ export type Database = {
         }
         Relationships: []
       }
+      event_missions: {
+        Row: {
+          ai_meta: Json | null
+          category: string
+          completed_at: string | null
+          created_at: string
+          description: string | null
+          difficulty: string
+          event_id: string
+          id: string
+          progress: number
+          status: string
+          target: number
+          title: string
+          user_id: string
+          xp_reward: number
+        }
+        Insert: {
+          ai_meta?: Json | null
+          category?: string
+          completed_at?: string | null
+          created_at?: string
+          description?: string | null
+          difficulty?: string
+          event_id: string
+          id?: string
+          progress?: number
+          status?: string
+          target?: number
+          title: string
+          user_id: string
+          xp_reward?: number
+        }
+        Update: {
+          ai_meta?: Json | null
+          category?: string
+          completed_at?: string | null
+          created_at?: string
+          description?: string | null
+          difficulty?: string
+          event_id?: string
+          id?: string
+          progress?: number
+          status?: string
+          target?: number
+          title?: string
+          user_id?: string
+          xp_reward?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_missions_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "season_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_participants: {
+        Row: {
+          event_id: string
+          id: string
+          joined_at: string
+          last_activity_at: string
+          missions_done: number
+          score: number
+          streak_in_event: number
+          user_id: string
+        }
+        Insert: {
+          event_id: string
+          id?: string
+          joined_at?: string
+          last_activity_at?: string
+          missions_done?: number
+          score?: number
+          streak_in_event?: number
+          user_id: string
+        }
+        Update: {
+          event_id?: string
+          id?: string
+          joined_at?: string
+          last_activity_at?: string
+          missions_done?: number
+          score?: number
+          streak_in_event?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_participants_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "season_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       funnel_events: {
         Row: {
           context: string
@@ -785,6 +885,54 @@ export type Database = {
           user_agent?: string | null
           user_id?: string | null
           user_roles?: string[]
+        }
+        Relationships: []
+      }
+      season_events: {
+        Row: {
+          accent_color: string
+          banner_emoji: string
+          created_at: string
+          description: string | null
+          ends_at: string
+          id: string
+          is_active: boolean
+          reward_xp: number
+          slug: string
+          starts_at: string
+          theme: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          accent_color?: string
+          banner_emoji?: string
+          created_at?: string
+          description?: string | null
+          ends_at: string
+          id?: string
+          is_active?: boolean
+          reward_xp?: number
+          slug: string
+          starts_at: string
+          theme?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          accent_color?: string
+          banner_emoji?: string
+          created_at?: string
+          description?: string | null
+          ends_at?: string
+          id?: string
+          is_active?: boolean
+          reward_xp?: number
+          slug?: string
+          starts_at?: string
+          theme?: string
+          title?: string
+          updated_at?: string
         }
         Relationships: []
       }
