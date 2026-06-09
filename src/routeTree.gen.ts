@@ -27,6 +27,7 @@ import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
+import { Route as MissoesRouteImport } from './routes/missoes'
 import { Route as MetasRouteImport } from './routes/metas'
 import { Route as MarcaRouteImport } from './routes/marca'
 import { Route as LivesRouteImport } from './routes/lives'
@@ -166,6 +167,11 @@ const OnboardingRoute = OnboardingRouteImport.update({
 const NotificacoesRoute = NotificacoesRouteImport.update({
   id: '/notificacoes',
   path: '/notificacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MissoesRoute = MissoesRouteImport.update({
+  id: '/missoes',
+  path: '/missoes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MetasRoute = MetasRouteImport.update({
@@ -449,6 +455,7 @@ export interface FileRoutesByFullPath {
   '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
+  '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
@@ -518,6 +525,7 @@ export interface FileRoutesByTo {
   '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
+  '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
@@ -589,6 +597,7 @@ export interface FileRoutesById {
   '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
   '/metas': typeof MetasRoute
+  '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
   '/perfil': typeof PerfilRoute
@@ -661,6 +670,7 @@ export interface FileRouteTypes {
     | '/lives'
     | '/marca'
     | '/metas'
+    | '/missoes'
     | '/notificacoes'
     | '/onboarding'
     | '/perfil'
@@ -730,6 +740,7 @@ export interface FileRouteTypes {
     | '/lives'
     | '/marca'
     | '/metas'
+    | '/missoes'
     | '/notificacoes'
     | '/onboarding'
     | '/perfil'
@@ -800,6 +811,7 @@ export interface FileRouteTypes {
     | '/lives'
     | '/marca'
     | '/metas'
+    | '/missoes'
     | '/notificacoes'
     | '/onboarding'
     | '/perfil'
@@ -871,6 +883,7 @@ export interface RootRouteChildren {
   LivesRoute: typeof LivesRouteWithChildren
   MarcaRoute: typeof MarcaRoute
   MetasRoute: typeof MetasRoute
+  MissoesRoute: typeof MissoesRoute
   NotificacoesRoute: typeof NotificacoesRoute
   OnboardingRoute: typeof OnboardingRoute
   PerfilRoute: typeof PerfilRoute
@@ -1022,6 +1035,13 @@ declare module '@tanstack/react-router' {
       path: '/notificacoes'
       fullPath: '/notificacoes'
       preLoaderRoute: typeof NotificacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/missoes': {
+      id: '/missoes'
+      path: '/missoes'
+      fullPath: '/missoes'
+      preLoaderRoute: typeof MissoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/metas': {
@@ -1500,6 +1520,7 @@ const rootRouteChildren: RootRouteChildren = {
   LivesRoute: LivesRouteWithChildren,
   MarcaRoute: MarcaRoute,
   MetasRoute: MetasRoute,
+  MissoesRoute: MissoesRoute,
   NotificacoesRoute: NotificacoesRoute,
   OnboardingRoute: OnboardingRoute,
   PerfilRoute: PerfilRoute,
