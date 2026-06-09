@@ -33,7 +33,7 @@ export const listNotifications = createServerFn({ method: "GET" })
       .order("created_at", { ascending: false })
       .limit(50);
     if (error) throw error;
-    return { items: (data ?? []) as DbNotification[] };
+    return { items: (data ?? []) as unknown as DbNotification[] };
   });
 
 export const markNotificationRead = createServerFn({ method: "POST" })
