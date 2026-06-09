@@ -1034,6 +1034,51 @@ export type Database = {
         }
         Relationships: []
       }
+      premium_alert_settings: {
+        Row: {
+          auto_block_ttl_min_ip: number
+          auto_block_ttl_min_resource: number
+          cooldown_minutes: number
+          created_at: string
+          escalation_alerts: number
+          escalation_window_min: number
+          id: boolean
+          ip_threshold: number
+          resource_threshold: number
+          updated_at: string
+          updated_by: string | null
+          window_minutes: number
+        }
+        Insert: {
+          auto_block_ttl_min_ip?: number
+          auto_block_ttl_min_resource?: number
+          cooldown_minutes?: number
+          created_at?: string
+          escalation_alerts?: number
+          escalation_window_min?: number
+          id?: boolean
+          ip_threshold?: number
+          resource_threshold?: number
+          updated_at?: string
+          updated_by?: string | null
+          window_minutes?: number
+        }
+        Update: {
+          auto_block_ttl_min_ip?: number
+          auto_block_ttl_min_resource?: number
+          cooldown_minutes?: number
+          created_at?: string
+          escalation_alerts?: number
+          escalation_window_min?: number
+          id?: boolean
+          ip_threshold?: number
+          resource_threshold?: number
+          updated_at?: string
+          updated_by?: string | null
+          window_minutes?: number
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null

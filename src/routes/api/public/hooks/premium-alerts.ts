@@ -14,19 +14,9 @@
 
 import { createFileRoute } from "@tanstack/react-router";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { loadPremiumAlertSettings } from "@/lib/premium-alert-settings.functions";
 
-const WINDOW_MINUTES = 10;
-const COOLDOWN_MINUTES = 30;
-const RESOURCE_THRESHOLD = 15; // denied attempts per resource in the window
-const IP_THRESHOLD = 10;       // denied attempts per IP in the window
 const MAX_KEYS_PER_TYPE = 200; // hard cap to keep this cheap
-
-// Auto-mitigation: after this many alerts within ESCALATION_WINDOW_MIN
-// for the same (alert_type, alert_key), auto-create a temporary block.
-const ESCALATION_ALERTS = 3;
-const ESCALATION_WINDOW_MIN = 60;
-const AUTO_BLOCK_TTL_MIN_IP = 60;        // 1h for IPs
-const AUTO_BLOCK_TTL_MIN_RESOURCE = 30;  // 30 min for resources
 
 type DeniedRow = {
   resource: string | null;
@@ -53,8 +43,8 @@ function bump(map: Map<string, Bucket>, key: string, row: DeniedRow) {
   if (row.created_at > b.lastSeen) b.lastSeen = row.created_at;
 }
 
-async function hasRecentAlert(alertType: string, alertKey: string) {
-  const since = new Date(Date.now() - COOLDOWN_MINUTES * 60_000).toISOString();
+async function hasRecentAlert(alertType: string, alertKey: string, cooldownMin: number) {
+  const since = new Date(Date.now() - cooldownMin * 60_000).toISOString();
   const { data, error } = await supabaseAdmin
     .from("premium_access_alerts")
     .select("id")
@@ -71,6 +61,16 @@ async function hasRecentAlert(alertType: string, alertKey: string) {
 }
 
 async function detect() {
+  const settings = await loadPremiumAlertSettings();
+  const WINDOW_MINUTES = settings.window_minutes;
+  const COOLDOWN_MINUTES = settings.cooldown_minutes;
+  const RESOURCE_THRESHOLD = settings.resource_threshold;
+  const IP_THRESHOLD = settings.ip_threshold;
+  const ESCALATION_ALERTS = settings.escalation_alerts;
+  const ESCALATION_WINDOW_MIN = settings.escalation_window_min;
+  const AUTO_BLOCK_TTL_MIN_IP = settings.auto_block_ttl_min_ip;
+  const AUTO_BLOCK_TTL_MIN_RESOURCE = settings.auto_block_ttl_min_resource;
+
   const since = new Date(Date.now() - WINDOW_MINUTES * 60_000).toISOString();
 
   const { data, error } = await supabaseAdmin
@@ -143,7 +143,7 @@ async function detect() {
   }> = [];
 
   for (const c of candidates) {
-    const recent = await hasRecentAlert(c.alert_type, c.alert_key);
+    const recent = await hasRecentAlert(c.alert_type, c.alert_key, COOLDOWN_MINUTES);
     if (recent) continue;
     const { data: inserted, error: insErr } = await supabaseAdmin
       .from("premium_access_alerts")
