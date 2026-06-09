@@ -81,6 +81,7 @@ import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
 import { Route as ComunidadeGSlugRouteImport } from './routes/comunidade.g.$slug'
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
+import { Route as AdminAlertasAlertIdRouteImport } from './routes/admin.alertas.$alertId'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
 
@@ -446,6 +447,11 @@ const ApiAdminEnsureSeedRoute = ApiAdminEnsureSeedRouteImport.update({
   path: '/api/admin/ensure-seed',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminAlertasAlertIdRoute = AdminAlertasAlertIdRouteImport.update({
+  id: '/$alertId',
+  path: '/$alertId',
+  getParentRoute: () => AdminAlertasRoute,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -506,7 +512,7 @@ export interface FileRoutesByFullPath {
   '/sprint-enem': typeof SprintEnemRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/admin/alertas': typeof AdminAlertasRoute
+  '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
@@ -529,6 +535,7 @@ export interface FileRoutesByFullPath {
   '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
@@ -581,7 +588,7 @@ export interface FileRoutesByTo {
   '/sprint-enem': typeof SprintEnemRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/admin/alertas': typeof AdminAlertasRoute
+  '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
@@ -604,6 +611,7 @@ export interface FileRoutesByTo {
   '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin': typeof AdminIndexRoute
+  '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
@@ -658,7 +666,7 @@ export interface FileRoutesById {
   '/sprint-enem': typeof SprintEnemRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/admin/alertas': typeof AdminAlertasRoute
+  '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
@@ -681,6 +689,7 @@ export interface FileRoutesById {
   '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
@@ -759,6 +768,7 @@ export interface FileRouteTypes {
     | '/professor/$slug'
     | '/turma/$code'
     | '/admin/'
+    | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
     | '/dashboard-professor/turmas/$id'
@@ -834,6 +844,7 @@ export interface FileRouteTypes {
     | '/professor/$slug'
     | '/turma/$code'
     | '/admin'
+    | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
     | '/dashboard-professor/turmas/$id'
@@ -910,6 +921,7 @@ export interface FileRouteTypes {
     | '/professor/$slug'
     | '/turma/$code'
     | '/admin/'
+    | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
     | '/dashboard-professor/turmas/$id'
@@ -1480,6 +1492,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminEnsureSeedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/alertas/$alertId': {
+      id: '/admin/alertas/$alertId'
+      path: '/$alertId'
+      fullPath: '/admin/alertas/$alertId'
+      preLoaderRoute: typeof AdminAlertasAlertIdRouteImport
+      parentRoute: typeof AdminAlertasRoute
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -1497,8 +1516,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminAlertasRouteChildren {
+  AdminAlertasAlertIdRoute: typeof AdminAlertasAlertIdRoute
+}
+
+const AdminAlertasRouteChildren: AdminAlertasRouteChildren = {
+  AdminAlertasAlertIdRoute: AdminAlertasAlertIdRoute,
+}
+
+const AdminAlertasRouteWithChildren = AdminAlertasRoute._addFileChildren(
+  AdminAlertasRouteChildren,
+)
+
 interface AdminRouteChildren {
-  AdminAlertasRoute: typeof AdminAlertasRoute
+  AdminAlertasRoute: typeof AdminAlertasRouteWithChildren
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
   AdminComunidadeRoute: typeof AdminComunidadeRoute
   AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
@@ -1515,7 +1546,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
-  AdminAlertasRoute: AdminAlertasRoute,
+  AdminAlertasRoute: AdminAlertasRouteWithChildren,
   AdminAnalyticsRoute: AdminAnalyticsRoute,
   AdminComunidadeRoute: AdminComunidadeRoute,
   AdminConfiguracoesRoute: AdminConfiguracoesRoute,
@@ -1653,12 +1684,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -169,15 +169,24 @@ function AlertsPage() {
                   )}
                 </td>
                 <td className="px-3 py-2 text-right">
-                  {!r.acknowledged_at && (
-                    <button
-                      onClick={() => ackMut.mutate(r.id)}
-                      disabled={ackMut.isPending}
-                      className="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 disabled:opacity-50"
+                  <div className="inline-flex items-center gap-2">
+                    <Link
+                      to="/admin/alertas/$alertId"
+                      params={{ alertId: r.id }}
+                      className="text-xs px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/80 hover:bg-white/10"
                     >
-                      Reconhecer
-                    </button>
-                  )}
+                      Detalhes
+                    </Link>
+                    {!r.acknowledged_at && (
+                      <button
+                        onClick={() => ackMut.mutate(r.id)}
+                        disabled={ackMut.isPending}
+                        className="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 disabled:opacity-50"
+                      >
+                        Reconhecer
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}
