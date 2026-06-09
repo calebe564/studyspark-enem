@@ -199,7 +199,177 @@ function AlertsPage() {
           </tbody>
         </table>
       </div>
+
+      <BlocksPanel />
     </div>
+  );
+}
+
+function fmtRemaining(iso: string) {
+  const diff = new Date(iso).getTime() - Date.now();
+  if (diff <= 0) return "expirado";
+  const m = Math.floor(diff / 60_000);
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60);
+  const mr = m % 60;
+  return `${h}h ${mr}m`;
+}
+
+function BlocksPanel() {
+  const list = useServerFn(listPremiumBlocks);
+  const revoke = useServerFn(revokePremiumBlock);
+  const extend = useServerFn(extendPremiumBlock);
+  const qc = useQueryClient();
+  const [status, setStatus] = useState<"active" | "expired" | "revoked" | "all">("active");
+
+  const { data, refetch, isFetching } = useQuery({
+    queryKey: ["premium-blocks", status],
+    queryFn: () => list({ data: { status, limit: 200 } }),
+  });
+
+  const revokeMut = useMutation({
+    mutationFn: (id: string) => revoke({ data: { id } }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["premium-blocks"] }),
+  });
+  const extendMut = useMutation({
+    mutationFn: (id: string) => extend({ data: { id, additionalMinutes: 30 } }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["premium-blocks"] }),
+  });
+
+  const rows = (data?.rows ?? []) as PremiumBlockRow[];
+
+  return (
+    <section className="mt-8">
+      <header className="flex items-center justify-between mb-3">
+        <div>
+          <h2 className="text-lg font-semibold flex items-center gap-2">
+            <ShieldOff className="w-5 h-5 text-rose-300" /> Mitigação ativa
+          </h2>
+          <p className="text-xs text-white/50 mt-0.5">
+            Bloqueios temporários por IP ou recurso. Criados automaticamente após {`>=3`} alertas em 60 min,
+            ou manualmente pelo admin.
+          </p>
+        </div>
+        <button
+          onClick={() => refetch()}
+          className="inline-flex items-center gap-2 text-xs px-3 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${isFetching ? "animate-spin" : ""}`} /> Atualizar
+        </button>
+      </header>
+
+      <div className="flex flex-wrap items-center gap-2 mb-3">
+        <Filter className="w-4 h-4 text-white/40" />
+        {(["active", "expired", "revoked", "all"] as const).map((s) => (
+          <button
+            key={s}
+            onClick={() => setStatus(s)}
+            className={`text-xs px-3 py-1.5 rounded-full border transition ${
+              status === s
+                ? "bg-white/15 border-white/30 text-white"
+                : "bg-white/5 border-white/10 text-white/60 hover:text-white"
+            }`}
+          >
+            {s === "active" ? "Ativos" : s === "expired" ? "Expirados" : s === "revoked" ? "Revogados" : "Todos"}
+          </button>
+        ))}
+      </div>
+
+      <div className="rounded-xl border border-white/10 overflow-hidden">
+        <table className="w-full text-sm">
+          <thead className="bg-white/5 text-left text-xs uppercase tracking-wide text-white/50">
+            <tr>
+              <th className="px-3 py-2">Tipo</th>
+              <th className="px-3 py-2">Chave</th>
+              <th className="px-3 py-2">Motivo</th>
+              <th className="px-3 py-2">Expira em</th>
+              <th className="px-3 py-2">Origem</th>
+              <th className="px-3 py-2">Status</th>
+              <th className="px-3 py-2" />
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-white/5">
+            {rows.length === 0 && (
+              <tr>
+                <td colSpan={7} className="px-3 py-8 text-center text-white/50">
+                  Nenhum bloqueio neste filtro.
+                </td>
+              </tr>
+            )}
+            {rows.map((b) => {
+              const expired = new Date(b.expires_at).getTime() <= Date.now();
+              const active = !b.revoked_at && !expired;
+              const auto = (b.metadata as { source?: string } | null)?.source === "auto_mitigation";
+              return (
+                <tr key={b.id} className="hover:bg-white/5 align-top">
+                  <td className="px-3 py-2">
+                    <span
+                      className={`text-[10px] font-bold px-2 py-1 rounded-full ${
+                        b.key_type === "ip"
+                          ? "bg-violet-500/15 text-violet-300"
+                          : "bg-rose-500/15 text-rose-300"
+                      }`}
+                    >
+                      {b.key_type.toUpperCase()}
+                    </span>
+                  </td>
+                  <td className="px-3 py-2 font-mono text-xs">{b.key}</td>
+                  <td className="px-3 py-2 text-xs text-white/70">{b.reason}</td>
+                  <td className="px-3 py-2 text-xs text-white/70">
+                    {fmtRemaining(b.expires_at)}
+                    <div className="text-[10px] text-white/40">
+                      {new Date(b.expires_at).toLocaleString("pt-BR")}
+                    </div>
+                  </td>
+                  <td className="px-3 py-2 text-xs">
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                        auto ? "bg-amber-500/15 text-amber-300" : "bg-white/10 text-white/70"
+                      }`}
+                    >
+                      {auto ? "AUTO" : "MANUAL"}
+                    </span>
+                  </td>
+                  <td className="px-3 py-2 text-xs">
+                    {b.revoked_at ? (
+                      <span className="text-white/50">revogado</span>
+                    ) : expired ? (
+                      <span className="text-white/40">expirado</span>
+                    ) : (
+                      <span className="text-rose-300">bloqueando</span>
+                    )}
+                  </td>
+                  <td className="px-3 py-2 text-right">
+                    {active && (
+                      <div className="inline-flex items-center gap-2">
+                        <button
+                          onClick={() => extendMut.mutate(b.id)}
+                          disabled={extendMut.isPending}
+                          className="text-xs px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-white/80 hover:bg-white/10 disabled:opacity-50"
+                        >
+                          +30 min
+                        </button>
+                        <button
+                          onClick={() => revokeMut.mutate(b.id)}
+                          disabled={revokeMut.isPending}
+                          className="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 disabled:opacity-50"
+                        >
+                          Revogar
+                        </button>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="mt-3 text-[11px] text-white/40 flex items-center gap-1">
+        <Plus className="w-3 h-3" /> Use o botão "Bloquear agora" na página de detalhe de um alerta para criar uma mitigação manual.
+      </p>
+    </section>
   );
 }
 
