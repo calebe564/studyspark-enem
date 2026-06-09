@@ -4,10 +4,16 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/sonner";
 import { FreeTrialOverlay } from "@/components/FreeTrialOverlay";
 import { useSmartNotificationsTrigger } from "@/hooks/useSmartNotificationsTrigger";
+import { useOfflineSync } from "@/hooks/useOfflineSync";
 import { registerPwa } from "@/lib/pwa-register";
 
 function SmartNotificationsBoot() {
   useSmartNotificationsTrigger();
+  return null;
+}
+
+function OfflineSyncBoot() {
+  useOfflineSync();
   return null;
 }
 
@@ -139,6 +145,7 @@ function RootComponent() {
         </ul>
       </nav>
       <SmartNotificationsBoot />
+      <OfflineSyncBoot />
       <PwaBoot />
       <Outlet />
       <FreeTrialOverlay />
