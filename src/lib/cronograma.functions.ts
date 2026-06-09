@@ -329,13 +329,16 @@ export const completeTask = createServerFn({ method: "POST" })
     if (!task) return { ok: true, xp: 0 };
 
     // dispara XP via tabela xp_events (trigger apply_xp_event soma e atualiza streak)
-    await supabase.from("xp_events").insert({
-      user_id: userId,
-      xp: task.xp_reward,
-      source: "cronograma",
-      area: task.area,
-      metadata: { kind: task.kind },
-    });
+    {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      await supabaseAdmin.from("xp_events").insert({
+        user_id: userId,
+        xp: task.xp_reward,
+        source: "cronograma",
+        area: task.area,
+        metadata: { kind: task.kind },
+      });
+    }
 
     return { ok: true, xp: task.xp_reward };
   });
