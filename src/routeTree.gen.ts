@@ -58,6 +58,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
 import { Route as ProfessorSlugRouteImport } from './routes/professor.$slug'
 import { Route as LivesIdRouteImport } from './routes/lives.$id'
+import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 import { Route as DashboardProfessorTurmasRouteImport } from './routes/dashboard-professor.turmas'
 import { Route as DashboardProfessorLivesRouteImport } from './routes/dashboard-professor.lives'
 import { Route as CursoSlugRouteImport } from './routes/curso.$slug'
@@ -327,6 +328,11 @@ const LivesIdRoute = LivesIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => LivesRoute,
 } as any)
+const InviteCodeRoute = InviteCodeRouteImport.update({
+  id: '/invite/$code',
+  path: '/invite/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardProfessorTurmasRoute =
   DashboardProfessorTurmasRouteImport.update({
     id: '/turmas',
@@ -511,6 +517,7 @@ export interface FileRoutesByFullPath {
   '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
+  '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
   '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
@@ -584,6 +591,7 @@ export interface FileRoutesByTo {
   '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
+  '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
   '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
@@ -659,6 +667,7 @@ export interface FileRoutesById {
   '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
+  '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
   '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
@@ -735,6 +744,7 @@ export interface FileRouteTypes {
     | '/curso/$slug'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
+    | '/invite/$code'
     | '/lives/$id'
     | '/professor/$slug'
     | '/turma/$code'
@@ -808,6 +818,7 @@ export interface FileRouteTypes {
     | '/curso/$slug'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
+    | '/invite/$code'
     | '/lives/$id'
     | '/professor/$slug'
     | '/turma/$code'
@@ -882,6 +893,7 @@ export interface FileRouteTypes {
     | '/curso/$slug'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
+    | '/invite/$code'
     | '/lives/$id'
     | '/professor/$slug'
     | '/turma/$code'
@@ -941,6 +953,7 @@ export interface RootRouteChildren {
   UnauthorizedRoute: typeof UnauthorizedRoute
   AdminLoginRoute: typeof AdminLoginRoute
   CursoSlugRoute: typeof CursoSlugRoute
+  InviteCodeRoute: typeof InviteCodeRoute
   ProfessorSlugRoute: typeof ProfessorSlugRoute
   TurmaCodeRoute: typeof TurmaCodeRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
@@ -1293,6 +1306,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LivesIdRouteImport
       parentRoute: typeof LivesRoute
     }
+    '/invite/$code': {
+      id: '/invite/$code'
+      path: '/invite/$code'
+      fullPath: '/invite/$code'
+      preLoaderRoute: typeof InviteCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard-professor/turmas': {
       id: '/dashboard-professor/turmas'
       path: '/turmas'
@@ -1602,6 +1622,7 @@ const rootRouteChildren: RootRouteChildren = {
   UnauthorizedRoute: UnauthorizedRoute,
   AdminLoginRoute: AdminLoginRoute,
   CursoSlugRoute: CursoSlugRoute,
+  InviteCodeRoute: InviteCodeRoute,
   ProfessorSlugRoute: ProfessorSlugRoute,
   TurmaCodeRoute: TurmaCodeRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,

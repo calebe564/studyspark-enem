@@ -16,6 +16,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { verifyTurnstileToken } from "@/lib/turnstile.functions";
 import { getMyRoles } from "@/lib/roles.functions";
 import { defaultDashboardFor } from "@/lib/roles";
+import { claimReferral } from "@/lib/referrals.functions";
+import { getPendingInvite, clearPendingInvite, getDeviceHash } from "@/lib/referral-storage";
 
 async function resolvePostLoginDestination(fallback?: string): Promise<string> {
   if (fallback) return fallback;
@@ -64,6 +66,7 @@ function AuthPage() {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [captchaStatus, setCaptchaStatus] = useState<TurnstileStatus>("loading");
   const verifyCaptcha = useServerFn(verifyTurnstileToken);
+  const claimInvite = useServerFn(claimReferral);
   const onCaptchaToken = useCallback((t: string | null) => setCaptchaToken(t), []);
   const onCaptchaStatus = useCallback((s: TurnstileStatus) => setCaptchaStatus(s), []);
   const captchaDegraded =
@@ -80,6 +83,18 @@ function AuthPage() {
     });
   }, [navigate, safeRedirect]);
 
+
+  const tryClaimInvite = async () => {
+    const code = getPendingInvite();
+    if (!code) return;
+    try {
+      const r = await claimInvite({ data: { code, device_hash: getDeviceHash() } });
+      if (r?.ok) {
+        clearPendingInvite();
+        toast.success("Convite ativado! +100 XP creditados ao seu padrinho 🎉");
+      }
+    } catch { /* silencioso */ }
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,7 +123,7 @@ function AuthPage() {
         }
       }
       if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
+        const { data: signUpData, error } = await supabase.auth.signUp({
           email, password,
           options: {
             emailRedirectTo: window.location.origin,
@@ -116,10 +131,15 @@ function AuthPage() {
           },
         });
         if (error) throw error;
+        // Se sessão já está ativa (email auto-confirmado), reivindica indicação
+        if (signUpData.session) {
+          await tryClaimInvite();
+        }
         toast.success("Conta criada! Verifique seu e-mail.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        await tryClaimInvite();
         toast.success("Bem-vindo de volta!");
         const dest = await resolvePostLoginDestination(safeRedirect);
         navigate({ to: dest as never });
