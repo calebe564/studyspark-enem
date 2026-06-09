@@ -65,6 +65,13 @@ function AdminPremiumLogs() {
           outcome: applied.outcome || undefined,
           from: toIso(applied.from),
           to: toIso(applied.to),
+          metadataFilters: applied.metadataFilters
+            .filter((m) => m.key.trim().length > 0)
+            .map((m) => ({
+              key: m.key.trim(),
+              op: m.op,
+              value: m.op === "exists" || m.op === "missing" ? undefined : m.value,
+            })),
           page: applied.page,
           pageSize: applied.pageSize,
         },
