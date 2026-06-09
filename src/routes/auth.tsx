@@ -66,6 +66,7 @@ function AuthPage() {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [captchaStatus, setCaptchaStatus] = useState<TurnstileStatus>("loading");
   const verifyCaptcha = useServerFn(verifyTurnstileToken);
+  const claimInvite = useServerFn(claimReferral);
   const onCaptchaToken = useCallback((t: string | null) => setCaptchaToken(t), []);
   const onCaptchaStatus = useCallback((s: TurnstileStatus) => setCaptchaStatus(s), []);
   const captchaDegraded =
