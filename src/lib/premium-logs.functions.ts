@@ -103,6 +103,20 @@ export const listPremiumAccessLogs = createServerFn({ method: "POST" })
     if (data.to) query = query.lte("created_at", data.to);
     if (userIdFilter) query = query.in("user_id", userIdFilter);
 
+    // Metadata key/value filters — PostgREST JSONB operators
+    for (const mf of data.metadataFilters ?? []) {
+      const path = `metadata->>${mf.key}`;
+      if (mf.op === "exists") {
+        query = query.not(path, "is", null);
+      } else if (mf.op === "missing") {
+        query = query.is(path, null);
+      } else if (mf.value !== undefined && mf.value !== "") {
+        if (mf.op === "ilike") query = query.ilike(path, `%${mf.value}%`);
+        else if (mf.op === "neq") query = query.neq(path, mf.value);
+        else query = query.eq(path, mf.value);
+      }
+    }
+
     const fromIdx = (data.page - 1) * data.pageSize;
     const toIdx = fromIdx + data.pageSize - 1;
     query = query.range(fromIdx, toIdx);
