@@ -517,7 +517,10 @@ export const createComment = createServerFn({ method: "POST" })
       console.error("[community] createComment", error);
       throw new Error("Não foi possível comentar.");
     }
-    await supabase.from("xp_events").insert({ user_id: userId, source: "community_comment", xp: 3 });
+    {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      await supabaseAdmin.from("xp_events").insert({ user_id: userId, source: "community_comment", xp: 3 });
+    }
     return { comment: row, moderation: mod };
   });
 
