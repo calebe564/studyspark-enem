@@ -14,6 +14,9 @@ import {
   Globe,
   Monitor,
   Download,
+  X,
+  FileJson,
+  Info,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/seguranca")({
@@ -29,6 +32,7 @@ interface LogRow {
   ip_address: string | null;
   user_agent: string | null;
   metadata: Record<string, unknown> | null;
+  reason: string | null;
   created_at: string;
 }
 
@@ -39,7 +43,7 @@ function AdminSecurity() {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [selectedLog, setSelectedLog] = useState<LogRow | null>(null);
 
   // filtros
   const [statusFilter, setStatusFilter] = useState<"all" | "success" | "fail">("all");
@@ -355,17 +359,41 @@ function AdminSecurity() {
                   </td>
                 </tr>
               )}
-              {logs.map((l) => {
-                const isOpen = expanded === l.id;
-                return (
-                  <FragmentRow
-                    key={l.id}
-                    log={l}
-                    isOpen={isOpen}
-                    onToggle={() => setExpanded(isOpen ? null : l.id)}
-                  />
-                );
-              })}
+              {logs.map((l) => (
+                <tr
+                  key={l.id}
+                  onClick={() => setSelectedLog(l)}
+                  className="border-t border-white/5 hover:bg-white/[0.02] cursor-pointer transition-colors"
+                >
+                  <td className="px-6 py-3 font-mono text-xs">{l.action}</td>
+                  <td className="px-4 py-3 text-white/70">{l.email ?? "—"}</td>
+                  <td className="px-4 py-3">
+                    <span
+                      className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                        l.status === "success"
+                          ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                          : "bg-rose-500/15 text-rose-300 border border-rose-500/30"
+                      }`}
+                    >
+                      {l.status === "success" ? (
+                        <CheckCircle2 className="w-3 h-3" />
+                      ) : (
+                        <AlertTriangle className="w-3 h-3" />
+                      )}
+                      {l.status}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-xs text-white/60 font-mono">{l.ip_address ?? "—"}</td>
+                  <td className="px-4 py-3 text-xs text-white/40 max-w-xs truncate" title={l.user_agent ?? ""}>
+                    {l.user_agent ?? "—"}
+                  </td>
+                  <td className="px-6 py-3 text-right text-xs text-white/50 whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="w-3 h-3" /> {new Date(l.created_at).toLocaleString("pt-BR")}
+                    </span>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
@@ -390,97 +418,143 @@ function AdminSecurity() {
           </button>
         </div>
       </div>
+
+      {selectedLog && (
+        <LogDetailDrawer log={selectedLog} onClose={() => setSelectedLog(null)} />
+      )}
     </div>
   );
 }
 
-function FragmentRow({
-  log: l,
-  isOpen,
-  onToggle,
+function LogDetailDrawer({
+  log,
+  onClose,
 }: {
   log: LogRow;
-  isOpen: boolean;
-  onToggle: () => void;
+  onClose: () => void;
 }) {
   const meta = useMemo(() => {
-    if (!l.metadata) return null;
+    if (!log.metadata) return null;
     try {
-      return JSON.stringify(l.metadata, null, 2);
+      return JSON.stringify(log.metadata, null, 2);
     } catch {
-      return String(l.metadata);
+      return String(log.metadata);
     }
-  }, [l.metadata]);
+  }, [log.metadata]);
 
   return (
-    <>
-      <tr
-        onClick={onToggle}
-        className="border-t border-white/5 hover:bg-white/[0.02] cursor-pointer"
-      >
-        <td className="px-6 py-3 font-mono text-xs">{l.action}</td>
-        <td className="px-4 py-3 text-white/70">{l.email ?? "—"}</td>
-        <td className="px-4 py-3">
-          <span
-            className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-bold ${
-              l.status === "success"
-                ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                : "bg-rose-500/15 text-rose-300 border border-rose-500/30"
-            }`}
+    <div className="fixed inset-0 z-50 flex justify-end">
+      <div
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={onClose}
+      />
+      <div className="relative w-full max-w-lg bg-[#0b0c15] border-l border-white/10 shadow-2xl overflow-y-auto animate-in slide-in-from-right duration-300">
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 sticky top-0 bg-[#0b0c15]/95 backdrop-blur z-10">
+          <div className="flex items-center gap-2">
+            <FileJson className="w-4 h-4 text-fuchsia-400" />
+            <span className="font-display font-bold text-sm">Detalhes do evento</span>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-1.5 rounded-lg hover:bg-white/10 text-white/50 hover:text-white transition-colors"
           >
-            {l.status === "success" ? (
-              <CheckCircle2 className="w-3 h-3" />
-            ) : (
-              <AlertTriangle className="w-3 h-3" />
-            )}
-            {l.status}
-          </span>
-        </td>
-        <td className="px-4 py-3 text-xs text-white/60 font-mono">{l.ip_address ?? "—"}</td>
-        <td className="px-4 py-3 text-xs text-white/40 max-w-xs truncate" title={l.user_agent ?? ""}>
-          {l.user_agent ?? "—"}
-        </td>
-        <td className="px-6 py-3 text-right text-xs text-white/50 whitespace-nowrap">
-          <span className="inline-flex items-center gap-1">
-            <Clock className="w-3 h-3" /> {new Date(l.created_at).toLocaleString("pt-BR")}
-          </span>
-        </td>
-      </tr>
-      {isOpen && (
-        <tr className="bg-black/30 border-t border-white/5">
-          <td colSpan={6} className="px-6 py-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div>
-                <div className="text-white/40 mb-1 flex items-center gap-1">
-                  <Globe className="w-3 h-3" /> Endereço IP
-                </div>
-                <div className="font-mono text-white/80">{l.ip_address ?? "não capturado"}</div>
-              </div>
-              <div>
-                <div className="text-white/40 mb-1 flex items-center gap-1">
-                  <Monitor className="w-3 h-3" /> User Agent
-                </div>
-                <div className="font-mono text-white/80 break-all">
-                  {l.user_agent ?? "não capturado"}
-                </div>
-              </div>
-              <div className="md:col-span-2">
-                <div className="text-white/40 mb-1">User ID</div>
-                <div className="font-mono text-white/80">{l.user_id ?? "—"}</div>
-              </div>
-              {meta && (
-                <div className="md:col-span-2">
-                  <div className="text-white/40 mb-1">Metadata</div>
-                  <pre className="bg-black/40 border border-white/10 rounded-lg p-3 text-[11px] text-white/80 overflow-x-auto">
-                    {meta}
-                  </pre>
-                </div>
-              )}
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="px-6 py-6 space-y-6">
+          {/* Ação e Status */}
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <div className="text-[10px] tracking-widest text-white/40 uppercase mb-1">Ação</div>
+              <div className="font-mono text-sm text-white/90">{log.action}</div>
             </div>
-          </td>
-        </tr>
-      )}
-    </>
+            <span
+              className={`inline-flex items-center gap-1 text-[10px] px-2.5 py-1 rounded-full font-bold border ${
+                log.status === "success"
+                  ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                  : "bg-rose-500/15 text-rose-300 border border-rose-500/30"
+              }`}
+            >
+              {log.status === "success" ? (
+                <CheckCircle2 className="w-3 h-3" />
+              ) : (
+                <AlertTriangle className="w-3 h-3" />
+              )}
+              {log.status}
+            </span>
+          </div>
+
+          {/* Reason se existir */}
+          {log.reason && (
+            <div className="rounded-xl bg-rose-500/10 border border-rose-500/20 p-4">
+              <div className="flex items-center gap-2 text-rose-300 text-xs font-bold mb-1">
+                <Info className="w-3.5 h-3.5" /> Motivo / Razão
+              </div>
+              <div className="text-sm text-white/80 leading-relaxed">{log.reason}</div>
+            </div>
+          )}
+
+          {/* Grid de detalhes */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+            <div>
+              <div className="text-[10px] tracking-widest text-white/40 uppercase mb-1.5 flex items-center gap-1">
+                <Globe className="w-3 h-3" /> Endereço IP
+              </div>
+              <div className="font-mono text-white/80 bg-black/30 rounded-lg px-3 py-2 border border-white/5">
+                {log.ip_address ?? "não capturado"}
+              </div>
+            </div>
+            <div>
+              <div className="text-[10px] tracking-widest text-white/40 uppercase mb-1.5 flex items-center gap-1">
+                <Monitor className="w-3 h-3" /> User Agent
+              </div>
+              <div className="font-mono text-white/80 bg-black/30 rounded-lg px-3 py-2 border border-white/5 text-xs break-all">
+                {log.user_agent ?? "não capturado"}
+              </div>
+            </div>
+            <div>
+              <div className="text-[10px] tracking-widest text-white/40 uppercase mb-1.5">Email</div>
+              <div className="font-mono text-white/80 bg-black/30 rounded-lg px-3 py-2 border border-white/5 text-xs">
+                {log.email ?? "—"}
+              </div>
+            </div>
+            <div>
+              <div className="text-[10px] tracking-widest text-white/40 uppercase mb-1.5">User ID</div>
+              <div className="font-mono text-white/80 bg-black/30 rounded-lg px-3 py-2 border border-white/5 text-xs break-all">
+                {log.user_id ?? "—"}
+              </div>
+            </div>
+            <div className="md:col-span-2">
+              <div className="text-[10px] tracking-widest text-white/40 uppercase mb-1.5 flex items-center gap-1">
+                <Clock className="w-3 h-3" /> Data / Hora
+              </div>
+              <div className="font-mono text-white/80 bg-black/30 rounded-lg px-3 py-2 border border-white/5 text-xs">
+                {new Date(log.created_at).toLocaleString("pt-BR")} · {log.created_at}
+              </div>
+            </div>
+          </div>
+
+          {/* Metadata JSON */}
+          {meta && (
+            <div>
+              <div className="text-[10px] tracking-widest text-white/40 uppercase mb-2 flex items-center gap-1">
+                <FileJson className="w-3 h-3" /> Metadata
+              </div>
+              <pre className="bg-black/40 border border-white/10 rounded-xl p-4 text-[11px] text-white/80 overflow-x-auto leading-relaxed">
+                {meta}
+              </pre>
+            </div>
+          )}
+
+          {/* ID do log */}
+          <div className="pt-4 border-t border-white/5">
+            <div className="text-[10px] text-white/30 font-mono">ID: {log.id}</div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
