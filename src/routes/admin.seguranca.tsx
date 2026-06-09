@@ -88,6 +88,90 @@ function AdminSecurity() {
     setLoading(false);
   }
 
+  function csvEscape(v: unknown): string {
+    if (v === null || v === undefined) return "";
+    const s = typeof v === "string" ? v : typeof v === "object" ? JSON.stringify(v) : String(v);
+    if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+    return s;
+  }
+
+  async function exportCsv() {
+    setExporting(true);
+    try {
+      let q = supabase
+        .from("admin_access_logs")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (statusFilter !== "all") q = q.eq("status", statusFilter);
+      if (actionFilter !== "all") q = q.eq("action", actionFilter);
+      if (emailQuery.trim()) q = q.ilike("email", `%${emailQuery.trim()}%`);
+      if (from) q = q.gte("created_at", new Date(from).toISOString());
+      if (to) {
+        const end = new Date(to);
+        end.setHours(23, 59, 59, 999);
+        q = q.lte("created_at", end.toISOString());
+      }
+
+      // paginate in chunks of 1000 to bypass default row limit
+      const all: LogRow[] = [];
+      const CHUNK = 1000;
+      let offset = 0;
+      while (true) {
+        const { data, error } = await q.range(offset, offset + CHUNK - 1);
+        if (error) throw error;
+        const rows = (data ?? []) as LogRow[];
+        all.push(...rows);
+        if (rows.length < CHUNK) break;
+        offset += CHUNK;
+        if (offset > 50000) break; // safety cap
+      }
+
+      const headers = [
+        "id",
+        "created_at",
+        "action",
+        "status",
+        "email",
+        "user_id",
+        "ip_address",
+        "user_agent",
+        "metadata",
+      ];
+      const lines = [headers.join(",")];
+      for (const r of all) {
+        lines.push(
+          [
+            r.id,
+            r.created_at,
+            r.action,
+            r.status,
+            r.email,
+            r.user_id,
+            r.ip_address,
+            r.user_agent,
+            r.metadata,
+          ]
+            .map(csvEscape)
+            .join(","),
+        );
+      }
+      const csv = "\ufeff" + lines.join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+      a.download = `admin-logs_${stamp}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } finally {
+      setExporting(false);
+    }
+  }
+
   useEffect(() => {
     loadActions();
   }, []);
