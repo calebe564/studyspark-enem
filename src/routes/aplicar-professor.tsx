@@ -60,6 +60,7 @@ function Inner() {
   const fetchApp = useServerFn(getMyApplication);
   const upsertApp = useServerFn(upsertMyApplication);
   const signUpload = useServerFn(createUploadUrl);
+  const signView = useServerFn(getSignedFileUrl);
 
   const { data, isLoading } = useQuery({
     queryKey: ["my-teacher-application"],
