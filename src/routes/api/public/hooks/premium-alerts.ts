@@ -43,8 +43,8 @@ function bump(map: Map<string, Bucket>, key: string, row: DeniedRow) {
   if (row.created_at > b.lastSeen) b.lastSeen = row.created_at;
 }
 
-async function hasRecentAlert(alertType: string, alertKey: string) {
-  const since = new Date(Date.now() - COOLDOWN_MINUTES * 60_000).toISOString();
+async function hasRecentAlert(alertType: string, alertKey: string, cooldownMin: number) {
+  const since = new Date(Date.now() - cooldownMin * 60_000).toISOString();
   const { data, error } = await supabaseAdmin
     .from("premium_access_alerts")
     .select("id")
@@ -61,6 +61,16 @@ async function hasRecentAlert(alertType: string, alertKey: string) {
 }
 
 async function detect() {
+  const settings = await loadPremiumAlertSettings();
+  const WINDOW_MINUTES = settings.window_minutes;
+  const COOLDOWN_MINUTES = settings.cooldown_minutes;
+  const RESOURCE_THRESHOLD = settings.resource_threshold;
+  const IP_THRESHOLD = settings.ip_threshold;
+  const ESCALATION_ALERTS = settings.escalation_alerts;
+  const ESCALATION_WINDOW_MIN = settings.escalation_window_min;
+  const AUTO_BLOCK_TTL_MIN_IP = settings.auto_block_ttl_min_ip;
+  const AUTO_BLOCK_TTL_MIN_RESOURCE = settings.auto_block_ttl_min_resource;
+
   const since = new Date(Date.now() - WINDOW_MINUTES * 60_000).toISOString();
 
   const { data, error } = await supabaseAdmin
