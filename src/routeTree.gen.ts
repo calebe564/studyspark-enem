@@ -25,6 +25,7 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as PasskeysRouteImport } from './routes/passkeys'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
 import { Route as MissoesRouteImport } from './routes/missoes'
@@ -77,7 +78,6 @@ import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configura
 import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
-import { Route as AuthenticatedPasskeysRouteImport } from './routes/_authenticated/passkeys'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
 import { Route as ComunidadeGSlugRouteImport } from './routes/comunidade.g.$slug'
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
@@ -162,6 +162,11 @@ const PerformanceRoute = PerformanceRouteImport.update({
 const PerfilRoute = PerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PasskeysRoute = PasskeysRouteImport.update({
+  id: '/passkeys',
+  path: '/passkeys',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OnboardingRoute = OnboardingRouteImport.update({
@@ -425,11 +430,6 @@ const AdminAlertasRoute = AdminAlertasRouteImport.update({
   path: '/alertas',
   getParentRoute: () => AdminRoute,
 } as any)
-const AuthenticatedPasskeysRoute = AuthenticatedPasskeysRouteImport.update({
-  id: '/_authenticated/passkeys',
-  path: '/passkeys',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DashboardProfessorTurmasIdRoute =
   DashboardProfessorTurmasIdRouteImport.update({
     id: '/$id',
@@ -489,6 +489,7 @@ export interface FileRoutesByFullPath {
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
+  '/passkeys': typeof PasskeysRoute
   '/perfil': typeof PerfilRoute
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
@@ -505,7 +506,6 @@ export interface FileRoutesByFullPath {
   '/sprint-enem': typeof SprintEnemRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/passkeys': typeof AuthenticatedPasskeysRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -564,6 +564,7 @@ export interface FileRoutesByTo {
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
+  '/passkeys': typeof PasskeysRoute
   '/perfil': typeof PerfilRoute
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
@@ -580,7 +581,6 @@ export interface FileRoutesByTo {
   '/sprint-enem': typeof SprintEnemRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/passkeys': typeof AuthenticatedPasskeysRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -641,6 +641,7 @@ export interface FileRoutesById {
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
+  '/passkeys': typeof PasskeysRoute
   '/perfil': typeof PerfilRoute
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
@@ -657,7 +658,6 @@ export interface FileRoutesById {
   '/sprint-enem': typeof SprintEnemRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/_authenticated/passkeys': typeof AuthenticatedPasskeysRoute
   '/admin/alertas': typeof AdminAlertasRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
@@ -719,6 +719,7 @@ export interface FileRouteTypes {
     | '/missoes'
     | '/notificacoes'
     | '/onboarding'
+    | '/passkeys'
     | '/perfil'
     | '/performance'
     | '/premium'
@@ -735,7 +736,6 @@ export interface FileRouteTypes {
     | '/sprint-enem'
     | '/turmas'
     | '/unauthorized'
-    | '/passkeys'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -794,6 +794,7 @@ export interface FileRouteTypes {
     | '/missoes'
     | '/notificacoes'
     | '/onboarding'
+    | '/passkeys'
     | '/perfil'
     | '/performance'
     | '/premium'
@@ -810,7 +811,6 @@ export interface FileRouteTypes {
     | '/sprint-enem'
     | '/turmas'
     | '/unauthorized'
-    | '/passkeys'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -870,6 +870,7 @@ export interface FileRouteTypes {
     | '/missoes'
     | '/notificacoes'
     | '/onboarding'
+    | '/passkeys'
     | '/perfil'
     | '/performance'
     | '/premium'
@@ -886,7 +887,6 @@ export interface FileRouteTypes {
     | '/sprint-enem'
     | '/turmas'
     | '/unauthorized'
-    | '/_authenticated/passkeys'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/comunidade'
@@ -947,6 +947,7 @@ export interface RootRouteChildren {
   MissoesRoute: typeof MissoesRoute
   NotificacoesRoute: typeof NotificacoesRoute
   OnboardingRoute: typeof OnboardingRoute
+  PasskeysRoute: typeof PasskeysRoute
   PerfilRoute: typeof PerfilRoute
   PerformanceRoute: typeof PerformanceRoute
   PremiumRoute: typeof PremiumRoute
@@ -963,7 +964,6 @@ export interface RootRouteChildren {
   SprintEnemRoute: typeof SprintEnemRoute
   TurmasRoute: typeof TurmasRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
-  AuthenticatedPasskeysRoute: typeof AuthenticatedPasskeysRoute
   AdminLoginRoute: typeof AdminLoginRoute
   CursoSlugRoute: typeof CursoSlugRoute
   InviteCodeRoute: typeof InviteCodeRoute
@@ -1086,6 +1086,13 @@ declare module '@tanstack/react-router' {
       path: '/perfil'
       fullPath: '/perfil'
       preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/passkeys': {
+      id: '/passkeys'
+      path: '/passkeys'
+      fullPath: '/passkeys'
+      preLoaderRoute: typeof PasskeysRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/onboarding': {
@@ -1452,13 +1459,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAlertasRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/_authenticated/passkeys': {
-      id: '/_authenticated/passkeys'
-      path: '/passkeys'
-      fullPath: '/passkeys'
-      preLoaderRoute: typeof AuthenticatedPasskeysRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/dashboard-professor/turmas/$id': {
       id: '/dashboard-professor/turmas/$id'
       path: '/$id'
@@ -1624,6 +1624,7 @@ const rootRouteChildren: RootRouteChildren = {
   MissoesRoute: MissoesRoute,
   NotificacoesRoute: NotificacoesRoute,
   OnboardingRoute: OnboardingRoute,
+  PasskeysRoute: PasskeysRoute,
   PerfilRoute: PerfilRoute,
   PerformanceRoute: PerformanceRoute,
   PremiumRoute: PremiumRoute,
@@ -1640,7 +1641,6 @@ const rootRouteChildren: RootRouteChildren = {
   SprintEnemRoute: SprintEnemRoute,
   TurmasRoute: TurmasRoute,
   UnauthorizedRoute: UnauthorizedRoute,
-  AuthenticatedPasskeysRoute: AuthenticatedPasskeysRoute,
   AdminLoginRoute: AdminLoginRoute,
   CursoSlugRoute: CursoSlugRoute,
   InviteCodeRoute: InviteCodeRoute,
@@ -1653,3 +1653,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
