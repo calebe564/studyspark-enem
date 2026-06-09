@@ -8,9 +8,10 @@ import {
   getMyApplication,
   upsertMyApplication,
   createUploadUrl,
+  getSignedFileUrl,
 } from "@/lib/teacher-applications.functions";
 import { toast } from "sonner";
-import { GraduationCap, Upload, CheckCircle2, Clock, XCircle, ShieldAlert } from "lucide-react";
+import { GraduationCap, Upload, CheckCircle2, Clock, XCircle, ShieldAlert, FileText, Video, ExternalLink, X } from "lucide-react";
 
 export const Route = createFileRoute("/aplicar-professor")({
   component: ApplyTeacherPage,
@@ -59,6 +60,7 @@ function Inner() {
   const fetchApp = useServerFn(getMyApplication);
   const upsertApp = useServerFn(upsertMyApplication);
   const signUpload = useServerFn(createUploadUrl);
+  const signView = useServerFn(getSignedFileUrl);
 
   const { data, isLoading } = useQuery({
     queryKey: ["my-teacher-application"],
@@ -127,7 +129,26 @@ function Inner() {
     }
   }
 
+  async function openFile(kind: "resume" | "video") {
+    const stored = kind === "resume" ? form.resume_url : form.video_url;
+    if (!stored) return;
+    const path = stored.replace(/^https:\/\/storage\.local\//, "");
+    try {
+      const { url } = await signView({ data: { path } });
+      window.open(url, "_blank", "noopener,noreferrer");
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  }
+
+  function clearFile(kind: "resume" | "video") {
+    setForm((f) => ({ ...f, [kind === "resume" ? "resume_url" : "video_url"]: "" }));
+    toast.info(`${kind === "resume" ? "Currículo" : "Vídeo"} removido. Envie um novo e salve.`);
+  }
+
   if (isLoading) return <PageShell><div className="text-white/60 text-sm">Carregando…</div></PageShell>;
+
+
 
   return (
     <PageShell>
@@ -218,18 +239,25 @@ function Inner() {
           <FileUpload
             label="Currículo (PDF)"
             accept="application/pdf"
+            kind="resume"
             disabled={readOnly}
             value={form.resume_url}
             onPick={(file) => handleUpload("resume", file)}
+            onView={() => openFile("resume")}
+            onClear={() => clearFile("resume")}
           />
           <FileUpload
             label="Vídeo de apresentação"
             accept="video/*"
+            kind="video"
             disabled={readOnly}
             value={form.video_url}
             onPick={(file) => handleUpload("video", file)}
+            onView={() => openFile("video")}
+            onClear={() => clearFile("video")}
           />
         </div>
+
 
         {!readOnly && (
           <button
@@ -270,41 +298,100 @@ function Field({
 function FileUpload({
   label,
   accept,
+  kind,
   disabled,
   value,
   onPick,
+  onView,
+  onClear,
 }: {
   label: string;
   accept: string;
+  kind: "resume" | "video";
   disabled?: boolean;
   value: string;
   onPick: (f: File) => void;
+  onView?: () => void;
+  onClear?: () => void;
 }) {
+  const hasFile = !!value;
+  const Icon = kind === "resume" ? FileText : Video;
+  const fileName = hasFile ? value.split("/").pop() ?? "arquivo" : "";
   return (
     <Field label={label}>
-      <label
-        className={`flex items-center gap-3 px-3 py-2.5 rounded-lg border border-dashed border-white/15 bg-white/[0.02] cursor-pointer hover:border-white/30 text-sm ${
-          disabled ? "opacity-60 pointer-events-none" : ""
-        }`}
-      >
-        <Upload className="w-4 h-4 text-fuchsia-400" />
-        <span className="text-white/70 truncate">
-          {value ? "Arquivo enviado · trocar" : "Selecionar arquivo"}
-        </span>
-        <input
-          type="file"
-          accept={accept}
-          className="hidden"
-          disabled={disabled}
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) onPick(f);
-          }}
-        />
-      </label>
+      {hasFile ? (
+        <div
+          className={`rounded-lg border border-white/15 bg-white/[0.03] p-3 space-y-2 ${
+            disabled ? "opacity-60" : ""
+          }`}
+        >
+          <div className="flex items-center gap-2 text-sm">
+            <Icon className="w-4 h-4 text-emerald-300 shrink-0" />
+            <span className="text-white/80 truncate" title={fileName}>
+              {fileName}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {onView && (
+              <button
+                type="button"
+                onClick={onView}
+                className="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-md bg-white/5 hover:bg-white/10 text-white/80"
+              >
+                <ExternalLink className="w-3 h-3" /> Visualizar
+              </button>
+            )}
+            {!disabled && (
+              <>
+                <label className="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-md bg-fuchsia-500/15 hover:bg-fuchsia-500/25 text-fuchsia-200 cursor-pointer">
+                  <Upload className="w-3 h-3" /> Trocar
+                  <input
+                    type="file"
+                    accept={accept}
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) onPick(f);
+                    }}
+                  />
+                </label>
+                {onClear && (
+                  <button
+                    type="button"
+                    onClick={onClear}
+                    className="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-md bg-rose-500/10 hover:bg-rose-500/20 text-rose-200"
+                  >
+                    <X className="w-3 h-3" /> Remover
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      ) : (
+        <label
+          className={`flex items-center gap-3 px-3 py-2.5 rounded-lg border border-dashed border-white/15 bg-white/[0.02] cursor-pointer hover:border-white/30 text-sm ${
+            disabled ? "opacity-60 pointer-events-none" : ""
+          }`}
+        >
+          <Upload className="w-4 h-4 text-fuchsia-400" />
+          <span className="text-white/70 truncate">Selecionar arquivo</span>
+          <input
+            type="file"
+            accept={accept}
+            className="hidden"
+            disabled={disabled}
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) onPick(f);
+            }}
+          />
+        </label>
+      )}
     </Field>
   );
 }
+
 
 function StatusBanner({
   status,
@@ -318,7 +405,7 @@ function StatusBanner({
       icon: Clock,
       color: "from-amber-500/20 to-amber-500/5 border-amber-500/30 text-amber-200",
       label: "Em análise",
-      desc: "Sua candidatura está sendo avaliada pela equipe.",
+      desc: "Sua candidatura está sendo avaliada. Você ainda pode atualizar dados, trocar o currículo ou o vídeo e reenviar enquanto não houver decisão.",
     },
     aprovado: {
       icon: CheckCircle2,
