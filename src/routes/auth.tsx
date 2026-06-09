@@ -16,6 +16,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { verifyTurnstileToken } from "@/lib/turnstile.functions";
 import { getMyRoles } from "@/lib/roles.functions";
 import { defaultDashboardFor } from "@/lib/roles";
+import { claimReferral } from "@/lib/referrals.functions";
+import { getPendingInvite, clearPendingInvite, getDeviceHash } from "@/lib/referral-storage";
 
 async function resolvePostLoginDestination(fallback?: string): Promise<string> {
   if (fallback) return fallback;
