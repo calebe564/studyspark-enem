@@ -418,6 +418,10 @@ function AdminSecurity() {
           </button>
         </div>
       </div>
+
+      {selectedLog && (
+        <LogDetailDrawer log={selectedLog} onClose={() => setSelectedLog(null)} />
+      )}
     </div>
   );
 }
