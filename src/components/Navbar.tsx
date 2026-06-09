@@ -378,6 +378,7 @@ export function Navbar() {
           <Link to="/busca" className="p-2 hover:bg-muted rounded-lg" aria-label="Buscar">
             <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
           </Link>
+          {user && <OfflineQueuePopover />}
           {user && <NotificationBell />}
 
           {/* Aba "Ferramentas" ao lado da foto de perfil */}
