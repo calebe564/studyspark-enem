@@ -939,6 +939,111 @@ export type Database = {
         }
         Relationships: []
       }
+      referral_codes: {
+        Row: {
+          code: string
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      referral_stats: {
+        Row: {
+          badges: Json
+          current_streak_days: number
+          last_conversion_at: string | null
+          total_converted: number
+          total_invites: number
+          total_xp: number
+          updated_at: string
+          user_id: string
+          week_anchor: string
+          weekly_converted: number
+        }
+        Insert: {
+          badges?: Json
+          current_streak_days?: number
+          last_conversion_at?: string | null
+          total_converted?: number
+          total_invites?: number
+          total_xp?: number
+          updated_at?: string
+          user_id: string
+          week_anchor?: string
+          weekly_converted?: number
+        }
+        Update: {
+          badges?: Json
+          current_streak_days?: number
+          last_conversion_at?: string | null
+          total_converted?: number
+          total_invites?: number
+          total_xp?: number
+          updated_at?: string
+          user_id?: string
+          week_anchor?: string
+          weekly_converted?: number
+        }
+        Relationships: []
+      }
+      referrals: {
+        Row: {
+          code: string
+          converted_at: string | null
+          created_at: string
+          device_hash: string | null
+          id: string
+          invited_email: string | null
+          invited_user_id: string | null
+          ip_address: string | null
+          referrer_id: string
+          rewards: Json
+          status: string
+          user_agent: string | null
+          xp_awarded: number
+        }
+        Insert: {
+          code: string
+          converted_at?: string | null
+          created_at?: string
+          device_hash?: string | null
+          id?: string
+          invited_email?: string | null
+          invited_user_id?: string | null
+          ip_address?: string | null
+          referrer_id: string
+          rewards?: Json
+          status?: string
+          user_agent?: string | null
+          xp_awarded?: number
+        }
+        Update: {
+          code?: string
+          converted_at?: string | null
+          created_at?: string
+          device_hash?: string | null
+          id?: string
+          invited_email?: string | null
+          invited_user_id?: string | null
+          ip_address?: string | null
+          referrer_id?: string
+          rewards?: Json
+          status?: string
+          user_agent?: string | null
+          xp_awarded?: number
+        }
+        Relationships: []
+      }
       role_access_logs: {
         Row: {
           created_at: string
@@ -1508,6 +1613,8 @@ export type Database = {
         Args: { _lesson_id: string; _user_id: string }
         Returns: boolean
       }
+      convert_referral: { Args: { _invited_user: string }; Returns: Json }
+      ensure_referral_code: { Args: { _user_id: string }; Returns: string }
       generate_class_invite_code: { Args: never; Returns: string }
       get_primary_role: {
         Args: { _user_id: string }
@@ -1548,6 +1655,16 @@ export type Database = {
       purge_old_premium_access_logs: {
         Args: { retention_days?: number }
         Returns: number
+      }
+      register_referral: {
+        Args: {
+          _code: string
+          _device: string
+          _invited_user: string
+          _ip: string
+          _ua: string
+        }
+        Returns: string
       }
     }
     Enums: {
