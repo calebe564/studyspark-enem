@@ -14,19 +14,9 @@
 
 import { createFileRoute } from "@tanstack/react-router";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { loadPremiumAlertSettings } from "@/lib/premium-alert-settings.functions";
 
-const WINDOW_MINUTES = 10;
-const COOLDOWN_MINUTES = 30;
-const RESOURCE_THRESHOLD = 15; // denied attempts per resource in the window
-const IP_THRESHOLD = 10;       // denied attempts per IP in the window
 const MAX_KEYS_PER_TYPE = 200; // hard cap to keep this cheap
-
-// Auto-mitigation: after this many alerts within ESCALATION_WINDOW_MIN
-// for the same (alert_type, alert_key), auto-create a temporary block.
-const ESCALATION_ALERTS = 3;
-const ESCALATION_WINDOW_MIN = 60;
-const AUTO_BLOCK_TTL_MIN_IP = 60;        // 1h for IPs
-const AUTO_BLOCK_TTL_MIN_RESOURCE = 30;  // 30 min for resources
 
 type DeniedRow = {
   resource: string | null;
