@@ -146,6 +146,10 @@ function Inner() {
     toast.info(`${kind === "resume" ? "Currículo" : "Vídeo"} removido. Envie um novo e salve.`);
   }
 
+  if (isLoading) return <PageShell><div className="text-white/60 text-sm">Carregando…</div></PageShell>;
+
+
+
   return (
     <PageShell>
       <header className="flex items-center gap-4 mb-8">
