@@ -276,6 +276,16 @@ function Inner() {
           />
         </div>
 
+        {app && (
+          <VersionHistory
+            files={filesQuery.data?.files ?? []}
+            loading={filesQuery.isLoading}
+            onOpen={openStoredPath}
+          />
+        )}
+
+
+
 
         {!readOnly && (
           <button
