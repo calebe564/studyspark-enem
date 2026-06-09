@@ -13,6 +13,7 @@ import {
   ChevronRight,
   Globe,
   Monitor,
+  Download,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/seguranca")({
@@ -37,6 +38,7 @@ function AdminSecurity() {
   const [logs, setLogs] = useState<LogRow[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
 
   // filtros
@@ -86,6 +88,92 @@ function AdminSecurity() {
     setLoading(false);
   }
 
+  function csvEscape(v: unknown): string {
+    if (v === null || v === undefined) return "";
+    const s = typeof v === "string" ? v : typeof v === "object" ? JSON.stringify(v) : String(v);
+    if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+    return s;
+  }
+
+  async function exportCsv() {
+    setExporting(true);
+    try {
+      const buildQuery = () => {
+        let q = supabase
+          .from("admin_access_logs")
+          .select("*")
+          .order("created_at", { ascending: false });
+        if (statusFilter !== "all") q = q.eq("status", statusFilter);
+        if (actionFilter !== "all") q = q.eq("action", actionFilter);
+        if (emailQuery.trim()) q = q.ilike("email", `%${emailQuery.trim()}%`);
+        if (from) q = q.gte("created_at", new Date(from).toISOString());
+        if (to) {
+          const end = new Date(to);
+          end.setHours(23, 59, 59, 999);
+          q = q.lte("created_at", end.toISOString());
+        }
+        return q;
+      };
+
+      // paginate in chunks of 1000 to bypass default row limit
+      const all: LogRow[] = [];
+      const CHUNK = 1000;
+      let offset = 0;
+      while (true) {
+        const { data, error } = await buildQuery().range(offset, offset + CHUNK - 1);
+        if (error) throw error;
+        const rows = (data ?? []) as LogRow[];
+        all.push(...rows);
+        if (rows.length < CHUNK) break;
+        offset += CHUNK;
+        if (offset > 50000) break; // safety cap
+      }
+
+      const headers = [
+        "id",
+        "created_at",
+        "action",
+        "status",
+        "email",
+        "user_id",
+        "ip_address",
+        "user_agent",
+        "metadata",
+      ];
+      const lines = [headers.join(",")];
+      for (const r of all) {
+        lines.push(
+          [
+            r.id,
+            r.created_at,
+            r.action,
+            r.status,
+            r.email,
+            r.user_id,
+            r.ip_address,
+            r.user_agent,
+            r.metadata,
+          ]
+            .map(csvEscape)
+            .join(","),
+        );
+      }
+      const csv = "\ufeff" + lines.join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+      a.download = `admin-logs_${stamp}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } finally {
+      setExporting(false);
+    }
+  }
+
   useEffect(() => {
     loadActions();
   }, []);
@@ -123,12 +211,23 @@ function AdminSecurity() {
             Auditoria completa de eventos administrativos com IP, user-agent e metadata.
           </p>
         </div>
-        <button
-          onClick={load}
-          className="px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs flex items-center gap-2"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} /> Atualizar
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={exportCsv}
+            disabled={exporting || loading}
+            className="px-3 py-2 rounded-lg bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-500/30 text-fuchsia-200 text-xs flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            title="Exportar logs filtrados como CSV"
+          >
+            <Download className={`w-3.5 h-3.5 ${exporting ? "animate-pulse" : ""}`} />
+            {exporting ? "Exportando…" : "Exportar CSV"}
+          </button>
+          <button
+            onClick={load}
+            className="px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs flex items-center gap-2"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} /> Atualizar
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
