@@ -14,6 +14,9 @@ import {
   Globe,
   Monitor,
   Download,
+  X,
+  FileJson,
+  Info,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/seguranca")({
@@ -29,6 +32,7 @@ interface LogRow {
   ip_address: string | null;
   user_agent: string | null;
   metadata: Record<string, unknown> | null;
+  reason: string | null;
   created_at: string;
 }
 
@@ -39,7 +43,7 @@ function AdminSecurity() {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [selectedLog, setSelectedLog] = useState<LogRow | null>(null);
 
   // filtros
   const [statusFilter, setStatusFilter] = useState<"all" | "success" | "fail">("all");
