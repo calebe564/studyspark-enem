@@ -3,8 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  Flame, Trophy, Sparkles, Zap, RefreshCw, Crown, Medal, Target,
-  CheckCircle2, Clock, Loader2, Award, TrendingUp, Lock,
+  Flame, Trophy, Sparkles, Zap, RefreshCw, Crown, Target,
+  CheckCircle2, Clock, Loader2, Award, TrendingUp,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
