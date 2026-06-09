@@ -15,6 +15,7 @@ import {
   Award,
   BadgeCheck,
   Store,
+  ShoppingBag,
   Map,
   Users,
   Target,
