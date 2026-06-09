@@ -16,7 +16,7 @@ export type DbNotification = {
   cta_to: string | null;
   priority: "low" | "normal" | "high" | "urgent";
   read: boolean;
-  metadata: Record<string, unknown>;
+  metadata: Record<string, any>;
   created_at: string;
   read_at: string | null;
 };
