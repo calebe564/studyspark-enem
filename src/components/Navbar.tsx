@@ -53,6 +53,7 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { useRoles } from "@/hooks/useRoles";
 import { NotificationBell } from "@/components/NotificationBell";
+import { OfflineQueuePopover } from "@/components/OfflineQueuePopover";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Logo } from "@/components/Logo";
 import { ShieldCheck } from "lucide-react";
