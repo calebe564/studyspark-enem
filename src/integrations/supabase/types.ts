@@ -882,6 +882,30 @@ export type Database = {
         }
         Relationships: []
       }
+      offline_sync_log: {
+        Row: {
+          client_op_id: string
+          op_type: string
+          payload: Json | null
+          processed_at: string
+          user_id: string
+        }
+        Insert: {
+          client_op_id: string
+          op_type: string
+          payload?: Json | null
+          processed_at?: string
+          user_id: string
+        }
+        Update: {
+          client_op_id?: string
+          op_type?: string
+          payload?: Json | null
+          processed_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       premium_access_alerts: {
         Row: {
           acknowledged_at: string | null
