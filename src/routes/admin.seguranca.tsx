@@ -38,9 +38,11 @@ interface LogRow {
   created_at: string;
 }
 
-const PAGE_SIZE = 25;
+  const PAGE_SIZE = 25;
 
-function AdminSecurity() {
+  type SortColumn = "created_at" | "email" | "action" | "status" | "ip_address" | "user_agent";
+
+  function AdminSecurity() {
   const [logs, setLogs] = useState<LogRow[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -54,6 +56,8 @@ function AdminSecurity() {
   const [from, setFrom] = useState<string>(""); // YYYY-MM-DD
   const [to, setTo] = useState<string>("");
   const [page, setPage] = useState(0);
+  const [sortColumn, setSortColumn] = useState<SortColumn>("created_at");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
 
   // ações conhecidas para o select (carregadas a partir de uma query distinta)
   const [actions, setActions] = useState<string[]>([]);
@@ -72,7 +76,7 @@ function AdminSecurity() {
     let q = supabase
       .from("admin_access_logs")
       .select("*", { count: "exact" })
-      .order("created_at", { ascending: false });
+      .order(sortColumn, { ascending: sortDirection === "asc" });
 
     if (statusFilter !== "all") q = q.eq("status", statusFilter);
     if (actionFilter !== "all") q = q.eq("action", actionFilter);
@@ -187,7 +191,7 @@ function AdminSecurity() {
   useEffect(() => {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [statusFilter, actionFilter, emailQuery, from, to, page]);
+  }, [statusFilter, actionFilter, emailQuery, from, to, page, sortColumn, sortDirection]);
 
   const failed = logs.filter((l) => l.status === "fail").length;
   const success = logs.filter((l) => l.status === "success").length;
