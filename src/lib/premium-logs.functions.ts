@@ -47,6 +47,8 @@ const InputSchema = z.object({
   metadataFilters: z.array(MetaFilterSchema).max(10).optional(),
   page: z.number().int().min(1).max(1000).default(1),
   pageSize: z.number().int().min(10).max(200).default(50),
+  sortColumn: z.enum(["created_at", "user_id", "resource", "outcome"]).default("created_at"),
+  sortDirection: z.enum(["asc", "desc"]).default("desc"),
 });
 
 async function ensureAdmin(userId: string) {
@@ -95,7 +97,7 @@ export const listPremiumAccessLogs = createServerFn({ method: "POST" })
         "id, created_at, user_id, resource, outcome, reason, is_admin, has_active_subscription, metadata",
         { count: "exact" },
       )
-      .order("created_at", { ascending: false });
+      .order(data.sortColumn, { ascending: data.sortDirection === "asc" });
 
     if (data.resource) query = query.ilike("resource", `%${data.resource}%`);
     if (data.outcome) query = query.eq("outcome", data.outcome);

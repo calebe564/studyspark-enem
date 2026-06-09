@@ -17,6 +17,8 @@ import {
   X,
   FileJson,
   Info,
+  ArrowUp,
+  ArrowDown,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/seguranca")({
@@ -36,9 +38,11 @@ interface LogRow {
   created_at: string;
 }
 
-const PAGE_SIZE = 25;
+  const PAGE_SIZE = 25;
 
-function AdminSecurity() {
+  type SortColumn = "created_at" | "email" | "action" | "status" | "ip_address" | "user_agent";
+
+  function AdminSecurity() {
   const [logs, setLogs] = useState<LogRow[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -52,6 +56,8 @@ function AdminSecurity() {
   const [from, setFrom] = useState<string>(""); // YYYY-MM-DD
   const [to, setTo] = useState<string>("");
   const [page, setPage] = useState(0);
+  const [sortColumn, setSortColumn] = useState<SortColumn>("created_at");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
 
   // ações conhecidas para o select (carregadas a partir de uma query distinta)
   const [actions, setActions] = useState<string[]>([]);
@@ -70,7 +76,7 @@ function AdminSecurity() {
     let q = supabase
       .from("admin_access_logs")
       .select("*", { count: "exact" })
-      .order("created_at", { ascending: false });
+      .order(sortColumn, { ascending: sortDirection === "asc" });
 
     if (statusFilter !== "all") q = q.eq("status", statusFilter);
     if (actionFilter !== "all") q = q.eq("action", actionFilter);
@@ -106,7 +112,7 @@ function AdminSecurity() {
         let q = supabase
           .from("admin_access_logs")
           .select("*")
-          .order("created_at", { ascending: false });
+          .order(sortColumn, { ascending: sortDirection === "asc" });
         if (statusFilter !== "all") q = q.eq("status", statusFilter);
         if (actionFilter !== "all") q = q.eq("action", actionFilter);
         if (emailQuery.trim()) q = q.ilike("email", `%${emailQuery.trim()}%`);
@@ -185,7 +191,7 @@ function AdminSecurity() {
   useEffect(() => {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [statusFilter, actionFilter, emailQuery, from, to, page]);
+  }, [statusFilter, actionFilter, emailQuery, from, to, page, sortColumn, sortDirection]);
 
   const failed = logs.filter((l) => l.status === "fail").length;
   const success = logs.filter((l) => l.status === "success").length;
@@ -201,7 +207,36 @@ function AdminSecurity() {
     setFrom("");
     setTo("");
     setPage(0);
+    setSortColumn("created_at");
+    setSortDirection("desc");
   }
+
+  function toggleSort(column: SortColumn) {
+    if (sortColumn === column) {
+      setSortDirection((d) => (d === "asc" ? "desc" : "asc"));
+    } else {
+      setSortColumn(column);
+      setSortDirection("asc");
+    }
+    setPage(0);
+  }
+
+  const SortIcon = ({ column }: { column: SortColumn }) => {
+    if (sortColumn !== column) return <ArrowUp className="w-3 h-3 text-white/20" />;
+    return sortDirection === "asc"
+      ? <ArrowUp className="w-3 h-3 text-fuchsia-400" />
+      : <ArrowDown className="w-3 h-3 text-fuchsia-400" />;
+  };
+
+  const headerBtn = (column: SortColumn, label: string, className = "") => (
+    <button
+      onClick={() => toggleSort(column)}
+      className={`flex items-center gap-1 hover:text-white transition-colors ${className}`}
+    >
+      {label}
+      <SortIcon column={column} />
+    </button>
+  );
 
   return (
     <div className="p-8 space-y-8">
@@ -336,12 +371,12 @@ function AdminSecurity() {
           <table className="w-full text-sm">
             <thead>
               <tr className="text-[10px] tracking-widest text-white/40 bg-white/[0.02]">
-                <th className="text-left px-6 py-3 font-medium">EVENTO</th>
-                <th className="text-left px-4 py-3 font-medium">EMAIL</th>
-                <th className="text-left px-4 py-3 font-medium">STATUS</th>
-                <th className="text-left px-4 py-3 font-medium">IP</th>
-                <th className="text-left px-4 py-3 font-medium">USER AGENT</th>
-                <th className="text-right px-6 py-3 font-medium">QUANDO</th>
+                <th className="text-left px-6 py-3 font-medium">{headerBtn("action", "EVENTO")}</th>
+                <th className="text-left px-4 py-3 font-medium">{headerBtn("email", "EMAIL")}</th>
+                <th className="text-left px-4 py-3 font-medium">{headerBtn("status", "STATUS")}</th>
+                <th className="text-left px-4 py-3 font-medium">{headerBtn("ip_address", "IP")}</th>
+                <th className="text-left px-4 py-3 font-medium">{headerBtn("user_agent", "USER AGENT")}</th>
+                <th className="text-right px-6 py-3 font-medium">{headerBtn("created_at", "QUANDO")}</th>
               </tr>
             </thead>
             <tbody>
