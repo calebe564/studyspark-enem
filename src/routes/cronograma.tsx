@@ -21,6 +21,7 @@ import {
   getActivePlan, generatePlan, completeTask, skipTask,
   reorganizePlan, predictTri, updatePlanSettings,
 } from "@/lib/cronograma.functions";
+import { completeTaskResilient } from "@/lib/offline-actions";
 
 export const Route = createFileRoute("/cronograma")({
   head: () => ({
@@ -231,8 +232,16 @@ function PlanView({ data }: { data: PlanData }) {
   const invalidate = () => qc.invalidateQueries({ queryKey: ["cronograma"] });
 
   const completeM = useMutation({
-    mutationFn: (id: string) => complete({ data: { id } }),
-    onSuccess: (r) => { toast.success(`+${r.xp} XP! 🔥`); invalidate(); },
+    mutationFn: (id: string) => completeTaskResilient(complete, id),
+    onSuccess: (r) => {
+      if (r.queued) {
+        // toast já mostrado pelo helper; revalida quando voltar online
+      } else {
+        const xp = (r.result as { xp?: number } | undefined)?.xp ?? 0;
+        toast.success(`+${xp} XP! 🔥`);
+      }
+      invalidate();
+    },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Erro"),
   });
   const skipM = useMutation({
