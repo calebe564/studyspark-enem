@@ -405,7 +405,7 @@ function StatusBanner({
       icon: Clock,
       color: "from-amber-500/20 to-amber-500/5 border-amber-500/30 text-amber-200",
       label: "Em análise",
-      desc: "Sua candidatura está sendo avaliada pela equipe.",
+      desc: "Sua candidatura está sendo avaliada. Você ainda pode atualizar dados, trocar o currículo ou o vídeo e reenviar enquanto não houver decisão.",
     },
     aprovado: {
       icon: CheckCircle2,
