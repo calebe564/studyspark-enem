@@ -23,6 +23,37 @@ export type PremiumGuardOptions = {
 
 type LogOutcome = "allowed" | "denied";
 
+type ActiveBlock = {
+  id: string;
+  key_type: "ip" | "resource";
+  key: string;
+  expires_at: string;
+};
+
+async function findActiveBlock(args: {
+  ip: string | null;
+  resource: string;
+}): Promise<ActiveBlock | null> {
+  const nowIso = new Date().toISOString();
+  const orParts: string[] = [`and(key_type.eq.resource,key.eq.${args.resource})`];
+  if (args.ip && args.ip.length > 0) {
+    orParts.push(`and(key_type.eq.ip,key.eq.${args.ip})`);
+  }
+  const { data, error } = await supabaseAdmin
+    .from("premium_access_blocks")
+    .select("id,key_type,key,expires_at")
+    .is("revoked_at", null)
+    .gt("expires_at", nowIso)
+    .or(orParts.join(","))
+    .limit(1);
+  if (error) {
+    console.error("[premium-guard] block lookup failed", error);
+    return null; // fail open — don't punish users for an infra glitch
+  }
+  const row = (data ?? [])[0];
+  return row ? (row as unknown as ActiveBlock) : null;
+}
+
 function safeRequestContext() {
   try {
     return {
