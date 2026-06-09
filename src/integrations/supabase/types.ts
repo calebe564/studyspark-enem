@@ -948,6 +948,56 @@ export type Database = {
         }
         Relationships: []
       }
+      premium_access_blocks: {
+        Row: {
+          created_at: string
+          created_by_alert_id: string | null
+          created_by_user: string | null
+          expires_at: string
+          id: string
+          key: string
+          key_type: string
+          metadata: Json
+          reason: string
+          revoked_at: string | null
+          revoked_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by_alert_id?: string | null
+          created_by_user?: string | null
+          expires_at: string
+          id?: string
+          key: string
+          key_type: string
+          metadata?: Json
+          reason: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by_alert_id?: string | null
+          created_by_user?: string | null
+          expires_at?: string
+          id?: string
+          key?: string
+          key_type?: string
+          metadata?: Json
+          reason?: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "premium_access_blocks_created_by_alert_id_fkey"
+            columns: ["created_by_alert_id"]
+            isOneToOne: false
+            referencedRelation: "premium_access_alerts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       premium_access_logs: {
         Row: {
           created_at: string

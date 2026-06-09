@@ -6,12 +6,14 @@ import {
   getPremiumAlertDetail,
   acknowledgePremiumAlert,
 } from "@/lib/premium-alerts.functions";
+import { createPremiumBlock } from "@/lib/premium-blocks.functions";
 import {
   ArrowLeft,
   AlertTriangle,
   CheckCircle2,
   RefreshCw,
   ShieldAlert,
+  ShieldOff,
   Network,
   User as UserIcon,
   Clock,
@@ -53,8 +55,10 @@ function AlertDetailPage() {
   const { alertId } = Route.useParams();
   const detail = useServerFn(getPremiumAlertDetail);
   const ack = useServerFn(acknowledgePremiumAlert);
+  const block = useServerFn(createPremiumBlock);
   const qc = useQueryClient();
   const [limit, setLimit] = useState(200);
+  const [ttl, setTtl] = useState(60);
 
   const { data, isLoading, refetch, isFetching, error } = useQuery({
     queryKey: ["premium-alert-detail", alertId, limit],
@@ -66,6 +70,25 @@ function AlertDetailPage() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["premium-alert-detail", alertId] });
       qc.invalidateQueries({ queryKey: ["premium-alerts"] });
+    },
+  });
+
+  const blockMut = useMutation({
+    mutationFn: () => {
+      if (!data) throw new Error("alerta não carregado");
+      const a = data.alert;
+      return block({
+        data: {
+          keyType: a.alert_type === "ip_spike" ? "ip" : "resource",
+          key: a.alert_key,
+          ttlMinutes: ttl,
+          reason: `manual_block: pico ${a.alert_type} (${a.denied_count} negadas em ${a.window_minutes} min)`,
+          alertId: a.id,
+        },
+      });
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["premium-blocks"] });
     },
   });
 
@@ -142,6 +165,43 @@ function AlertDetailPage() {
           )}
         </div>
       </header>
+
+      {/* Mitigation action */}
+      <div className="mb-6 rounded-xl border border-rose-500/20 bg-rose-500/[0.04] p-4 flex flex-wrap items-center gap-3">
+        <ShieldOff className="w-5 h-5 text-rose-300" />
+        <div className="text-sm">
+          <div className="font-semibold text-rose-200">Bloquear agora</div>
+          <div className="text-xs text-white/60">
+            Cria uma mitigação manual para {isResource ? "este recurso" : "este IP"} pelo tempo escolhido.
+            Tentativas futuras serão negadas com motivo {isResource ? "blocked_resource" : "blocked_ip"}.
+          </div>
+        </div>
+        <div className="ml-auto flex items-center gap-2">
+          <select
+            value={ttl}
+            onChange={(e) => setTtl(Number(e.target.value))}
+            className="text-xs px-2 py-1.5 rounded-lg bg-white/5 border border-white/10"
+          >
+            {[15, 30, 60, 120, 240, 720, 1440].map((n) => (
+              <option key={n} value={n} className="bg-slate-900">
+                {n >= 60 ? `${n / 60}h` : `${n} min`}
+              </option>
+            ))}
+          </select>
+          <button
+            onClick={() => blockMut.mutate()}
+            disabled={blockMut.isPending || blockMut.isSuccess}
+            className="text-xs px-3 py-2 rounded-lg bg-rose-500/20 text-rose-200 hover:bg-rose-500/30 disabled:opacity-50"
+          >
+            {blockMut.isSuccess ? "Bloqueio criado ✓" : blockMut.isPending ? "Bloqueando…" : "Bloquear agora"}
+          </button>
+        </div>
+        {blockMut.error ? (
+          <div className="basis-full text-xs text-rose-300">
+            Erro: {(blockMut.error as Error).message}
+          </div>
+        ) : null}
+      </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">

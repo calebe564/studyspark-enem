@@ -23,6 +23,37 @@ export type PremiumGuardOptions = {
 
 type LogOutcome = "allowed" | "denied";
 
+type ActiveBlock = {
+  id: string;
+  key_type: "ip" | "resource";
+  key: string;
+  expires_at: string;
+};
+
+async function findActiveBlock(args: {
+  ip: string | null;
+  resource: string;
+}): Promise<ActiveBlock | null> {
+  const nowIso = new Date().toISOString();
+  const orParts: string[] = [`and(key_type.eq.resource,key.eq.${args.resource})`];
+  if (args.ip && args.ip.length > 0) {
+    orParts.push(`and(key_type.eq.ip,key.eq.${args.ip})`);
+  }
+  const { data, error } = await supabaseAdmin
+    .from("premium_access_blocks")
+    .select("id,key_type,key,expires_at")
+    .is("revoked_at", null)
+    .gt("expires_at", nowIso)
+    .or(orParts.join(","))
+    .limit(1);
+  if (error) {
+    console.error("[premium-guard] block lookup failed", error);
+    return null; // fail open — don't punish users for an infra glitch
+  }
+  const row = (data ?? [])[0];
+  return row ? (row as unknown as ActiveBlock) : null;
+}
+
 function safeRequestContext() {
   try {
     return {
@@ -91,15 +122,18 @@ export async function ensurePremium(
   options: PremiumGuardOptions,
 ): Promise<PremiumCheck> {
   const { resource, metadata } = options;
+  const ctx = safeRequestContext();
 
-  const [{ data: hasSub, error: subErr }, { data: roleRows, error: roleErr }] =
-    await Promise.all([
-      supabaseAdmin.rpc("has_active_subscription", { _user_id: userId }),
-      supabaseAdmin.from("user_roles").select("role").eq("user_id", userId),
-    ]);
-
-  if (subErr || roleErr) {
-    console.error("[premium-guard] lookup failed", { subErr, roleErr });
+  // 1) Active block check (auto-mitigation). Admins still bypass blocks
+  //    so they don't get locked out of admin UI by a runaway IP rule —
+  //    but we only know admin status after the role lookup, so do that
+  //    cheaply first to allow admins through immediately.
+  const { data: roleRows, error: roleErr } = await supabaseAdmin
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId);
+  if (roleErr) {
+    console.error("[premium-guard] role lookup failed", roleErr);
     await logAttempt({
       userId,
       resource,
@@ -107,16 +141,52 @@ export async function ensurePremium(
       reason: "lookup_failed",
       isAdmin: false,
       hasActiveSubscription: false,
-      extra: {
-        ...(metadata ?? {}),
-        subError: subErr?.message ?? null,
-        roleError: roleErr?.message ?? null,
-      },
+      extra: { ...(metadata ?? {}), roleError: roleErr.message },
+    });
+    throw new Response("Falha ao validar assinatura.", { status: 500 });
+  }
+  const isAdmin = (roleRows ?? []).some((r) => r.role === "admin");
+
+  if (!isAdmin) {
+    const block = await findActiveBlock({ ip: ctx.ip, resource });
+    if (block) {
+      await logAttempt({
+        userId,
+        resource,
+        outcome: "denied",
+        reason: block.key_type === "ip" ? "blocked_ip" : "blocked_resource",
+        isAdmin,
+        hasActiveSubscription: false,
+        extra: {
+          ...(metadata ?? {}),
+          block_id: block.id,
+          block_key: block.key,
+          block_expires_at: block.expires_at,
+        },
+      });
+      throw new Response("Acesso temporariamente bloqueado.", { status: 403 });
+    }
+  }
+
+  const { data: hasSub, error: subErr } = await supabaseAdmin.rpc(
+    "has_active_subscription",
+    { _user_id: userId },
+  );
+
+  if (subErr) {
+    console.error("[premium-guard] sub lookup failed", subErr);
+    await logAttempt({
+      userId,
+      resource,
+      outcome: "denied",
+      reason: "lookup_failed",
+      isAdmin,
+      hasActiveSubscription: false,
+      extra: { ...(metadata ?? {}), subError: subErr.message },
     });
     throw new Response("Falha ao validar assinatura.", { status: 500 });
   }
 
-  const isAdmin = (roleRows ?? []).some((r) => r.role === "admin");
   const hasActiveSubscription = hasSub === true;
 
   if (!isAdmin && !hasActiveSubscription) {

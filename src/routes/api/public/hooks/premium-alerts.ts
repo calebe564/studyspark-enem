@@ -21,6 +21,13 @@ const RESOURCE_THRESHOLD = 15; // denied attempts per resource in the window
 const IP_THRESHOLD = 10;       // denied attempts per IP in the window
 const MAX_KEYS_PER_TYPE = 200; // hard cap to keep this cheap
 
+// Auto-mitigation: after this many alerts within ESCALATION_WINDOW_MIN
+// for the same (alert_type, alert_key), auto-create a temporary block.
+const ESCALATION_ALERTS = 3;
+const ESCALATION_WINDOW_MIN = 60;
+const AUTO_BLOCK_TTL_MIN_IP = 60;        // 1h for IPs
+const AUTO_BLOCK_TTL_MIN_RESOURCE = 30;  // 30 min for resources
+
 type DeniedRow = {
   resource: string | null;
   user_id: string | null;
@@ -128,19 +135,91 @@ async function detect() {
   collect(byIp, "ip_spike", IP_THRESHOLD);
 
   const fired: typeof candidates = [];
+  const autoBlocks: Array<{
+    alert_type: string;
+    key: string;
+    block_id: string;
+    expires_at: string;
+  }> = [];
+
   for (const c of candidates) {
     const recent = await hasRecentAlert(c.alert_type, c.alert_key);
     if (recent) continue;
-    const { error: insErr } = await supabaseAdmin
+    const { data: inserted, error: insErr } = await supabaseAdmin
       .from("premium_access_alerts")
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      .insert(c as any);
+      .insert(c as any)
+      .select("id")
+      .single();
     if (insErr) {
       console.error("[premium-alerts] insert failed", insErr, c);
       continue;
     }
     console.warn("[premium-alerts] SPIKE", c);
     fired.push(c);
+
+    // Auto-mitigation: count recent alerts (including this one) for the
+    // same (type, key). If escalated, install a temporary block.
+    const escSince = new Date(Date.now() - ESCALATION_WINDOW_MIN * 60_000).toISOString();
+    const { count: alertCount } = await supabaseAdmin
+      .from("premium_access_alerts")
+      .select("id", { count: "exact", head: true })
+      .eq("alert_type", c.alert_type)
+      .eq("alert_key", c.alert_key)
+      .gte("created_at", escSince);
+
+    if ((alertCount ?? 0) < ESCALATION_ALERTS) continue;
+
+    // Skip if there is already an active block for this key.
+    const nowIso = new Date().toISOString();
+    const keyType = c.alert_type === "ip_spike" ? "ip" : "resource";
+    const { data: existingBlocks } = await supabaseAdmin
+      .from("premium_access_blocks")
+      .select("id")
+      .eq("key_type", keyType)
+      .eq("key", c.alert_key)
+      .is("revoked_at", null)
+      .gt("expires_at", nowIso)
+      .limit(1);
+    if ((existingBlocks?.length ?? 0) > 0) continue;
+
+    const ttlMin = keyType === "ip" ? AUTO_BLOCK_TTL_MIN_IP : AUTO_BLOCK_TTL_MIN_RESOURCE;
+    const expiresAt = new Date(Date.now() + ttlMin * 60_000).toISOString();
+    const { data: blockRow, error: blockErr } = await supabaseAdmin
+      .from("premium_access_blocks")
+      .insert({
+        key_type: keyType,
+        key: c.alert_key,
+        reason: `auto_mitigation: ${alertCount} alertas em ${ESCALATION_WINDOW_MIN} min`,
+        expires_at: expiresAt,
+        created_by_alert_id: (inserted as { id: string } | null)?.id ?? null,
+        metadata: {
+          source: "auto_mitigation",
+          alert_count: alertCount,
+          window_minutes: ESCALATION_WINDOW_MIN,
+          denied_count: c.denied_count,
+          unique_users: c.unique_users,
+        },
+      })
+      .select("id,expires_at")
+      .single();
+    if (blockErr) {
+      console.error("[premium-alerts] auto-block insert failed", blockErr, c);
+      continue;
+    }
+    const b = blockRow as { id: string; expires_at: string };
+    console.warn("[premium-alerts] AUTO-BLOCK", {
+      key_type: keyType,
+      key: c.alert_key,
+      ttl_min: ttlMin,
+      alert_count: alertCount,
+    });
+    autoBlocks.push({
+      alert_type: c.alert_type,
+      key: c.alert_key,
+      block_id: b.id,
+      expires_at: b.expires_at,
+    });
   }
 
   return {
@@ -148,6 +227,7 @@ async function detect() {
     candidates: candidates.length,
     fired: fired.length,
     fired_alerts: fired,
+    auto_blocks: autoBlocks,
     window_minutes: WINDOW_MINUTES,
   };
 }
