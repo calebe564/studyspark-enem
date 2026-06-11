@@ -54,7 +54,7 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.setTextColor(200, 200, 210);
-  doc.text("Painel do Responsável · Identidade Be.", M, 58);
+  doc.text("Painel do Responsável · Identidade NA.", M, 58);
 
   doc.setFontSize(9);
   doc.setTextColor(255, 165, 100);

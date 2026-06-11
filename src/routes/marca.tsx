@@ -11,7 +11,7 @@ export const Route = createFileRoute("/marca")({
   head: () => ({
     meta: [
       { title: "Identidade Norta Academy — A marca da aprovação" },
-      { name: "description", content: "Conheça a identidade oficial do Norta Academy: mascote Be., linguagem própria, slogans e o estilo que une a comunidade rumo à aprovação." },
+      { name: "description", content: "Conheça a identidade oficial do Norta Academy: mascote NA, linguagem própria, slogans e o estilo que une a comunidade rumo à aprovação." },
     ],
   }),
 });
@@ -26,8 +26,8 @@ const slogans = [
 ];
 
 const lexicon = [
-  { word: "Bezera", meaning: "Como chamamos quem é da casa. Aluno + da Be.", emoji: "🦊" },
-  { word: "Modo Be.", meaning: "Estado mental de foco extremo. Sem ruído, só evolução.", emoji: "⚡" },
+  { word: "Bezera", meaning: "Como chamamos quem é da casa. Aluno + da NA.", emoji: "🦊" },
+  { word: "Modo NA", meaning: "Estado mental de foco extremo. Sem ruído, só evolução.", emoji: "⚡" },
   { word: "Sprintar", meaning: "Acelerar nos últimos 30 dias antes da prova.", emoji: "🏃" },
   { word: "Aprovódromo", meaning: "Nosso ranking. Quem tá na frente, tá perto da vaga.", emoji: "🏁" },
   { word: "Treta TRI", meaning: "Quando você acerta a difícil e erra a fácil. Acontece.", emoji: "🎯" },
@@ -144,7 +144,7 @@ export default function MarcaPage() {
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
                   <div>
                     <div className="text-[10px] tracking-[0.3em] text-primary font-bold">MASCOTE OFICIAL</div>
-                    <div className="font-display text-3xl font-black text-white">Be.</div>
+                    <div className="font-display text-3xl font-black text-white">NA</div>
                     <div className="text-xs text-slate-400">a raposa que não dorme antes da prova</div>
                   </div>
                   <Badge variant="secondary" className="bg-amber-400/20 text-amber-300 border border-amber-400/40">est. 2024</Badge>
@@ -200,7 +200,7 @@ export default function MarcaPage() {
               <div className="font-display text-4xl md:text-7xl font-black text-white leading-[0.95] max-w-4xl">
                 "{slogans[picked].text}"
               </div>
-              <div className="mt-8 text-xs tracking-[0.3em] text-slate-500">— NORTA · BE. {String(picked+1).padStart(2,"0")}/{String(slogans.length).padStart(2,"0")}</div>
+              <div className="mt-8 text-xs tracking-[0.3em] text-slate-500">— NORTA · NA {String(picked+1).padStart(2,"0")}/{String(slogans.length).padStart(2,"0")}</div>
             </div>
           </Card>
 
@@ -220,7 +220,7 @@ export default function MarcaPage() {
         <div className="mb-10">
           <div className="text-xs tracking-[0.3em] text-primary font-bold mb-2">DICIONÁRIO DA CASA</div>
           <h2 className="font-display text-4xl md:text-5xl font-black">A gente fala <span className="text-gradient">a mesma língua.</span></h2>
-          <p className="text-muted-foreground mt-3 max-w-2xl">Palavras que só quem é da Be. entende. Compartilha o vocabulário, fortalece o pertencimento.</p>
+          <p className="text-muted-foreground mt-3 max-w-2xl">Palavras que só quem é da NA entende. Compartilha o vocabulário, fortalece o pertencimento.</p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {lexicon.map((l, i) => (
@@ -273,7 +273,7 @@ export default function MarcaPage() {
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="text-xs tracking-[0.3em] text-primary font-bold mb-2">CULTURA</div>
           <h2 className="font-display text-4xl md:text-5xl font-black">Como a gente <span className="text-gradient">se trata aqui.</span></h2>
-          <p className="text-muted-foreground mt-4">Quatro acordos que todo mundo na Be. assina, mesmo sem assinar.</p>
+          <p className="text-muted-foreground mt-4">Quatro acordos que todo mundo na NA assina, mesmo sem assinar.</p>
         </div>
         <div className="grid md:grid-cols-2 gap-5">
           {community.map((c, i) => (
