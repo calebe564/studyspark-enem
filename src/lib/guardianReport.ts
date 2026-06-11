@@ -248,7 +248,7 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(130, 130, 140);
-    doc.text("Norta · A casa de quem passa.", M, H - 24);
+    doc.text("Norta Academy · Direção para a Aprovação.", M, H - 24);
     doc.text(`Página ${p} de ${pages}`, W - M, H - 24, { align: "right" });
   }
 

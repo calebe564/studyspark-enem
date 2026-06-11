@@ -422,8 +422,8 @@ function SprintEnemPage() {
             </div>
             <ul className="space-y-2 text-sm">
               {[
-                { d: 11, t: "Simulado Norta #07", k: "LC + CH" },
-                { d: 13, t: "Simulado Norta #08", k: "CN + MT" },
+                { d: 11, t: "Simulado Norta Academy #07", k: "LC + CH" },
+                { d: 13, t: "Simulado Norta Academy #08", k: "CN + MT" },
                 { d: 15, t: "INEP 2023", k: "Oficial" },
                 { d: 17, t: "INEP 2022", k: "Oficial" },
                 { d: 19, t: "Misto Final", k: "90 questões" },

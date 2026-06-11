@@ -205,7 +205,7 @@ function CheckoutPage() {
                   </Badge>
                 </div>
                 <div className="text-xs uppercase tracking-wider opacity-90">Plano anual</div>
-                <h3 className="font-display font-bold text-2xl mt-1">Norta Elite</h3>
+                <h3 className="font-display font-bold text-2xl mt-1">Norta Academy Elite</h3>
                 <p className="text-sm opacity-90 mt-1">Acesso completo até a aprovação</p>
               </div>
 
