@@ -7,11 +7,11 @@ export function Footer() {
         <div>
           <div className="flex items-center gap-3 mb-3">
             <NortaIcon size={32} />
-            <span className="font-display tracking-[0.2em] text-[#c9a96e]" style={{ fontWeight: 200 }}>
-              NORTA
+            <span className="font-display tracking-[0.18em] text-foreground" style={{ fontWeight: 700 }}>
+              NORTA <span className="opacity-60 font-light">ACADEMY</span>
             </span>
           </div>
-          <p className="text-sm text-muted-foreground">A plataforma de estudos que organiza a sua preparação para o ENEM.</p>
+          <p className="text-sm text-muted-foreground">Direção para a Aprovação. Plataforma premium de alta performance para ENEM, vestibulares e concursos.</p>
         </div>
 
         <div>
