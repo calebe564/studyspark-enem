@@ -11,7 +11,7 @@ export const Route = createFileRoute("/marca")({
   head: () => ({
     meta: [
       { title: "Identidade Norta Academy — A marca da aprovação" },
-      { name: "description", content: "Conheça a identidade oficial do Norta Academy: mascote Be., linguagem própria, slogans e o estilo que une a comunidade rumo à aprovação." },
+      { name: "description", content: "Conheça a identidade oficial do Norta Academy: mascote NA, linguagem própria, slogans e o estilo que une a comunidade rumo à aprovação." },
     ],
   }),
 });
