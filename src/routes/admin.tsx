@@ -11,7 +11,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
   head: () => ({
     meta: [
-      { title: "Admin · Norta" },
+      { title: "Admin · Norta Academy" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

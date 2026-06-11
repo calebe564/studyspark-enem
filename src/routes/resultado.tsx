@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 export const Route = createFileRoute("/resultado")({
   head: () => ({
     meta: [
-      { title: "Seu resultado — Norta" },
+      { title: "Seu resultado — Norta Academy" },
       { name: "description", content: "Veja sua análise completa e desbloqueie o plano de estudos personalizado." },
     ],
   }),

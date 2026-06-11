@@ -178,7 +178,7 @@ function CheckoutReturn() {
             <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto" />
             <h1 className="font-display font-bold text-3xl">Pagamento confirmado!</h1>
             <p className="text-muted-foreground">
-              Bem-vindo ao Norta Premium. Estamos te levando para o dashboard.
+              Bem-vindo ao Norta Academy Premium. Estamos te levando para o dashboard.
             </p>
           </>
         )}

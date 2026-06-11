@@ -29,8 +29,8 @@ import {
 export const Route = createFileRoute("/comunidade")({
   head: () => ({
     meta: [
-      { title: "Comunidade — Bom Estudo" },
-      { name: "description", content: "Grupos, fóruns e discussões da comunidade Bom Estudo." },
+      { title: "Comunidade — Norta Academy" },
+      { name: "description", content: "Grupos, fóruns e discussões da comunidade Norta Academy." },
     ],
   }),
   component: () => (

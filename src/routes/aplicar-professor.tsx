@@ -20,8 +20,8 @@ export const Route = createFileRoute("/aplicar-professor")({
   component: ApplyTeacherPage,
   head: () => ({
     meta: [
-      { title: "Aplicar para Professor · Norta" },
-      { name: "description", content: "Candidate-se para ser professor na plataforma Norta." },
+      { title: "Aplicar para Professor · Norta Academy" },
+      { name: "description", content: "Candidate-se para ser professor na plataforma Norta Academy." },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

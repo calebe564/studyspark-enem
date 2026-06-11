@@ -12,9 +12,9 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/perfil")({
   head: () => ({
     meta: [
-      { title: "Meu Perfil — Norta" },
+      { title: "Meu Perfil — Norta Academy" },
       { name: "description", content: "Avatar, nível, badges, títulos e molduras. Mostre sua jornada." },
-      { property: "og:title", content: "Meu Perfil — Norta" },
+      { property: "og:title", content: "Meu Perfil — Norta Academy" },
       { property: "og:description", content: "Perfil gamificado de estudante." },
     ],
   }),

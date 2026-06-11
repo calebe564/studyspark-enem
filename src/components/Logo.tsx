@@ -1,42 +1,48 @@
 import { Link } from "@tanstack/react-router";
 
 /**
- * BOM ESTUDO — Marca oficial.
+ * NORTA ACADEMY — Marca oficial.
  *
- * Wordmark moderno minimalista com chapéu de formatura integrado no "O" de "Bom",
- * levemente inclinado. Paleta: azul escuro, branco e dourado suave.
+ * Identidade premium, minimalista e tecnológica.
+ * Conceito: "Direção para a Aprovação" — uma seta/agulha de bússola
+ * apontando para o norte, integrada em um quadrado preto com acento
+ * vermelho.
+ *
+ * Paleta:
+ *   #0F0F0F  preto
+ *   #E53935  vermelho
+ *   #FFFFFF  branco
  *
  * Componentes exportados:
- *  - <BomEstudoIcon />   → ícone quadrado (favicon / mobile / avatar)
- *  - <Logo />            → versão horizontal com wordmark
+ *  - <NortaAcademyIcon />   → ícone quadrado (favicon / mobile / avatar)
+ *  - <Logo />               → versão horizontal com wordmark
  */
 
-const NAVY = "#0A1A3A";       // azul escuro
-const NAVY_DEEP = "#050d1f";
-const WHITE = "#ffffff";
-const GOLD = "#D4B26A";       // dourado suave
-const GOLD_LIGHT = "#E9CC8A";
+const BLACK = "#0F0F0F";
+const RED = "#E53935";
+const WHITE = "#FFFFFF";
 
 /* -------------------------------------------------------------------------- */
-/*  Ícone — "O" com chapéu (usa-se como favicon / mobile / app icon)          */
+/*  Ícone — agulha apontando para o norte                                     */
 /* -------------------------------------------------------------------------- */
 
 type IconProps = {
   size?: number;
-  /** "dark" = fundo escuro (usa branco/dourado); "light" = fundo claro (usa navy/dourado) */
+  /** "dark" = fundo escuro (ícone com fundo preto sólido); "light" = inverte para tela branca */
   variant?: "dark" | "light";
   /** Se true, desenha um quadrado arredondado de fundo (modo app icon / favicon). */
   withBackdrop?: boolean;
   className?: string;
 };
 
-export function BomEstudoIcon({
+export function NortaAcademyIcon({
   size = 32,
   variant = "dark",
-  withBackdrop = false,
+  withBackdrop = true,
   className = "",
 }: IconProps) {
-  const ring = variant === "light" ? NAVY : WHITE;
+  const bg = variant === "light" ? WHITE : BLACK;
+  const fg = variant === "light" ? BLACK : WHITE;
 
   return (
     <svg
@@ -49,65 +55,21 @@ export function BomEstudoIcon({
       role="img"
     >
       {withBackdrop && (
-        <>
-          <rect width="64" height="64" rx="14" fill={NAVY} />
-          <rect
-            width="64"
-            height="64"
-            rx="14"
-            fill="url(#beGrad)"
-            opacity="0.35"
-          />
-          <defs>
-            <linearGradient id="beGrad" x1="0" y1="0" x2="64" y2="64">
-              <stop offset="0%" stopColor={NAVY} />
-              <stop offset="100%" stopColor={NAVY_DEEP} />
-            </linearGradient>
-          </defs>
-        </>
+        <rect width="64" height="64" rx="14" fill={bg} />
       )}
 
-      {/* O — anel principal */}
-      <circle
-        cx="32"
-        cy="36"
-        r="16"
-        stroke={ring}
-        strokeWidth="3.25"
-        fill="none"
-      />
+      {/* Agulha norte (triângulo vermelho) */}
+      <path d="M 32 10 L 42 34 L 32 28 Z" fill={RED} />
+      {/* Agulha sul (triângulo claro) */}
+      <path d="M 32 54 L 22 30 L 32 36 Z" fill={fg} opacity="0.85" />
+      {/* Eixo central */}
+      <circle cx="32" cy="32" r="2.2" fill={fg} />
 
-      {/* Chapéu de formatura — levemente inclinado (~ -12°), integrado no topo do O */}
-      <g transform="rotate(-12 32 20)">
-        {/* Mortarboard (placa quadrada) */}
-        <path
-          d="M 32 10 L 52 18 L 32 26 L 12 18 Z"
-          fill={GOLD}
-        />
-        <path
-          d="M 32 10 L 52 18 L 32 26 L 12 18 Z"
-          fill={GOLD_LIGHT}
-          opacity="0.45"
-        />
-        {/* Base/cap (cilindro do chapéu) — fica encaixada no topo do O */}
-        <path
-          d="M 22 21 Q 32 28 42 21 L 42 25 Q 32 31 22 25 Z"
-          fill={GOLD}
-        />
-        {/* Borla (tassel) */}
-        <line
-          x1="46"
-          y1="18"
-          x2="50"
-          y2="30"
-          stroke={GOLD}
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-        <circle cx="50.5" cy="31.5" r="2" fill={GOLD_LIGHT} />
-        {/* Botão central da placa */}
-        <circle cx="32" cy="18" r="1.4" fill={NAVY} opacity="0.85" />
-      </g>
+      {/* Marcadores cardinais (N / S / L / O) */}
+      <circle cx="32" cy="6" r="1.4" fill={RED} />
+      <circle cx="32" cy="58" r="1" fill={fg} opacity="0.55" />
+      <circle cx="6" cy="32" r="1" fill={fg} opacity="0.55" />
+      <circle cx="58" cy="32" r="1" fill={fg} opacity="0.55" />
     </svg>
   );
 }
@@ -119,7 +81,7 @@ export function BomEstudoIcon({
 type LogoProps = {
   className?: string;
   showTagline?: boolean;
-  /** "dark" para fundos escuros (texto claro); "light" para fundos claros (texto navy) */
+  /** "dark" para fundos escuros (texto branco); "light" para fundos claros (texto preto) */
   variant?: "dark" | "light";
   iconSize?: number;
   /** Se true, esconde o wordmark (somente ícone). Útil para mobile/colapsado. */
@@ -133,39 +95,50 @@ export function Logo({
   iconSize = 34,
   iconOnly = false,
 }: LogoProps) {
-  const wordPrimary = variant === "light" ? NAVY : WHITE;
-  const wordSecondary = variant === "light" ? NAVY : "#E6ECF7";
-  const accent = GOLD;
-  const lineColor = variant === "light" ? NAVY : WHITE;
+  const wordPrimary = variant === "light" ? BLACK : WHITE;
+  const accent = RED;
+  const lineColor = variant === "light" ? BLACK : WHITE;
 
   return (
     <Link
       to="/"
       className={`flex items-center gap-3 shrink-0 min-w-0 ${className}`}
-      aria-label="Norta — Página inicial"
+      aria-label="Norta Academy — Página inicial"
     >
-      <BomEstudoIcon size={iconSize} variant={variant} />
+      <NortaAcademyIcon size={iconSize} variant={variant} />
 
       {!iconOnly && (
         <span className="flex flex-col leading-none">
           <span
             className="font-display flex items-baseline gap-1"
             style={{
-              fontWeight: 600,
-              letterSpacing: "0.18em",
+              fontWeight: 700,
+              letterSpacing: "0.14em",
               fontSize: "1.05rem",
             }}
           >
             <span style={{ color: wordPrimary }}>NORTA</span>
             <span
+              style={{
+                color: wordPrimary,
+                opacity: 0.65,
+                fontWeight: 300,
+                letterSpacing: "0.18em",
+                marginLeft: 2,
+              }}
+            >
+              ACADEMY
+            </span>
+            <span
               aria-hidden="true"
               className="inline-block"
               style={{
-                width: 4,
-                height: 4,
+                width: 5,
+                height: 5,
                 borderRadius: 9999,
                 background: accent,
                 transform: "translateY(-2px)",
+                marginLeft: 2,
               }}
             />
           </span>
@@ -174,27 +147,27 @@ export function Logo({
               <span
                 aria-hidden="true"
                 className="mt-1.5 block h-px w-full"
-                style={{ background: lineColor, opacity: 0.25 }}
+                style={{ background: lineColor, opacity: 0.2 }}
               />
               <span
                 className="mt-1.5 text-[9px] uppercase"
                 style={{
                   color: wordPrimary,
-                  opacity: 0.55,
-                  letterSpacing: "0.45em",
-                  fontWeight: 400,
+                  opacity: 0.6,
+                  letterSpacing: "0.4em",
+                  fontWeight: 500,
                 }}
               >
-                Aprovação ENEM
+                Direção para a Aprovação
               </span>
             </>
           )}
         </span>
       )}
     </Link>
-
   );
 }
 
-/* Compat: alguns lugares ainda importam NortaIcon — mantém alias. */
-export const NortaIcon = BomEstudoIcon;
+/* Compat: aliases mantidos para não quebrar imports existentes. */
+export const NortaIcon = NortaAcademyIcon;
+export const BomEstudoIcon = NortaAcademyIcon;

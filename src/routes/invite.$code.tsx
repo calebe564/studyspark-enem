@@ -13,9 +13,9 @@ export const Route = createFileRoute("/invite/$code")({
   component: InvitePage,
   head: ({ params }) => ({
     meta: [
-      { title: `Você foi convidado — Bom Estudo` },
+      { title: `Você foi convidado — Norta Academy` },
       { name: "description", content: `Use o convite ${params.code} e ganhe bônus exclusivos para estudar pro ENEM.` },
-      { property: "og:title", content: "Você foi convidado para o Bom Estudo" },
+      { property: "og:title", content: "Você foi convidado para o Norta Academy" },
       { property: "og:description", content: "Plano de estudos com IA + recompensas exclusivas. Ative seu bônus agora." },
     ],
   }),
@@ -59,7 +59,7 @@ function InvitePage() {
             {referrer === null && <>Convite ativo</>}
             {referrer && referrer !== "loading" && (
               <>
-                <span className="text-primary">{referrer.display_name}</span> te convidou para o Bom Estudo
+                <span className="text-primary">{referrer.display_name}</span> te convidou para o Norta Academy
               </>
             )}
           </h1>
@@ -92,7 +92,7 @@ function InvitePage() {
       </Card>
 
       <div className="mt-6 flex items-center gap-2 text-muted-foreground text-xs">
-        <NortaIcon size={20} /> Bom Estudo · Plataforma ENEM
+        <NortaIcon size={20} /> Norta Academy · Plataforma ENEM
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ export const Route = createFileRoute("/unauthorized")({
   component: UnauthorizedPage,
   head: () => ({
     meta: [
-      { title: "Acesso negado · Norta" },
+      { title: "Acesso negado · Norta Academy" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

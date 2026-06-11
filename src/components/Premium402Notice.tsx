@@ -47,7 +47,7 @@ export function Premium402Notice({
             Conteúdo exclusivo do plano Premium
           </h3>
           <p className="text-sm text-white/75 leading-relaxed">
-            Para acessar {context}, ative o plano <strong>Norta Elite Anual</strong>{" "}
+            Para acessar {context}, ative o plano <strong>Norta Academy Elite Anual</strong>{" "}
             e desbloqueie aulas completas, simulados oficiais e correção de
             redação ilimitada.
           </p>

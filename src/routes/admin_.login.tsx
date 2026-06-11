@@ -11,7 +11,7 @@ export const Route = createFileRoute("/admin_/login")({
   component: AdminLogin,
   head: () => ({
     meta: [
-      { title: "Acesso administrativo · Norta" },
+      { title: "Acesso administrativo · Norta Academy" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
@@ -163,7 +163,7 @@ function AdminLogin() {
             <span className="bg-gradient-to-r from-fuchsia-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">comanda a aprovação.</span>
           </h1>
           <p className="text-white/50 text-base leading-relaxed mb-10">
-            Console administrativo do Norta. Controle total da plataforma — usuários, financeiro, conteúdo, IA, simulados e comunidade em um único lugar.
+            Console administrativo do Norta Academy. Controle total da plataforma — usuários, financeiro, conteúdo, IA, simulados e comunidade em um único lugar.
           </p>
           <div className="grid grid-cols-2 gap-3">
             {[
@@ -188,7 +188,7 @@ function AdminLogin() {
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-fuchsia-500 to-cyan-400 grid place-items-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <div className="font-display font-bold">Norta Admin</div>
+            <div className="font-display font-bold">Norta Academy · Admin</div>
           </div>
 
           <div className="rounded-2xl bg-gradient-to-b from-white/[0.05] to-white/[0.02] border border-white/10 p-7 backdrop-blur-xl shadow-[0_24px_60px_-20px_rgba(168,85,247,0.4)]">

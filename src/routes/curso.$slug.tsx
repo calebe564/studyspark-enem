@@ -16,7 +16,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/curso/$slug")({
   head: () => ({
     meta: [
-      { title: "Curso — Bom Estudo Marketplace" },
+      { title: "Curso — Norta Academy Marketplace" },
       { name: "description", content: "Compre cursos premium de professores especialistas em ENEM." },
     ],
   }),

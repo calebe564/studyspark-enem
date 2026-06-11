@@ -15,7 +15,7 @@ export const Route = createFileRoute("/admin/professores")({
   component: AdminTeachersPage,
   head: () => ({
     meta: [
-      { title: "Professores · Admin Norta" },
+      { title: "Professores · Admin Norta Academy" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

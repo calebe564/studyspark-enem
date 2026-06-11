@@ -21,7 +21,7 @@ import { getAvatarState, selectAvatar, toggleFavoriteAvatar } from "@/lib/avatar
 export const Route = createFileRoute("/avatares")({
   head: () => ({
     meta: [
-      { title: "Avatares — Norta" },
+      { title: "Avatares — Norta Academy" },
       { name: "description", content: "Sistema de avatares com categorias, favoritos e desbloqueáveis por XP, ranking e premium." },
     ],
   }),

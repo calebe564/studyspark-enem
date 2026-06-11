@@ -34,7 +34,7 @@ export const Route = createFileRoute("/lives/$id")({
   component: LessonRoom,
   head: () => ({
     meta: [
-      { title: "Aula ao vivo · Norta" },
+      { title: "Aula ao vivo · Norta Academy" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

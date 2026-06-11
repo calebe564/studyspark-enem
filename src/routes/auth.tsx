@@ -36,7 +36,7 @@ export const Route = createFileRoute("/auth")({
   }),
   head: () => ({
     meta: [
-      { title: "Entrar — Norta" },
+      { title: "Entrar — Norta Academy" },
       { name: "description", content: "Entre para salvar seu plano de estudos personalizado." },
     ],
   }),

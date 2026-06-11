@@ -21,9 +21,9 @@ import { Premium402Notice, isPremium402Error } from "@/components/Premium402Noti
 export const Route = createFileRoute("/aula")({
   head: () => ({
     meta: [
-      { title: "Player de Aula — Norta" },
+      { title: "Player de Aula — Norta Academy" },
       { name: "description", content: "Player premium com velocidade, anotações, bookmarks, comentários e materiais." },
-      { property: "og:title", content: "Player de Aula — Norta" },
+      { property: "og:title", content: "Player de Aula — Norta Academy" },
       { property: "og:description", content: "Assista, anote e domine cada aula com o player premium." },
     ],
   }),
