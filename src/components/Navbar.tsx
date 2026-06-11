@@ -133,7 +133,7 @@ const toolCategories: ToolCategory[] = [
       { to: "/recompensas", label: "Loja", icon: Store, badge: { text: "XP", className: BADGE.pro } },
       { to: "/comunidade", label: "Comunidade", icon: Users },
       { to: "/automacoes", label: "Automações", icon: Workflow, badge: { text: "AUTO", className: BADGE.auto } },
-      { to: "/marca", label: "Marca", icon: Palette, badge: { text: "Be.", className: BADGE.new } },
+      { to: "/marca", label: "Marca", icon: Palette, badge: { text: "NA", className: BADGE.new } },
     ],
   },
 ];
