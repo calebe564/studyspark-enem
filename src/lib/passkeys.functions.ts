@@ -9,7 +9,7 @@ import {
 import { getRequestHeader } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-const RP_NAME = "Bom Estudo";
+const RP_NAME = "Norta Academy";
 
 function getRpId(): string {
   const host = getRequestHeader("host") || "";

@@ -29,7 +29,7 @@ export const Route = createFileRoute("/indicacoes")({
   component: IndicacoesPage,
   head: () => ({
     meta: [
-      { title: "Indique e Ganhe — Bom Estudo" },
+      { title: "Indique e Ganhe — Norta Academy" },
       { name: "description", content: "Convide amigos, ganhe XP, moedas, badges e desbloqueie Premium gratuitamente." },
     ],
   }),
@@ -121,7 +121,7 @@ function Dashboard() {
   }, [dash]);
 
   const message = useMemo(
-    () => `Tô estudando pro ENEM no Bom Estudo e tá me ajudando muito 🚀 Use meu convite e ganhe bônus: ${link}`,
+    () => `Tô estudando pro ENEM no Norta Academy e tá me ajudando muito 🚀 Use meu convite e ganhe bônus: ${link}`,
     [link],
   );
 
@@ -142,7 +142,7 @@ function Dashboard() {
     setTimeout(() => setCopied(false), 1500);
   }
   function nativeShare() {
-    if (navigator.share) navigator.share({ title: "Bom Estudo", text: message, url: link }).catch(() => {});
+    if (navigator.share) navigator.share({ title: "Norta Academy", text: message, url: link }).catch(() => {});
     else copyLink();
   }
 
@@ -268,10 +268,10 @@ function Dashboard() {
                   <ShareBtn label="Instagram" icon={Share2} color="bg-pink-500 hover:bg-pink-600"
                     href="https://www.instagram.com/" onClick={() => { navigator.clipboard.writeText(message); toast.success("Mensagem copiada — cola no story/DM"); }} />
                   <ShareBtn label="E-mail" icon={Mail} color="bg-fuchsia-500 hover:bg-fuchsia-600"
-                    href={`mailto:${encodeURIComponent(emailInput || "")}?subject=Bom Estudo&body=${encodeURIComponent(message)}`} />
+                    href={`mailto:${encodeURIComponent(emailInput || "")}?subject=Norta Academy&body=${encodeURIComponent(message)}`} />
                 </div>
 
-                <form onSubmit={(e) => { e.preventDefault(); if (!emailInput.includes("@")) return toast.error("E-mail inválido"); window.location.href = `mailto:${emailInput}?subject=Bom Estudo&body=${encodeURIComponent(message)}`; setEmailInput(""); }} className="flex gap-2">
+                <form onSubmit={(e) => { e.preventDefault(); if (!emailInput.includes("@")) return toast.error("E-mail inválido"); window.location.href = `mailto:${emailInput}?subject=Norta Academy&body=${encodeURIComponent(message)}`; setEmailInput(""); }} className="flex gap-2">
                   <Input type="email" placeholder="amigo@email.com" value={emailInput} onChange={(e) => setEmailInput(e.target.value)} />
                   <Button type="submit" variant="secondary"><Mail className="w-4 h-4 mr-2" /> Enviar</Button>
                 </form>

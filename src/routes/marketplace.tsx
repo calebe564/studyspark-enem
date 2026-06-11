@@ -18,7 +18,7 @@ import { listCourses, listTopTeachers, type Course } from "@/lib/marketplace.fun
 export const Route = createFileRoute("/marketplace")({
   head: () => ({
     meta: [
-      { title: "Marketplace de Professores — Bom Estudo" },
+      { title: "Marketplace de Professores — Norta Academy" },
       { name: "description", content: "Cursos premium de professores especialistas em ENEM. Aprenda com quem mais aprova." },
     ],
   }),
