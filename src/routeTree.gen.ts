@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
 import { Route as TurmasRouteImport } from './routes/turmas'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as SprintEnemRouteImport } from './routes/sprint-enem'
 import { Route as SimuladosRouteImport } from './routes/simulados'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -21,6 +22,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RedacaoRouteImport } from './routes/redacao'
 import { Route as RecompensasRouteImport } from './routes/recompensas'
 import { Route as RankingRouteImport } from './routes/ranking'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PerformanceRouteImport } from './routes/performance'
@@ -95,6 +97,11 @@ const TurmasRoute = TurmasRouteImport.update({
   path: '/turmas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SprintEnemRoute = SprintEnemRouteImport.update({
   id: '/sprint-enem',
   path: '/sprint-enem',
@@ -143,6 +150,11 @@ const RecompensasRoute = RecompensasRouteImport.update({
 const RankingRoute = RankingRouteImport.update({
   id: '/ranking',
   path: '/ranking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -500,6 +512,7 @@ export interface FileRoutesByFullPath {
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
@@ -510,6 +523,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
@@ -576,6 +590,7 @@ export interface FileRoutesByTo {
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
@@ -586,6 +601,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
@@ -654,6 +670,7 @@ export interface FileRoutesById {
   '/performance': typeof PerformanceRoute
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
@@ -664,6 +681,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
@@ -733,6 +751,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/premium'
     | '/pricing'
+    | '/privacidade'
     | '/ranking'
     | '/recompensas'
     | '/redacao'
@@ -743,6 +762,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/termos'
     | '/turmas'
     | '/unauthorized'
     | '/admin/alertas'
@@ -809,6 +829,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/premium'
     | '/pricing'
+    | '/privacidade'
     | '/ranking'
     | '/recompensas'
     | '/redacao'
@@ -819,6 +840,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/termos'
     | '/turmas'
     | '/unauthorized'
     | '/admin/alertas'
@@ -886,6 +908,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/premium'
     | '/pricing'
+    | '/privacidade'
     | '/ranking'
     | '/recompensas'
     | '/redacao'
@@ -896,6 +919,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/termos'
     | '/turmas'
     | '/unauthorized'
     | '/admin/alertas'
@@ -964,6 +988,7 @@ export interface RootRouteChildren {
   PerformanceRoute: typeof PerformanceRoute
   PremiumRoute: typeof PremiumRoute
   PricingRoute: typeof PricingRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   RankingRoute: typeof RankingRoute
   RecompensasRoute: typeof RecompensasRoute
   RedacaoRoute: typeof RedacaoRoute
@@ -974,6 +999,7 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   SimuladosRoute: typeof SimuladosRoute
   SprintEnemRoute: typeof SprintEnemRoute
+  TermosRoute: typeof TermosRoute
   TurmasRoute: typeof TurmasRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
   AdminLoginRoute: typeof AdminLoginRoute
@@ -1000,6 +1026,13 @@ declare module '@tanstack/react-router' {
       path: '/turmas'
       fullPath: '/turmas'
       preLoaderRoute: typeof TurmasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sprint-enem': {
@@ -1070,6 +1103,13 @@ declare module '@tanstack/react-router' {
       path: '/ranking'
       fullPath: '/ranking'
       preLoaderRoute: typeof RankingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -1660,6 +1700,7 @@ const rootRouteChildren: RootRouteChildren = {
   PerformanceRoute: PerformanceRoute,
   PremiumRoute: PremiumRoute,
   PricingRoute: PricingRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   RankingRoute: RankingRoute,
   RecompensasRoute: RecompensasRoute,
   RedacaoRoute: RedacaoRoute,
@@ -1670,6 +1711,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   SimuladosRoute: SimuladosRoute,
   SprintEnemRoute: SprintEnemRoute,
+  TermosRoute: TermosRoute,
   TurmasRoute: TurmasRoute,
   UnauthorizedRoute: UnauthorizedRoute,
   AdminLoginRoute: AdminLoginRoute,
@@ -1684,12 +1726,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}
