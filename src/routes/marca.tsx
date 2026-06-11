@@ -296,7 +296,7 @@ export default function MarcaPage() {
           <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_2px_2px,white_1px,transparent_0)] [background-size:32px_32px]"/>
           <div className="relative">
             <Star className="w-12 h-12 mx-auto mb-4 fill-white text-white"/>
-            <h2 className="font-display text-4xl md:text-6xl font-black mb-4">Bem-vindo à Be.</h2>
+            <h2 className="font-display text-4xl md:text-6xl font-black mb-4">Bem-vindo à Norta Academy</h2>
             <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-8">Você não tá entrando num cursinho. Você tá entrando numa casa que torce por você até a hora do gabarito.</p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">Fazer parte</Button>

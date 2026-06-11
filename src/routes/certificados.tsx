@@ -319,7 +319,7 @@ function CertModal({
     }
   };
 
-  const shareUrl = `https://bomestudo.app/certificado/${cert.id}`;
+  const shareUrl = `https://nortaacademy.app/certificado/${cert.id}`;
   const text = `Acabei de conquistar "${cert.title}" no Norta Academy! 🎓`;
 
   const share = (target: "twitter" | "linkedin" | "facebook" | "copy") => {
@@ -361,7 +361,7 @@ function CertModal({
             <div className={`absolute bottom-4 right-4 w-12 h-12 border-r-2 border-b-2 rounded-br-xl`} style={{ borderColor: "currentColor", opacity: 0.3 }} />
 
             <div className="text-center">
-              <div className="text-[10px] uppercase tracking-[0.4em] text-muted-foreground">Norta Academy · Plataforma ENEM</div>
+              <div className="text-[10px] uppercase tracking-[0.4em] text-muted-foreground">Norta Academy · Direção para a Aprovação</div>
 
               <div className="mt-6 mx-auto w-24 h-24 rounded-full p-[3px] bg-gradient-to-br shadow-[0_0_60px_-10px_rgba(255,255,255,0.6)]"
                 style={{ backgroundImage: `linear-gradient(135deg, transparent, transparent)` }}>
@@ -402,7 +402,7 @@ function CertModal({
 
               <div className="mt-8 flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
                 <span className="h-px w-12 bg-border" />
-                Verificado · bomestudo.app/v/{cert.id}
+                Verificado · nortaacademy.app/v/{cert.id}
                 <span className="h-px w-12 bg-border" />
               </div>
             </div>
