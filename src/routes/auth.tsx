@@ -252,6 +252,13 @@ function AuthPage() {
           )}
         </Card>
         <p className="text-xs text-muted-foreground text-center mt-4">
+          Ao criar uma conta, você concorda com os{" "}
+          <Link to="/termos" className="text-primary underline">Termos de Uso</Link>{" "}
+          e{" "}
+          <Link to="/privacidade" className="text-primary underline">Política de Privacidade</Link>{" "}
+          da Norta Academy.
+        </p>
+        <p className="text-xs text-muted-foreground text-center mt-2">
           Quer só testar? <Link to="/diagnostico" className="text-primary underline">Fazer diagnóstico sem login</Link>
         </p>
       </section>

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { NortaIcon } from "@/components/Logo";
 
 export function Footer() {
@@ -29,7 +30,9 @@ export function Footer() {
         <div>
           <h4 className="font-semibold mb-3">Legal</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>Termos</li><li>Privacidade</li><li>Cookies</li>
+            <li><Link to="/termos" className="hover:text-primary transition-colors">Termos</Link></li>
+            <li><Link to="/privacidade" className="hover:text-primary transition-colors">Privacidade</Link></li>
+            <li><Link to="/privacidade" className="hover:text-primary transition-colors">Cookies</Link></li>
           </ul>
         </div>
       </div>
