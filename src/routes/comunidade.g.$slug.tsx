@@ -15,7 +15,7 @@ import { PostCard, CreatePostDialog } from "./comunidade";
 export const Route = createFileRoute("/comunidade/g/$slug")({
   head: ({ params }) => ({
     meta: [
-      { title: `Grupo ${params.slug} — Comunidade Bom Estudo` },
+      { title: `Grupo ${params.slug} — Comunidade Norta Academy` },
       { name: "description", content: `Discussões, dúvidas e materiais do grupo ${params.slug}.` },
     ],
   }),
