@@ -19,7 +19,7 @@ import { useAuth } from "@/hooks/useAuth";
 export const Route = createFileRoute("/ranking")({
   head: () => ({
     meta: [
-      { title: "Ranking ao vivo — Norta" },
+      { title: "Ranking ao vivo — Norta Academy" },
       { name: "description", content: "Competição gamer premium: rankings global, semanal, mensal e por matéria. Quem estuda mais, sobe mais." },
     ],
   }),
@@ -66,7 +66,7 @@ function RankingPage() {
         <section className="max-w-2xl mx-auto px-4 py-20 text-center">
           <Trophy className="w-12 h-12 text-primary mx-auto mb-4" />
           <h1 className="text-3xl font-display font-bold mb-3">Entre para ver o ranking</h1>
-          <p className="text-muted-foreground mb-6">Faça login para competir com a comunidade Norta.</p>
+          <p className="text-muted-foreground mb-6">Faça login para competir com a comunidade Norta Academy.</p>
           <Link to="/auth"><Button className="bg-gradient-cta shadow-glow">Entrar / Cadastrar</Button></Link>
         </section>
         <Footer />

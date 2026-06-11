@@ -11,7 +11,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/certificados")({
   head: () => ({
     meta: [
-      { title: "Certificados & Reconhecimento | Norta" },
+      { title: "Certificados & Reconhecimento | Norta Academy" },
       { name: "description", content: "Conquiste certificados elegantes por metas e simulados, badges especiais e compartilhe suas vitórias." },
       { property: "og:title", content: "Certificados & Reconhecimento" },
       { property: "og:description", content: "Mostre suas conquistas com certificados premium." },
@@ -107,10 +107,10 @@ function CertificadosPage() {
       const raw = localStorage.getItem("bomestudo:profile:v1");
       if (raw) {
         const p = JSON.parse(raw);
-        return p?.name || "Aluno Norta";
+        return p?.name || "Aluno Norta Academy";
       }
     } catch {}
-    return "Aluno Norta";
+    return "Aluno Norta Academy";
   }, []);
 
   useEffect(() => {
@@ -320,7 +320,7 @@ function CertModal({
   };
 
   const shareUrl = `https://bomestudo.app/certificado/${cert.id}`;
-  const text = `Acabei de conquistar "${cert.title}" no Norta! 🎓`;
+  const text = `Acabei de conquistar "${cert.title}" no Norta Academy! 🎓`;
 
   const share = (target: "twitter" | "linkedin" | "facebook" | "copy") => {
     if (target === "copy") {

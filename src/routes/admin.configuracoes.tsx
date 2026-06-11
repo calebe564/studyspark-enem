@@ -14,7 +14,7 @@ export const Route = createFileRoute("/admin/configuracoes")({
   component: SettingsPage,
   head: () => ({
     meta: [
-      { title: "Configurações · Admin · Norta" },
+      { title: "Configurações · Admin · Norta Academy" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

@@ -10,8 +10,8 @@ import { useState } from "react";
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Planos — Norta" },
-      { name: "description", content: "Escolha seu plano e acelere sua aprovação no ENEM com a Norta." },
+      { title: "Planos — Norta Academy" },
+      { name: "description", content: "Escolha seu plano e acelere sua aprovação no ENEM com a Norta Academy." },
     ],
   }),
   component: Pricing,

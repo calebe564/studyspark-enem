@@ -50,7 +50,7 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(22);
-  doc.text("Norta", M, 40);
+  doc.text("Norta Academy", M, 40);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.setTextColor(200, 200, 210);

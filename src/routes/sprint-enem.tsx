@@ -11,7 +11,7 @@ import {
 export const Route = createFileRoute("/sprint-enem")({
   head: () => ({
     meta: [
-      { title: "Sprint ENEM — Últimos 30 Dias | Norta" },
+      { title: "Sprint ENEM — Últimos 30 Dias | Norta Academy" },
       { name: "description", content: "Modo intensivo de preparação final para o ENEM: cronograma extremo, revisões prioritárias e simulados frequentes nos últimos 30 dias." },
       { property: "og:title", content: "Sprint ENEM — Últimos 30 Dias" },
       { property: "og:description", content: "Preparação intensiva final para o ENEM em 30 dias." },

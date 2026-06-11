@@ -7,7 +7,7 @@ export const Route = createFileRoute("/dashboard-professor")({
   component: TeacherDashboard,
   head: () => ({
     meta: [
-      { title: "Painel do Professor · Norta" },
+      { title: "Painel do Professor · Norta Academy" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

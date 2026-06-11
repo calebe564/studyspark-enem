@@ -5,7 +5,7 @@ export const Route = createFileRoute("/dashboard-admin")({
   component: AdminDashboardRedirect,
   head: () => ({
     meta: [
-      { title: "Painel Admin · Norta" },
+      { title: "Painel Admin · Norta Academy" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

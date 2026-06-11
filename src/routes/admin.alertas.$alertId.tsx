@@ -23,7 +23,7 @@ export const Route = createFileRoute("/admin/alertas/$alertId")({
   component: AlertDetailPage,
   head: () => ({
     meta: [
-      { title: "Detalhe do alerta · Admin · Norta" },
+      { title: "Detalhe do alerta · Admin · Norta Academy" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

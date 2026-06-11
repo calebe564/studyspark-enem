@@ -16,7 +16,7 @@ import {
 export const Route = createFileRoute("/notificacoes")({
   head: () => ({
     meta: [
-      { title: "Notificações — Norta" },
+      { title: "Notificações — Norta Academy" },
       { name: "description", content: "Configure suas preferências de notificação para estudar no seu ritmo." },
     ],
   }),

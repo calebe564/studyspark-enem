@@ -11,9 +11,9 @@ import { Badge } from "@/components/ui/badge";
 export const Route = createFileRoute("/recompensas")({
   head: () => ({
     meta: [
-      { title: "Recompensas — Norta" },
+      { title: "Recompensas — Norta Academy" },
       { name: "description", content: "Ganhe moedas, desbloqueie skins, molduras e itens exclusivos estudando." },
-      { property: "og:title", content: "Recompensas — Norta" },
+      { property: "og:title", content: "Recompensas — Norta Academy" },
       { property: "og:description", content: "Sistema gamificado de moedas, XP e itens desbloqueáveis." },
     ],
   }),

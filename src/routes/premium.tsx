@@ -26,7 +26,7 @@ const trackUpgrade = (source: string) => () =>
 export const Route = createFileRoute("/premium")({
   head: () => ({
     meta: [
-      { title: "Desbloquear Premium — Norta" },
+      { title: "Desbloquear Premium — Norta Academy" },
       { name: "description", content: "Seu plano gratuito chegou ao limite. Desbloqueie tudo agora." },
     ],
   }),

@@ -8,9 +8,9 @@ export const Route = createFileRoute("/lives")({
   component: LivesPage,
   head: () => ({
     meta: [
-      { title: "Aulas ao vivo · Norta" },
+      { title: "Aulas ao vivo · Norta Academy" },
       { name: "description", content: "Assista lives ao vivo, replays e resumos das aulas." },
-      { property: "og:title", content: "Aulas ao vivo · Norta" },
+      { property: "og:title", content: "Aulas ao vivo · Norta Academy" },
       { property: "og:description", content: "Aulas ao vivo, replays e resumos automáticos." },
     ],
   }),

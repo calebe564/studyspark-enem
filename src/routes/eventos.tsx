@@ -12,9 +12,9 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/eventos")({
   head: () => ({
     meta: [
-      { title: "Eventos ao Vivo — Norta" },
+      { title: "Eventos ao Vivo — Norta Academy" },
       { name: "description", content: "Revisões ao vivo, desafios semanais e o Sprint ENEM. Estude junto." },
-      { property: "og:title", content: "Eventos ao Vivo — Norta" },
+      { property: "og:title", content: "Eventos ao Vivo — Norta Academy" },
       { property: "og:description", content: "Engajamento coletivo: lives, desafios e ranking em tempo real." },
     ],
   }),
@@ -49,7 +49,7 @@ const INITIAL_EVENTS: EventItem[] = [
   { id: "e1", kind: "live", title: "Revisão ao vivo: Função Quadrática", subject: "Matemática", host: "Profa. Helena", startsAt: now - 12 * MIN, durationMin: 75, participants: 1842, xp: 80, cover: "from-fuchsia-600 via-violet-600 to-sky-500", status: "live", joined: true },
   { id: "e2", kind: "live", title: "Aula aberta: Entropia e Termodinâmica", subject: "Física", host: "Prof. Marcos", startsAt: now + 2 * HOUR, durationMin: 60, participants: 612, xp: 60, cover: "from-orange-500 via-rose-500 to-fuchsia-600", status: "upcoming", notify: true },
   { id: "e3", kind: "challenge", title: "Desafio Semanal: 200 questões", subject: "Multidisciplinar", host: "Comunidade", startsAt: now - DAY, durationMin: 7 * 24 * 60, participants: 8421, capacity: 10000, xp: 500, cover: "from-amber-400 via-orange-500 to-rose-600", status: "live", joined: true },
-  { id: "e4", kind: "sprint", title: "Sprint ENEM — Reta Final", subject: "ENEM 2026", host: "Equipe Norta", startsAt: now + 5 * DAY, durationMin: 14 * 24 * 60, participants: 4310, capacity: 8000, xp: 2000, cover: "from-indigo-600 via-violet-600 to-fuchsia-600", status: "upcoming" },
+  { id: "e4", kind: "sprint", title: "Sprint ENEM — Reta Final", subject: "ENEM 2026", host: "Equipe Norta Academy", startsAt: now + 5 * DAY, durationMin: 14 * 24 * 60, participants: 4310, capacity: 8000, xp: 2000, cover: "from-indigo-600 via-violet-600 to-fuchsia-600", status: "upcoming" },
   { id: "e5", kind: "workshop", title: "Workshop: Como destruir a redação", subject: "Redação", host: "Profa. Júlia", startsAt: now + 3 * DAY, durationMin: 90, participants: 924, xp: 120, cover: "from-emerald-500 via-teal-500 to-cyan-500", status: "upcoming" },
   { id: "e6", kind: "live", title: "Revisão: Genética Mendeliana", subject: "Biologia", host: "Prof. Daniel", startsAt: now + 6 * HOUR, durationMin: 60, participants: 380, xp: 60, cover: "from-lime-500 via-emerald-500 to-teal-500", status: "upcoming" },
 ];
