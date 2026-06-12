@@ -50,6 +50,7 @@ import { Route as ConquistasRouteImport } from './routes/conquistas'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CertificadosRouteImport } from './routes/certificados'
+import { Route as CadastroProfessorRouteImport } from './routes/cadastro-professor'
 import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as AvataresRouteImport } from './routes/avatares'
 import { Route as AutomacoesRouteImport } from './routes/automacoes'
@@ -302,6 +303,11 @@ const CertificadosRoute = CertificadosRouteImport.update({
   path: '/certificados',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CadastroProfessorRoute = CadastroProfessorRouteImport.update({
+  id: '/cadastro-professor',
+  path: '/cadastro-professor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BuscaRoute = BuscaRouteImport.update({
   id: '/busca',
   path: '/busca',
@@ -547,6 +553,7 @@ export interface FileRoutesByFullPath {
   '/automacoes': typeof AutomacoesRoute
   '/avatares': typeof AvataresRoute
   '/busca': typeof BuscaRoute
+  '/cadastro-professor': typeof CadastroProfessorRoute
   '/certificados': typeof CertificadosRoute
   '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRouteWithChildren
@@ -635,6 +642,7 @@ export interface FileRoutesByTo {
   '/automacoes': typeof AutomacoesRoute
   '/avatares': typeof AvataresRoute
   '/busca': typeof BuscaRoute
+  '/cadastro-professor': typeof CadastroProfessorRoute
   '/certificados': typeof CertificadosRoute
   '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRouteWithChildren
@@ -724,6 +732,7 @@ export interface FileRoutesById {
   '/automacoes': typeof AutomacoesRoute
   '/avatares': typeof AvataresRoute
   '/busca': typeof BuscaRoute
+  '/cadastro-professor': typeof CadastroProfessorRoute
   '/certificados': typeof CertificadosRoute
   '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRouteWithChildren
@@ -815,6 +824,7 @@ export interface FileRouteTypes {
     | '/automacoes'
     | '/avatares'
     | '/busca'
+    | '/cadastro-professor'
     | '/certificados'
     | '/checkout'
     | '/comunidade'
@@ -903,6 +913,7 @@ export interface FileRouteTypes {
     | '/automacoes'
     | '/avatares'
     | '/busca'
+    | '/cadastro-professor'
     | '/certificados'
     | '/checkout'
     | '/comunidade'
@@ -991,6 +1002,7 @@ export interface FileRouteTypes {
     | '/automacoes'
     | '/avatares'
     | '/busca'
+    | '/cadastro-professor'
     | '/certificados'
     | '/checkout'
     | '/comunidade'
@@ -1081,6 +1093,7 @@ export interface RootRouteChildren {
   AutomacoesRoute: typeof AutomacoesRoute
   AvataresRoute: typeof AvataresRoute
   BuscaRoute: typeof BuscaRoute
+  CadastroProfessorRoute: typeof CadastroProfessorRoute
   CertificadosRoute: typeof CertificadosRoute
   CheckoutRoute: typeof CheckoutRouteWithChildren
   ComunidadeRoute: typeof ComunidadeRouteWithChildren
@@ -1419,6 +1432,13 @@ declare module '@tanstack/react-router' {
       path: '/certificados'
       fullPath: '/certificados'
       preLoaderRoute: typeof CertificadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cadastro-professor': {
+      id: '/cadastro-professor'
+      path: '/cadastro-professor'
+      fullPath: '/cadastro-professor'
+      preLoaderRoute: typeof CadastroProfessorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/busca': {
@@ -1893,6 +1913,7 @@ const rootRouteChildren: RootRouteChildren = {
   AutomacoesRoute: AutomacoesRoute,
   AvataresRoute: AvataresRoute,
   BuscaRoute: BuscaRoute,
+  CadastroProfessorRoute: CadastroProfessorRoute,
   CertificadosRoute: CertificadosRoute,
   CheckoutRoute: CheckoutRouteWithChildren,
   ComunidadeRoute: ComunidadeRouteWithChildren,
