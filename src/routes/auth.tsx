@@ -231,6 +231,18 @@ function AuthPage() {
             {mode === "signin" ? "Ainda não tem conta? Criar conta" : "Já tem conta? Entrar"}
           </button>
 
+          {/* CTA Professor */}
+          <div className="mt-5 pt-5 border-t border-border/40">
+            <p className="text-xs text-muted-foreground text-center mb-3">
+              Você é educador e quer fazer parte da nossa equipe?
+            </p>
+            <Button variant="outline" className="w-full h-11 border-[#c9a96e]/40 text-[#c9a96e] hover:bg-[#c9a96e]/10 hover:text-[#c9a96e]" asChild>
+              <Link to="/cadastro-professor">
+                Seja Professor
+              </Link>
+            </Button>
+          </div>
+
           {mode === "signin" && (
             <button
               type="button"
@@ -245,7 +257,7 @@ function AuthPage() {
                 if (error) toast.error(error.message);
                 else toast.success("Enviamos um link de recuperação para seu e-mail.");
               }}
-              className="text-xs text-center w-full mt-2 text-muted-foreground hover:text-primary underline"
+              className="text-xs text-center w-full mt-4 text-muted-foreground hover:text-primary underline"
             >
               Esqueci minha senha
             </button>
