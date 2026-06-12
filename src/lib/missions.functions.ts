@@ -220,6 +220,8 @@ export const getMyEventMissions = createServerFn({ method: "POST" })
       .select()
       .maybeSingle();
 
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
     const { data: existing, error } = await supabase
       .from("event_missions")
       .select("*")
@@ -266,7 +268,8 @@ export const getMyEventMissions = createServerFn({ method: "POST" })
       ai_meta: { generated_at: new Date().toISOString() },
     }));
 
-    const { data: inserted, error: insErr } = await supabase
+    // Server-controlled insert: users no longer have direct INSERT on event_missions.
+    const { data: inserted, error: insErr } = await supabaseAdmin
       .from("event_missions")
       .insert(rows)
       .select("*");
@@ -344,9 +347,10 @@ export const regenerateMissions = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ eventId: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
-    const { supabase, userId } = context;
-    // Delete pending missions only (keep completed for history/streak)
-    await supabase
+    const { userId } = context;
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    // Server-controlled delete: users no longer have direct DELETE on event_missions.
+    await supabaseAdmin
       .from("event_missions")
       .delete()
       .eq("event_id", data.eventId)

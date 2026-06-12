@@ -72,7 +72,12 @@ export const getMyReferralDashboard = createServerFn({ method: "GET" })
       .eq("user_id", userId)
       .maybeSingle();
 
-    const { data: recent } = await supabase
+    // PII columns (invited_email, ip_address, device_hash, user_agent) are
+    // intentionally excluded — the referrer must never read them. Reads go
+    // through the service-role client because referrers no longer have RLS
+    // SELECT access to the referrals table directly.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: recent } = await supabaseAdmin
       .from("referrals")
       .select("id,status,created_at,converted_at,xp_awarded,invited_user_id")
       .eq("referrer_id", userId)
