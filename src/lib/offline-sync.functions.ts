@@ -2,8 +2,20 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-const ALLOWED_XP_SOURCES = ["mission", "streak", "simulado", "challenge", "study", "cronograma", "offline"] as const;
-type AllowedXpSource = (typeof ALLOWED_XP_SOURCES)[number];
+// Server-controlled XP amounts per source. Clients cannot choose XP values;
+// they only declare which kind of activity occurred. This prevents XP
+// self-inflation via crafted offline-sync payloads.
+const XP_BY_SOURCE = {
+  mission: 100,
+  streak: 50,
+  simulado: 150,
+  challenge: 120,
+  study: 30,
+  cronograma: 40,
+  offline: 20,
+} as const;
+type AllowedXpSource = keyof typeof XP_BY_SOURCE;
+const ALLOWED_XP_SOURCES = Object.keys(XP_BY_SOURCE) as readonly AllowedXpSource[];
 
 const OpSchema = z.object({
   client_op_id: z.string().uuid(),
@@ -58,15 +70,14 @@ export const syncOfflineQueue = createServerFn({ method: "POST" })
         // 2. Aplica o efeito real conforme o tipo.
         switch (op.op_type) {
           case "xp_event": {
-            const payload = op.payload as { xp?: number; source?: string; area?: string; metadata?: unknown };
-            const xp = Math.max(0, Math.min(10000, Number(payload.xp ?? 0)));
-            if (xp <= 0) break;
+            const payload = op.payload as { source?: string; area?: string; metadata?: unknown };
             const rawSource = String(payload.source ?? "offline");
             if (!(ALLOWED_XP_SOURCES as readonly string[]).includes(rawSource)) {
               results.push({ client_op_id: op.client_op_id, ok: false, reason: "invalid_source" });
               continue;
             }
             const source = rawSource as AllowedXpSource;
+            const xp = XP_BY_SOURCE[source];
             const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
             await supabaseAdmin.from("xp_events").insert({
               user_id: userId,

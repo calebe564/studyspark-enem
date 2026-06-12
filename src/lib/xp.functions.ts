@@ -5,9 +5,21 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 const AREA = z.enum(["matematica", "linguagens", "humanas", "natureza"]);
 const SOURCE = z.enum(["mission", "streak", "simulado", "challenge", "study"]);
 
+/**
+ * Server-controlled XP amounts. Clients can no longer choose how much XP
+ * to award — they only declare the source, and the server looks up the
+ * canonical amount. This prevents XP self-inflation via direct server-fn calls.
+ */
+const XP_BY_SOURCE: Record<z.infer<typeof SOURCE>, number> = {
+  mission: 100,
+  streak: 50,
+  simulado: 150,
+  challenge: 120,
+  study: 30,
+};
+
 const AwardInput = z.object({
   source: SOURCE,
-  xp: z.number().int().min(1).max(10000),
   area: AREA.optional(),
   metadata: z.record(z.string(), z.unknown()).optional(),
 });
@@ -17,16 +29,17 @@ export const awardXp = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => AwardInput.parse(input))
   .handler(async ({ data, context }) => {
     const { userId } = context;
+    const xp = XP_BY_SOURCE[data.source];
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("xp_events").insert({
       user_id: userId,
       source: data.source,
       area: data.area ?? null,
-      xp: data.xp,
+      xp,
       metadata: (data.metadata ?? {}) as never,
     });
     if (error) throw new Error(error.message);
-    return { ok: true };
+    return { ok: true, xp };
   });
 
 export const getMyProgress = createServerFn({ method: "GET" })
