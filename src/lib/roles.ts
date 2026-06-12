@@ -33,6 +33,7 @@ export function primaryRole(roles: AppRole[]): AppRole | null {
 export function defaultDashboardFor(role: AppRole | null): string {
   switch (role) {
     case "super_admin":
+      return "/super-admin";
     case "admin":
     case "moderator":
       return "/dashboard-admin";
