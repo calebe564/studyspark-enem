@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
 import { Route as TurmasRouteImport } from './routes/turmas'
 import { Route as TermosRouteImport } from './routes/termos'
+import { Route as SuperAdminRouteImport } from './routes/super-admin'
 import { Route as SprintEnemRouteImport } from './routes/sprint-enem'
 import { Route as SimuladosRouteImport } from './routes/simulados'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -57,6 +58,7 @@ import { Route as AulaRouteImport } from './routes/aula'
 import { Route as AplicarProfessorRouteImport } from './routes/aplicar-professor'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SuperAdminIndexRouteImport } from './routes/super-admin.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
 import { Route as ProfessorSlugRouteImport } from './routes/professor.$slug'
@@ -100,6 +102,11 @@ const TurmasRoute = TurmasRouteImport.update({
 const TermosRoute = TermosRouteImport.update({
   id: '/termos',
   path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuperAdminRoute = SuperAdminRouteImport.update({
+  id: '/super-admin',
+  path: '/super-admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SprintEnemRoute = SprintEnemRouteImport.update({
@@ -327,6 +334,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SuperAdminIndexRoute = SuperAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -523,6 +535,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/super-admin': typeof SuperAdminRouteWithChildren
   '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
@@ -549,6 +562,7 @@ export interface FileRoutesByFullPath {
   '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
+  '/super-admin/': typeof SuperAdminIndexRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
@@ -627,6 +641,7 @@ export interface FileRoutesByTo {
   '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin': typeof AdminIndexRoute
+  '/super-admin': typeof SuperAdminIndexRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
@@ -681,6 +696,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sprint-enem': typeof SprintEnemRoute
+  '/super-admin': typeof SuperAdminRouteWithChildren
   '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
@@ -707,6 +723,7 @@ export interface FileRoutesById {
   '/professor/$slug': typeof ProfessorSlugRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
+  '/super-admin/': typeof SuperAdminIndexRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
@@ -762,6 +779,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/super-admin'
     | '/termos'
     | '/turmas'
     | '/unauthorized'
@@ -788,6 +806,7 @@ export interface FileRouteTypes {
     | '/professor/$slug'
     | '/turma/$code'
     | '/admin/'
+    | '/super-admin/'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
@@ -866,6 +885,7 @@ export interface FileRouteTypes {
     | '/professor/$slug'
     | '/turma/$code'
     | '/admin'
+    | '/super-admin'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
@@ -919,6 +939,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sprint-enem'
+    | '/super-admin'
     | '/termos'
     | '/turmas'
     | '/unauthorized'
@@ -945,6 +966,7 @@ export interface FileRouteTypes {
     | '/professor/$slug'
     | '/turma/$code'
     | '/admin/'
+    | '/super-admin/'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
@@ -999,6 +1021,7 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   SimuladosRoute: typeof SimuladosRoute
   SprintEnemRoute: typeof SprintEnemRoute
+  SuperAdminRoute: typeof SuperAdminRouteWithChildren
   TermosRoute: typeof TermosRoute
   TurmasRoute: typeof TurmasRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
@@ -1033,6 +1056,13 @@ declare module '@tanstack/react-router' {
       path: '/termos'
       fullPath: '/termos'
       preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/super-admin': {
+      id: '/super-admin'
+      path: '/super-admin'
+      fullPath: '/super-admin'
+      preLoaderRoute: typeof SuperAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sprint-enem': {
@@ -1350,6 +1380,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/super-admin/': {
+      id: '/super-admin/'
+      path: '/'
+      fullPath: '/super-admin/'
+      preLoaderRoute: typeof SuperAdminIndexRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
     '/admin/': {
       id: '/admin/'
       path: '/'
@@ -1665,6 +1702,18 @@ const LivesRouteChildren: LivesRouteChildren = {
 
 const LivesRouteWithChildren = LivesRoute._addFileChildren(LivesRouteChildren)
 
+interface SuperAdminRouteChildren {
+  SuperAdminIndexRoute: typeof SuperAdminIndexRoute
+}
+
+const SuperAdminRouteChildren: SuperAdminRouteChildren = {
+  SuperAdminIndexRoute: SuperAdminIndexRoute,
+}
+
+const SuperAdminRouteWithChildren = SuperAdminRoute._addFileChildren(
+  SuperAdminRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
@@ -1711,6 +1760,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   SimuladosRoute: SimuladosRoute,
   SprintEnemRoute: SprintEnemRoute,
+  SuperAdminRoute: SuperAdminRouteWithChildren,
   TermosRoute: TermosRoute,
   TurmasRoute: TurmasRoute,
   UnauthorizedRoute: UnauthorizedRoute,
