@@ -61,6 +61,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SuperAdminIndexRouteImport } from './routes/super-admin.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
+import { Route as SuperAdminSolicitacoesProfessoresRouteImport } from './routes/super-admin.solicitacoes-professores'
+import { Route as SuperAdminRelatoriosRouteImport } from './routes/super-admin.relatorios'
+import { Route as SuperAdminProfessoresRouteImport } from './routes/super-admin.professores'
+import { Route as SuperAdminFinanceiroRouteImport } from './routes/super-admin.financeiro'
+import { Route as SuperAdminCursosRouteImport } from './routes/super-admin.cursos'
+import { Route as SuperAdminConfiguracoesRouteImport } from './routes/super-admin.configuracoes'
+import { Route as SuperAdminAulasRouteImport } from './routes/super-admin.aulas'
+import { Route as SuperAdminAlunosRouteImport } from './routes/super-admin.alunos'
 import { Route as ProfessorSlugRouteImport } from './routes/professor.$slug'
 import { Route as LivesIdRouteImport } from './routes/lives.$id'
 import { Route as InviteCodeRouteImport } from './routes/invite.$code'
@@ -349,6 +357,47 @@ const TurmaCodeRoute = TurmaCodeRouteImport.update({
   path: '/turma/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SuperAdminSolicitacoesProfessoresRoute =
+  SuperAdminSolicitacoesProfessoresRouteImport.update({
+    id: '/solicitacoes-professores',
+    path: '/solicitacoes-professores',
+    getParentRoute: () => SuperAdminRoute,
+  } as any)
+const SuperAdminRelatoriosRoute = SuperAdminRelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminProfessoresRoute = SuperAdminProfessoresRouteImport.update({
+  id: '/professores',
+  path: '/professores',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminFinanceiroRoute = SuperAdminFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminCursosRoute = SuperAdminCursosRouteImport.update({
+  id: '/cursos',
+  path: '/cursos',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminConfiguracoesRoute = SuperAdminConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminAulasRoute = SuperAdminAulasRouteImport.update({
+  id: '/aulas',
+  path: '/aulas',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminAlunosRoute = SuperAdminAlunosRouteImport.update({
+  id: '/alunos',
+  path: '/alunos',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
 const ProfessorSlugRoute = ProfessorSlugRouteImport.update({
   id: '/professor/$slug',
   path: '/professor/$slug',
@@ -560,6 +609,14 @@ export interface FileRoutesByFullPath {
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
   '/professor/$slug': typeof ProfessorSlugRoute
+  '/super-admin/alunos': typeof SuperAdminAlunosRoute
+  '/super-admin/aulas': typeof SuperAdminAulasRoute
+  '/super-admin/configuracoes': typeof SuperAdminConfiguracoesRoute
+  '/super-admin/cursos': typeof SuperAdminCursosRoute
+  '/super-admin/financeiro': typeof SuperAdminFinanceiroRoute
+  '/super-admin/professores': typeof SuperAdminProfessoresRoute
+  '/super-admin/relatorios': typeof SuperAdminRelatoriosRoute
+  '/super-admin/solicitacoes-professores': typeof SuperAdminSolicitacoesProfessoresRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
@@ -639,6 +696,14 @@ export interface FileRoutesByTo {
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
   '/professor/$slug': typeof ProfessorSlugRoute
+  '/super-admin/alunos': typeof SuperAdminAlunosRoute
+  '/super-admin/aulas': typeof SuperAdminAulasRoute
+  '/super-admin/configuracoes': typeof SuperAdminConfiguracoesRoute
+  '/super-admin/cursos': typeof SuperAdminCursosRoute
+  '/super-admin/financeiro': typeof SuperAdminFinanceiroRoute
+  '/super-admin/professores': typeof SuperAdminProfessoresRoute
+  '/super-admin/relatorios': typeof SuperAdminRelatoriosRoute
+  '/super-admin/solicitacoes-professores': typeof SuperAdminSolicitacoesProfessoresRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin': typeof AdminIndexRoute
   '/super-admin': typeof SuperAdminIndexRoute
@@ -721,6 +786,14 @@ export interface FileRoutesById {
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
   '/professor/$slug': typeof ProfessorSlugRoute
+  '/super-admin/alunos': typeof SuperAdminAlunosRoute
+  '/super-admin/aulas': typeof SuperAdminAulasRoute
+  '/super-admin/configuracoes': typeof SuperAdminConfiguracoesRoute
+  '/super-admin/cursos': typeof SuperAdminCursosRoute
+  '/super-admin/financeiro': typeof SuperAdminFinanceiroRoute
+  '/super-admin/professores': typeof SuperAdminProfessoresRoute
+  '/super-admin/relatorios': typeof SuperAdminRelatoriosRoute
+  '/super-admin/solicitacoes-professores': typeof SuperAdminSolicitacoesProfessoresRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
@@ -804,6 +877,14 @@ export interface FileRouteTypes {
     | '/invite/$code'
     | '/lives/$id'
     | '/professor/$slug'
+    | '/super-admin/alunos'
+    | '/super-admin/aulas'
+    | '/super-admin/configuracoes'
+    | '/super-admin/cursos'
+    | '/super-admin/financeiro'
+    | '/super-admin/professores'
+    | '/super-admin/relatorios'
+    | '/super-admin/solicitacoes-professores'
     | '/turma/$code'
     | '/admin/'
     | '/super-admin/'
@@ -883,6 +964,14 @@ export interface FileRouteTypes {
     | '/invite/$code'
     | '/lives/$id'
     | '/professor/$slug'
+    | '/super-admin/alunos'
+    | '/super-admin/aulas'
+    | '/super-admin/configuracoes'
+    | '/super-admin/cursos'
+    | '/super-admin/financeiro'
+    | '/super-admin/professores'
+    | '/super-admin/relatorios'
+    | '/super-admin/solicitacoes-professores'
     | '/turma/$code'
     | '/admin'
     | '/super-admin'
@@ -964,6 +1053,14 @@ export interface FileRouteTypes {
     | '/invite/$code'
     | '/lives/$id'
     | '/professor/$slug'
+    | '/super-admin/alunos'
+    | '/super-admin/aulas'
+    | '/super-admin/configuracoes'
+    | '/super-admin/cursos'
+    | '/super-admin/financeiro'
+    | '/super-admin/professores'
+    | '/super-admin/relatorios'
+    | '/super-admin/solicitacoes-professores'
     | '/turma/$code'
     | '/admin/'
     | '/super-admin/'
@@ -1401,6 +1498,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TurmaCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/super-admin/solicitacoes-professores': {
+      id: '/super-admin/solicitacoes-professores'
+      path: '/solicitacoes-professores'
+      fullPath: '/super-admin/solicitacoes-professores'
+      preLoaderRoute: typeof SuperAdminSolicitacoesProfessoresRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/relatorios': {
+      id: '/super-admin/relatorios'
+      path: '/relatorios'
+      fullPath: '/super-admin/relatorios'
+      preLoaderRoute: typeof SuperAdminRelatoriosRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/professores': {
+      id: '/super-admin/professores'
+      path: '/professores'
+      fullPath: '/super-admin/professores'
+      preLoaderRoute: typeof SuperAdminProfessoresRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/financeiro': {
+      id: '/super-admin/financeiro'
+      path: '/financeiro'
+      fullPath: '/super-admin/financeiro'
+      preLoaderRoute: typeof SuperAdminFinanceiroRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/cursos': {
+      id: '/super-admin/cursos'
+      path: '/cursos'
+      fullPath: '/super-admin/cursos'
+      preLoaderRoute: typeof SuperAdminCursosRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/configuracoes': {
+      id: '/super-admin/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/super-admin/configuracoes'
+      preLoaderRoute: typeof SuperAdminConfiguracoesRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/aulas': {
+      id: '/super-admin/aulas'
+      path: '/aulas'
+      fullPath: '/super-admin/aulas'
+      preLoaderRoute: typeof SuperAdminAulasRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/alunos': {
+      id: '/super-admin/alunos'
+      path: '/alunos'
+      fullPath: '/super-admin/alunos'
+      preLoaderRoute: typeof SuperAdminAlunosRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
     '/professor/$slug': {
       id: '/professor/$slug'
       path: '/professor/$slug'
@@ -1703,10 +1856,27 @@ const LivesRouteChildren: LivesRouteChildren = {
 const LivesRouteWithChildren = LivesRoute._addFileChildren(LivesRouteChildren)
 
 interface SuperAdminRouteChildren {
+  SuperAdminAlunosRoute: typeof SuperAdminAlunosRoute
+  SuperAdminAulasRoute: typeof SuperAdminAulasRoute
+  SuperAdminConfiguracoesRoute: typeof SuperAdminConfiguracoesRoute
+  SuperAdminCursosRoute: typeof SuperAdminCursosRoute
+  SuperAdminFinanceiroRoute: typeof SuperAdminFinanceiroRoute
+  SuperAdminProfessoresRoute: typeof SuperAdminProfessoresRoute
+  SuperAdminRelatoriosRoute: typeof SuperAdminRelatoriosRoute
+  SuperAdminSolicitacoesProfessoresRoute: typeof SuperAdminSolicitacoesProfessoresRoute
   SuperAdminIndexRoute: typeof SuperAdminIndexRoute
 }
 
 const SuperAdminRouteChildren: SuperAdminRouteChildren = {
+  SuperAdminAlunosRoute: SuperAdminAlunosRoute,
+  SuperAdminAulasRoute: SuperAdminAulasRoute,
+  SuperAdminConfiguracoesRoute: SuperAdminConfiguracoesRoute,
+  SuperAdminCursosRoute: SuperAdminCursosRoute,
+  SuperAdminFinanceiroRoute: SuperAdminFinanceiroRoute,
+  SuperAdminProfessoresRoute: SuperAdminProfessoresRoute,
+  SuperAdminRelatoriosRoute: SuperAdminRelatoriosRoute,
+  SuperAdminSolicitacoesProfessoresRoute:
+    SuperAdminSolicitacoesProfessoresRoute,
   SuperAdminIndexRoute: SuperAdminIndexRoute,
 }
 
