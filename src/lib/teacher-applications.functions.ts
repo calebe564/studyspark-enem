@@ -137,7 +137,7 @@ export type TeacherApplicationFile = {
   id: string;
   application_id: string;
   user_id: string;
-  kind: "resume" | "video";
+  kind: "resume" | "video" | "id_front" | "id_back";
   path: string;
   filename: string;
   created_at: string;
