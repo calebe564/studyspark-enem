@@ -58,7 +58,7 @@ export type TeacherApplication = {
   birth_date: string | null;
   sex: "masculino" | "feminino" | "outro" | "prefiro_nao_dizer" | null;
   phone: string | null;
-  bank_info: Record<string, unknown>;
+  bank_info: Record<string, any>;
 };
 
 export const getMyApplication = createServerFn({ method: "GET" })
