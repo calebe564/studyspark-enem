@@ -99,6 +99,10 @@ export const upsertMyApplication = createServerFn({ method: "POST" })
       resume_url: data.resume_url ?? null,
       video_url: data.video_url ?? null,
       links: data.links ?? {},
+      birth_date: data.birth_date,
+      sex: data.sex,
+      phone: data.phone,
+      bank_info: data.bank_info,
       status: "em_analise" as const,
     };
     const { data: row, error } = await supabaseAdmin
