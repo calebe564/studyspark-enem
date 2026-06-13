@@ -119,7 +119,7 @@ export const createUploadUrl = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) =>
     z
       .object({
-        kind: z.enum(["resume", "video"]),
+        kind: FILE_KIND,
         filename: z.string().min(1).max(160).regex(/^[\w.\-]+$/),
       })
       .parse(d),
