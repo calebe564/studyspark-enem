@@ -120,3 +120,9 @@ export const ensureStudent = (userId: string, options: RoleGuardOptions) =>
     ["super_admin", "admin", "teacher", "student"],
     options,
   );
+
+/** Non-throwing check: true if user has the super_admin role. */
+export async function isSuperAdmin(userId: string): Promise<boolean> {
+  const roles = await fetchRoles(userId);
+  return roles.includes("super_admin");
+}

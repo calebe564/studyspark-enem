@@ -6,7 +6,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { ensureAdmin } from "./role-guard.server";
+import { ensureAdmin, ensureSuperAdmin, isSuperAdmin } from "./role-guard.server";
 
 const STATUS = z.enum(["em_analise", "aprovado", "rejeitado", "suspenso"]);
 const SEX = z.enum(["masculino", "feminino", "outro", "prefiro_nao_dizer"]);
@@ -105,12 +105,51 @@ export const upsertMyApplication = createServerFn({ method: "POST" })
       bank_info: data.bank_info,
       status: "em_analise" as const,
     };
+    const isNew = !existing;
     const { data: row, error } = await supabaseAdmin
       .from("teacher_applications")
       .upsert(payload, { onConflict: "user_id" })
       .select("*")
       .single();
     if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
+
+    // Notificar super_admins e admins sobre nova solicitação (ou atualização)
+    try {
+      const { data: admins } = await supabaseAdmin
+        .from("user_roles")
+        .select("user_id")
+        .in("role", ["super_admin", "admin"]);
+      const uniqueIds = Array.from(new Set((admins ?? []).map((r) => r.user_id)));
+      if (uniqueIds.length > 0) {
+        const title = isNew
+          ? "Nova solicitação de professor"
+          : "Solicitação de professor atualizada";
+        const body = `${data.full_name} se candidatou para lecionar ${data.specialty}.`;
+        const notifications = uniqueIds.map((uid) => ({
+          user_id: uid,
+          type: "teacher_application" as const,
+          title,
+          body,
+          icon: "🎓",
+          cta_label: "Revisar candidatura",
+          cta_to: "/super-admin/solicitacoes-professores",
+          priority: "high" as const,
+          metadata: {
+            application_id: row.id,
+            applicant_user_id: context.userId,
+            specialty: data.specialty,
+            is_new: isNew,
+          } as any,
+        }));
+        const { error: notifError } = await supabaseAdmin
+          .from("notifications")
+          .insert(notifications);
+        if (notifError) console.error("[teacher-application] notify admins failed", notifError);
+      }
+    } catch (e) {
+      console.error("[teacher-application] notify admins exception", e);
+    }
+
     return { application: row as TeacherApplication };
   });
 
@@ -201,10 +240,13 @@ export const getSignedFileUrl = createServerFn({ method: "POST" })
     z.object({ path: z.string().min(1).max(500) }).parse(d),
   )
   .handler(async ({ context, data }) => {
-    // Owner ou admin
+    // Documentos sensíveis: somente o dono ou o Super Admin podem acessar.
     const isOwner = data.path.startsWith(`${context.userId}/`);
     if (!isOwner) {
-      await ensureAdmin(context.userId, { resource: "teacher:files:read" });
+      await ensureSuperAdmin(context.userId, {
+        resource: "teacher:files:read",
+        metadata: { path: data.path },
+      });
     }
     const { data: signed, error } = await supabaseAdmin.storage
       .from("teacher-applications")
@@ -227,6 +269,7 @@ export const listTeacherApplications = createServerFn({ method: "POST" })
   )
   .handler(async ({ context, data }) => {
     await ensureAdmin(context.userId, { resource: "teacher:applications:list" });
+    const canSeeSensitive = await isSuperAdmin(context.userId);
     let query = supabaseAdmin
       .from("teacher_applications")
       .select("*")
@@ -248,10 +291,18 @@ export const listTeacherApplications = createServerFn({ method: "POST" })
       users?.users.forEach((u) => emails.set(u.id, u.email ?? null));
     }
     return {
-      applications: (rows ?? []).map((r) => ({
-        ...(r as TeacherApplication),
-        email: emails.get(r.user_id) ?? null,
-      })),
+      applications: (rows ?? []).map((r) => {
+        const row = r as TeacherApplication;
+        return {
+          ...row,
+          // Dados bancários e documentos sensíveis: somente Super Admin.
+          bank_info: canSeeSensitive ? row.bank_info : {},
+          resume_url: canSeeSensitive ? row.resume_url : null,
+          video_url: canSeeSensitive ? row.video_url : null,
+          links: canSeeSensitive ? row.links : {},
+          email: emails.get(row.user_id) ?? null,
+        };
+      }),
     };
   });
 
