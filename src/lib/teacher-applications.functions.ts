@@ -6,8 +6,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { ensureAdmin, ensureSuperAdmin } from "./role-guard.server";
-import { isSuperAdmin } from "./role-guard.server";
+import { ensureAdmin, ensureSuperAdmin, isSuperAdmin } from "./role-guard.server";
 
 const STATUS = z.enum(["em_analise", "aprovado", "rejeitado", "suspenso"]);
 const SEX = z.enum(["masculino", "feminino", "outro", "prefiro_nao_dizer"]);
