@@ -1556,6 +1556,8 @@ export type Database = {
       }
       teacher_applications: {
         Row: {
+          bank_info: Json
+          birth_date: string | null
           created_at: string
           education: string
           experience_summary: string
@@ -1563,10 +1565,12 @@ export type Database = {
           full_name: string
           id: string
           links: Json
+          phone: string | null
           resume_url: string | null
           review_notes: string | null
           reviewed_at: string | null
           reviewed_by: string | null
+          sex: string | null
           specialty: string
           status: Database["public"]["Enums"]["teacher_application_status"]
           updated_at: string
@@ -1574,6 +1578,8 @@ export type Database = {
           video_url: string | null
         }
         Insert: {
+          bank_info?: Json
+          birth_date?: string | null
           created_at?: string
           education: string
           experience_summary: string
@@ -1581,10 +1587,12 @@ export type Database = {
           full_name: string
           id?: string
           links?: Json
+          phone?: string | null
           resume_url?: string | null
           review_notes?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          sex?: string | null
           specialty: string
           status?: Database["public"]["Enums"]["teacher_application_status"]
           updated_at?: string
@@ -1592,6 +1600,8 @@ export type Database = {
           video_url?: string | null
         }
         Update: {
+          bank_info?: Json
+          birth_date?: string | null
           created_at?: string
           education?: string
           experience_summary?: string
@@ -1599,10 +1609,12 @@ export type Database = {
           full_name?: string
           id?: string
           links?: Json
+          phone?: string | null
           resume_url?: string | null
           review_notes?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          sex?: string | null
           specialty?: string
           status?: Database["public"]["Enums"]["teacher_application_status"]
           updated_at?: string

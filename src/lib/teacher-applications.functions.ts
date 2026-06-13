@@ -9,6 +9,18 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { ensureAdmin } from "./role-guard.server";
 
 const STATUS = z.enum(["em_analise", "aprovado", "rejeitado", "suspenso"]);
+const SEX = z.enum(["masculino", "feminino", "outro", "prefiro_nao_dizer"]);
+const FILE_KIND = z.enum(["resume", "video", "id_front", "id_back"]);
+
+const bankInfoSchema = z.object({
+  bank_name: z.string().trim().min(2).max(80),
+  account_type: z.enum(["corrente", "poupanca"]),
+  agency: z.string().trim().min(1).max(20),
+  account: z.string().trim().min(1).max(40),
+  holder_name: z.string().trim().min(2).max(120),
+  holder_document: z.string().trim().min(11).max(20),
+  pix_key: z.string().trim().max(120).optional().nullable(),
+});
 
 const applicationInput = z.object({
   full_name: z.string().trim().min(2).max(120),
@@ -19,6 +31,10 @@ const applicationInput = z.object({
   resume_url: z.string().url().max(500).nullable().optional(),
   video_url: z.string().url().max(500).nullable().optional(),
   links: z.record(z.string(), z.string().url().max(500)).optional(),
+  birth_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Data inválida"),
+  sex: SEX,
+  phone: z.string().trim().min(8).max(20),
+  bank_info: bankInfoSchema,
 });
 
 export type TeacherApplication = {
@@ -39,6 +55,10 @@ export type TeacherApplication = {
   created_at: string;
   updated_at: string;
   email?: string | null;
+  birth_date: string | null;
+  sex: "masculino" | "feminino" | "outro" | "prefiro_nao_dizer" | null;
+  phone: string | null;
+  bank_info: Record<string, any>;
 };
 
 export const getMyApplication = createServerFn({ method: "GET" })
@@ -79,6 +99,10 @@ export const upsertMyApplication = createServerFn({ method: "POST" })
       resume_url: data.resume_url ?? null,
       video_url: data.video_url ?? null,
       links: data.links ?? {},
+      birth_date: data.birth_date,
+      sex: data.sex,
+      phone: data.phone,
+      bank_info: data.bank_info,
       status: "em_analise" as const,
     };
     const { data: row, error } = await supabaseAdmin
@@ -95,7 +119,7 @@ export const createUploadUrl = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) =>
     z
       .object({
-        kind: z.enum(["resume", "video"]),
+        kind: FILE_KIND,
         filename: z.string().min(1).max(160).regex(/^[\w.\-]+$/),
       })
       .parse(d),
@@ -113,7 +137,7 @@ export type TeacherApplicationFile = {
   id: string;
   application_id: string;
   user_id: string;
-  kind: "resume" | "video";
+  kind: "resume" | "video" | "id_front" | "id_back";
   path: string;
   filename: string;
   created_at: string;
@@ -124,7 +148,7 @@ export const recordApplicationFile = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) =>
     z
       .object({
-        kind: z.enum(["resume", "video"]),
+        kind: FILE_KIND,
         path: z.string().min(1).max(500),
         filename: z.string().min(1).max(200),
       })
