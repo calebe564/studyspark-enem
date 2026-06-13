@@ -269,6 +269,7 @@ export const listTeacherApplications = createServerFn({ method: "POST" })
   )
   .handler(async ({ context, data }) => {
     await ensureAdmin(context.userId, { resource: "teacher:applications:list" });
+    const canSeeSensitive = await isSuperAdmin(context.userId);
     let query = supabaseAdmin
       .from("teacher_applications")
       .select("*")
@@ -290,10 +291,18 @@ export const listTeacherApplications = createServerFn({ method: "POST" })
       users?.users.forEach((u) => emails.set(u.id, u.email ?? null));
     }
     return {
-      applications: (rows ?? []).map((r) => ({
-        ...(r as TeacherApplication),
-        email: emails.get(r.user_id) ?? null,
-      })),
+      applications: (rows ?? []).map((r) => {
+        const row = r as TeacherApplication;
+        return {
+          ...row,
+          // Dados bancários e documentos sensíveis: somente Super Admin.
+          bank_info: canSeeSensitive ? row.bank_info : {},
+          resume_url: canSeeSensitive ? row.resume_url : null,
+          video_url: canSeeSensitive ? row.video_url : null,
+          links: canSeeSensitive ? row.links : {},
+          email: emails.get(row.user_id) ?? null,
+        };
+      }),
     };
   });
 
