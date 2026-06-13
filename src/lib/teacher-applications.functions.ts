@@ -240,10 +240,13 @@ export const getSignedFileUrl = createServerFn({ method: "POST" })
     z.object({ path: z.string().min(1).max(500) }).parse(d),
   )
   .handler(async ({ context, data }) => {
-    // Owner ou admin
+    // Documentos sensíveis: somente o dono ou o Super Admin podem acessar.
     const isOwner = data.path.startsWith(`${context.userId}/`);
     if (!isOwner) {
-      await ensureAdmin(context.userId, { resource: "teacher:files:read" });
+      await ensureSuperAdmin(context.userId, {
+        resource: "teacher:files:read",
+        metadata: { path: data.path },
+      });
     }
     const { data: signed, error } = await supabaseAdmin.storage
       .from("teacher-applications")
