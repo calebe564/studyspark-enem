@@ -148,7 +148,7 @@ export const recordApplicationFile = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) =>
     z
       .object({
-        kind: z.enum(["resume", "video"]),
+        kind: FILE_KIND,
         path: z.string().min(1).max(500),
         filename: z.string().min(1).max(200),
       })
