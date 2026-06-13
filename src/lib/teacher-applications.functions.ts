@@ -9,6 +9,18 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { ensureAdmin } from "./role-guard.server";
 
 const STATUS = z.enum(["em_analise", "aprovado", "rejeitado", "suspenso"]);
+const SEX = z.enum(["masculino", "feminino", "outro", "prefiro_nao_dizer"]);
+const FILE_KIND = z.enum(["resume", "video", "id_front", "id_back"]);
+
+const bankInfoSchema = z.object({
+  bank_name: z.string().trim().min(2).max(80),
+  account_type: z.enum(["corrente", "poupanca"]),
+  agency: z.string().trim().min(1).max(20),
+  account: z.string().trim().min(1).max(40),
+  holder_name: z.string().trim().min(2).max(120),
+  holder_document: z.string().trim().min(11).max(20),
+  pix_key: z.string().trim().max(120).optional().nullable(),
+});
 
 const applicationInput = z.object({
   full_name: z.string().trim().min(2).max(120),
@@ -19,6 +31,10 @@ const applicationInput = z.object({
   resume_url: z.string().url().max(500).nullable().optional(),
   video_url: z.string().url().max(500).nullable().optional(),
   links: z.record(z.string(), z.string().url().max(500)).optional(),
+  birth_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Data inválida"),
+  sex: SEX,
+  phone: z.string().trim().min(8).max(20),
+  bank_info: bankInfoSchema,
 });
 
 export type TeacherApplication = {
