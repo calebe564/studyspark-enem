@@ -105,12 +105,51 @@ export const upsertMyApplication = createServerFn({ method: "POST" })
       bank_info: data.bank_info,
       status: "em_analise" as const,
     };
+    const isNew = !existing;
     const { data: row, error } = await supabaseAdmin
       .from("teacher_applications")
       .upsert(payload, { onConflict: "user_id" })
       .select("*")
       .single();
     if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
+
+    // Notificar super_admins e admins sobre nova solicitação (ou atualização)
+    try {
+      const { data: admins } = await supabaseAdmin
+        .from("user_roles")
+        .select("user_id")
+        .in("role", ["super_admin", "admin"]);
+      const uniqueIds = Array.from(new Set((admins ?? []).map((r) => r.user_id)));
+      if (uniqueIds.length > 0) {
+        const title = isNew
+          ? "Nova solicitação de professor"
+          : "Solicitação de professor atualizada";
+        const body = `${data.full_name} se candidatou para lecionar ${data.specialty}.`;
+        const notifications = uniqueIds.map((uid) => ({
+          user_id: uid,
+          type: "teacher_application" as const,
+          title,
+          body,
+          icon: "🎓",
+          cta_label: "Revisar candidatura",
+          cta_to: "/super-admin/solicitacoes-professores",
+          priority: "high" as const,
+          metadata: {
+            application_id: row.id,
+            applicant_user_id: context.userId,
+            specialty: data.specialty,
+            is_new: isNew,
+          } as Record<string, unknown>,
+        }));
+        const { error: notifError } = await supabaseAdmin
+          .from("notifications")
+          .insert(notifications);
+        if (notifError) console.error("[teacher-application] notify admins failed", notifError);
+      }
+    } catch (e) {
+      console.error("[teacher-application] notify admins exception", e);
+    }
+
     return { application: row as TeacherApplication };
   });
 
