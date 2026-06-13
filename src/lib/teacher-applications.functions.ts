@@ -139,7 +139,7 @@ export const upsertMyApplication = createServerFn({ method: "POST" })
             applicant_user_id: context.userId,
             specialty: data.specialty,
             is_new: isNew,
-          } as Record<string, unknown>,
+          } as any,
         }));
         const { error: notifError } = await supabaseAdmin
           .from("notifications")
