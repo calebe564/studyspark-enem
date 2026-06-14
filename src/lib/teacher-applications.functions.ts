@@ -340,7 +340,7 @@ export const reviewTeacherApplication = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ context, data }) => {
-    await ensureAdmin(context.userId, {
+    await ensureSuperAdmin(context.userId, {
       resource: "teacher:applications:review",
       metadata: { status: data.status },
     });
@@ -356,5 +356,94 @@ export const reviewTeacherApplication = createServerFn({ method: "POST" })
       .select("*")
       .single();
     if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
+
+    // Side-effects: notificação in-app + e-mail ao candidato.
+    // O DB trigger `sync_teacher_role` cuida de conceder/remover a role `teacher`.
+    try {
+      const applicant = row as TeacherApplication;
+      const isApproved = data.status === "aprovado";
+      const isRejected = data.status === "rejeitado";
+
+      if (isApproved || isRejected) {
+        // E-mail do candidato
+        const { data: userInfo } = await supabaseAdmin.auth.admin.getUserById(applicant.user_id);
+        const email = userInfo?.user?.email ?? null;
+        const firstName = (applicant.full_name || "").split(" ")[0] || "Professor(a)";
+
+        // Notificação in-app
+        const notif = isApproved
+          ? {
+              type: "teacher_approved",
+              title: "Sua candidatura foi aprovada! 🎉",
+              body: "Parabéns! Agora você tem acesso ao Painel do Professor.",
+              icon: "🎓",
+              cta_label: "Acessar painel",
+              cta_to: "/dashboard-professor",
+              priority: "high" as const,
+            }
+          : {
+              type: "teacher_rejected",
+              title: "Atualização sobre sua candidatura",
+              body: data.review_notes
+                ? `Sua candidatura não foi aprovada. Observações: ${data.review_notes}`
+                : "Sua candidatura não foi aprovada neste momento.",
+              icon: "📩",
+              cta_label: "Ver detalhes",
+              cta_to: "/aplicar-professor",
+              priority: "high" as const,
+            };
+
+        await supabaseAdmin.from("notifications").insert({
+          user_id: applicant.user_id,
+          ...notif,
+          metadata: { application_id: applicant.id } as any,
+        });
+
+        // E-mail (best-effort: requer infra de e-mails configurada)
+        if (email) {
+          try {
+            const subject = isApproved
+              ? "Sua candidatura foi aprovada — Norta Academy"
+              : "Atualização sobre sua candidatura — Norta Academy";
+            const html = isApproved
+              ? `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0F172A">
+                  <h1 style="color:#10B981;margin:0 0 12px">Parabéns, ${firstName}! 🎉</h1>
+                  <p>Sua candidatura para professor(a) na <strong>Norta Academy</strong> foi <strong>aprovada</strong>.</p>
+                  <p>Já liberamos seu acesso ao <strong>Painel do Professor</strong>. Faça login e comece a criar suas turmas e aulas.</p>
+                  <p style="margin:24px 0">
+                    <a href="https://studyspark-enem.lovable.app/dashboard-professor" style="background:#10B981;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Acessar Painel do Professor</a>
+                  </p>
+                  <p style="color:#64748B;font-size:13px">Seja muito bem-vindo(a) ao time! 🚀</p>
+                </div>`
+              : `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0F172A">
+                  <h1 style="margin:0 0 12px">Olá, ${firstName}</h1>
+                  <p>Agradecemos o seu interesse em fazer parte da <strong>Norta Academy</strong>.</p>
+                  <p>Após análise, sua candidatura <strong>não foi aprovada</strong> neste momento.</p>
+                  ${data.review_notes ? `<p><strong>Observações da equipe:</strong><br/>${data.review_notes}</p>` : ""}
+                  <p>Você poderá se candidatar novamente no futuro. Desejamos sucesso na sua jornada!</p>
+                </div>`;
+
+            await fetch("https://api.lovable.dev/email/send", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${process.env.LOVABLE_API_KEY ?? ""}`,
+              },
+              body: JSON.stringify({
+                to: email,
+                subject,
+                html,
+              }),
+            }).catch((e) => console.warn("[teacher-review] email send failed", e));
+          } catch (mailErr) {
+            console.warn("[teacher-review] email send exception", mailErr);
+          }
+        }
+      }
+    } catch (e) {
+      console.error("[teacher-review] side-effects exception", e);
+    }
+
     return { application: row as TeacherApplication };
   });
+
