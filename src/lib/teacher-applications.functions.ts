@@ -233,6 +233,28 @@ export const listMyApplicationFiles = createServerFn({ method: "GET" })
     return { files: (data ?? []) as TeacherApplicationFile[] };
   });
 
+export const listApplicationFilesForSuperAdmin = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z.object({ application_id: z.string().uuid() }).parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await ensureSuperAdmin(context.userId, {
+      resource: "teacher:files:list",
+      metadata: { application_id: data.application_id },
+    });
+    const { data: rows, error } = await supabaseAdmin
+      .from("teacher_application_files")
+      .select("*")
+      .eq("application_id", data.application_id)
+      .order("created_at", { ascending: false })
+      .limit(100);
+    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou.", { status: 500 }); }
+    return { files: (rows ?? []) as TeacherApplicationFile[] };
+  });
+
+
+
 
 export const getSignedFileUrl = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
