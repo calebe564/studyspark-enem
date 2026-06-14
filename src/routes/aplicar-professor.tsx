@@ -125,6 +125,7 @@ function PageShell({ children }: { children: React.ReactNode }) {
 }
 
 function Inner({ accountEmail }: { accountEmail: string }) {
+  const navigate = useNavigate();
   const qc = useQueryClient();
   const fetchApp = useServerFn(getMyApplication);
   const upsertApp = useServerFn(upsertMyApplication);
