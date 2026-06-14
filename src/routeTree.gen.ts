@@ -56,6 +56,7 @@ import { Route as AvataresRouteImport } from './routes/avatares'
 import { Route as AutomacoesRouteImport } from './routes/automacoes'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AulaRouteImport } from './routes/aula'
+import { Route as AplicarProfessorSucessoRouteImport } from './routes/aplicar-professor-sucesso'
 import { Route as AplicarProfessorRouteImport } from './routes/aplicar-professor'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
@@ -333,6 +334,11 @@ const AulaRoute = AulaRouteImport.update({
   path: '/aula',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AplicarProfessorSucessoRoute = AplicarProfessorSucessoRouteImport.update({
+  id: '/aplicar-professor-sucesso',
+  path: '/aplicar-professor-sucesso',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AplicarProfessorRoute = AplicarProfessorRouteImport.update({
   id: '/aplicar-professor',
   path: '/aplicar-professor',
@@ -548,6 +554,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/aplicar-professor': typeof AplicarProfessorRoute
+  '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/automacoes': typeof AutomacoesRoute
@@ -637,6 +644,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aplicar-professor': typeof AplicarProfessorRoute
+  '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/automacoes': typeof AutomacoesRoute
@@ -727,6 +735,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/aplicar-professor': typeof AplicarProfessorRoute
+  '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/automacoes': typeof AutomacoesRoute
@@ -819,6 +828,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/aplicar-professor'
+    | '/aplicar-professor-sucesso'
     | '/aula'
     | '/auth'
     | '/automacoes'
@@ -908,6 +918,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/aplicar-professor'
+    | '/aplicar-professor-sucesso'
     | '/aula'
     | '/auth'
     | '/automacoes'
@@ -997,6 +1008,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/aplicar-professor'
+    | '/aplicar-professor-sucesso'
     | '/aula'
     | '/auth'
     | '/automacoes'
@@ -1088,6 +1100,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   AplicarProfessorRoute: typeof AplicarProfessorRoute
+  AplicarProfessorSucessoRoute: typeof AplicarProfessorSucessoRoute
   AulaRoute: typeof AulaRoute
   AuthRoute: typeof AuthRoute
   AutomacoesRoute: typeof AutomacoesRoute
@@ -1474,6 +1487,13 @@ declare module '@tanstack/react-router' {
       path: '/aula'
       fullPath: '/aula'
       preLoaderRoute: typeof AulaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aplicar-professor-sucesso': {
+      id: '/aplicar-professor-sucesso'
+      path: '/aplicar-professor-sucesso'
+      fullPath: '/aplicar-professor-sucesso'
+      preLoaderRoute: typeof AplicarProfessorSucessoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aplicar-professor': {
@@ -1908,6 +1928,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   AplicarProfessorRoute: AplicarProfessorRoute,
+  AplicarProfessorSucessoRoute: AplicarProfessorSucessoRoute,
   AulaRoute: AulaRoute,
   AuthRoute: AuthRoute,
   AutomacoesRoute: AutomacoesRoute,

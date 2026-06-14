@@ -237,8 +237,14 @@ function Inner({ accountEmail }: { accountEmail: string }) {
       });
     },
     onSuccess: () => {
-      toast.success("Cadastro enviado para análise.");
+      toast.success(
+        "Solicitação enviada com sucesso! Nossa equipe analisará seus dados e retornará uma resposta em até 7 dias úteis. Agradecemos pelo interesse em fazer parte da Norta Academy.",
+        { duration: 8000 }
+      );
       qc.invalidateQueries({ queryKey: ["my-teacher-application"] });
+      setTimeout(() => {
+        navigate({ to: "/aplicar-professor-sucesso" });
+      }, 1500);
     },
     onError: (e: Error) => toast.error(e.message),
   });
