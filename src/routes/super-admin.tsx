@@ -4,7 +4,7 @@ import { useRoles } from "@/hooks/useRoles";
 import { supabase } from "@/integrations/supabase/client";
 import {
   Crown, LayoutDashboard, Users, GraduationCap, BookOpen, PlayCircle,
-  DollarSign, FileCheck, Settings, BarChart3, LogOut, Menu, X, ChevronRight, ShieldCheck,
+  DollarSign, FileCheck, Settings, BarChart3, LogOut, Menu, X, ChevronRight, ShieldCheck, Trash2,
 } from "lucide-react";
 
 export const Route = createFileRoute("/super-admin")({
