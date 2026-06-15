@@ -4,7 +4,7 @@ import { useRoles } from "@/hooks/useRoles";
 import { supabase } from "@/integrations/supabase/client";
 import {
   Crown, LayoutDashboard, Users, GraduationCap, BookOpen, PlayCircle,
-  DollarSign, FileCheck, Settings, BarChart3, LogOut, Menu, X, ChevronRight, ShieldCheck,
+  DollarSign, FileCheck, Settings, BarChart3, LogOut, Menu, X, ChevronRight, ShieldCheck, Trash2,
 } from "lucide-react";
 
 export const Route = createFileRoute("/super-admin")({
@@ -27,6 +27,7 @@ const NAV: NavItem[] = [
   { to: "/super-admin/aulas", label: "Aulas", icon: PlayCircle },
   { to: "/super-admin/financeiro", label: "Financeiro", icon: DollarSign },
   { to: "/super-admin/solicitacoes-professores", label: "Solicitações de Professores", icon: FileCheck },
+  { to: "/super-admin/exclusoes-usuarios", label: "Exclusões de Usuários", icon: Trash2 },
   { to: "/super-admin/relatorios", label: "Relatórios", icon: BarChart3 },
   { to: "/super-admin/configuracoes", label: "Configurações", icon: Settings },
 ];
