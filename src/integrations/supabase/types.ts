@@ -1739,6 +1739,51 @@ export type Database = {
           },
         ]
       }
+      user_deletion_audit_logs: {
+        Row: {
+          affected_users: Json
+          created_at: string
+          criteria: string
+          deleted_count: number
+          id: string
+          ip_address: string | null
+          metadata: Json
+          reason: string | null
+          requested_at: string
+          requested_by: string | null
+          requested_by_email: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          affected_users?: Json
+          created_at?: string
+          criteria: string
+          deleted_count?: number
+          id?: string
+          ip_address?: string | null
+          metadata?: Json
+          reason?: string | null
+          requested_at?: string
+          requested_by?: string | null
+          requested_by_email?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          affected_users?: Json
+          created_at?: string
+          criteria?: string
+          deleted_count?: number
+          id?: string
+          ip_address?: string | null
+          metadata?: Json
+          reason?: string | null
+          requested_at?: string
+          requested_by?: string | null
+          requested_by_email?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       user_progress: {
         Row: {
           last_xp_date: string | null
