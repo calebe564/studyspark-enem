@@ -76,6 +76,7 @@ import { Route as LivesIdRouteImport } from './routes/lives.$id'
 import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 import { Route as DashboardProfessorTurmasRouteImport } from './routes/dashboard-professor.turmas'
 import { Route as DashboardProfessorLivesRouteImport } from './routes/dashboard-professor.lives'
+import { Route as DashboardProfessorBoasVindasRouteImport } from './routes/dashboard-professor.boas-vindas'
 import { Route as CursoSlugRouteImport } from './routes/curso.$slug'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
@@ -436,6 +437,12 @@ const DashboardProfessorLivesRoute = DashboardProfessorLivesRouteImport.update({
   path: '/lives',
   getParentRoute: () => DashboardProfessorRoute,
 } as any)
+const DashboardProfessorBoasVindasRoute =
+  DashboardProfessorBoasVindasRouteImport.update({
+    id: '/boas-vindas',
+    path: '/boas-vindas',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
 const CursoSlugRoute = CursoSlugRouteImport.update({
   id: '/curso/$slug',
   path: '/curso/$slug',
@@ -618,6 +625,7 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
+  '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/invite/$code': typeof InviteCodeRoute
@@ -707,6 +715,7 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
+  '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/invite/$code': typeof InviteCodeRoute
@@ -799,6 +808,7 @@ export interface FileRoutesById {
   '/admin_/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
+  '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/invite/$code': typeof InviteCodeRoute
@@ -892,6 +902,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/checkout/return'
     | '/curso/$slug'
+    | '/dashboard-professor/boas-vindas'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
     | '/invite/$code'
@@ -981,6 +992,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/checkout/return'
     | '/curso/$slug'
+    | '/dashboard-professor/boas-vindas'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
     | '/invite/$code'
@@ -1072,6 +1084,7 @@ export interface FileRouteTypes {
     | '/admin_/login'
     | '/checkout/return'
     | '/curso/$slug'
+    | '/dashboard-professor/boas-vindas'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/turmas'
     | '/invite/$code'
@@ -1629,6 +1642,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfessorLivesRouteImport
       parentRoute: typeof DashboardProfessorRoute
     }
+    '/dashboard-professor/boas-vindas': {
+      id: '/dashboard-professor/boas-vindas'
+      path: '/boas-vindas'
+      fullPath: '/dashboard-professor/boas-vindas'
+      preLoaderRoute: typeof DashboardProfessorBoasVindasRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
     '/curso/$slug': {
       id: '/curso/$slug'
       path: '/curso/$slug'
@@ -1873,11 +1893,13 @@ const DashboardProfessorTurmasRouteWithChildren =
   )
 
 interface DashboardProfessorRouteChildren {
+  DashboardProfessorBoasVindasRoute: typeof DashboardProfessorBoasVindasRoute
   DashboardProfessorLivesRoute: typeof DashboardProfessorLivesRoute
   DashboardProfessorTurmasRoute: typeof DashboardProfessorTurmasRouteWithChildren
 }
 
 const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
+  DashboardProfessorBoasVindasRoute: DashboardProfessorBoasVindasRoute,
   DashboardProfessorLivesRoute: DashboardProfessorLivesRoute,
   DashboardProfessorTurmasRoute: DashboardProfessorTurmasRouteWithChildren,
 }
