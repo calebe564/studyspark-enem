@@ -27,6 +27,7 @@ const NAV: NavItem[] = [
   { to: "/super-admin/aulas", label: "Aulas", icon: PlayCircle },
   { to: "/super-admin/financeiro", label: "Financeiro", icon: DollarSign },
   { to: "/super-admin/solicitacoes-professores", label: "Solicitações de Professores", icon: FileCheck },
+  { to: "/super-admin/exclusoes-usuarios", label: "Exclusões de Usuários", icon: Trash2 },
   { to: "/super-admin/relatorios", label: "Relatórios", icon: BarChart3 },
   { to: "/super-admin/configuracoes", label: "Configurações", icon: Settings },
 ];
