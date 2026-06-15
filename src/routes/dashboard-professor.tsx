@@ -1,7 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { RoleGuard } from "@/components/RoleGuard";
 import { useRoles } from "@/hooks/useRoles";
-import { GraduationCap, BookOpen, PenLine, BarChart3, Users, Radio } from "lucide-react";
+import { GraduationCap, BookOpen, PenLine, BarChart3, Users, Radio, Sparkles, ArrowRight } from "lucide-react";
+
+const ONBOARDING_SEEN_KEY = "norta:teacher-onboarding-seen:v1";
 
 export const Route = createFileRoute("/dashboard-professor")({
   component: TeacherDashboard,
