@@ -503,13 +503,13 @@ function FinalCTA() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold mb-5">
             <Users className="w-3 h-3" /> JUNTE-SE A +50 MIL ESTUDANTES
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span className="underline decoration-wavy decoration-white/50">5 minutos</span> daqui.</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span className="underline decoration-wavy decoration-white/50">5 minu</span> daqui.</h2>
           <p className="text-white/90 max-w-xl mx-auto mb-8 text-base sm:text-lg">Faça o teste agora. Seu plano fica pronto na hora.</p>
           <Button size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 h-14 sm:h-16 px-6 sm:px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
             <Link to="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
           </Button>
           <div className="mt-5 text-sm text-white/80 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> 5 minutos</span>
+            <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> 5 minu</span>
             <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Sem cartão</span>
             <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Resultado na hora</span>
           </div>
