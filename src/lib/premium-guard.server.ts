@@ -30,27 +30,60 @@ type ActiveBlock = {
   expires_at: string;
 };
 
+// Strict IPv4 / IPv6 character allowlist. PostgREST .or() syntax uses
+// parentheses, commas, and dots — accepting only IP-shaped strings prevents
+// header-controlled filter injection that could otherwise corrupt the query
+// and cause the fail-open branch below to silently bypass the block check.
+const IPV4_RE = /^\d{1,3}(\.\d{1,3}){3}$/;
+const IPV6_RE = /^[0-9a-fA-F:]+$/;
+function sanitizeIp(ip: string | null): string | null {
+  if (!ip) return null;
+  const trimmed = ip.trim();
+  if (trimmed.length === 0 || trimmed.length > 45) return null;
+  if (IPV4_RE.test(trimmed) || IPV6_RE.test(trimmed)) return trimmed;
+  return null;
+}
+
+// Resource identifiers are developer-controlled, but defense-in-depth: reject
+// any value containing PostgREST control characters.
+function isSafeResource(value: string): boolean {
+  return value.length > 0 && value.length <= 128 && !/[(),"]/.test(value);
+}
+
 async function findActiveBlock(args: {
   ip: string | null;
   resource: string;
 }): Promise<ActiveBlock | null> {
   const nowIso = new Date().toISOString();
-  const orParts: string[] = [`and(key_type.eq.resource,key.eq.${args.resource})`];
-  if (args.ip && args.ip.length > 0) {
-    orParts.push(`and(key_type.eq.ip,key.eq.${args.ip})`);
-  }
-  const { data, error } = await supabaseAdmin
+  const safeIp = sanitizeIp(args.ip);
+  const safeResource = isSafeResource(args.resource) ? args.resource : null;
+
+  if (!safeResource && !safeIp) return null;
+
+  let query = supabaseAdmin
     .from("premium_access_blocks")
     .select("id,key_type,key,expires_at")
     .is("revoked_at", null)
-    .gt("expires_at", nowIso)
-    .or(orParts.join(","))
-    .limit(1);
+    .gt("expires_at", nowIso);
+
+  if (safeResource && safeIp) {
+    query = query.in("key", [safeResource, safeIp]);
+  } else if (safeResource) {
+    query = query.eq("key_type", "resource").eq("key", safeResource);
+  } else {
+    query = query.eq("key_type", "ip").eq("key", safeIp!);
+  }
+
+  const { data, error } = await query.limit(5);
   if (error) {
     console.error("[premium-guard] block lookup failed", error);
     return null; // fail open — don't punish users for an infra glitch
   }
-  const row = (data ?? [])[0];
+  const row = (data ?? []).find((r) => {
+    if (r.key_type === "resource") return r.key === safeResource;
+    if (r.key_type === "ip") return r.key === safeIp;
+    return false;
+  });
   return row ? (row as unknown as ActiveBlock) : null;
 }
 
