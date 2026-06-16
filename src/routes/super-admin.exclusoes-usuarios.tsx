@@ -106,7 +106,7 @@ function UserDeletionAuditPage() {
               onChange={(e) => setReason(e.target.value)}
               placeholder="ex.: limpeza de ambiente de testes"
               maxLength={500}
-              className="mt-1 w-full px-3 py-2 rounded-lg bg-[var(--sa-surface-2)] border border-[var(--sa-border)] text-white text-sm"
+              className="mt-1 w-full px-3 py-2 rounded-lg bg-[var(--sa-surface-2)] border border-[var(--sa-border)] text-[var(--sa-text)] text-sm"
             />
           </label>
           <div className="flex gap-2 justify-end">
@@ -128,7 +128,7 @@ function UserDeletionAuditPage() {
         </div>
       )}
 
-      <div className="rounded-xl border border-[var(--sa-border)] bg-white/[0.02] overflow-hidden">
+      <div className="rounded-xl border border-[var(--sa-border)] bg-[var(--sa-surface)] overflow-hidden">
         <div className="px-4 py-3 border-b border-[var(--sa-border)] flex items-center justify-between">
           <div className="text-sm font-medium text-[var(--sa-text)] flex items-center gap-2">
             <Clock className="w-4 h-4" /> Histórico de exclusões

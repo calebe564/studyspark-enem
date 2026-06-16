@@ -152,7 +152,7 @@ function SuperAdminTeacherRequestsPage() {
               className={`px-3 py-1.5 text-xs rounded-md transition ${
                 status === s
                   ? "bg-amber-400/15 text-amber-200 border border-[var(--sa-primary)]"
-                  : "text-[var(--sa-text-muted)] hover:text-white"
+                  : "text-[var(--sa-text-muted)] hover:text-[var(--sa-text)]"
               }`}
             >
               {labelOf(s)}
@@ -402,7 +402,7 @@ function StatCard({
       <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider opacity-80">
         {icon} {label}
       </div>
-      <div className="text-2xl sm:text-3xl font-display font-bold mt-1 text-white">{value}</div>
+      <div className="text-2xl sm:text-3xl font-display font-bold mt-1 text-[var(--sa-text)]">{value}</div>
     </div>
   );
 }
