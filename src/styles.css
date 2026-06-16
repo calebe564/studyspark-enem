@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./styles/super-admin.css";
 
 /* Fontes auto-hospedadas. Os woff2 são preloaded em src/routes/__root.tsx
    (sora-700 com fetchpriority=high para o LCP, inter-400 padrão).

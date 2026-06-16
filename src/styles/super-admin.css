@@ -1,0 +1,165 @@
+/* ============================================================
+   Super Admin — Theme isolado
+   ------------------------------------------------------------
+   Escopo: tudo dentro de `.sa-root` (aplicado no layout
+   /super-admin). Não vaza para a área do aluno.
+   Estética: ERP/Enterprise — claro, denso, neutro, indigo.
+   ============================================================ */
+
+.sa-root {
+  /* Palette */
+  --sa-bg: #f4f6fb;
+  --sa-surface: #ffffff;
+  --sa-surface-2: #f8fafc;
+  --sa-border: #e4e8f0;
+  --sa-border-strong: #cbd5e1;
+  --sa-text: #0f172a;
+  --sa-text-muted: #475569;
+  --sa-text-soft: #64748b;
+  --sa-primary: #1d4ed8;
+  --sa-primary-hover: #1e40af;
+  --sa-primary-soft: #eef2ff;
+  --sa-accent: #0ea5e9;
+  --sa-success: #047857;
+  --sa-warning: #b45309;
+  --sa-danger: #b91c1c;
+
+  /* Sidebar */
+  --sa-sidebar-bg: #0f172a;
+  --sa-sidebar-bg-2: #111c33;
+  --sa-sidebar-text: #cbd5e1;
+  --sa-sidebar-text-muted: #94a3b8;
+  --sa-sidebar-active-bg: #1e293b;
+  --sa-sidebar-active-bar: #38bdf8;
+
+  /* Type */
+  --sa-font: "IBM Plex Sans", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  --sa-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  background: var(--sa-bg);
+  color: var(--sa-text);
+  font-family: var(--sa-font);
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.005em;
+}
+
+.sa-root *,
+.sa-root *::before,
+.sa-root *::after {
+  border-color: var(--sa-border);
+}
+
+/* Tipografia base */
+.sa-root h1,
+.sa-root h2,
+.sa-root h3,
+.sa-root h4 {
+  font-family: var(--sa-font);
+  color: var(--sa-text);
+  letter-spacing: -0.02em;
+}
+
+.sa-root ::selection {
+  background: var(--sa-primary);
+  color: #fff;
+}
+
+/* Cartão padrão enterprise */
+.sa-card {
+  background: var(--sa-surface);
+  border: 1px solid var(--sa-border);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.sa-card-hover:hover {
+  border-color: var(--sa-primary);
+  box-shadow: 0 4px 14px -6px rgba(29, 78, 216, 0.25);
+}
+
+/* Botões */
+.sa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  transition: background 120ms, color 120ms, border-color 120ms;
+  cursor: pointer;
+}
+.sa-btn-primary {
+  background: var(--sa-primary);
+  color: #fff;
+}
+.sa-btn-primary:hover { background: var(--sa-primary-hover); }
+.sa-btn-secondary {
+  background: var(--sa-surface);
+  color: var(--sa-text);
+  border-color: var(--sa-border-strong);
+}
+.sa-btn-secondary:hover { background: var(--sa-surface-2); }
+.sa-btn-ghost {
+  background: transparent;
+  color: var(--sa-text-muted);
+}
+.sa-btn-ghost:hover { background: var(--sa-surface-2); color: var(--sa-text); }
+
+/* Inputs (caso necessário) */
+.sa-input {
+  background: var(--sa-surface);
+  border: 1px solid var(--sa-border-strong);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--sa-text);
+  width: 100%;
+}
+.sa-input:focus {
+  outline: 2px solid var(--sa-primary);
+  outline-offset: -1px;
+}
+
+/* Badge enterprise */
+.sa-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--sa-primary-soft);
+  color: var(--sa-primary);
+  border: 1px solid color-mix(in oklab, var(--sa-primary) 25%, transparent);
+}
+
+/* Tabela enterprise */
+.sa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.sa-table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sa-text-soft);
+  padding: 0.6rem 0.9rem;
+  background: var(--sa-surface-2);
+  border-bottom: 1px solid var(--sa-border);
+}
+.sa-table td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--sa-border);
+  color: var(--sa-text);
+}
+.sa-table tr:hover td { background: var(--sa-surface-2); }
