@@ -1,47 +1,74 @@
 /* ============================================================
-   Super Admin — Theme isolado
+   Super Admin — Theme isolado (Premium SaaS / Enterprise)
    ------------------------------------------------------------
-   Escopo: tudo dentro de `.sa-root` (aplicado no layout
-   /super-admin). Não vaza para a área do aluno.
-   Estética: ERP/Enterprise — claro, denso, neutro, indigo.
+   Escopo: tudo dentro de `.sa-root`. Não vaza para a área do
+   aluno. Estética: corporativo escuro, vidro, gradientes
+   azul-escuro→roxo, micro-interações, denso e profissional.
    ============================================================ */
 
 .sa-root {
-  /* Palette */
-  --sa-bg: #f4f6fb;
-  --sa-surface: #ffffff;
-  --sa-surface-2: #f8fafc;
-  --sa-border: #e4e8f0;
-  --sa-border-strong: #cbd5e1;
-  --sa-text: #0f172a;
-  --sa-text-muted: #475569;
-  --sa-text-soft: #64748b;
-  --sa-primary: #1d4ed8;
-  --sa-primary-hover: #1e40af;
-  --sa-primary-soft: #eef2ff;
-  --sa-accent: #0ea5e9;
-  --sa-success: #047857;
-  --sa-warning: #b45309;
-  --sa-danger: #b91c1c;
+  /* === Surfaces (black + deep navy) === */
+  --sa-bg: #05060d;
+  --sa-bg-2: #080a16;
+  --sa-surface: #0c0f1f;
+  --sa-surface-2: #11152a;
+  --sa-surface-3: #161b35;
+  --sa-elevated: #0f1330;
 
-  /* Sidebar */
-  --sa-sidebar-bg: #0f172a;
-  --sa-sidebar-bg-2: #111c33;
-  --sa-sidebar-text: #cbd5e1;
-  --sa-sidebar-text-muted: #94a3b8;
-  --sa-sidebar-active-bg: #1e293b;
-  --sa-sidebar-active-bar: #38bdf8;
+  /* === Borders === */
+  --sa-border: rgba(148, 163, 220, 0.10);
+  --sa-border-strong: rgba(148, 163, 220, 0.18);
+  --sa-border-glow: rgba(139, 92, 246, 0.35);
 
-  /* Type */
-  --sa-font: "IBM Plex Sans", "Segoe UI", -apple-system, BlinkMacSystemFont,
-    "Helvetica Neue", Arial, sans-serif;
-  --sa-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* === Text === */
+  --sa-text: #f4f5fb;
+  --sa-text-muted: #aab0d0;
+  --sa-text-soft: #6f769a;
+  --sa-text-faint: #4a5072;
 
-  background: var(--sa-bg);
+  /* === Brand (deep blue + purple) === */
+  --sa-primary: #6366f1;          /* indigo */
+  --sa-primary-hover: #818cf8;
+  --sa-primary-soft: rgba(99, 102, 241, 0.12);
+  --sa-accent: #a855f7;            /* purple */
+  --sa-accent-2: #7c3aed;
+  --sa-cyan: #22d3ee;
+
+  --sa-gradient: linear-gradient(135deg, #2563eb 0%, #6366f1 45%, #a855f7 100%);
+  --sa-gradient-soft: linear-gradient(135deg,
+      rgba(37, 99, 235, 0.18) 0%,
+      rgba(99, 102, 241, 0.18) 50%,
+      rgba(168, 85, 247, 0.18) 100%);
+  --sa-glow: 0 0 0 1px rgba(139, 92, 246, 0.35),
+             0 20px 60px -20px rgba(99, 102, 241, 0.55);
+
+  /* === Status === */
+  --sa-success: #34d399;
+  --sa-warning: #fbbf24;
+  --sa-danger: #f87171;
+
+  /* === Sidebar === */
+  --sa-sidebar-bg: #07091a;
+  --sa-sidebar-text: #c4cae6;
+  --sa-sidebar-text-muted: #6f769a;
+  --sa-sidebar-active-bg: rgba(99, 102, 241, 0.14);
+
+  /* === Type === */
+  --sa-font: "Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Helvetica, Arial, sans-serif;
+  --sa-font-display: "Space Grotesk", "Inter", sans-serif;
+  --sa-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  background:
+    radial-gradient(1200px 700px at 8% -10%, rgba(99, 102, 241, 0.10), transparent 60%),
+    radial-gradient(1100px 600px at 100% 0%, rgba(168, 85, 247, 0.10), transparent 55%),
+    radial-gradient(900px 500px at 50% 110%, rgba(37, 99, 235, 0.08), transparent 60%),
+    var(--sa-bg);
   color: var(--sa-text);
   font-family: var(--sa-font);
-  font-feature-settings: "ss01", "cv11";
-  letter-spacing: -0.005em;
+  letter-spacing: -0.008em;
+  font-feature-settings: "ss01", "cv11", "tnum";
+  -webkit-font-smoothing: antialiased;
 }
 
 .sa-root *,
@@ -50,116 +77,257 @@
   border-color: var(--sa-border);
 }
 
-/* Tipografia base */
+.sa-root ::selection {
+  background: var(--sa-accent);
+  color: #fff;
+}
+
+/* ===== Typography ===== */
 .sa-root h1,
 .sa-root h2,
 .sa-root h3,
 .sa-root h4 {
-  font-family: var(--sa-font);
+  font-family: var(--sa-font-display);
+  letter-spacing: -0.025em;
   color: var(--sa-text);
-  letter-spacing: -0.02em;
 }
 
-.sa-root ::selection {
-  background: var(--sa-primary);
-  color: #fff;
+.sa-display {
+  font-family: var(--sa-font-display);
+  letter-spacing: -0.03em;
 }
 
-/* Cartão padrão enterprise */
+.sa-mono {
+  font-family: var(--sa-font-mono);
+  font-feature-settings: "tnum";
+}
+
+/* ===== Card ===== */
 .sa-card {
-  background: var(--sa-surface);
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0)) ,
+    var(--sa-surface);
   border: 1px solid var(--sa-border);
-  border-radius: 10px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
+              0 24px 60px -40px rgba(0, 0, 0, 0.8);
 }
-
+.sa-card-hover {
+  transition: transform 220ms cubic-bezier(.2,.7,.2,1),
+              border-color 220ms, box-shadow 220ms;
+}
 .sa-card-hover:hover {
-  border-color: var(--sa-primary);
-  box-shadow: 0 4px 14px -6px rgba(29, 78, 216, 0.25);
+  transform: translateY(-2px);
+  border-color: var(--sa-border-glow);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+              0 30px 80px -30px rgba(99, 102, 241, 0.35);
 }
 
-/* Botões */
+.sa-card-gradient {
+  position: relative;
+  overflow: hidden;
+}
+.sa-card-gradient::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--sa-gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ===== Glow accent strip ===== */
+.sa-glow-top::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.6), transparent);
+  pointer-events: none;
+}
+
+/* ===== Buttons ===== */
 .sa-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.9rem;
-  border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 9px;
+  font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.005em;
   border: 1px solid transparent;
-  transition: background 120ms, color 120ms, border-color 120ms;
   cursor: pointer;
+  transition: transform 120ms, background 150ms, color 150ms,
+              border-color 150ms, box-shadow 150ms;
+  white-space: nowrap;
 }
+.sa-btn:active { transform: translateY(1px); }
 .sa-btn-primary {
-  background: var(--sa-primary);
+  background: var(--sa-gradient);
   color: #fff;
+  box-shadow: 0 8px 24px -10px rgba(99, 102, 241, 0.55),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
-.sa-btn-primary:hover { background: var(--sa-primary-hover); }
+.sa-btn-primary:hover {
+  box-shadow: 0 12px 30px -10px rgba(168, 85, 247, 0.6),
+              inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
 .sa-btn-secondary {
-  background: var(--sa-surface);
+  background: var(--sa-surface-2);
   color: var(--sa-text);
   border-color: var(--sa-border-strong);
 }
-.sa-btn-secondary:hover { background: var(--sa-surface-2); }
-.sa-btn-ghost {
-  background: transparent;
-  color: var(--sa-text-muted);
+.sa-btn-secondary:hover {
+  background: var(--sa-surface-3);
+  border-color: var(--sa-border-glow);
 }
-.sa-btn-ghost:hover { background: var(--sa-surface-2); color: var(--sa-text); }
+.sa-btn-ghost {
+  background: transparent; color: var(--sa-text-muted);
+}
+.sa-btn-ghost:hover {
+  background: var(--sa-surface-2);
+  color: var(--sa-text);
+}
 
-/* Inputs (caso necessário) */
+/* ===== Input / Search ===== */
 .sa-input {
-  background: var(--sa-surface);
+  background: var(--sa-surface-2);
   border: 1px solid var(--sa-border-strong);
-  border-radius: 6px;
-  padding: 0.45rem 0.7rem;
+  border-radius: 9px;
+  padding: 0.55rem 0.85rem;
   font-size: 0.85rem;
   color: var(--sa-text);
   width: 100%;
+  transition: border-color 150ms, box-shadow 150ms, background 150ms;
 }
+.sa-input::placeholder { color: var(--sa-text-soft); }
 .sa-input:focus {
-  outline: 2px solid var(--sa-primary);
-  outline-offset: -1px;
+  outline: none;
+  background: var(--sa-surface);
+  border-color: var(--sa-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
 }
 
-/* Badge enterprise */
+/* ===== Badge ===== */
 .sa-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
   background: var(--sa-primary-soft);
-  color: var(--sa-primary);
-  border: 1px solid color-mix(in oklab, var(--sa-primary) 25%, transparent);
+  color: var(--sa-primary-hover);
+  border: 1px solid rgba(99, 102, 241, 0.30);
+}
+.sa-badge-success {
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.30);
+}
+.sa-badge-warn {
+  background: rgba(251, 191, 36, 0.10);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.30);
+}
+.sa-badge-danger {
+  background: rgba(248, 113, 113, 0.10);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.30);
 }
 
-/* Tabela enterprise */
+/* ===== Table ===== */
 .sa-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.82rem;
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  font-size: 0.83rem;
 }
 .sa-table th {
   text-align: left;
-  font-weight: 600;
-  font-size: 0.7rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600; font-size: 0.68rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--sa-text-soft);
-  padding: 0.6rem 0.9rem;
+  padding: 0.7rem 1rem;
   background: var(--sa-surface-2);
   border-bottom: 1px solid var(--sa-border);
+  position: sticky; top: 0; z-index: 1;
 }
 .sa-table td {
-  padding: 0.7rem 0.9rem;
+  padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--sa-border);
   color: var(--sa-text);
 }
-.sa-table tr:hover td { background: var(--sa-surface-2); }
+.sa-table tbody tr {
+  transition: background 120ms;
+}
+.sa-table tbody tr:hover td {
+  background: rgba(99, 102, 241, 0.05);
+}
+
+/* ===== KBD ===== */
+.sa-kbd {
+  font-family: var(--sa-font-mono);
+  font-size: 0.65rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: var(--sa-surface-3);
+  border: 1px solid var(--sa-border-strong);
+  color: var(--sa-text-muted);
+}
+
+/* ===== Scrollbar inside sa-root ===== */
+.sa-root ::-webkit-scrollbar { width: 10px; height: 10px; }
+.sa-root ::-webkit-scrollbar-track { background: transparent; }
+.sa-root ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 220, 0.15);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.sa-root ::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 220, 0.30);
+  background-clip: padding-box;
+}
+
+/* ===== Animations ===== */
+@keyframes sa-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.sa-shimmer {
+  position: relative; overflow: hidden;
+}
+.sa-shimmer::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  transform: translateX(-100%);
+  animation: sa-shimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes sa-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(1.6); }
+}
+.sa-pulse-dot {
+  animation: sa-pulse-dot 1.8s ease-in-out infinite;
+}
+
+/* Command-palette-like search */
+.sa-search {
+  display: flex; align-items: center; gap: 0.55rem;
+  height: 38px; padding: 0 0.85rem;
+  border-radius: 10px;
+  background: var(--sa-surface-2);
+  border: 1px solid var(--sa-border);
+  color: var(--sa-text-soft);
+  font-size: 0.82rem;
+  width: 340px;
+  transition: border-color 150ms, background 150ms;
+}
+.sa-search:hover {
+  background: var(--sa-surface-3);
+  border-color: var(--sa-border-strong);
+}
