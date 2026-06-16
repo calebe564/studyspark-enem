@@ -130,7 +130,7 @@ function SuperAdminTeacherRequestsPage() {
         <h1 className="text-2xl sm:text-3xl font-display font-bold">
           Solicitações de Professores
         </h1>
-        <p className="text-sm text-white/60 max-w-2xl">
+        <p className="text-sm text-[var(--sa-text-muted)] max-w-2xl">
           Analise candidaturas docentes com dados pessoais, documentos e dados
           bancários. Aprove para conceder o papel de professor ou rejeite com
           justificativa.
@@ -144,15 +144,15 @@ function SuperAdminTeacherRequestsPage() {
       </div>
 
       <div className="flex flex-wrap gap-3 items-center">
-        <div className="flex bg-white/[0.04] border border-white/10 rounded-lg p-1 gap-1">
+        <div className="flex bg-[var(--sa-surface-2)] border border-[var(--sa-border)] rounded-lg p-1 gap-1">
           {(["all", "em_analise", "aprovado", "rejeitado"] as StatusFilter[]).map((s) => (
             <button
               key={s}
               onClick={() => setStatus(s)}
               className={`px-3 py-1.5 text-xs rounded-md transition ${
                 status === s
-                  ? "bg-amber-400/15 text-amber-200 border border-amber-400/30"
-                  : "text-white/60 hover:text-white"
+                  ? "bg-amber-400/15 text-amber-200 border border-[var(--sa-primary)]"
+                  : "text-[var(--sa-text-muted)] hover:text-white"
               }`}
             >
               {labelOf(s)}
@@ -160,20 +160,20 @@ function SuperAdminTeacherRequestsPage() {
           ))}
         </div>
         <div className="relative flex-1 min-w-[200px] max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/30" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--sa-text-soft)]" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por nome completo…"
-            className="w-full bg-white/[0.04] border border-white/10 rounded-lg pl-9 pr-3 py-1.5 text-xs placeholder:text-white/30 focus:outline-none focus:border-amber-400/40"
+            className="w-full bg-[var(--sa-surface-2)] border border-[var(--sa-border)] rounded-lg pl-9 pr-3 py-1.5 text-xs placeholder:text-[var(--sa-text-soft)] focus:outline-none focus:border-[var(--sa-primary)]"
           />
         </div>
       </div>
 
       {isLoading ? (
-        <div className="text-sm text-white/60">Carregando candidaturas…</div>
+        <div className="text-sm text-[var(--sa-text-muted)]">Carregando candidaturas…</div>
       ) : apps.length === 0 ? (
-        <div className="text-sm text-white/50 border border-dashed border-white/10 rounded-xl p-10 text-center">
+        <div className="text-sm text-[var(--sa-text-soft)] border border-dashed border-[var(--sa-border)] rounded-xl p-10 text-center">
           Nenhuma candidatura encontrada.
         </div>
       ) : (
@@ -221,20 +221,20 @@ function ApplicationCard({
   const videos = files.filter((f) => f.kind === "video");
 
   return (
-    <article className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-5 sm:p-6 space-y-5">
+    <article className="rounded-2xl border border-[var(--sa-border)] bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-5 sm:p-6 space-y-5">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="font-semibold text-lg truncate">{app.full_name}</h3>
             <StatusPill status={app.status} />
           </div>
-          <div className="text-xs text-white/50 mt-1 truncate">
+          <div className="text-xs text-[var(--sa-text-soft)] mt-1 truncate">
             {app.email ?? app.user_id}
           </div>
         </div>
         <div className="text-right">
-          <div className="text-[10px] uppercase tracking-wider text-white/40">Solicitada em</div>
-          <div className="text-xs text-white/80 font-medium">{formatDate(app.created_at)}</div>
+          <div className="text-[10px] uppercase tracking-wider text-[var(--sa-text-soft)]">Solicitada em</div>
+          <div className="text-xs text-[var(--sa-text)] font-medium">{formatDate(app.created_at)}</div>
         </div>
       </header>
 
@@ -249,10 +249,10 @@ function ApplicationCard({
 
       <section className="space-y-2">
         <SectionTitle icon={<FileText className="w-3.5 h-3.5" />}>Currículo profissional</SectionTitle>
-        <p className="text-sm text-white/70 whitespace-pre-wrap leading-relaxed">
+        <p className="text-sm text-[var(--sa-text-muted)] whitespace-pre-wrap leading-relaxed">
           {app.experience_summary}
         </p>
-        <div className="text-xs text-white/50">Formação: {app.education}</div>
+        <div className="text-xs text-[var(--sa-text-soft)]">Formação: {app.education}</div>
         {resumes.length > 0 && (
           <div className="flex flex-wrap gap-2 pt-1">
             {resumes.map((f) => (
@@ -302,17 +302,17 @@ function ApplicationCard({
             {bank.pix_key && <Field label="Chave PIX" value={bank.pix_key} />}
           </div>
         ) : (
-          <div className="text-xs text-white/40">Sem dados bancários informados.</div>
+          <div className="text-xs text-[var(--sa-text-soft)]">Sem dados bancários informados.</div>
         )}
       </section>
 
       {app.review_notes && (
-        <div className="text-xs text-white/60 border-l-2 border-amber-400/40 pl-3">
-          <span className="text-white/40">Nota da revisão:</span> {app.review_notes}
+        <div className="text-xs text-[var(--sa-text-muted)] border-l-2 border-[var(--sa-primary)] pl-3">
+          <span className="text-[var(--sa-text-soft)]">Nota da revisão:</span> {app.review_notes}
         </div>
       )}
 
-      <footer className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
+      <footer className="flex flex-wrap gap-2 pt-2 border-t border-[var(--sa-border)]">
         <button
           disabled={busy || app.status === "aprovado"}
           onClick={onApprove}
@@ -335,18 +335,18 @@ function ApplicationCard({
 function Field({ icon, label, value }: { icon?: React.ReactNode; label: string; value: string }) {
   return (
     <div className="space-y-0.5">
-      <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-white/40">
+      <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[var(--sa-text-soft)]">
         {icon}
         {label}
       </div>
-      <div className="text-sm text-white/90 break-words">{value}</div>
+      <div className="text-sm text-[var(--sa-text)] break-words">{value}</div>
     </div>
   );
 }
 
 function SectionTitle({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-white/50 font-semibold">
+    <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-[var(--sa-text-soft)] font-semibold">
       {icon}
       {children}
     </div>
@@ -365,7 +365,7 @@ function DocButton({
   return (
     <button
       onClick={onClick}
-      className="px-3 py-1.5 text-xs rounded-md border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] flex items-center gap-1.5 text-white/80"
+      className="px-3 py-1.5 text-xs rounded-md border border-[var(--sa-border)] bg-[var(--sa-surface-2)] hover:bg-[var(--sa-surface-2)] flex items-center gap-1.5 text-[var(--sa-text)]"
     >
       {icon} {children}
     </button>
@@ -374,7 +374,7 @@ function DocButton({
 
 function EmptyDoc({ children }: { children: React.ReactNode }) {
   return (
-    <span className="px-3 py-1.5 text-xs rounded-md border border-dashed border-white/10 text-white/35">
+    <span className="px-3 py-1.5 text-xs rounded-md border border-dashed border-[var(--sa-border)] text-[var(--sa-text-soft)]">
       {children}
     </span>
   );

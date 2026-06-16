@@ -69,7 +69,7 @@ function UserDeletionAuditPage() {
             <ShieldAlert className="w-6 h-6 text-amber-400" />
             Exclusões de Usuários
           </h1>
-          <p className="text-sm text-white/60 mt-1">
+          <p className="text-sm text-[var(--sa-text-muted)] mt-1">
             Registro de quem solicitou, quando, e quais usuários foram afetados em
             exclusões em massa.
           </p>
@@ -92,13 +92,13 @@ function UserDeletionAuditPage() {
                 Esta ação excluirá permanentemente todos os usuários que não são
                 admin nem super_admin.
               </div>
-              <div className="text-white/60 mt-1">
+              <div className="text-[var(--sa-text-muted)] mt-1">
                 A operação será registrada com seu nome, data/hora, contagem e
                 snapshot dos usuários afetados.
               </div>
             </div>
           </div>
-          <label className="block text-xs text-white/60">
+          <label className="block text-xs text-[var(--sa-text-muted)]">
             Motivo (opcional)
             <input
               type="text"
@@ -106,14 +106,14 @@ function UserDeletionAuditPage() {
               onChange={(e) => setReason(e.target.value)}
               placeholder="ex.: limpeza de ambiente de testes"
               maxLength={500}
-              className="mt-1 w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm"
+              className="mt-1 w-full px-3 py-2 rounded-lg bg-[var(--sa-surface-2)] border border-[var(--sa-border)] text-white text-sm"
             />
           </label>
           <div className="flex gap-2 justify-end">
             <button
               onClick={() => setConfirmOpen(false)}
               disabled={mutation.isPending}
-              className="px-3 py-1.5 rounded-lg text-sm text-white/70 hover:bg-white/5"
+              className="px-3 py-1.5 rounded-lg text-sm text-[var(--sa-text-muted)] hover:bg-[var(--sa-surface-2)]"
             >
               Cancelar
             </button>
@@ -128,17 +128,17 @@ function UserDeletionAuditPage() {
         </div>
       )}
 
-      <div className="rounded-xl border border-white/5 bg-white/[0.02] overflow-hidden">
-        <div className="px-4 py-3 border-b border-white/5 flex items-center justify-between">
-          <div className="text-sm font-medium text-white/80 flex items-center gap-2">
+      <div className="rounded-xl border border-[var(--sa-border)] bg-white/[0.02] overflow-hidden">
+        <div className="px-4 py-3 border-b border-[var(--sa-border)] flex items-center justify-between">
+          <div className="text-sm font-medium text-[var(--sa-text)] flex items-center gap-2">
             <Clock className="w-4 h-4" /> Histórico de exclusões
           </div>
-          <div className="text-xs text-white/50">
+          <div className="text-xs text-[var(--sa-text-soft)]">
             {isLoading ? "Carregando…" : `${rows.length} registro(s)`}
           </div>
         </div>
         {!isLoading && rows.length === 0 && (
-          <div className="px-4 py-10 text-center text-sm text-white/50">
+          <div className="px-4 py-10 text-center text-sm text-[var(--sa-text-soft)]">
             Nenhuma exclusão em massa registrada ainda.
           </div>
         )}
@@ -179,27 +179,27 @@ function AuditRow({
         className="w-full flex items-center gap-3 text-left"
       >
         {expanded ? (
-          <ChevronDown className="w-4 h-4 text-white/40 shrink-0" />
+          <ChevronDown className="w-4 h-4 text-[var(--sa-text-soft)] shrink-0" />
         ) : (
-          <ChevronRight className="w-4 h-4 text-white/40 shrink-0" />
+          <ChevronRight className="w-4 h-4 text-[var(--sa-text-soft)] shrink-0" />
         )}
         <div className="flex-1 min-w-0">
           <div className="text-sm font-medium flex items-center gap-2 flex-wrap">
-            <Mail className="w-3.5 h-3.5 text-white/40" />
+            <Mail className="w-3.5 h-3.5 text-[var(--sa-text-soft)]" />
             <span className="truncate">
               {row.requested_by_email ?? row.requested_by ?? "desconhecido"}
             </span>
-            <span className="text-white/40">·</span>
-            <span className="text-white/60">{when}</span>
+            <span className="text-[var(--sa-text-soft)]">·</span>
+            <span className="text-[var(--sa-text-muted)]">{when}</span>
           </div>
           {row.reason && (
-            <div className="text-xs text-white/50 mt-0.5 truncate">
+            <div className="text-xs text-[var(--sa-text-soft)] mt-0.5 truncate">
               Motivo: {row.reason}
             </div>
           )}
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-white/60 border border-white/10">
+          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--sa-surface-2)] text-[var(--sa-text-muted)] border border-[var(--sa-border)]">
             {row.criteria}
           </span>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-300 bg-rose-500/10 border border-rose-500/30 px-2 py-0.5 rounded-full">
@@ -209,16 +209,16 @@ function AuditRow({
         </div>
       </button>
       {expanded && (
-        <div className="mt-3 ml-7 rounded-lg border border-white/5 bg-black/20 overflow-hidden">
-          <div className="px-3 py-2 text-[11px] uppercase tracking-wider text-white/40 border-b border-white/5">
+        <div className="mt-3 ml-7 rounded-lg border border-[var(--sa-border)] bg-black/20 overflow-hidden">
+          <div className="px-3 py-2 text-[11px] uppercase tracking-wider text-[var(--sa-text-soft)] border-b border-[var(--sa-border)]">
             Usuários afetados ({row.affected_users.length})
           </div>
           {row.affected_users.length === 0 ? (
-            <div className="px-3 py-4 text-xs text-white/50">Nenhum.</div>
+            <div className="px-3 py-4 text-xs text-[var(--sa-text-soft)]">Nenhum.</div>
           ) : (
             <div className="max-h-72 overflow-y-auto">
               <table className="w-full text-xs">
-                <thead className="text-white/40">
+                <thead className="text-[var(--sa-text-soft)]">
                   <tr>
                     <th className="text-left px-3 py-2 font-normal">E-mail</th>
                     <th className="text-left px-3 py-2 font-normal">Nome</th>
@@ -228,15 +228,15 @@ function AuditRow({
                 </thead>
                 <tbody>
                   {row.affected_users.map((u) => (
-                    <tr key={u.id} className="border-t border-white/5">
-                      <td className="px-3 py-1.5 text-white/80">{u.email ?? "—"}</td>
-                      <td className="px-3 py-1.5 text-white/70">
+                    <tr key={u.id} className="border-t border-[var(--sa-border)]">
+                      <td className="px-3 py-1.5 text-[var(--sa-text)]">{u.email ?? "—"}</td>
+                      <td className="px-3 py-1.5 text-[var(--sa-text-muted)]">
                         {u.display_name ?? "—"}
                       </td>
-                      <td className="px-3 py-1.5 text-white/60">
+                      <td className="px-3 py-1.5 text-[var(--sa-text-muted)]">
                         {u.roles.length ? u.roles.join(", ") : "—"}
                       </td>
-                      <td className="px-3 py-1.5 text-white/40 font-mono text-[10px]">
+                      <td className="px-3 py-1.5 text-[var(--sa-text-soft)] font-mono text-[10px]">
                         {u.id}
                       </td>
                     </tr>
