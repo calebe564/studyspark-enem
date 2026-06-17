@@ -51,8 +51,10 @@ function SuperAdminTeacherRequestsPage() {
   const qc = useQueryClient();
   const list = useServerFn(listTeacherApplications);
   const review = useServerFn(reviewTeacherApplication);
+  const requestCorrection = useServerFn(requestApplicationCorrection);
   const signFile = useServerFn(getSignedFileUrl);
   const listFiles = useServerFn(listApplicationFilesForSuperAdmin);
+
 
   const [status, setStatus] = useState<StatusFilter>("all");
   const [search, setSearch] = useState("");
