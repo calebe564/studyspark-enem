@@ -31,7 +31,9 @@ import {
   Phone,
   Calendar,
   Crown,
+  PencilLine,
 } from "lucide-react";
+
 
 export const Route = createFileRoute("/super-admin/solicitacoes-professores")({
   component: SuperAdminTeacherRequestsPage,
