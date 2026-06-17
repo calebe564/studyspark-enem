@@ -112,6 +112,19 @@ function SuperAdminTeacherRequestsPage() {
     onError: (e: Error) => toast.error(e.message),
   });
 
+  const correctionMut = useMutation({
+    mutationFn: (vars: { id: string; notes: string }) =>
+      requestCorrection({
+        data: { application_id: vars.id, review_notes: vars.notes },
+      }),
+    onSuccess: () => {
+      toast.success("Correção solicitada ao candidato.");
+      qc.invalidateQueries({ queryKey: ["super-admin-teacher-applications"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+
   async function openPath(path: string) {
     try {
       const r = await signFile({ data: { path } });
