@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMemo, useState } from "react";
 import {
   Users, Plus, Search, Filter, RefreshCw, Edit3, Trash2, Ban, CheckCircle2,
-  CreditCard, X, Loader2, AlertTriangle, ChevronLeft, ChevronRight, MoreHorizontal,
+  CreditCard, X, Loader2, AlertTriangle, ChevronLeft, ChevronRight,
 } from "lucide-react";
 import {
   listStudents, createStudent, updateStudent, deleteStudent,
