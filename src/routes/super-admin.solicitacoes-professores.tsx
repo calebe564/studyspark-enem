@@ -232,6 +232,7 @@ function ApplicationCard({
   onOpenPath,
   onApprove,
   onReject,
+  onRequestCorrection,
   busy,
 }: {
   app: TeacherApplication;
@@ -239,8 +240,10 @@ function ApplicationCard({
   onOpenPath: (path: string) => void;
   onApprove: () => void;
   onReject: () => void;
+  onRequestCorrection: () => void;
   busy: boolean;
 }) {
+
   const bank = (app.bank_info ?? {}) as Record<string, string>;
   const hasBank = bank && Object.keys(bank).length > 0;
   const idFront = files.find((f) => f.kind === "id_front");
