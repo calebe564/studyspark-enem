@@ -205,12 +205,21 @@ function SuperAdminTeacherRequestsPage() {
               onOpenPath={openPath}
               onApprove={() => mut.mutate({ id: a.id, next: "aprovado" })}
               onReject={() => {
-                const notes = window.prompt("Motivo da rejeição (opcional):") ?? undefined;
+                const notes = window.prompt("Motivo da reprovação (opcional):") ?? undefined;
                 mut.mutate({ id: a.id, next: "rejeitado", notes });
               }}
-              busy={mut.isPending}
+              onRequestCorrection={() => {
+                const notes = window.prompt("Descreva o que o candidato precisa corrigir:");
+                if (!notes || notes.trim().length < 5) {
+                  toast.error("Informe pelo menos 5 caracteres explicando a correção.");
+                  return;
+                }
+                correctionMut.mutate({ id: a.id, notes: notes.trim() });
+              }}
+              busy={mut.isPending || correctionMut.isPending}
             />
           ))}
+
         </div>
       )}
     </div>
