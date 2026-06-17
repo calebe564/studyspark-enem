@@ -358,7 +358,15 @@ function ApplicationCard({
         >
           <XCircle className="w-4 h-4" /> Rejeitar Professor
         </button>
+        <button
+          disabled={busy || app.status !== "em_analise"}
+          onClick={onRequestCorrection}
+          className="px-4 py-2 text-sm rounded-lg border border-amber-500/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 disabled:opacity-40 flex items-center gap-2 font-medium"
+        >
+          <PencilLine className="w-4 h-4" /> Solicitar Correção
+        </button>
       </footer>
+
     </article>
   );
 }
