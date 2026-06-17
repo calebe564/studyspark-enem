@@ -447,3 +447,83 @@ export const reviewTeacherApplication = createServerFn({ method: "POST" })
     return { application: row as TeacherApplication };
   });
 
+// Solicita correção ao candidato: mantém status em_analise, registra notas
+// da revisão e dispara notificação + e-mail pedindo ajustes.
+export const requestApplicationCorrection = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        application_id: z.string().uuid(),
+        review_notes: z.string().trim().min(5).max(2000),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await ensureSuperAdmin(context.userId, {
+      resource: "teacher:applications:request_correction",
+    });
+    const { data: row, error } = await supabaseAdmin
+      .from("teacher_applications")
+      .update({
+        status: "em_analise",
+        review_notes: data.review_notes,
+        reviewed_by: context.userId,
+        reviewed_at: new Date().toISOString(),
+      })
+      .eq("id", data.application_id)
+      .select("*")
+      .single();
+    if (error) {
+      console.error("[server-fn] db error", error);
+      throw new Response("Operação falhou. Tente novamente.", { status: 500 });
+    }
+
+    try {
+      const applicant = row as TeacherApplication;
+      const { data: userInfo } = await supabaseAdmin.auth.admin.getUserById(applicant.user_id);
+      const email = userInfo?.user?.email ?? null;
+      const firstName = (applicant.full_name || "").split(" ")[0] || "Professor(a)";
+
+      await supabaseAdmin.from("notifications").insert({
+        user_id: applicant.user_id,
+        type: "teacher_correction_requested",
+        title: "Correção solicitada na sua candidatura",
+        body: `A equipe pediu ajustes: ${data.review_notes}`,
+        icon: "✏️",
+        cta_label: "Revisar candidatura",
+        cta_to: "/aplicar-professor",
+        priority: "high" as const,
+        metadata: { application_id: applicant.id } as any,
+      });
+
+      if (email) {
+        const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0F172A">
+            <h1 style="margin:0 0 12px">Olá, ${firstName}</h1>
+            <p>Estamos analisando sua candidatura para professor(a) na <strong>Norta Academy</strong> e precisamos de alguns ajustes antes de finalizar.</p>
+            <p><strong>O que ajustar:</strong><br/>${data.review_notes}</p>
+            <p style="margin:24px 0">
+              <a href="https://studyspark-enem.lovable.app/aplicar-professor" style="background:#3B82F6;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Atualizar candidatura</a>
+            </p>
+          </div>`;
+        await fetch("https://api.lovable.dev/email/send", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${process.env.LOVABLE_API_KEY ?? ""}`,
+          },
+          body: JSON.stringify({
+            to: email,
+            subject: "Correção solicitada na sua candidatura — Norta Academy",
+            html,
+          }),
+        }).catch((e) => console.warn("[teacher-correction] email send failed", e));
+      }
+    } catch (e) {
+      console.error("[teacher-correction] side-effects exception", e);
+    }
+
+    return { application: row as TeacherApplication };
+  });
+
+

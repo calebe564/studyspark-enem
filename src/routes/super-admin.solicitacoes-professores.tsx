@@ -9,11 +9,13 @@ import { useServerFn } from "@tanstack/react-start";
 import {
   listTeacherApplications,
   reviewTeacherApplication,
+  requestApplicationCorrection,
   getSignedFileUrl,
   listApplicationFilesForSuperAdmin,
   type TeacherApplication,
   type TeacherApplicationFile,
 } from "@/lib/teacher-applications.functions";
+
 import { toast } from "sonner";
 import {
   CheckCircle2,
@@ -29,7 +31,9 @@ import {
   Phone,
   Calendar,
   Crown,
+  PencilLine,
 } from "lucide-react";
+
 
 export const Route = createFileRoute("/super-admin/solicitacoes-professores")({
   component: SuperAdminTeacherRequestsPage,
@@ -47,8 +51,10 @@ function SuperAdminTeacherRequestsPage() {
   const qc = useQueryClient();
   const list = useServerFn(listTeacherApplications);
   const review = useServerFn(reviewTeacherApplication);
+  const requestCorrection = useServerFn(requestApplicationCorrection);
   const signFile = useServerFn(getSignedFileUrl);
   const listFiles = useServerFn(listApplicationFilesForSuperAdmin);
+
 
   const [status, setStatus] = useState<StatusFilter>("all");
   const [search, setSearch] = useState("");
@@ -105,6 +111,19 @@ function SuperAdminTeacherRequestsPage() {
     },
     onError: (e: Error) => toast.error(e.message),
   });
+
+  const correctionMut = useMutation({
+    mutationFn: (vars: { id: string; notes: string }) =>
+      requestCorrection({
+        data: { application_id: vars.id, review_notes: vars.notes },
+      }),
+    onSuccess: () => {
+      toast.success("Correção solicitada ao candidato.");
+      qc.invalidateQueries({ queryKey: ["super-admin-teacher-applications"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
 
   async function openPath(path: string) {
     try {
@@ -186,12 +205,21 @@ function SuperAdminTeacherRequestsPage() {
               onOpenPath={openPath}
               onApprove={() => mut.mutate({ id: a.id, next: "aprovado" })}
               onReject={() => {
-                const notes = window.prompt("Motivo da rejeição (opcional):") ?? undefined;
+                const notes = window.prompt("Motivo da reprovação (opcional):") ?? undefined;
                 mut.mutate({ id: a.id, next: "rejeitado", notes });
               }}
-              busy={mut.isPending}
+              onRequestCorrection={() => {
+                const notes = window.prompt("Descreva o que o candidato precisa corrigir:");
+                if (!notes || notes.trim().length < 5) {
+                  toast.error("Informe pelo menos 5 caracteres explicando a correção.");
+                  return;
+                }
+                correctionMut.mutate({ id: a.id, notes: notes.trim() });
+              }}
+              busy={mut.isPending || correctionMut.isPending}
             />
           ))}
+
         </div>
       )}
     </div>
@@ -204,6 +232,7 @@ function ApplicationCard({
   onOpenPath,
   onApprove,
   onReject,
+  onRequestCorrection,
   busy,
 }: {
   app: TeacherApplication;
@@ -211,8 +240,10 @@ function ApplicationCard({
   onOpenPath: (path: string) => void;
   onApprove: () => void;
   onReject: () => void;
+  onRequestCorrection: () => void;
   busy: boolean;
 }) {
+
   const bank = (app.bank_info ?? {}) as Record<string, string>;
   const hasBank = bank && Object.keys(bank).length > 0;
   const idFront = files.find((f) => f.kind === "id_front");
@@ -327,7 +358,15 @@ function ApplicationCard({
         >
           <XCircle className="w-4 h-4" /> Rejeitar Professor
         </button>
+        <button
+          disabled={busy || app.status !== "em_analise"}
+          onClick={onRequestCorrection}
+          className="px-4 py-2 text-sm rounded-lg border border-amber-500/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 disabled:opacity-40 flex items-center gap-2 font-medium"
+        >
+          <PencilLine className="w-4 h-4" /> Solicitar Correção
+        </button>
       </footer>
+
     </article>
   );
 }
