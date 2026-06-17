@@ -331,3 +331,22 @@
   background: var(--sa-surface-3);
   border-color: var(--sa-border-strong);
 }
+
+/* === Icon button (Alunos / actions) === */
+.sa-root .sa-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--sa-border);
+  background: var(--sa-surface-2);
+  color: var(--sa-text-muted);
+  transition: all 0.15s ease;
+}
+.sa-root .sa-icon-btn:hover {
+  background: var(--sa-surface-3);
+  border-color: var(--sa-border-strong);
+  color: var(--sa-text);
+}
+.sa-root .sa-icon-btn:disabled { opacity: 0.5; cursor: not-allowed; }
