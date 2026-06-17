@@ -68,6 +68,7 @@ import { Route as SuperAdminRelatoriosRouteImport } from './routes/super-admin.r
 import { Route as SuperAdminProfessoresRouteImport } from './routes/super-admin.professores'
 import { Route as SuperAdminFinanceiroRouteImport } from './routes/super-admin.financeiro'
 import { Route as SuperAdminExclusoesUsuariosRouteImport } from './routes/super-admin.exclusoes-usuarios'
+import { Route as SuperAdminDashboardExecutivoRouteImport } from './routes/super-admin.dashboard-executivo'
 import { Route as SuperAdminCursosRouteImport } from './routes/super-admin.cursos'
 import { Route as SuperAdminConfiguracoesRouteImport } from './routes/super-admin.configuracoes'
 import { Route as SuperAdminAulasRouteImport } from './routes/super-admin.aulas'
@@ -398,6 +399,12 @@ const SuperAdminExclusoesUsuariosRoute =
     path: '/exclusoes-usuarios',
     getParentRoute: () => SuperAdminRoute,
   } as any)
+const SuperAdminDashboardExecutivoRoute =
+  SuperAdminDashboardExecutivoRouteImport.update({
+    id: '/dashboard-executivo',
+    path: '/dashboard-executivo',
+    getParentRoute: () => SuperAdminRoute,
+  } as any)
 const SuperAdminCursosRoute = SuperAdminCursosRouteImport.update({
   id: '/cursos',
   path: '/cursos',
@@ -642,6 +649,7 @@ export interface FileRoutesByFullPath {
   '/super-admin/aulas': typeof SuperAdminAulasRoute
   '/super-admin/configuracoes': typeof SuperAdminConfiguracoesRoute
   '/super-admin/cursos': typeof SuperAdminCursosRoute
+  '/super-admin/dashboard-executivo': typeof SuperAdminDashboardExecutivoRoute
   '/super-admin/exclusoes-usuarios': typeof SuperAdminExclusoesUsuariosRoute
   '/super-admin/financeiro': typeof SuperAdminFinanceiroRoute
   '/super-admin/professores': typeof SuperAdminProfessoresRoute
@@ -733,6 +741,7 @@ export interface FileRoutesByTo {
   '/super-admin/aulas': typeof SuperAdminAulasRoute
   '/super-admin/configuracoes': typeof SuperAdminConfiguracoesRoute
   '/super-admin/cursos': typeof SuperAdminCursosRoute
+  '/super-admin/dashboard-executivo': typeof SuperAdminDashboardExecutivoRoute
   '/super-admin/exclusoes-usuarios': typeof SuperAdminExclusoesUsuariosRoute
   '/super-admin/financeiro': typeof SuperAdminFinanceiroRoute
   '/super-admin/professores': typeof SuperAdminProfessoresRoute
@@ -827,6 +836,7 @@ export interface FileRoutesById {
   '/super-admin/aulas': typeof SuperAdminAulasRoute
   '/super-admin/configuracoes': typeof SuperAdminConfiguracoesRoute
   '/super-admin/cursos': typeof SuperAdminCursosRoute
+  '/super-admin/dashboard-executivo': typeof SuperAdminDashboardExecutivoRoute
   '/super-admin/exclusoes-usuarios': typeof SuperAdminExclusoesUsuariosRoute
   '/super-admin/financeiro': typeof SuperAdminFinanceiroRoute
   '/super-admin/professores': typeof SuperAdminProfessoresRoute
@@ -922,6 +932,7 @@ export interface FileRouteTypes {
     | '/super-admin/aulas'
     | '/super-admin/configuracoes'
     | '/super-admin/cursos'
+    | '/super-admin/dashboard-executivo'
     | '/super-admin/exclusoes-usuarios'
     | '/super-admin/financeiro'
     | '/super-admin/professores'
@@ -1013,6 +1024,7 @@ export interface FileRouteTypes {
     | '/super-admin/aulas'
     | '/super-admin/configuracoes'
     | '/super-admin/cursos'
+    | '/super-admin/dashboard-executivo'
     | '/super-admin/exclusoes-usuarios'
     | '/super-admin/financeiro'
     | '/super-admin/professores'
@@ -1106,6 +1118,7 @@ export interface FileRouteTypes {
     | '/super-admin/aulas'
     | '/super-admin/configuracoes'
     | '/super-admin/cursos'
+    | '/super-admin/dashboard-executivo'
     | '/super-admin/exclusoes-usuarios'
     | '/super-admin/financeiro'
     | '/super-admin/professores'
@@ -1599,6 +1612,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuperAdminExclusoesUsuariosRouteImport
       parentRoute: typeof SuperAdminRoute
     }
+    '/super-admin/dashboard-executivo': {
+      id: '/super-admin/dashboard-executivo'
+      path: '/dashboard-executivo'
+      fullPath: '/super-admin/dashboard-executivo'
+      preLoaderRoute: typeof SuperAdminDashboardExecutivoRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
     '/super-admin/cursos': {
       id: '/super-admin/cursos'
       path: '/cursos'
@@ -1942,6 +1962,7 @@ interface SuperAdminRouteChildren {
   SuperAdminAulasRoute: typeof SuperAdminAulasRoute
   SuperAdminConfiguracoesRoute: typeof SuperAdminConfiguracoesRoute
   SuperAdminCursosRoute: typeof SuperAdminCursosRoute
+  SuperAdminDashboardExecutivoRoute: typeof SuperAdminDashboardExecutivoRoute
   SuperAdminExclusoesUsuariosRoute: typeof SuperAdminExclusoesUsuariosRoute
   SuperAdminFinanceiroRoute: typeof SuperAdminFinanceiroRoute
   SuperAdminProfessoresRoute: typeof SuperAdminProfessoresRoute
@@ -1955,6 +1976,7 @@ const SuperAdminRouteChildren: SuperAdminRouteChildren = {
   SuperAdminAulasRoute: SuperAdminAulasRoute,
   SuperAdminConfiguracoesRoute: SuperAdminConfiguracoesRoute,
   SuperAdminCursosRoute: SuperAdminCursosRoute,
+  SuperAdminDashboardExecutivoRoute: SuperAdminDashboardExecutivoRoute,
   SuperAdminExclusoesUsuariosRoute: SuperAdminExclusoesUsuariosRoute,
   SuperAdminFinanceiroRoute: SuperAdminFinanceiroRoute,
   SuperAdminProfessoresRoute: SuperAdminProfessoresRoute,
@@ -2032,12 +2054,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

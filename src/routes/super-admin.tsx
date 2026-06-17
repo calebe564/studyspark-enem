@@ -24,9 +24,10 @@ export const Route = createFileRoute("/super-admin")({
 type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean; group: string; badge?: string };
 
 const NAV: NavItem[] = [
-  { to: "/super-admin",                             label: "Visão geral",   icon: LayoutDashboard, exact: true, group: "Operação" },
-  { to: "/super-admin/relatorios",                  label: "Relatórios",    icon: BarChart3,                    group: "Operação" },
-  { to: "/super-admin/financeiro",                  label: "Financeiro",    icon: DollarSign,                   group: "Operação", badge: "Live" },
+  { to: "/super-admin",                             label: "Visão geral",       icon: LayoutDashboard, exact: true, group: "Operação" },
+  { to: "/super-admin/dashboard-executivo",         label: "Dashboard Executivo", icon: BarChart3,                  group: "Operação", badge: "Live" },
+  { to: "/super-admin/relatorios",                  label: "Relatórios",        icon: BarChart3,                    group: "Operação" },
+  { to: "/super-admin/financeiro",                  label: "Financeiro",        icon: DollarSign,                   group: "Operação" },
 
   { to: "/super-admin/alunos",                      label: "Alunos",        icon: Users,                        group: "Pessoas" },
   { to: "/super-admin/professores",                 label: "Professores",   icon: GraduationCap,                group: "Pessoas" },
