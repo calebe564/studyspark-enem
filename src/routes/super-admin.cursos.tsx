@@ -45,7 +45,7 @@ function CoursesPage() {
     queryFn: () => list({ data: { search: search || undefined, status } }),
   });
 
-  const courses = data?.courses ?? [];
+  const courses = (data?.courses ?? []) as CourseRow[];
   const stats = useMemo(() => ({
     total: courses.length,
     published: courses.filter((c) => c.status === "published").length,
