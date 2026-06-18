@@ -799,7 +799,7 @@ function CreateCourseModal({ onClose, onCreated }: { onClose: () => void; onCrea
     mutationFn: () => create({ data: {
       title, subject, level, is_free: isFree, price_cents: isFree ? 0 : Math.round(parseFloat(price || "0") * 100),
     } }),
-    onSuccess: (res) => { toast.success("Curso criado."); onCreated(res.course.id); },
+    onSuccess: (res: { course: { id: string } }) => { toast.success("Curso criado."); onCreated(res.course.id); },
     onError: (e: Error) => toast.error(e.message),
   });
 
