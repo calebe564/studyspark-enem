@@ -137,8 +137,7 @@ export const setCourseStatus = createServerFn({ method: "POST" })
   )
   .handler(async ({ context, data }) => {
     await ensureAdmin(context.userId, { resource: `admin:courses:status:${data.status}` });
-    const patch: Record<string, unknown> = { status: data.status };
-    if (data.status === "published") patch.published_at = new Date().toISOString();
+    const patch = { status: data.status, ...(data.status === "published" ? { published_at: new Date().toISOString() } : {}) };
     const { error } = await supabaseAdmin.from("courses").update(patch).eq("id", data.id);
     if (error) throw new Response(error.message, { status: 500 });
     return { ok: true };
