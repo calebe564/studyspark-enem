@@ -444,6 +444,183 @@ export type Database = {
         }
         Relationships: []
       }
+      course_lessons: {
+        Row: {
+          course_id: string
+          created_at: string
+          description: string | null
+          duration_seconds: number
+          id: string
+          is_preview: boolean
+          is_published: boolean
+          module_id: string
+          order_index: number
+          title: string
+          updated_at: string
+          video_url: string | null
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          description?: string | null
+          duration_seconds?: number
+          id?: string
+          is_preview?: boolean
+          is_published?: boolean
+          module_id: string
+          order_index?: number
+          title: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          description?: string | null
+          duration_seconds?: number
+          id?: string
+          is_preview?: boolean
+          is_published?: boolean
+          module_id?: string
+          order_index?: number
+          title?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_lessons_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_lessons_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "course_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_materials: {
+        Row: {
+          course_id: string
+          created_at: string
+          description: string | null
+          external_url: string | null
+          file_size_bytes: number | null
+          file_url: string | null
+          id: string
+          is_published: boolean
+          kind: Database["public"]["Enums"]["course_material_kind"]
+          lesson_id: string | null
+          mime_type: string | null
+          module_id: string | null
+          order_index: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          description?: string | null
+          external_url?: string | null
+          file_size_bytes?: number | null
+          file_url?: string | null
+          id?: string
+          is_published?: boolean
+          kind?: Database["public"]["Enums"]["course_material_kind"]
+          lesson_id?: string | null
+          mime_type?: string | null
+          module_id?: string | null
+          order_index?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          description?: string | null
+          external_url?: string | null
+          file_size_bytes?: number | null
+          file_url?: string | null
+          id?: string
+          is_published?: boolean
+          kind?: Database["public"]["Enums"]["course_material_kind"]
+          lesson_id?: string | null
+          mime_type?: string | null
+          module_id?: string | null
+          order_index?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_materials_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_materials_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "course_lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_materials_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "course_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_modules: {
+        Row: {
+          course_id: string
+          created_at: string
+          description: string | null
+          id: string
+          is_published: boolean
+          order_index: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_published?: boolean
+          order_index?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_published?: boolean
+          order_index?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_modules_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       courses: {
         Row: {
           avg_rating: number
@@ -2004,6 +2181,7 @@ export type Database = {
         | "student"
         | "teacher"
       class_member_role: "teacher" | "assistant" | "student"
+      course_material_kind: "pdf" | "exercise" | "extra" | "slide" | "link"
       lesson_live_status: "scheduled" | "live" | "ended" | "cancelled"
       subscription_status:
         | "active"
@@ -2152,6 +2330,7 @@ export const Constants = {
         "teacher",
       ],
       class_member_role: ["teacher", "assistant", "student"],
+      course_material_kind: ["pdf", "exercise", "extra", "slide", "link"],
       lesson_live_status: ["scheduled", "live", "ended", "cancelled"],
       subscription_status: [
         "active",
