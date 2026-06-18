@@ -367,16 +367,20 @@ export const reorderItems = createServerFn({ method: "POST" })
   )
   .handler(async ({ context, data }) => {
     await ensureAdmin(context.userId, { resource: `admin:reorder:${data.table}` });
-    // Atualiza um por um (poucos itens). Atômico via Promise.all.
-    const updates = data.items.map((it) =>
-      supabaseAdmin.from(data.table).update({ order_index: it.order_index }).eq("id", it.id)
+    const table = data.table;
+    const results = await Promise.all(
+      data.items.map((it) =>
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (supabaseAdmin.from(table) as any).update({ order_index: it.order_index }).eq("id", it.id)
+      )
     );
     if (data.parent) {
-      updates.push(
-        supabaseAdmin.from(data.table).update({ [data.parent.field]: data.parent.value }).eq("id", data.parent.id)
-      );
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const r = await (supabaseAdmin.from(table) as any)
+        .update({ [data.parent.field]: data.parent.value })
+        .eq("id", data.parent.id);
+      if (r.error) throw new Response(r.error.message, { status: 500 });
     }
-    const results = await Promise.all(updates);
     for (const r of results) if (r.error) throw new Response(r.error.message, { status: 500 });
     return { ok: true };
   });
