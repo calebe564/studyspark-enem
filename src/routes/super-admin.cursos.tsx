@@ -31,6 +31,11 @@ export const Route = createFileRoute("/super-admin/cursos")({
 });
 
 type StatusFilter = "all" | "draft" | "published" | "archived";
+type CourseRow = {
+  id: string; title: string; subject: string; level: string; status: string;
+  total_lessons: number; total_students: number; is_free: boolean; price_cents: number;
+  subtitle: string | null; description: string | null;
+};
 
 // ============================================================
 function CoursesPage() {
