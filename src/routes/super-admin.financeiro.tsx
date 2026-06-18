@@ -442,6 +442,3 @@ function StatusPill({ status }: { status: string }) {
   const cls = map[status] ?? "bg-white/5 text-white/70 border-white/10";
   return <span className={`text-[9.5px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded border ${cls}`}>{status}</span>;
 }
-
-// pause = used by KpiCard to silence unused TS warnings in fast refresh
-void Download;
