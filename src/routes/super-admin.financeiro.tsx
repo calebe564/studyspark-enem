@@ -7,7 +7,7 @@ import {
   BarChart, Bar, PieChart, Pie, Cell, Legend,
 } from "recharts";
 import {
-  DollarSign, TrendingUp, Users, UserMinus, Receipt, Download,
+  DollarSign, TrendingUp, Users, UserMinus, Receipt,
   FileSpreadsheet, FileText, Wallet, Activity, RefreshCw, BadgePercent,
 } from "lucide-react";
 import { toast } from "sonner";
