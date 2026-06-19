@@ -7,7 +7,7 @@ import {
   LayoutDashboard, Users, GraduationCap, BookOpen, PlayCircle,
   DollarSign, FileCheck, Settings, BarChart3, LogOut, Menu, X,
   Trash2, Search, Bell, Sparkles, ShieldCheck, ChevronDown,
-  Plus, HelpCircle,
+  Plus, HelpCircle, Megaphone,
 } from "lucide-react";
 import { SaCommandPalette } from "@/components/super-admin/SaCommandPalette";
 
@@ -28,6 +28,7 @@ const NAV: NavItem[] = [
   { to: "/super-admin/dashboard-executivo",         label: "Dashboard Executivo", icon: BarChart3,                  group: "Operação", badge: "Live" },
   { to: "/super-admin/relatorios",                  label: "Relatórios",        icon: BarChart3,                    group: "Operação" },
   { to: "/super-admin/financeiro",                  label: "Financeiro",        icon: DollarSign,                   group: "Operação" },
+  { to: "/super-admin/marketing",                   label: "Marketing",         icon: Megaphone,                    group: "Operação", badge: "Novo" },
 
   { to: "/super-admin/alunos",                      label: "Alunos",        icon: Users,                        group: "Pessoas" },
   { to: "/super-admin/professores",                 label: "Professores",   icon: GraduationCap,                group: "Pessoas" },
