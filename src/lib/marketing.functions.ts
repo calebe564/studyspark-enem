@@ -242,9 +242,11 @@ export const setCampaignStatus = createServerFn({ method: "POST" })
   }).parse(d))
   .handler(async ({ data, context }) => {
     await ensureSuperAdmin(context.userId, { resource: `${RES}:campaigns:status` });
-    const patch: Record<string, unknown> = { status: data.status };
-    if (data.status === "ativa") patch.started_at = new Date().toISOString();
-    if (data.status === "concluida") patch.ended_at = new Date().toISOString();
+    const nowIso = new Date().toISOString();
+    const patch =
+      data.status === "ativa" ? { status: data.status, started_at: nowIso } :
+      data.status === "concluida" ? { status: data.status, ended_at: nowIso } :
+      { status: data.status };
     const { error } = await supabaseAdmin.from("marketing_campaigns").update(patch).eq("id", data.id);
     if (error) throw new Response(error.message, { status: 500 });
     return { ok: true };
