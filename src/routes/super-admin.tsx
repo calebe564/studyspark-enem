@@ -7,7 +7,7 @@ import {
   LayoutDashboard, Users, GraduationCap, BookOpen, PlayCircle,
   DollarSign, FileCheck, Settings, BarChart3, LogOut, Menu, X,
   Trash2, Search, Bell, Sparkles, ShieldCheck, ChevronDown,
-  Plus, HelpCircle,
+  Plus, HelpCircle, Megaphone,
 } from "lucide-react";
 import { SaCommandPalette } from "@/components/super-admin/SaCommandPalette";
 

@@ -66,6 +66,7 @@ import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
 import { Route as SuperAdminSolicitacoesProfessoresRouteImport } from './routes/super-admin.solicitacoes-professores'
 import { Route as SuperAdminRelatoriosRouteImport } from './routes/super-admin.relatorios'
 import { Route as SuperAdminProfessoresRouteImport } from './routes/super-admin.professores'
+import { Route as SuperAdminMarketingRouteImport } from './routes/super-admin.marketing'
 import { Route as SuperAdminFinanceiroRouteImport } from './routes/super-admin.financeiro'
 import { Route as SuperAdminExclusoesUsuariosRouteImport } from './routes/super-admin.exclusoes-usuarios'
 import { Route as SuperAdminDashboardExecutivoRouteImport } from './routes/super-admin.dashboard-executivo'
@@ -388,6 +389,11 @@ const SuperAdminProfessoresRoute = SuperAdminProfessoresRouteImport.update({
   path: '/professores',
   getParentRoute: () => SuperAdminRoute,
 } as any)
+const SuperAdminMarketingRoute = SuperAdminMarketingRouteImport.update({
+  id: '/marketing',
+  path: '/marketing',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
 const SuperAdminFinanceiroRoute = SuperAdminFinanceiroRouteImport.update({
   id: '/financeiro',
   path: '/financeiro',
@@ -652,6 +658,7 @@ export interface FileRoutesByFullPath {
   '/super-admin/dashboard-executivo': typeof SuperAdminDashboardExecutivoRoute
   '/super-admin/exclusoes-usuarios': typeof SuperAdminExclusoesUsuariosRoute
   '/super-admin/financeiro': typeof SuperAdminFinanceiroRoute
+  '/super-admin/marketing': typeof SuperAdminMarketingRoute
   '/super-admin/professores': typeof SuperAdminProfessoresRoute
   '/super-admin/relatorios': typeof SuperAdminRelatoriosRoute
   '/super-admin/solicitacoes-professores': typeof SuperAdminSolicitacoesProfessoresRoute
@@ -744,6 +751,7 @@ export interface FileRoutesByTo {
   '/super-admin/dashboard-executivo': typeof SuperAdminDashboardExecutivoRoute
   '/super-admin/exclusoes-usuarios': typeof SuperAdminExclusoesUsuariosRoute
   '/super-admin/financeiro': typeof SuperAdminFinanceiroRoute
+  '/super-admin/marketing': typeof SuperAdminMarketingRoute
   '/super-admin/professores': typeof SuperAdminProfessoresRoute
   '/super-admin/relatorios': typeof SuperAdminRelatoriosRoute
   '/super-admin/solicitacoes-professores': typeof SuperAdminSolicitacoesProfessoresRoute
@@ -839,6 +847,7 @@ export interface FileRoutesById {
   '/super-admin/dashboard-executivo': typeof SuperAdminDashboardExecutivoRoute
   '/super-admin/exclusoes-usuarios': typeof SuperAdminExclusoesUsuariosRoute
   '/super-admin/financeiro': typeof SuperAdminFinanceiroRoute
+  '/super-admin/marketing': typeof SuperAdminMarketingRoute
   '/super-admin/professores': typeof SuperAdminProfessoresRoute
   '/super-admin/relatorios': typeof SuperAdminRelatoriosRoute
   '/super-admin/solicitacoes-professores': typeof SuperAdminSolicitacoesProfessoresRoute
@@ -935,6 +944,7 @@ export interface FileRouteTypes {
     | '/super-admin/dashboard-executivo'
     | '/super-admin/exclusoes-usuarios'
     | '/super-admin/financeiro'
+    | '/super-admin/marketing'
     | '/super-admin/professores'
     | '/super-admin/relatorios'
     | '/super-admin/solicitacoes-professores'
@@ -1027,6 +1037,7 @@ export interface FileRouteTypes {
     | '/super-admin/dashboard-executivo'
     | '/super-admin/exclusoes-usuarios'
     | '/super-admin/financeiro'
+    | '/super-admin/marketing'
     | '/super-admin/professores'
     | '/super-admin/relatorios'
     | '/super-admin/solicitacoes-professores'
@@ -1121,6 +1132,7 @@ export interface FileRouteTypes {
     | '/super-admin/dashboard-executivo'
     | '/super-admin/exclusoes-usuarios'
     | '/super-admin/financeiro'
+    | '/super-admin/marketing'
     | '/super-admin/professores'
     | '/super-admin/relatorios'
     | '/super-admin/solicitacoes-professores'
@@ -1598,6 +1610,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuperAdminProfessoresRouteImport
       parentRoute: typeof SuperAdminRoute
     }
+    '/super-admin/marketing': {
+      id: '/super-admin/marketing'
+      path: '/marketing'
+      fullPath: '/super-admin/marketing'
+      preLoaderRoute: typeof SuperAdminMarketingRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
     '/super-admin/financeiro': {
       id: '/super-admin/financeiro'
       path: '/financeiro'
@@ -1965,6 +1984,7 @@ interface SuperAdminRouteChildren {
   SuperAdminDashboardExecutivoRoute: typeof SuperAdminDashboardExecutivoRoute
   SuperAdminExclusoesUsuariosRoute: typeof SuperAdminExclusoesUsuariosRoute
   SuperAdminFinanceiroRoute: typeof SuperAdminFinanceiroRoute
+  SuperAdminMarketingRoute: typeof SuperAdminMarketingRoute
   SuperAdminProfessoresRoute: typeof SuperAdminProfessoresRoute
   SuperAdminRelatoriosRoute: typeof SuperAdminRelatoriosRoute
   SuperAdminSolicitacoesProfessoresRoute: typeof SuperAdminSolicitacoesProfessoresRoute
@@ -1979,6 +1999,7 @@ const SuperAdminRouteChildren: SuperAdminRouteChildren = {
   SuperAdminDashboardExecutivoRoute: SuperAdminDashboardExecutivoRoute,
   SuperAdminExclusoesUsuariosRoute: SuperAdminExclusoesUsuariosRoute,
   SuperAdminFinanceiroRoute: SuperAdminFinanceiroRoute,
+  SuperAdminMarketingRoute: SuperAdminMarketingRoute,
   SuperAdminProfessoresRoute: SuperAdminProfessoresRoute,
   SuperAdminRelatoriosRoute: SuperAdminRelatoriosRoute,
   SuperAdminSolicitacoesProfessoresRoute:
