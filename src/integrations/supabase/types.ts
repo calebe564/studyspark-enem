@@ -1011,6 +1011,309 @@ export type Database = {
         }
         Relationships: []
       }
+      marketing_campaigns: {
+        Row: {
+          audience: string | null
+          channel: string
+          clicked_count: number
+          content: string | null
+          converted_count: number
+          coupon_id: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          ended_at: string | null
+          id: string
+          leads_count: number
+          name: string
+          opened_count: number
+          revenue_cents: number
+          scheduled_at: string | null
+          sent_count: number
+          started_at: string | null
+          status: string
+          subject: string | null
+          updated_at: string
+        }
+        Insert: {
+          audience?: string | null
+          channel: string
+          clicked_count?: number
+          content?: string | null
+          converted_count?: number
+          coupon_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          ended_at?: string | null
+          id?: string
+          leads_count?: number
+          name: string
+          opened_count?: number
+          revenue_cents?: number
+          scheduled_at?: string | null
+          sent_count?: number
+          started_at?: string | null
+          status?: string
+          subject?: string | null
+          updated_at?: string
+        }
+        Update: {
+          audience?: string | null
+          channel?: string
+          clicked_count?: number
+          content?: string | null
+          converted_count?: number
+          coupon_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          ended_at?: string | null
+          id?: string
+          leads_count?: number
+          name?: string
+          opened_count?: number
+          revenue_cents?: number
+          scheduled_at?: string | null
+          sent_count?: number
+          started_at?: string | null
+          status?: string
+          subject?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_campaigns_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "marketing_coupons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketing_coupons: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          discount_type: string
+          discount_value: number
+          id: string
+          is_active: boolean
+          max_uses: number | null
+          updated_at: string
+          used_count: number
+          valid_from: string | null
+          valid_until: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          discount_type: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          max_uses?: number | null
+          updated_at?: string
+          used_count?: number
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          discount_type?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          max_uses?: number | null
+          updated_at?: string
+          used_count?: number
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Relationships: []
+      }
+      marketing_landing_pages: {
+        Row: {
+          campaign_id: string | null
+          content: Json
+          conversions: number
+          created_at: string
+          created_by: string | null
+          cta_label: string | null
+          cta_url: string | null
+          headline: string | null
+          id: string
+          slug: string
+          status: string
+          subheadline: string | null
+          title: string
+          updated_at: string
+          visits: number
+        }
+        Insert: {
+          campaign_id?: string | null
+          content?: Json
+          conversions?: number
+          created_at?: string
+          created_by?: string | null
+          cta_label?: string | null
+          cta_url?: string | null
+          headline?: string | null
+          id?: string
+          slug: string
+          status?: string
+          subheadline?: string | null
+          title: string
+          updated_at?: string
+          visits?: number
+        }
+        Update: {
+          campaign_id?: string | null
+          content?: Json
+          conversions?: number
+          created_at?: string
+          created_by?: string | null
+          cta_label?: string | null
+          cta_url?: string | null
+          headline?: string | null
+          id?: string
+          slug?: string
+          status?: string
+          subheadline?: string | null
+          title?: string
+          updated_at?: string
+          visits?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_landing_pages_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "marketing_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketing_leads: {
+        Row: {
+          campaign_id: string | null
+          created_at: string
+          email: string | null
+          id: string
+          landing_page_id: string | null
+          metadata: Json
+          name: string | null
+          phone: string | null
+          source: string | null
+          status: string
+          updated_at: string
+          value_cents: number
+        }
+        Insert: {
+          campaign_id?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          landing_page_id?: string | null
+          metadata?: Json
+          name?: string | null
+          phone?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+          value_cents?: number
+        }
+        Update: {
+          campaign_id?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          landing_page_id?: string | null
+          metadata?: Json
+          name?: string | null
+          phone?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+          value_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_leads_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "marketing_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketing_leads_landing_page_id_fkey"
+            columns: ["landing_page_id"]
+            isOneToOne: false
+            referencedRelation: "marketing_landing_pages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketing_messages: {
+        Row: {
+          body: string | null
+          campaign_id: string | null
+          channel: string
+          clicked_at: string | null
+          created_at: string
+          error: string | null
+          id: string
+          opened_at: string | null
+          recipient: string
+          sent_at: string | null
+          status: string
+          subject: string | null
+        }
+        Insert: {
+          body?: string | null
+          campaign_id?: string | null
+          channel: string
+          clicked_at?: string | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          opened_at?: string | null
+          recipient: string
+          sent_at?: string | null
+          status?: string
+          subject?: string | null
+        }
+        Update: {
+          body?: string | null
+          campaign_id?: string | null
+          channel?: string
+          clicked_at?: string | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          opened_at?: string | null
+          recipient?: string
+          sent_at?: string | null
+          status?: string
+          subject?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_messages_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "marketing_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           body: string
