@@ -65,6 +65,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
 import { Route as SuperAdminSuporteRouteImport } from './routes/super-admin.suporte'
 import { Route as SuperAdminSolicitacoesProfessoresRouteImport } from './routes/super-admin.solicitacoes-professores'
+import { Route as SuperAdminSegurancaRouteImport } from './routes/super-admin.seguranca'
 import { Route as SuperAdminRelatoriosRouteImport } from './routes/super-admin.relatorios'
 import { Route as SuperAdminProfessoresRouteImport } from './routes/super-admin.professores'
 import { Route as SuperAdminMarketingRouteImport } from './routes/super-admin.marketing'
@@ -385,6 +386,11 @@ const SuperAdminSolicitacoesProfessoresRoute =
     path: '/solicitacoes-professores',
     getParentRoute: () => SuperAdminRoute,
   } as any)
+const SuperAdminSegurancaRoute = SuperAdminSegurancaRouteImport.update({
+  id: '/seguranca',
+  path: '/seguranca',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
 const SuperAdminRelatoriosRoute = SuperAdminRelatoriosRouteImport.update({
   id: '/relatorios',
   path: '/relatorios',
@@ -667,6 +673,7 @@ export interface FileRoutesByFullPath {
   '/super-admin/marketing': typeof SuperAdminMarketingRoute
   '/super-admin/professores': typeof SuperAdminProfessoresRoute
   '/super-admin/relatorios': typeof SuperAdminRelatoriosRoute
+  '/super-admin/seguranca': typeof SuperAdminSegurancaRoute
   '/super-admin/solicitacoes-professores': typeof SuperAdminSolicitacoesProfessoresRoute
   '/super-admin/suporte': typeof SuperAdminSuporteRoute
   '/turma/$code': typeof TurmaCodeRoute
@@ -761,6 +768,7 @@ export interface FileRoutesByTo {
   '/super-admin/marketing': typeof SuperAdminMarketingRoute
   '/super-admin/professores': typeof SuperAdminProfessoresRoute
   '/super-admin/relatorios': typeof SuperAdminRelatoriosRoute
+  '/super-admin/seguranca': typeof SuperAdminSegurancaRoute
   '/super-admin/solicitacoes-professores': typeof SuperAdminSolicitacoesProfessoresRoute
   '/super-admin/suporte': typeof SuperAdminSuporteRoute
   '/turma/$code': typeof TurmaCodeRoute
@@ -858,6 +866,7 @@ export interface FileRoutesById {
   '/super-admin/marketing': typeof SuperAdminMarketingRoute
   '/super-admin/professores': typeof SuperAdminProfessoresRoute
   '/super-admin/relatorios': typeof SuperAdminRelatoriosRoute
+  '/super-admin/seguranca': typeof SuperAdminSegurancaRoute
   '/super-admin/solicitacoes-professores': typeof SuperAdminSolicitacoesProfessoresRoute
   '/super-admin/suporte': typeof SuperAdminSuporteRoute
   '/turma/$code': typeof TurmaCodeRoute
@@ -956,6 +965,7 @@ export interface FileRouteTypes {
     | '/super-admin/marketing'
     | '/super-admin/professores'
     | '/super-admin/relatorios'
+    | '/super-admin/seguranca'
     | '/super-admin/solicitacoes-professores'
     | '/super-admin/suporte'
     | '/turma/$code'
@@ -1050,6 +1060,7 @@ export interface FileRouteTypes {
     | '/super-admin/marketing'
     | '/super-admin/professores'
     | '/super-admin/relatorios'
+    | '/super-admin/seguranca'
     | '/super-admin/solicitacoes-professores'
     | '/super-admin/suporte'
     | '/turma/$code'
@@ -1146,6 +1157,7 @@ export interface FileRouteTypes {
     | '/super-admin/marketing'
     | '/super-admin/professores'
     | '/super-admin/relatorios'
+    | '/super-admin/seguranca'
     | '/super-admin/solicitacoes-professores'
     | '/super-admin/suporte'
     | '/turma/$code'
@@ -1615,6 +1627,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuperAdminSolicitacoesProfessoresRouteImport
       parentRoute: typeof SuperAdminRoute
     }
+    '/super-admin/seguranca': {
+      id: '/super-admin/seguranca'
+      path: '/seguranca'
+      fullPath: '/super-admin/seguranca'
+      preLoaderRoute: typeof SuperAdminSegurancaRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
     '/super-admin/relatorios': {
       id: '/super-admin/relatorios'
       path: '/relatorios'
@@ -2006,6 +2025,7 @@ interface SuperAdminRouteChildren {
   SuperAdminMarketingRoute: typeof SuperAdminMarketingRoute
   SuperAdminProfessoresRoute: typeof SuperAdminProfessoresRoute
   SuperAdminRelatoriosRoute: typeof SuperAdminRelatoriosRoute
+  SuperAdminSegurancaRoute: typeof SuperAdminSegurancaRoute
   SuperAdminSolicitacoesProfessoresRoute: typeof SuperAdminSolicitacoesProfessoresRoute
   SuperAdminSuporteRoute: typeof SuperAdminSuporteRoute
   SuperAdminIndexRoute: typeof SuperAdminIndexRoute
@@ -2022,6 +2042,7 @@ const SuperAdminRouteChildren: SuperAdminRouteChildren = {
   SuperAdminMarketingRoute: SuperAdminMarketingRoute,
   SuperAdminProfessoresRoute: SuperAdminProfessoresRoute,
   SuperAdminRelatoriosRoute: SuperAdminRelatoriosRoute,
+  SuperAdminSegurancaRoute: SuperAdminSegurancaRoute,
   SuperAdminSolicitacoesProfessoresRoute:
     SuperAdminSolicitacoesProfessoresRoute,
   SuperAdminSuporteRoute: SuperAdminSuporteRoute,

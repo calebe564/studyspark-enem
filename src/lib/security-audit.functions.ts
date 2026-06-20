@@ -14,7 +14,7 @@ export type AuditLogRow = {
   description: string | null;
   ip_address: string | null;
   user_agent: string | null;
-  metadata: Record<string, unknown>;
+  metadata: unknown;
   status: string;
   created_at: string;
 };
@@ -62,7 +62,7 @@ export const listSecurityAudit = createServerFn({ method: "POST" })
 
     const { data: rows, error } = await q;
     if (error) throw error;
-    return (rows ?? []) as AuditLogRow[];
+    return (rows ?? []) as unknown as AuditLogRow[];
   });
 
 export const getSecurityAuditOverview = createServerFn({ method: "POST" })
@@ -143,7 +143,7 @@ export const recordSecurityAudit = createServerFn({ method: "POST" })
       target_id: data.targetId ?? null,
       description: data.description ?? null,
       status: data.status ?? "success",
-      metadata: data.metadata ?? {},
+      metadata: (data.metadata ?? {}) as never,
     });
     if (error) throw error;
     return { ok: true };
