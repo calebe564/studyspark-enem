@@ -23,6 +23,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RedacaoRouteImport } from './routes/redacao'
 import { Route as RecompensasRouteImport } from './routes/recompensas'
 import { Route as RankingRouteImport } from './routes/ranking'
+import { Route as ProfessorRouteImport } from './routes/professor'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PremiumRouteImport } from './routes/premium'
@@ -97,6 +98,7 @@ import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
 import { Route as AdminConteudoRouteImport } from './routes/admin.conteudo'
 import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
 import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
+import { Route as AdminCargosRouteImport } from './routes/admin.cargos'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
@@ -174,6 +176,11 @@ const RecompensasRoute = RecompensasRouteImport.update({
 const RankingRoute = RankingRouteImport.update({
   id: '/ranking',
   path: '/ranking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfessorRoute = ProfessorRouteImport.update({
+  id: '/professor',
+  path: '/professor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
@@ -450,9 +457,9 @@ const SuperAdminAlunosRoute = SuperAdminAlunosRouteImport.update({
   getParentRoute: () => SuperAdminRoute,
 } as any)
 const ProfessorSlugRoute = ProfessorSlugRouteImport.update({
-  id: '/professor/$slug',
-  path: '/professor/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ProfessorRoute,
 } as any)
 const LivesIdRoute = LivesIdRouteImport.update({
   id: '/$id',
@@ -551,6 +558,11 @@ const AdminComunidadeRoute = AdminComunidadeRouteImport.update({
   path: '/comunidade',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminCargosRoute = AdminCargosRouteImport.update({
+  id: '/cargos',
+  path: '/cargos',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
   id: '/analytics',
   path: '/analytics',
@@ -633,6 +645,7 @@ export interface FileRoutesByFullPath {
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/professor': typeof ProfessorRouteWithChildren
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
@@ -649,6 +662,7 @@ export interface FileRoutesByFullPath {
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/cargos': typeof AdminCargosRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/conteudo': typeof AdminConteudoRoute
@@ -730,6 +744,7 @@ export interface FileRoutesByTo {
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/professor': typeof ProfessorRouteWithChildren
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
@@ -745,6 +760,7 @@ export interface FileRoutesByTo {
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/cargos': typeof AdminCargosRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/conteudo': typeof AdminConteudoRoute
@@ -828,6 +844,7 @@ export interface FileRoutesById {
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/professor': typeof ProfessorRouteWithChildren
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
@@ -844,6 +861,7 @@ export interface FileRoutesById {
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/cargos': typeof AdminCargosRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/conteudo': typeof AdminConteudoRoute
@@ -928,6 +946,7 @@ export interface FileRouteTypes {
     | '/premium'
     | '/pricing'
     | '/privacidade'
+    | '/professor'
     | '/ranking'
     | '/recompensas'
     | '/redacao'
@@ -944,6 +963,7 @@ export interface FileRouteTypes {
     | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
+    | '/admin/cargos'
     | '/admin/comunidade'
     | '/admin/configuracoes'
     | '/admin/conteudo'
@@ -1025,6 +1045,7 @@ export interface FileRouteTypes {
     | '/premium'
     | '/pricing'
     | '/privacidade'
+    | '/professor'
     | '/ranking'
     | '/recompensas'
     | '/redacao'
@@ -1040,6 +1061,7 @@ export interface FileRouteTypes {
     | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
+    | '/admin/cargos'
     | '/admin/comunidade'
     | '/admin/configuracoes'
     | '/admin/conteudo'
@@ -1122,6 +1144,7 @@ export interface FileRouteTypes {
     | '/premium'
     | '/pricing'
     | '/privacidade'
+    | '/professor'
     | '/ranking'
     | '/recompensas'
     | '/redacao'
@@ -1138,6 +1161,7 @@ export interface FileRouteTypes {
     | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
+    | '/admin/cargos'
     | '/admin/comunidade'
     | '/admin/configuracoes'
     | '/admin/conteudo'
@@ -1221,6 +1245,7 @@ export interface RootRouteChildren {
   PremiumRoute: typeof PremiumRoute
   PricingRoute: typeof PricingRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  ProfessorRoute: typeof ProfessorRouteWithChildren
   RankingRoute: typeof RankingRoute
   RecompensasRoute: typeof RecompensasRoute
   RedacaoRoute: typeof RedacaoRoute
@@ -1238,7 +1263,6 @@ export interface RootRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   CursoSlugRoute: typeof CursoSlugRoute
   InviteCodeRoute: typeof InviteCodeRoute
-  ProfessorSlugRoute: typeof ProfessorSlugRoute
   TurmaCodeRoute: typeof TurmaCodeRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
   ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
@@ -1343,6 +1367,13 @@ declare module '@tanstack/react-router' {
       path: '/ranking'
       fullPath: '/ranking'
       preLoaderRoute: typeof RankingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professor': {
+      id: '/professor'
+      path: '/professor'
+      fullPath: '/professor'
+      preLoaderRoute: typeof ProfessorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidade': {
@@ -1725,10 +1756,10 @@ declare module '@tanstack/react-router' {
     }
     '/professor/$slug': {
       id: '/professor/$slug'
-      path: '/professor/$slug'
+      path: '/$slug'
       fullPath: '/professor/$slug'
       preLoaderRoute: typeof ProfessorSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ProfessorRoute
     }
     '/lives/$id': {
       id: '/lives/$id'
@@ -1863,6 +1894,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminComunidadeRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/cargos': {
+      id: '/admin/cargos'
+      path: '/cargos'
+      fullPath: '/admin/cargos'
+      preLoaderRoute: typeof AdminCargosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/analytics': {
       id: '/admin/analytics'
       path: '/analytics'
@@ -1937,6 +1975,7 @@ const AdminAlertasRouteWithChildren = AdminAlertasRoute._addFileChildren(
 interface AdminRouteChildren {
   AdminAlertasRoute: typeof AdminAlertasRouteWithChildren
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminCargosRoute: typeof AdminCargosRoute
   AdminComunidadeRoute: typeof AdminComunidadeRoute
   AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
   AdminConteudoRoute: typeof AdminConteudoRoute
@@ -1954,6 +1993,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAlertasRoute: AdminAlertasRouteWithChildren,
   AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminCargosRoute: AdminCargosRoute,
   AdminComunidadeRoute: AdminComunidadeRoute,
   AdminConfiguracoesRoute: AdminConfiguracoesRoute,
   AdminConteudoRoute: AdminConteudoRoute,
@@ -2032,6 +2072,18 @@ const LivesRouteChildren: LivesRouteChildren = {
 }
 
 const LivesRouteWithChildren = LivesRoute._addFileChildren(LivesRouteChildren)
+
+interface ProfessorRouteChildren {
+  ProfessorSlugRoute: typeof ProfessorSlugRoute
+}
+
+const ProfessorRouteChildren: ProfessorRouteChildren = {
+  ProfessorSlugRoute: ProfessorSlugRoute,
+}
+
+const ProfessorRouteWithChildren = ProfessorRoute._addFileChildren(
+  ProfessorRouteChildren,
+)
 
 interface SuperAdminRouteChildren {
   SuperAdminAlunosRoute: typeof SuperAdminAlunosRoute
@@ -2112,6 +2164,7 @@ const rootRouteChildren: RootRouteChildren = {
   PremiumRoute: PremiumRoute,
   PricingRoute: PricingRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  ProfessorRoute: ProfessorRouteWithChildren,
   RankingRoute: RankingRoute,
   RecompensasRoute: RecompensasRoute,
   RedacaoRoute: RedacaoRoute,
@@ -2129,7 +2182,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLoginRoute: AdminLoginRoute,
   CursoSlugRoute: CursoSlugRoute,
   InviteCodeRoute: InviteCodeRoute,
-  ProfessorSlugRoute: ProfessorSlugRoute,
   TurmaCodeRoute: TurmaCodeRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
   ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,

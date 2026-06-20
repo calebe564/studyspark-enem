@@ -30,19 +30,19 @@ export function primaryRole(roles: AppRole[]): AppRole | null {
 }
 
 // Para qual dashboard cada papel deve ser redirecionado após o login.
+// Estrutura simplificada: admin → /admin · professor → /professor · aluno → /dashboard
 export function defaultDashboardFor(role: AppRole | null): string {
   switch (role) {
     case "super_admin":
-      return "/super-admin";
     case "admin":
     case "moderator":
-      return "/dashboard-admin";
+      return "/admin";
     case "teacher":
-      return "/dashboard-professor";
+      return "/professor";
     case "student":
-      return "/dashboard-aluno";
+      return "/dashboard";
     default:
-      return "/dashboard-aluno";
+      return "/dashboard";
   }
 }
 
