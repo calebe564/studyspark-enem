@@ -14,7 +14,7 @@ export type AuditLogRow = {
   description: string | null;
   ip_address: string | null;
   user_agent: string | null;
-  metadata: unknown;
+  metadata: Record<string, unknown> | unknown;
   status: string;
   created_at: string;
 };
