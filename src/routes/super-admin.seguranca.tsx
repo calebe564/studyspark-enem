@@ -78,7 +78,7 @@ function SecurityAuditPage() {
 
   const overviewQuery = useQuery({
     queryKey: ["sa-audit-overview"],
-    queryFn: () => overview({ data: undefined as never }),
+    queryFn: () => overview(),
   });
 
   const rows = logsQuery.data ?? [];
