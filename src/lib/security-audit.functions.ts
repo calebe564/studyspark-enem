@@ -14,7 +14,8 @@ export type AuditLogRow = {
   description: string | null;
   ip_address: string | null;
   user_agent: string | null;
-  metadata: Record<string, unknown>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  metadata: Record<string, any>;
   status: string;
   created_at: string;
 };
