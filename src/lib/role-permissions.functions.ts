@@ -53,12 +53,11 @@ export const PERMISSION_CATALOG: { key: string; label: string; group: string }[]
   { key: "roles.manage",      label: "Gerenciar cargos",        group: "Sistema" },
 ];
 
-async function requireSuperAdmin(ctx: {
-  supabase: { rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown }> };
-  userId: string;
-}) {
-  const { data } = await ctx.supabase.rpc("has_role", {
-    _user_id: ctx.userId,
+async function requireSuperAdmin(supabase: { rpc: typeof import("@supabase/supabase-js").SupabaseClient.prototype.rpc }, userId: string) {
+  // Use any here: types may lag behind newly created RPCs / generics for has_role
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data } = await (supabase as any).rpc("has_role", {
+    _user_id: userId,
     _role: "super_admin",
   });
   if (!data) throw new Error("Forbidden");
