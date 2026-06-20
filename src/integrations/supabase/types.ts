@@ -1733,6 +1733,24 @@ export type Database = {
         }
         Relationships: []
       }
+      role_permissions: {
+        Row: {
+          created_at: string
+          permission_key: string
+          role: string
+        }
+        Insert: {
+          created_at?: string
+          permission_key: string
+          role: string
+        }
+        Update: {
+          created_at?: string
+          permission_key?: string
+          role?: string
+        }
+        Relationships: []
+      }
       season_events: {
         Row: {
           accent_color: string
@@ -2611,6 +2629,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      has_permission: {
+        Args: { _key: string; _user_id: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -2635,6 +2657,12 @@ export type Database = {
         Returns: boolean
       }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
+      list_user_permissions: {
+        Args: { _user_id: string }
+        Returns: {
+          permission_key: string
+        }[]
+      }
       purge_old_premium_access_logs: {
         Args: { retention_days?: number }
         Returns: number
@@ -2658,6 +2686,9 @@ export type Database = {
         | "super_admin"
         | "student"
         | "teacher"
+        | "financial"
+        | "marketing"
+        | "support"
       class_member_role: "teacher" | "assistant" | "student"
       course_material_kind: "pdf" | "exercise" | "extra" | "slide" | "link"
       lesson_live_status: "scheduled" | "live" | "ended" | "cancelled"
@@ -2806,6 +2837,9 @@ export const Constants = {
         "super_admin",
         "student",
         "teacher",
+        "financial",
+        "marketing",
+        "support",
       ],
       class_member_role: ["teacher", "assistant", "student"],
       course_material_kind: ["pdf", "exercise", "extra", "slide", "link"],
