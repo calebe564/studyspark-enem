@@ -83,7 +83,7 @@ export const setRolePermission = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => ToggleInput.parse(d))
   .handler(async ({ data, context }) => {
-    await requireSuperAdmin(context);
+    await requireSuperAdmin(context.supabase, context.userId);
     if (data.role === "super_admin") {
       throw new Error("Super Admin permissions cannot be changed.");
     }
@@ -123,7 +123,7 @@ export const assignUserRole = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => AssignInput.parse(d))
   .handler(async ({ data, context }) => {
-    await requireSuperAdmin(context);
+    await requireSuperAdmin(context.supabase, context.userId);
     if (data.action === "grant") {
       const { error } = await context.supabase
         .from("user_roles")
@@ -146,7 +146,7 @@ export const assignUserRole = createServerFn({ method: "POST" })
 export const listStaffMembers = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await requireSuperAdmin(context);
+    await requireSuperAdmin(context.supabase, context.userId);
     const { data, error } = await context.supabase
       .from("user_roles")
       .select("user_id,role,created_at")
