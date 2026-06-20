@@ -13,7 +13,7 @@ import {
 import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { useSubscription } from "@/hooks/useSubscription";
 import { XpLevelCard } from "@/components/XpLevelCard";
-import { RequireAuth } from "@/components/RequireAuth";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 
 // Heavy child cards loaded on demand to reduce TBT on initial dashboard paint.
 // SubscriptionCard pulls Stripe utilities; DailyMissions/ReviewsPreview/StreakCard
@@ -46,10 +46,12 @@ export const Route = createFileRoute("/dashboard")({
 });
 
 function DashboardRoute() {
+  // Aluno é o único papel que vê este painel. Admin e professor são
+  // redirecionados ao próprio dashboard para evitar vazamento de UI.
   return (
-    <RequireAuth>
+    <ProtectedRoute allow={["student"]}>
       <Dashboard />
-    </RequireAuth>
+    </ProtectedRoute>
   );
 }
 
