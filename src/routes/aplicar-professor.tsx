@@ -242,50 +242,71 @@ function Inner({ accountEmail }: { accountEmail: string }) {
 
   useEffect(() => {
     if (app) {
-      const b = (app.bank_info ?? {}) as Partial<BankInfo>;
+      const rawBank = (app.bank_info ?? {}) as Partial<BankInfo>;
+      const mergedBank: BankInfo = {
+        bank_name: rawBank.bank_name ?? "",
+        account_type: rawBank.account_type ?? "corrente",
+        agency: rawBank.agency ?? "",
+        account: rawBank.account ?? "",
+        holder_name: rawBank.holder_name ?? "",
+        holder_document: rawBank.holder_document ?? "",
+        pix_key: rawBank.pix_key ?? "",
+      };
+      const links = (app.links ?? {}) as Record<string, string>;
       setForm((f) => ({
         ...f,
-        full_name: app.full_name,
+        full_name: app.full_name ?? "",
         birth_date: app.birth_date ?? "",
         sex: (app.sex as typeof f.sex) ?? "",
         phone: app.phone ?? "",
-        specialty: app.specialty,
-        experience_years: app.experience_years,
-        education: app.education,
-        experience_summary: app.experience_summary,
+        specialty: app.specialty ?? "",
+        experience_years: app.experience_years ?? 0,
+        education: app.education ?? "",
+        experience_summary: app.experience_summary ?? "",
         resume_url: app.resume_url ?? "",
         video_url: app.video_url ?? "",
-        id_front_url: (app.links as Record<string, string>)?.id_front ?? "",
-        id_back_url: (app.links as Record<string, string>)?.id_back ?? "",
-        bank: { ...emptyBank, ...b } as BankInfo,
+        id_front_url: links.id_front ?? "",
+        id_back_url: links.id_back ?? "",
+        bank: mergedBank,
       }));
     }
   }, [app]);
 
   const save = useMutation({
     mutationFn: () => {
-      // Validação client-side adicional
+      // Validação client-side adicional — toda leitura é safe contra undefined
       const errors: string[] = [];
-      if (form.full_name.trim().length < 3) errors.push("Nome completo inválido.");
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(form.birth_date))
+      const fullName = (form.full_name ?? "").trim();
+      const birth = form.birth_date ?? "";
+      const emailVal = (form.email ?? "").trim();
+      const phoneDigits = (form.phone ?? "").replace(/\D/g, "");
+      const specialty = (form.specialty ?? "").trim();
+      const education = (form.education ?? "").trim();
+      const summary = (form.experience_summary ?? "").trim();
+      const bank = form.bank ?? emptyBank;
+      const bankName = (bank.bank_name ?? "").trim();
+      const agency = (bank.agency ?? "").trim();
+      const account = (bank.account ?? "").trim();
+      const holderName = (bank.holder_name ?? "").trim();
+      const holderDocDigits = (bank.holder_document ?? "").replace(/\D/g, "");
+
+      if (fullName.length < 3) errors.push("Nome completo inválido.");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(birth))
         errors.push("Data de nascimento obrigatória.");
       if (!form.sex) errors.push("Selecione o sexo.");
-      if (!/^\S+@\S+\.\S+$/.test(form.email)) errors.push("E-mail inválido.");
-      if (form.phone.replace(/\D/g, "").length < 8)
-        errors.push("Telefone inválido.");
-      if (form.specialty.trim().length < 2) errors.push("Informe a matéria.");
-      if (form.education.trim().length < 2) errors.push("Informe a formação.");
-      if (form.experience_summary.trim().length < 20)
+      if (!/^\S+@\S+\.\S+$/.test(emailVal)) errors.push("E-mail inválido.");
+      if (phoneDigits.length < 8) errors.push("Telefone inválido.");
+      if (specialty.length < 2) errors.push("Informe a matéria.");
+      if (education.length < 2) errors.push("Informe a formação.");
+      if (summary.length < 20)
         errors.push("Resumo do currículo precisa ter pelo menos 20 caracteres.");
       if (!form.id_front_url) errors.push("Envie a frente da identidade.");
       if (!form.id_back_url) errors.push("Envie o verso da identidade.");
-      if (form.bank.bank_name.trim().length < 2)
-        errors.push("Banco obrigatório.");
-      if (!form.bank.agency.trim()) errors.push("Agência obrigatória.");
-      if (!form.bank.account.trim()) errors.push("Conta obrigatória.");
-      if (form.bank.holder_name.trim().length < 3)
-        errors.push("Nome do titular obrigatório.");
-      if (form.bank.holder_document.replace(/\D/g, "").length < 11)
+      if (bankName.length < 2) errors.push("Banco obrigatório.");
+      if (!agency) errors.push("Agência obrigatória.");
+      if (!account) errors.push("Conta obrigatória.");
+      if (holderName.length < 3) errors.push("Nome do titular obrigatório.");
+      if (holderDocDigits.length < 11)
         errors.push("CPF/CNPJ do titular obrigatório.");
 
       if (errors.length) {
@@ -294,19 +315,24 @@ function Inner({ accountEmail }: { accountEmail: string }) {
 
       return upsertApp({
         data: {
-          full_name: form.full_name.trim(),
-          specialty: form.specialty.trim(),
+          full_name: fullName,
+          specialty,
           experience_years: Number(form.experience_years) || 0,
-          experience_summary: form.experience_summary.trim(),
-          education: form.education.trim(),
+          experience_summary: summary,
+          education,
           resume_url: form.resume_url || null,
           video_url: form.video_url || null,
-          birth_date: form.birth_date,
+          birth_date: birth,
           sex: form.sex as "masculino" | "feminino" | "outro" | "prefiro_nao_dizer",
-          phone: form.phone.trim(),
+          phone: (form.phone ?? "").trim(),
           bank_info: {
-            ...form.bank,
-            pix_key: form.bank.pix_key || null,
+            bank_name: bankName,
+            account_type: bank.account_type ?? "corrente",
+            agency,
+            account,
+            holder_name: holderName,
+            holder_document: bank.holder_document ?? "",
+            pix_key: bank.pix_key ? bank.pix_key : null,
           },
           links: {
             ...(form.id_front_url ? { id_front: form.id_front_url } : {}),
@@ -365,7 +391,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
 
     setUploads((u) => ({ ...u, [kind]: 0 }));
     try {
-      const safe = file.name.replace(/[^\w.\-]/g, "_");
+      const safe = (file.name ?? "arquivo").replace(/[^\w.\-]/g, "_") || "arquivo";
       const { path, signedUrl } = await signUpload({
         data: { kind, filename: safe },
       });
@@ -397,13 +423,17 @@ function Inner({ accountEmail }: { accountEmail: string }) {
     }
   }
 
-  async function openStoredPath(stored: string) {
+  async function openStoredPath(stored: string | null | undefined) {
+    if (!stored) {
+      toast.error("Arquivo indisponível.");
+      return;
+    }
     try {
       const path = stored.replace(/^https:\/\/storage\.local\//, "");
       const { url } = await signView({ data: { path } });
       window.open(url, "_blank", "noopener,noreferrer");
     } catch (e) {
-      toast.error((e as Error).message);
+      toast.error((e as Error).message || "Não foi possível abrir o arquivo.");
     }
   }
 
