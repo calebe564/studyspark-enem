@@ -242,22 +242,32 @@ function Inner({ accountEmail }: { accountEmail: string }) {
 
   useEffect(() => {
     if (app) {
-      const b = (app.bank_info ?? {}) as Partial<BankInfo>;
+      const rawBank = (app.bank_info ?? {}) as Partial<BankInfo>;
+      const mergedBank: BankInfo = {
+        bank_name: rawBank.bank_name ?? "",
+        account_type: rawBank.account_type ?? "corrente",
+        agency: rawBank.agency ?? "",
+        account: rawBank.account ?? "",
+        holder_name: rawBank.holder_name ?? "",
+        holder_document: rawBank.holder_document ?? "",
+        pix_key: rawBank.pix_key ?? "",
+      };
+      const links = (app.links ?? {}) as Record<string, string>;
       setForm((f) => ({
         ...f,
-        full_name: app.full_name,
+        full_name: app.full_name ?? "",
         birth_date: app.birth_date ?? "",
         sex: (app.sex as typeof f.sex) ?? "",
         phone: app.phone ?? "",
-        specialty: app.specialty,
-        experience_years: app.experience_years,
-        education: app.education,
-        experience_summary: app.experience_summary,
+        specialty: app.specialty ?? "",
+        experience_years: app.experience_years ?? 0,
+        education: app.education ?? "",
+        experience_summary: app.experience_summary ?? "",
         resume_url: app.resume_url ?? "",
         video_url: app.video_url ?? "",
-        id_front_url: (app.links as Record<string, string>)?.id_front ?? "",
-        id_back_url: (app.links as Record<string, string>)?.id_back ?? "",
-        bank: { ...emptyBank, ...b } as BankInfo,
+        id_front_url: links.id_front ?? "",
+        id_back_url: links.id_back ?? "",
+        bank: mergedBank,
       }));
     }
   }, [app]);
