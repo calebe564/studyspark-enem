@@ -413,13 +413,17 @@ function Inner({ accountEmail }: { accountEmail: string }) {
     }
   }
 
-  async function openStoredPath(stored: string) {
+  async function openStoredPath(stored: string | null | undefined) {
+    if (!stored) {
+      toast.error("Arquivo indisponível.");
+      return;
+    }
     try {
       const path = stored.replace(/^https:\/\/storage\.local\//, "");
       const { url } = await signView({ data: { path } });
       window.open(url, "_blank", "noopener,noreferrer");
     } catch (e) {
-      toast.error((e as Error).message);
+      toast.error((e as Error).message || "Não foi possível abrir o arquivo.");
     }
   }
 
