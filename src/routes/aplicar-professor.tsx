@@ -878,6 +878,7 @@ function FileSlot({
   onView,
   onClear,
   hint,
+  progress,
 }: {
   label: string;
   accept: string;
@@ -890,12 +891,29 @@ function FileSlot({
   onView: () => void;
   onClear: () => void;
   hint?: string;
+  progress?: number | null;
 }) {
   const hasFile = !!value;
   const fileName = hasFile ? value.split("/").pop() ?? "arquivo" : "";
+  const uploading = progress !== null && progress !== undefined;
   return (
     <Field label={label} required={required}>
-      {hasFile ? (
+      {uploading ? (
+        <div className="rounded-lg border border-fuchsia-500/30 bg-fuchsia-500/[0.06] p-3 space-y-2">
+          <div className="flex items-center gap-2 text-sm">
+            <Upload className="w-4 h-4 text-fuchsia-300 animate-pulse shrink-0" />
+            <span className="text-white/80 text-xs">
+              Enviando arquivo… {progress}%
+            </span>
+          </div>
+          <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-fuchsia-500 to-violet-500 transition-[width] duration-200"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </div>
+      ) : hasFile ? (
         <div
           className={`rounded-lg border border-white/15 bg-white/[0.03] p-3 space-y-2 ${
             disabled ? "opacity-60" : ""
