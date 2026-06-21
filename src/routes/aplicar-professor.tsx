@@ -638,6 +638,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
               disabled={readOnly}
               icon={ImageIcon}
               required
+              progress={uploads.id_front}
               onPick={(f) => handleUpload("id_front", f)}
               onView={() => openStoredPath(form.id_front_url)}
               onClear={() => setForm((s) => ({ ...s, id_front_url: "" }))}
@@ -651,6 +652,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
               disabled={readOnly}
               icon={ImageIcon}
               required
+              progress={uploads.id_back}
               onPick={(f) => handleUpload("id_back", f)}
               onView={() => openStoredPath(form.id_back_url)}
               onClear={() => setForm((s) => ({ ...s, id_back_url: "" }))}
