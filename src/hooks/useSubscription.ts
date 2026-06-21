@@ -105,7 +105,11 @@ export function useSubscription() {
     };
   }, [user, authLoading, fetchSubscription]);
 
+  const FOUNDER_EMAIL = "calebesouzamartins45@gmail.com";
+  const isFounder = !!user?.email && user.email.toLowerCase() === FOUNDER_EMAIL;
+
   const isActive = (() => {
+    if (isFounder) return true;
     if (!subscription) return false;
     const okStatuses: SubscriptionStatus[] = ["active", "trialing", "past_due"];
     if (okStatuses.includes(subscription.status)) {
@@ -125,10 +129,11 @@ export function useSubscription() {
     subscription,
     isActive,
     isPremium: isActive,
-    status: subscription?.status ?? "inactive",
-    cancelAtPeriodEnd: subscription?.cancel_at_period_end ?? false,
+    isFounder,
+    status: isFounder ? "active" : (subscription?.status ?? "inactive"),
+    cancelAtPeriodEnd: isFounder ? false : (subscription?.cancel_at_period_end ?? false),
     currentPeriodEnd: subscription?.current_period_end ?? null,
-    plan: subscription?.plan ?? null,
+    plan: isFounder ? "founder" : (subscription?.plan ?? null),
     loading: authLoading || loading,
     refresh: fetchSubscription,
   };
