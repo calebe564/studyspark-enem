@@ -105,7 +105,11 @@ export function useSubscription() {
     };
   }, [user, authLoading, fetchSubscription]);
 
+  const FOUNDER_EMAIL = "calebesouzamartins45@gmail.com";
+  const isFounder = !!user?.email && user.email.toLowerCase() === FOUNDER_EMAIL;
+
   const isActive = (() => {
+    if (isFounder) return true;
     if (!subscription) return false;
     const okStatuses: SubscriptionStatus[] = ["active", "trialing", "past_due"];
     if (okStatuses.includes(subscription.status)) {
