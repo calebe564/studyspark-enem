@@ -2648,6 +2648,7 @@ export type Database = {
         Args: { _class_id: string; _user_id: string }
         Returns: boolean
       }
+      is_founder_user: { Args: { _user_id: string }; Returns: boolean }
       is_group_member: {
         Args: { _group: string; _user: string }
         Returns: boolean
