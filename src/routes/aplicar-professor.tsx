@@ -601,22 +601,24 @@ function Inner({ accountEmail }: { accountEmail: string }) {
               value={form.resume_url}
               disabled={readOnly}
               icon={FileText}
+              progress={uploads.resume}
               onPick={(f) => handleUpload("resume", f)}
               onView={() => openStoredPath(form.resume_url)}
               onClear={() => setForm((s) => ({ ...s, resume_url: "" }))}
-              hint="PDF ou imagem (até 15MB)"
+              hint="PDF, PNG, JPG ou WEBP"
             />
             <FileSlot
               label="Vídeo de apresentação (opcional)"
-              accept="video/*"
+              accept={VIDEO_ACCEPT}
               kind="video"
               value={form.video_url}
               disabled={readOnly}
               icon={Video}
+              progress={uploads.video}
               onPick={(f) => handleUpload("video", f)}
               onView={() => openStoredPath(form.video_url)}
               onClear={() => setForm((s) => ({ ...s, video_url: "" }))}
-              hint="Vídeo curto (até 15MB)"
+              hint="Arquivo de vídeo (MP4, MOV, WEBM…)"
             />
           </div>
         </Section>
