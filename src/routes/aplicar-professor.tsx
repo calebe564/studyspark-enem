@@ -328,24 +328,53 @@ function Inner({ accountEmail }: { accountEmail: string }) {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  async function handleUpload(kind: FileKind, file: File) {
+  async function handleUpload(kind: FileKind, fileInput: File) {
+    // Validação de formato (sem mencionar tamanho)
     const isImgKind = kind === "id_front" || kind === "id_back";
-    const allowed = isImgKind ? ALLOWED_IMG_MIMES : ALLOWED_DOC_MIMES;
-    if (kind !== "video" && !allowed.has(file.type)) {
-      toast.error("Formato não permitido. Envie imagem (PNG/JPG/WEBP) ou PDF.");
+    const isVideo = kind === "video";
+    if (isVideo) {
+      if (!fileInput.type.startsWith("video/")) {
+        toast.error("Formato de vídeo não suportado. Envie um arquivo de vídeo.");
+        return;
+      }
+    } else {
+      const allowed = isImgKind ? ALLOWED_IMG_MIMES : ALLOWED_DOC_MIMES;
+      if (!allowed.has(fileInput.type)) {
+        toast.error(
+          isImgKind
+            ? "Formato não suportado. Envie uma imagem PNG, JPG ou WEBP."
+            : "Formato não suportado. Envie PDF ou imagem (PNG/JPG/WEBP).",
+        );
+        return;
+      }
+    }
+
+    // Compressão automática para imagens (silenciosa)
+    let file = fileInput;
+    if (!isVideo && file.type.startsWith("image/")) {
+      file = await compressImage(file);
+    }
+
+    // Verificação de tamanho (sem expor o limite ao usuário)
+    if (file.size > SIZE_LIMITS[kind]) {
+      toast.error(
+        "Arquivo muito pesado para envio. Tente reduzir a qualidade ou enviar outro arquivo.",
+      );
       return;
     }
-    if (file.size > 15 * 1024 * 1024) {
-      toast.error("Arquivo muito grande. Limite: 15 MB.");
-      return;
-    }
+
+    setUploads((u) => ({ ...u, [kind]: 0 }));
     try {
       const safe = file.name.replace(/[^\w.\-]/g, "_");
-      const { path, token } = await signUpload({ data: { kind, filename: safe } });
-      const { error } = await supabase.storage
-        .from("teacher-applications")
-        .uploadToSignedUrl(path, token, file, { contentType: file.type });
-      if (error) throw error;
+      const { path, signedUrl } = await signUpload({
+        data: { kind, filename: safe },
+      });
+      await putWithProgress(
+        signedUrl,
+        file,
+        file.type || "application/octet-stream",
+        (p) => setUploads((u) => ({ ...u, [kind]: Math.round(p * 100) })),
+      );
       const stored = `https://storage.local/${path}`;
       setForm((f) => ({
         ...f,
@@ -357,11 +386,14 @@ function Inner({ accountEmail }: { accountEmail: string }) {
       try {
         await recordFile({ data: { kind, path, filename: file.name } });
       } catch {
-        // histórico opcional
+        // histórico opcional — não bloqueia o upload
       }
-      toast.success("Arquivo enviado.");
+      toast.success("Arquivo enviado com sucesso.");
     } catch (e) {
-      toast.error((e as Error).message);
+      const msg = (e as Error).message || "Não foi possível enviar o arquivo.";
+      toast.error(msg);
+    } finally {
+      setUploads((u) => ({ ...u, [kind]: null }));
     }
   }
 
