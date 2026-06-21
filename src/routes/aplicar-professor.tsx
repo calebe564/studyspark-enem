@@ -229,6 +229,12 @@ function Inner({ accountEmail }: { accountEmail: string }) {
     id_back_url: "",
     bank: emptyBank,
   });
+  const [uploads, setUploads] = useState<Record<FileKind, number | null>>({
+    resume: null,
+    video: null,
+    id_front: null,
+    id_back: null,
+  });
 
   useEffect(() => {
     setForm((f) => ({ ...f, email: accountEmail || f.email }));
