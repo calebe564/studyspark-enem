@@ -381,7 +381,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
 
     setUploads((u) => ({ ...u, [kind]: 0 }));
     try {
-      const safe = file.name.replace(/[^\w.\-]/g, "_");
+      const safe = (file.name ?? "arquivo").replace(/[^\w.\-]/g, "_") || "arquivo";
       const { path, signedUrl } = await signUpload({
         data: { kind, filename: safe },
       });
