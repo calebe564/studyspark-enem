@@ -71,6 +71,7 @@ const emptyBank: BankInfo = {
 
 const IMAGE_PDF_ACCEPT = "image/png,image/jpeg,image/webp,application/pdf";
 const IMAGE_ONLY_ACCEPT = "image/png,image/jpeg,image/webp";
+const VIDEO_ACCEPT = "video/*";
 const ALLOWED_DOC_MIMES = new Set([
   "image/png",
   "image/jpeg",
@@ -78,6 +79,77 @@ const ALLOWED_DOC_MIMES = new Set([
   "application/pdf",
 ]);
 const ALLOWED_IMG_MIMES = new Set(["image/png", "image/jpeg", "image/webp"]);
+
+// Limites por tipo (não exibidos ao usuário)
+const SIZE_LIMITS: Record<FileKind, number> = {
+  resume: 50 * 1024 * 1024,
+  id_front: 20 * 1024 * 1024,
+  id_back: 20 * 1024 * 1024,
+  video: 200 * 1024 * 1024,
+};
+
+async function compressImage(file: File): Promise<File> {
+  try {
+    if (!file.type.startsWith("image/") || file.type === "image/gif") return file;
+    if (file.size < 1.5 * 1024 * 1024) return file;
+    const dataUrl: string = await new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result as string);
+      r.onerror = () => rej(new Error("read"));
+      r.readAsDataURL(file);
+    });
+    const img: HTMLImageElement = await new Promise((res, rej) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = () => rej(new Error("img"));
+      i.src = dataUrl;
+    });
+    const maxDim = 2000;
+    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+    const w = Math.max(1, Math.round(img.width * scale));
+    const h = Math.max(1, Math.round(img.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(img, 0, 0, w, h);
+    const blob: Blob | null = await new Promise((res) =>
+      canvas.toBlob((b) => res(b), "image/jpeg", 0.85),
+    );
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {
+      type: "image/jpeg",
+    });
+  } catch {
+    return file;
+  }
+}
+
+function putWithProgress(
+  url: string,
+  file: File | Blob,
+  contentType: string,
+  onProgress: (p: number) => void,
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("PUT", url);
+    xhr.setRequestHeader("Content-Type", contentType);
+    xhr.setRequestHeader("x-upsert", "true");
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress(e.loaded / e.total);
+    };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) resolve();
+      else reject(new Error("Não foi possível enviar o arquivo. Tente novamente."));
+    };
+    xhr.onerror = () =>
+      reject(new Error("Falha de conexão durante o envio. Verifique sua internet."));
+    xhr.onabort = () => reject(new Error("Envio cancelado."));
+    xhr.send(file);
+  });
+}
 
 function ApplyTeacherPage() {
   const navigate = useNavigate();
@@ -156,6 +228,12 @@ function Inner({ accountEmail }: { accountEmail: string }) {
     id_front_url: "",
     id_back_url: "",
     bank: emptyBank,
+  });
+  const [uploads, setUploads] = useState<Record<FileKind, number | null>>({
+    resume: null,
+    video: null,
+    id_front: null,
+    id_back: null,
   });
 
   useEffect(() => {
@@ -250,24 +328,53 @@ function Inner({ accountEmail }: { accountEmail: string }) {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  async function handleUpload(kind: FileKind, file: File) {
+  async function handleUpload(kind: FileKind, fileInput: File) {
+    // Validação de formato (sem mencionar tamanho)
     const isImgKind = kind === "id_front" || kind === "id_back";
-    const allowed = isImgKind ? ALLOWED_IMG_MIMES : ALLOWED_DOC_MIMES;
-    if (kind !== "video" && !allowed.has(file.type)) {
-      toast.error("Formato não permitido. Envie imagem (PNG/JPG/WEBP) ou PDF.");
+    const isVideo = kind === "video";
+    if (isVideo) {
+      if (!fileInput.type.startsWith("video/")) {
+        toast.error("Formato de vídeo não suportado. Envie um arquivo de vídeo.");
+        return;
+      }
+    } else {
+      const allowed = isImgKind ? ALLOWED_IMG_MIMES : ALLOWED_DOC_MIMES;
+      if (!allowed.has(fileInput.type)) {
+        toast.error(
+          isImgKind
+            ? "Formato não suportado. Envie uma imagem PNG, JPG ou WEBP."
+            : "Formato não suportado. Envie PDF ou imagem (PNG/JPG/WEBP).",
+        );
+        return;
+      }
+    }
+
+    // Compressão automática para imagens (silenciosa)
+    let file = fileInput;
+    if (!isVideo && file.type.startsWith("image/")) {
+      file = await compressImage(file);
+    }
+
+    // Verificação de tamanho (sem expor o limite ao usuário)
+    if (file.size > SIZE_LIMITS[kind]) {
+      toast.error(
+        "Arquivo muito pesado para envio. Tente reduzir a qualidade ou enviar outro arquivo.",
+      );
       return;
     }
-    if (file.size > 15 * 1024 * 1024) {
-      toast.error("Arquivo muito grande. Limite: 15 MB.");
-      return;
-    }
+
+    setUploads((u) => ({ ...u, [kind]: 0 }));
     try {
       const safe = file.name.replace(/[^\w.\-]/g, "_");
-      const { path, token } = await signUpload({ data: { kind, filename: safe } });
-      const { error } = await supabase.storage
-        .from("teacher-applications")
-        .uploadToSignedUrl(path, token, file, { contentType: file.type });
-      if (error) throw error;
+      const { path, signedUrl } = await signUpload({
+        data: { kind, filename: safe },
+      });
+      await putWithProgress(
+        signedUrl,
+        file,
+        file.type || "application/octet-stream",
+        (p) => setUploads((u) => ({ ...u, [kind]: Math.round(p * 100) })),
+      );
       const stored = `https://storage.local/${path}`;
       setForm((f) => ({
         ...f,
@@ -279,11 +386,14 @@ function Inner({ accountEmail }: { accountEmail: string }) {
       try {
         await recordFile({ data: { kind, path, filename: file.name } });
       } catch {
-        // histórico opcional
+        // histórico opcional — não bloqueia o upload
       }
-      toast.success("Arquivo enviado.");
+      toast.success("Arquivo enviado com sucesso.");
     } catch (e) {
-      toast.error((e as Error).message);
+      const msg = (e as Error).message || "Não foi possível enviar o arquivo.";
+      toast.error(msg);
+    } finally {
+      setUploads((u) => ({ ...u, [kind]: null }));
     }
   }
 
@@ -491,22 +601,24 @@ function Inner({ accountEmail }: { accountEmail: string }) {
               value={form.resume_url}
               disabled={readOnly}
               icon={FileText}
+              progress={uploads.resume}
               onPick={(f) => handleUpload("resume", f)}
               onView={() => openStoredPath(form.resume_url)}
               onClear={() => setForm((s) => ({ ...s, resume_url: "" }))}
-              hint="PDF ou imagem (até 15MB)"
+              hint="PDF, PNG, JPG ou WEBP"
             />
             <FileSlot
               label="Vídeo de apresentação (opcional)"
-              accept="video/*"
+              accept={VIDEO_ACCEPT}
               kind="video"
               value={form.video_url}
               disabled={readOnly}
               icon={Video}
+              progress={uploads.video}
               onPick={(f) => handleUpload("video", f)}
               onView={() => openStoredPath(form.video_url)}
               onClear={() => setForm((s) => ({ ...s, video_url: "" }))}
-              hint="Vídeo curto (até 15MB)"
+              hint="Arquivo de vídeo (MP4, MOV, WEBM…)"
             />
           </div>
         </Section>
@@ -526,6 +638,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
               disabled={readOnly}
               icon={ImageIcon}
               required
+              progress={uploads.id_front}
               onPick={(f) => handleUpload("id_front", f)}
               onView={() => openStoredPath(form.id_front_url)}
               onClear={() => setForm((s) => ({ ...s, id_front_url: "" }))}
@@ -539,6 +652,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
               disabled={readOnly}
               icon={ImageIcon}
               required
+              progress={uploads.id_back}
               onPick={(f) => handleUpload("id_back", f)}
               onView={() => openStoredPath(form.id_back_url)}
               onClear={() => setForm((s) => ({ ...s, id_back_url: "" }))}
@@ -764,6 +878,7 @@ function FileSlot({
   onView,
   onClear,
   hint,
+  progress,
 }: {
   label: string;
   accept: string;
@@ -776,12 +891,29 @@ function FileSlot({
   onView: () => void;
   onClear: () => void;
   hint?: string;
+  progress?: number | null;
 }) {
   const hasFile = !!value;
   const fileName = hasFile ? value.split("/").pop() ?? "arquivo" : "";
+  const uploading = progress !== null && progress !== undefined;
   return (
     <Field label={label} required={required}>
-      {hasFile ? (
+      {uploading ? (
+        <div className="rounded-lg border border-fuchsia-500/30 bg-fuchsia-500/[0.06] p-3 space-y-2">
+          <div className="flex items-center gap-2 text-sm">
+            <Upload className="w-4 h-4 text-fuchsia-300 animate-pulse shrink-0" />
+            <span className="text-white/80 text-xs">
+              Enviando arquivo… {progress}%
+            </span>
+          </div>
+          <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-fuchsia-500 to-violet-500 transition-[width] duration-200"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </div>
+      ) : hasFile ? (
         <div
           className={`rounded-lg border border-white/15 bg-white/[0.03] p-3 space-y-2 ${
             disabled ? "opacity-60" : ""
