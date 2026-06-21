@@ -71,6 +71,7 @@ const emptyBank: BankInfo = {
 
 const IMAGE_PDF_ACCEPT = "image/png,image/jpeg,image/webp,application/pdf";
 const IMAGE_ONLY_ACCEPT = "image/png,image/jpeg,image/webp";
+const VIDEO_ACCEPT = "video/*";
 const ALLOWED_DOC_MIMES = new Set([
   "image/png",
   "image/jpeg",
@@ -78,6 +79,77 @@ const ALLOWED_DOC_MIMES = new Set([
   "application/pdf",
 ]);
 const ALLOWED_IMG_MIMES = new Set(["image/png", "image/jpeg", "image/webp"]);
+
+// Limites por tipo (não exibidos ao usuário)
+const SIZE_LIMITS: Record<FileKind, number> = {
+  resume: 50 * 1024 * 1024,
+  id_front: 20 * 1024 * 1024,
+  id_back: 20 * 1024 * 1024,
+  video: 200 * 1024 * 1024,
+};
+
+async function compressImage(file: File): Promise<File> {
+  try {
+    if (!file.type.startsWith("image/") || file.type === "image/gif") return file;
+    if (file.size < 1.5 * 1024 * 1024) return file;
+    const dataUrl: string = await new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result as string);
+      r.onerror = () => rej(new Error("read"));
+      r.readAsDataURL(file);
+    });
+    const img: HTMLImageElement = await new Promise((res, rej) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = () => rej(new Error("img"));
+      i.src = dataUrl;
+    });
+    const maxDim = 2000;
+    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+    const w = Math.max(1, Math.round(img.width * scale));
+    const h = Math.max(1, Math.round(img.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(img, 0, 0, w, h);
+    const blob: Blob | null = await new Promise((res) =>
+      canvas.toBlob((b) => res(b), "image/jpeg", 0.85),
+    );
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {
+      type: "image/jpeg",
+    });
+  } catch {
+    return file;
+  }
+}
+
+function putWithProgress(
+  url: string,
+  file: File | Blob,
+  contentType: string,
+  onProgress: (p: number) => void,
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("PUT", url);
+    xhr.setRequestHeader("Content-Type", contentType);
+    xhr.setRequestHeader("x-upsert", "true");
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress(e.loaded / e.total);
+    };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) resolve();
+      else reject(new Error("Não foi possível enviar o arquivo. Tente novamente."));
+    };
+    xhr.onerror = () =>
+      reject(new Error("Falha de conexão durante o envio. Verifique sua internet."));
+    xhr.onabort = () => reject(new Error("Envio cancelado."));
+    xhr.send(file);
+  });
+}
 
 function ApplyTeacherPage() {
   const navigate = useNavigate();
