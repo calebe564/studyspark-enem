@@ -161,8 +161,8 @@ function Pricing() {
               >
                 {p.badge && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                    <Badge className="bg-gradient-cta text-white shadow-glow px-3 py-1">
-                      <Star className="w-3 h-3 mr-1 fill-current" /> {p.badge}
+                    <Badge className={`text-white shadow-glow px-3 py-1 ${p.key === "elite" ? "bg-gradient-to-r from-orange-500 to-red-500" : "bg-gradient-cta"}`}>
+                      {p.badge}
                     </Badge>
                   </div>
                 )}
