@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Check, X, Sparkles, Zap, Crown, Star, TrendingDown, ShieldCheck, Flame } from "lucide-react";
+import { Check, X, Sparkles, Zap, Crown, TrendingDown, ShieldCheck, Flame } from "lucide-react";
 import { useState } from "react";
 
 export const Route = createFileRoute("/pricing")({
@@ -65,7 +65,7 @@ function Pricing() {
       annualTotal: 297,
       annualFrom: 478.8,
       highlight: true,
-      badge: "MAIS POPULAR",
+      badge: "⭐ MAIS POPULAR",
       ctaTo: "/premium",
       cta: "Assinar Premium",
       features: [
@@ -84,22 +84,24 @@ function Pricing() {
     },
     {
       key: "elite",
-      name: "Elite",
+      name: "Norta Elite",
       icon: Crown,
-      tagline: "Aprovação acelerada, com mentoria humana.",
-      monthly: 79.9,
-      annualTotal: 597,
+      tagline: "A melhor experiência para acelerar sua aprovação.",
+      monthly: 59.9,
+      annualTotal: 497,
+      annualFrom: 718.8,
+      badge: "🔥 MELHOR EXPERIÊNCIA",
       ctaTo: "/premium",
-      cta: "Quero o Elite",
+      cta: "Assinar Elite",
       features: [
-        { label: "Tudo do Focus", included: true },
-        { label: "Correção de redação ilimitada", included: true },
-        { label: "IA de estudos 24/7 (tira-dúvidas)", included: true },
-        { label: "Mentoria 1:1 com aprovados", included: true },
-        { label: "Grupo VIP de estudo no WhatsApp", included: true },
-        { label: "Plano de redação semanal", included: true },
-        { label: "Garantia: aprovou ou +6 meses grátis", included: true },
-        { label: "Acesso prioritário a novos conteúdos", included: true },
+        { label: "Tudo do Premium", included: true },
+        { label: "Correção prioritária", included: true },
+        { label: "Atendimento prioritário", included: true },
+        { label: "Simulados exclusivos", included: true },
+        { label: "Conteúdos avançados", included: true },
+        { label: "Turmas especiais", included: true },
+        { label: "Eventos exclusivos", included: true },
+        { label: "Recursos liberados antecipadamente", included: true },
       ],
     },
   ];
@@ -159,8 +161,8 @@ function Pricing() {
               >
                 {p.badge && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                    <Badge className="bg-gradient-cta text-white shadow-glow px-3 py-1">
-                      <Star className="w-3 h-3 mr-1 fill-current" /> {p.badge}
+                    <Badge className={`text-white shadow-glow px-3 py-1 ${p.key === "elite" ? "bg-gradient-to-r from-orange-500 to-red-500" : "bg-gradient-cta"}`}>
+                      {p.badge}
                     </Badge>
                   </div>
                 )}
@@ -258,22 +260,25 @@ function Pricing() {
               <tr className="border-b">
                 <th className="text-left py-3 font-medium text-muted-foreground">Recurso</th>
                 <th className="py-3 font-semibold">Free</th>
-                <th className="py-3 font-semibold text-primary">Focus</th>
+                <th className="py-3 font-semibold text-primary">Premium</th>
                 <th className="py-3 font-semibold">Elite</th>
               </tr>
             </thead>
             <tbody>
               {[
-                ["Aulas completas", "Limitadas", "Sim", "Sim"],
-                ["Plano personalizado", "—", "Sim", "Sim"],
-                ["Simulados ilimitados", "—", "Sim", "Sim"],
-                ["Banco de questões", "—", "Sim", "Sim"],
-                ["Cronograma inteligente", "—", "Sim", "Sim"],
-                ["Gamificação (XP / Ranking)", "Básica", "Completa", "Completa"],
-                ["Correção de redação", "—", "—", "Ilimitada"],
-                ["IA de estudos 24/7", "—", "—", "Sim"],
-                ["Mentoria 1:1", "—", "—", "Sim"],
-                ["Grupo VIP", "—", "—", "Sim"],
+                ["Cursos e disciplinas", "Limitado", "Completo", "Completo"],
+                ["Simulados", "1/mês", "Ilimitados", "Ilimitados + exclusivos"],
+                ["Banco de questões", "Limitado", "Completo", "Completo"],
+                ["Redações", "—", "Ilimitadas", "Ilimitadas + prioritárias"],
+                ["Correção de redação", "—", "Sim", "Prioritária"],
+                ["Certificados", "—", "Sim", "Sim"],
+                ["IA integrada", "Limitada", "Sim", "Sim"],
+                ["Ranking", "Básico", "Completo", "Completo"],
+                ["Plano de estudos", "—", "Sim", "Sim"],
+                ["Atendimento", "Padrão", "Padrão", "Prioritário"],
+                ["Conteúdos avançados", "—", "—", "Sim"],
+                ["Turmas e eventos exclusivos", "—", "—", "Sim"],
+                ["Acesso antecipado a novidades", "—", "—", "Sim"],
               ].map((row) => (
                 <tr key={row[0]} className="border-b last:border-0">
                   <td className="py-3 text-muted-foreground">{row[0]}</td>
