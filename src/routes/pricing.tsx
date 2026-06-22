@@ -65,7 +65,7 @@ function Pricing() {
       annualTotal: 297,
       annualFrom: 478.8,
       highlight: true,
-      badge: "MAIS POPULAR",
+      badge: "⭐ MAIS POPULAR",
       ctaTo: "/premium",
       cta: "Assinar Premium",
       features: [
