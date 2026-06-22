@@ -90,7 +90,7 @@ function Pricing() {
       monthly: 59.9,
       annualTotal: 497,
       annualFrom: 718.8,
-      badge: "MELHOR EXPERIÊNCIA",
+      badge: "🔥 MELHOR EXPERIÊNCIA",
       ctaTo: "/premium",
       cta: "Assinar Elite",
       features: [
