@@ -18,12 +18,13 @@ export const Route = createFileRoute("/pricing")({
 });
 
 type Plan = {
-  key: "free" | "focus" | "elite";
+  key: "free" | "premium" | "elite";
   name: string;
   icon: typeof Sparkles;
   tagline: string;
   monthly: number;
   annualTotal: number; // valor cheio anual (cobrado de uma vez)
+  annualFrom?: number; // valor original anual para exibir desconto
   features: { label: string; included: boolean }[];
   cta: string;
   ctaTo: string;
