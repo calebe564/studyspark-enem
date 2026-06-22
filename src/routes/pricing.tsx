@@ -183,9 +183,16 @@ function Pricing() {
                         <span className="text-sm text-muted-foreground">/mês</span>
                       </div>
                       {annual ? (
-                        <div className="text-xs text-muted-foreground mt-1">
-                          R$ {fmt(p.annualTotal)} cobrado anualmente
-                        </div>
+                        <>
+                          {p.annualFrom ? (
+                            <div className="text-xs text-muted-foreground mt-1 line-through">
+                              De R$ {fmt(p.annualFrom)}
+                            </div>
+                          ) : null}
+                          <div className="text-xs text-foreground mt-0.5 font-medium">
+                            R$ {fmt(p.annualTotal)} cobrado anualmente
+                          </div>
+                        </>
                       ) : (
                         <div className="text-xs text-muted-foreground mt-1">
                           ou R$ {fmt(p.annualTotal)}/ano à vista
