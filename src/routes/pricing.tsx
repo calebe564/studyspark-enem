@@ -260,22 +260,25 @@ function Pricing() {
               <tr className="border-b">
                 <th className="text-left py-3 font-medium text-muted-foreground">Recurso</th>
                 <th className="py-3 font-semibold">Free</th>
-                <th className="py-3 font-semibold text-primary">Focus</th>
+                <th className="py-3 font-semibold text-primary">Premium</th>
                 <th className="py-3 font-semibold">Elite</th>
               </tr>
             </thead>
             <tbody>
               {[
-                ["Aulas completas", "Limitadas", "Sim", "Sim"],
-                ["Plano personalizado", "—", "Sim", "Sim"],
-                ["Simulados ilimitados", "—", "Sim", "Sim"],
-                ["Banco de questões", "—", "Sim", "Sim"],
-                ["Cronograma inteligente", "—", "Sim", "Sim"],
-                ["Gamificação (XP / Ranking)", "Básica", "Completa", "Completa"],
-                ["Correção de redação", "—", "—", "Ilimitada"],
-                ["IA de estudos 24/7", "—", "—", "Sim"],
-                ["Mentoria 1:1", "—", "—", "Sim"],
-                ["Grupo VIP", "—", "—", "Sim"],
+                ["Cursos e disciplinas", "Limitado", "Completo", "Completo"],
+                ["Simulados", "1/mês", "Ilimitados", "Ilimitados + exclusivos"],
+                ["Banco de questões", "Limitado", "Completo", "Completo"],
+                ["Redações", "—", "Ilimitadas", "Ilimitadas + prioritárias"],
+                ["Correção de redação", "—", "Sim", "Prioritária"],
+                ["Certificados", "—", "Sim", "Sim"],
+                ["IA integrada", "Limitada", "Sim", "Sim"],
+                ["Ranking", "Básico", "Completo", "Completo"],
+                ["Plano de estudos", "—", "Sim", "Sim"],
+                ["Atendimento", "Padrão", "Padrão", "Prioritário"],
+                ["Conteúdos avançados", "—", "—", "Sim"],
+                ["Turmas e eventos exclusivos", "—", "—", "Sim"],
+                ["Acesso antecipado a novidades", "—", "—", "Sim"],
               ].map((row) => (
                 <tr key={row[0]} className="border-b last:border-0">
                   <td className="py-3 text-muted-foreground">{row[0]}</td>
