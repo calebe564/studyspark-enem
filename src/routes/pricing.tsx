@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Check, X, Sparkles, Zap, Crown, Star, TrendingDown, ShieldCheck, Flame } from "lucide-react";
+import { Check, X, Sparkles, Zap, Crown, TrendingDown, ShieldCheck, Flame } from "lucide-react";
 import { useState } from "react";
 
 export const Route = createFileRoute("/pricing")({
