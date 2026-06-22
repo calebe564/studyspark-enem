@@ -18,12 +18,13 @@ export const Route = createFileRoute("/pricing")({
 });
 
 type Plan = {
-  key: "free" | "focus" | "elite";
+  key: "free" | "premium" | "elite";
   name: string;
   icon: typeof Sparkles;
   tagline: string;
   monthly: number;
   annualTotal: number; // valor cheio anual (cobrado de uma vez)
+  annualFrom?: number; // valor original anual para exibir desconto
   features: { label: string; included: boolean }[];
   cta: string;
   ctaTo: string;
@@ -56,25 +57,29 @@ function Pricing() {
       ],
     },
     {
-      key: "focus",
-      name: "Focus",
+      key: "premium",
+      name: "Norta Premium",
       icon: Zap,
-      tagline: "O plano que aprova de verdade.",
+      tagline: "O plano mais popular para quem quer aprovação.",
       monthly: 39.9,
       annualTotal: 297,
+      annualFrom: 478.8,
       highlight: true,
-      badge: "MAIS ESCOLHIDO",
+      badge: "MAIS POPULAR",
       ctaTo: "/premium",
-      cta: "Quero o Focus",
+      cta: "Assinar Premium",
       features: [
-        { label: "Plano de estudo personalizado", included: true },
-        { label: "Aulas completas (todas as matérias)", included: true },
-        { label: "Simulados ENEM ilimitados", included: true },
-        { label: "Banco de questões + gabarito comentado", included: true },
-        { label: "Cronograma inteligente automático", included: true },
-        { label: "Gamificação: XP, níveis e ranking", included: true },
-        { label: "Correção de redação", included: false },
-        { label: "Mentoria + Grupo VIP", included: false },
+        { label: "Todos os cursos liberados", included: true },
+        { label: "Todas as disciplinas do ENEM", included: true },
+        { label: "Simulados ilimitados", included: true },
+        { label: "Banco de questões completo", included: true },
+        { label: "Redações ilimitadas", included: true },
+        { label: "Correções de redação", included: true },
+        { label: "Certificados", included: true },
+        { label: "IA integrada", included: true },
+        { label: "Ranking completo", included: true },
+        { label: "Plano de estudos", included: true },
+        { label: "Atualizações constantes", included: true },
       ],
     },
     {
@@ -178,9 +183,16 @@ function Pricing() {
                         <span className="text-sm text-muted-foreground">/mês</span>
                       </div>
                       {annual ? (
-                        <div className="text-xs text-muted-foreground mt-1">
-                          R$ {fmt(p.annualTotal)} cobrado anualmente
-                        </div>
+                        <>
+                          {p.annualFrom ? (
+                            <div className="text-xs text-muted-foreground mt-1 line-through">
+                              De R$ {fmt(p.annualFrom)}
+                            </div>
+                          ) : null}
+                          <div className="text-xs text-foreground mt-0.5 font-medium">
+                            R$ {fmt(p.annualTotal)} cobrado anualmente
+                          </div>
+                        </>
                       ) : (
                         <div className="text-xs text-muted-foreground mt-1">
                           ou R$ {fmt(p.annualTotal)}/ano à vista
