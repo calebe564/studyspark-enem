@@ -1559,6 +1559,69 @@ export type Database = {
         }
         Relationships: []
       }
+      pricing_plans: {
+        Row: {
+          annual_from_price: number | null
+          annual_price: number
+          badge: string | null
+          benefits: Json
+          created_at: string
+          cta_label: string | null
+          display_order: number
+          highlight_color: string
+          id: string
+          is_active: boolean
+          is_highlighted: boolean
+          monthly_price: number
+          name: string
+          slug: string
+          stripe_annual_price_id: string | null
+          stripe_monthly_price_id: string | null
+          tagline: string | null
+          updated_at: string
+        }
+        Insert: {
+          annual_from_price?: number | null
+          annual_price?: number
+          badge?: string | null
+          benefits?: Json
+          created_at?: string
+          cta_label?: string | null
+          display_order?: number
+          highlight_color?: string
+          id?: string
+          is_active?: boolean
+          is_highlighted?: boolean
+          monthly_price?: number
+          name: string
+          slug: string
+          stripe_annual_price_id?: string | null
+          stripe_monthly_price_id?: string | null
+          tagline?: string | null
+          updated_at?: string
+        }
+        Update: {
+          annual_from_price?: number | null
+          annual_price?: number
+          badge?: string | null
+          benefits?: Json
+          created_at?: string
+          cta_label?: string | null
+          display_order?: number
+          highlight_color?: string
+          id?: string
+          is_active?: boolean
+          is_highlighted?: boolean
+          monthly_price?: number
+          name?: string
+          slug?: string
+          stripe_annual_price_id?: string | null
+          stripe_monthly_price_id?: string | null
+          tagline?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
