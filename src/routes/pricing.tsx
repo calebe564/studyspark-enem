@@ -293,7 +293,23 @@ function Pricing() {
                   size="lg"
                   asChild
                 >
-                  <Link to={p.ctaTo}>{p.cta}</Link>
+                  {p.key === "free" ? (
+                    <Link to="/auth">{p.cta}</Link>
+                  ) : (
+                    <Link
+                      to="/checkout"
+                      search={{
+                        plan: `${p.key}_${annual ? "annual" : "monthly"}` as
+                          | "premium_monthly"
+                          | "premium_annual"
+                          | "elite_monthly"
+                          | "elite_annual",
+                        source: "pricing",
+                      }}
+                    >
+                      {p.cta}
+                    </Link>
+                  )}
                 </Button>
 
                 <div className="mt-6 space-y-2.5 flex-1">
@@ -499,7 +515,15 @@ function Pricing() {
               className="bg-gradient-cta shadow-glow text-base px-8"
               asChild
             >
-              <Link to="/premium">Assinar Premium</Link>
+              <Link
+                to="/checkout"
+                search={{
+                  plan: annual ? "premium_annual" : "premium_monthly",
+                  source: "pricing",
+                }}
+              >
+                Assinar Premium
+              </Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
               <Link to="/auth">Começar gratuitamente</Link>
