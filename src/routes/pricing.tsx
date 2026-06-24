@@ -41,7 +41,7 @@ export const Route = createFileRoute("/pricing")({
 });
 
 type Plan = {
-  key: "free" | "premium" | "elite";
+  key: string;
   name: string;
   icon: typeof Sparkles;
   tagline: string;
@@ -53,86 +53,115 @@ type Plan = {
   ctaTo: string;
   highlight?: boolean;
   badge?: string;
+  highlightColor?: string;
 };
+
+const FALLBACK_PLANS: Plan[] = [
+  {
+    key: "free",
+    name: "Norta Free",
+    icon: Sparkles,
+    tagline: "Comece sua jornada hoje, sem pagar nada.",
+    monthly: 0,
+    annualTotal: 0,
+    ctaTo: "/auth",
+    cta: "Começar Gratuitamente",
+    features: [
+      { label: "Acesso a aulas gratuitas selecionadas", included: true },
+      { label: "1 simulado por mês", included: true },
+      { label: "Banco de questões limitado", included: true },
+      { label: "IA limitada", included: true },
+      { label: "Recursos premium bloqueados", included: false },
+    ],
+  },
+  {
+    key: "premium",
+    name: "Norta Premium",
+    icon: Zap,
+    tagline: "O plano mais escolhido por quem busca aprovação.",
+    monthly: 39.9,
+    annualTotal: 297,
+    annualFrom: 478.8,
+    highlight: true,
+    badge: "⭐ MAIS POPULAR",
+    ctaTo: "/premium",
+    cta: "Assinar Premium",
+    features: [
+      { label: "Todos os cursos liberados", included: true },
+      { label: "Simulados ilimitados", included: true },
+      { label: "Redações ilimitadas com correção", included: true },
+      { label: "IA integrada", included: true },
+    ],
+  },
+  {
+    key: "elite",
+    name: "Norta Elite",
+    icon: Crown,
+    tagline: "A melhor experiência para acelerar sua aprovação.",
+    monthly: 59.9,
+    annualTotal: 497,
+    annualFrom: 718.8,
+    badge: "🔥 MELHOR EXPERIÊNCIA",
+    ctaTo: "/premium",
+    cta: "Assinar Elite",
+    features: [
+      { label: "Tudo do Premium", included: true },
+      { label: "Correção prioritária", included: true },
+      { label: "Atendimento prioritário", included: true },
+      { label: "Turmas especiais", included: true },
+    ],
+  },
+];
+
+function iconForSlug(slug: string): typeof Sparkles {
+  if (slug.includes("elite")) return Crown;
+  if (slug.includes("premium") || slug.includes("pro")) return Zap;
+  return Sparkles;
+}
 
 function Pricing() {
   const [annual, setAnnual] = useState(true);
+  const [dbPlans, setDbPlans] = useState<Plan[] | null>(null);
 
-  const plans: Plan[] = [
-    {
-      key: "free",
-      name: "Norta Free",
-      icon: Sparkles,
-      tagline: "Comece sua jornada hoje, sem pagar nada.",
-      monthly: 0,
-      annualTotal: 0,
-      ctaTo: "/auth",
-      cta: "Começar Gratuitamente",
-      features: [
-        { label: "Acesso a aulas gratuitas selecionadas", included: true },
-        { label: "Conteúdo introdutório", included: true },
-        { label: "1 simulado por mês", included: true },
-        { label: "Banco de questões limitado", included: true },
-        { label: "Ranking básico", included: true },
-        { label: "Acesso parcial à plataforma", included: true },
-        { label: "IA limitada", included: true },
-        { label: "Recursos premium bloqueados", included: false },
-      ],
-    },
-    {
-      key: "premium",
-      name: "Norta Premium",
-      icon: Zap,
-      tagline: "O plano mais escolhido por quem busca aprovação.",
-      monthly: 39.9,
-      annualTotal: 297,
-      annualFrom: 478.8,
-      highlight: true,
-      badge: "⭐ MAIS POPULAR",
-      ctaTo: "/premium",
-      cta: "Assinar Premium",
-      features: [
-        { label: "Todos os cursos liberados", included: true },
-        { label: "Todas as disciplinas do ENEM", included: true },
-        { label: "Simulados ilimitados", included: true },
-        { label: "Banco de questões completo", included: true },
-        { label: "Redações ilimitadas", included: true },
-        { label: "Correções de redação", included: true },
-        { label: "Certificados", included: true },
-        { label: "IA integrada", included: true },
-        { label: "Ranking completo", included: true },
-        { label: "Plano de estudos", included: true },
-        { label: "Atualizações constantes", included: true },
-      ],
-    },
-    {
-      key: "elite",
-      name: "Norta Elite",
-      icon: Crown,
-      tagline: "A melhor experiência para acelerar sua aprovação.",
-      monthly: 59.9,
-      annualTotal: 497,
-      annualFrom: 718.8,
-      badge: "🔥 MELHOR EXPERIÊNCIA",
-      ctaTo: "/premium",
-      cta: "Assinar Elite",
-      features: [
-        { label: "Tudo do Premium", included: true },
-        { label: "Correção prioritária", included: true },
-        { label: "Atendimento prioritário", included: true },
-        { label: "Simulados exclusivos", included: true },
-        { label: "Conteúdos avançados", included: true },
-        { label: "Turmas especiais", included: true },
-        { label: "Eventos exclusivos", included: true },
-        { label: "Recursos liberados antecipadamente", included: true },
-      ],
-    },
-  ];
+  useEffect(() => {
+    let cancelled = false;
+    supabase
+      .from("pricing_plans")
+      .select("*")
+      .eq("is_active", true)
+      .order("display_order", { ascending: true })
+      .then(({ data, error }) => {
+        if (cancelled || error || !data || data.length === 0) return;
+        const mapped: Plan[] = data.map((row) => {
+          const benefits = Array.isArray(row.benefits) ? (row.benefits as string[]) : [];
+          const isFree = Number(row.monthly_price) === 0 && Number(row.annual_price) === 0;
+          return {
+            key: row.slug,
+            name: row.name,
+            icon: iconForSlug(row.slug),
+            tagline: row.tagline ?? "",
+            monthly: Number(row.monthly_price),
+            annualTotal: Number(row.annual_price),
+            annualFrom: row.annual_from_price ? Number(row.annual_from_price) : undefined,
+            highlight: row.is_highlighted,
+            badge: row.badge ?? undefined,
+            highlightColor: row.highlight_color,
+            cta: row.cta_label ?? (isFree ? "Começar Gratuitamente" : `Assinar ${row.name}`),
+            ctaTo: isFree ? "/auth" : "/checkout",
+            features: benefits.map((b) => ({ label: b, included: true })),
+          };
+        });
+        setDbPlans(mapped);
+      });
+    return () => { cancelled = true; };
+  }, []);
+
+  const plans: Plan[] = useMemo(() => dbPlans ?? FALLBACK_PLANS, [dbPlans]);
 
   const fmt = (v: number) => v.toFixed(2).replace(".", ",");
 
   // Reorder for mobile: Premium first (most important). Desktop uses grid order.
-  const orderedForDesktop = plans; // free, premium, elite — premium centered
+  const orderedForDesktop = plans;
 
   return (
     <div className="min-h-screen bg-muted/20">
