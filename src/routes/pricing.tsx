@@ -293,7 +293,23 @@ function Pricing() {
                   size="lg"
                   asChild
                 >
-                  <Link to={p.ctaTo}>{p.cta}</Link>
+                  {p.key === "free" ? (
+                    <Link to="/auth">{p.cta}</Link>
+                  ) : (
+                    <Link
+                      to="/checkout"
+                      search={{
+                        plan: `${p.key}_${annual ? "annual" : "monthly"}` as
+                          | "premium_monthly"
+                          | "premium_annual"
+                          | "elite_monthly"
+                          | "elite_annual",
+                        source: "pricing",
+                      }}
+                    >
+                      {p.cta}
+                    </Link>
+                  )}
                 </Button>
 
                 <div className="mt-6 space-y-2.5 flex-1">
