@@ -515,7 +515,15 @@ function Pricing() {
               className="bg-gradient-cta shadow-glow text-base px-8"
               asChild
             >
-              <Link to="/premium">Assinar Premium</Link>
+              <Link
+                to="/checkout"
+                search={{
+                  plan: annual ? "premium_annual" : "premium_monthly",
+                  source: "pricing",
+                }}
+              >
+                Assinar Premium
+              </Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
               <Link to="/auth">Começar gratuitamente</Link>
