@@ -27,6 +27,7 @@ const NAV: NavItem[] = [
   { to: "/admin/simulados", label: "Simulados", icon: FileText },
   { to: "/admin/redacoes", label: "Redações", icon: PenLine },
   { to: "/admin/financeiro", label: "Financeiro", icon: DollarSign },
+  { to: "/admin/planos", label: "Planos", icon: Sparkles },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/admin/comunidade", label: "Comunidade", icon: MessageCircle },
   { to: "/admin/ia", label: "IA", icon: Sparkles },

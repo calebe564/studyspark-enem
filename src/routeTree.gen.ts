@@ -93,6 +93,7 @@ import { Route as AdminSegurancaRouteImport } from './routes/admin.seguranca'
 import { Route as AdminRedacoesRouteImport } from './routes/admin.redacoes'
 import { Route as AdminProfessoresRouteImport } from './routes/admin.professores'
 import { Route as AdminPremiumLogsRouteImport } from './routes/admin.premium-logs'
+import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
 import { Route as AdminIaRouteImport } from './routes/admin.ia'
 import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
 import { Route as AdminConteudoRouteImport } from './routes/admin.conteudo'
@@ -533,6 +534,11 @@ const AdminPremiumLogsRoute = AdminPremiumLogsRouteImport.update({
   path: '/premium-logs',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminPlanosRoute = AdminPlanosRouteImport.update({
+  id: '/planos',
+  path: '/planos',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminIaRoute = AdminIaRouteImport.update({
   id: '/ia',
   path: '/ia',
@@ -668,6 +674,7 @@ export interface FileRoutesByFullPath {
   '/admin/conteudo': typeof AdminConteudoRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
+  '/admin/planos': typeof AdminPlanosRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
   '/admin/professores': typeof AdminProfessoresRoute
   '/admin/redacoes': typeof AdminRedacoesRoute
@@ -766,6 +773,7 @@ export interface FileRoutesByTo {
   '/admin/conteudo': typeof AdminConteudoRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
+  '/admin/planos': typeof AdminPlanosRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
   '/admin/professores': typeof AdminProfessoresRoute
   '/admin/redacoes': typeof AdminRedacoesRoute
@@ -867,6 +875,7 @@ export interface FileRoutesById {
   '/admin/conteudo': typeof AdminConteudoRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
+  '/admin/planos': typeof AdminPlanosRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
   '/admin/professores': typeof AdminProfessoresRoute
   '/admin/redacoes': typeof AdminRedacoesRoute
@@ -969,6 +978,7 @@ export interface FileRouteTypes {
     | '/admin/conteudo'
     | '/admin/financeiro'
     | '/admin/ia'
+    | '/admin/planos'
     | '/admin/premium-logs'
     | '/admin/professores'
     | '/admin/redacoes'
@@ -1067,6 +1077,7 @@ export interface FileRouteTypes {
     | '/admin/conteudo'
     | '/admin/financeiro'
     | '/admin/ia'
+    | '/admin/planos'
     | '/admin/premium-logs'
     | '/admin/professores'
     | '/admin/redacoes'
@@ -1167,6 +1178,7 @@ export interface FileRouteTypes {
     | '/admin/conteudo'
     | '/admin/financeiro'
     | '/admin/ia'
+    | '/admin/planos'
     | '/admin/premium-logs'
     | '/admin/professores'
     | '/admin/redacoes'
@@ -1859,6 +1871,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPremiumLogsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/planos': {
+      id: '/admin/planos'
+      path: '/planos'
+      fullPath: '/admin/planos'
+      preLoaderRoute: typeof AdminPlanosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/ia': {
       id: '/admin/ia'
       path: '/ia'
@@ -1981,6 +2000,7 @@ interface AdminRouteChildren {
   AdminConteudoRoute: typeof AdminConteudoRoute
   AdminFinanceiroRoute: typeof AdminFinanceiroRoute
   AdminIaRoute: typeof AdminIaRoute
+  AdminPlanosRoute: typeof AdminPlanosRoute
   AdminPremiumLogsRoute: typeof AdminPremiumLogsRoute
   AdminProfessoresRoute: typeof AdminProfessoresRoute
   AdminRedacoesRoute: typeof AdminRedacoesRoute
@@ -1999,6 +2019,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminConteudoRoute: AdminConteudoRoute,
   AdminFinanceiroRoute: AdminFinanceiroRoute,
   AdminIaRoute: AdminIaRoute,
+  AdminPlanosRoute: AdminPlanosRoute,
   AdminPremiumLogsRoute: AdminPremiumLogsRoute,
   AdminProfessoresRoute: AdminProfessoresRoute,
   AdminRedacoesRoute: AdminRedacoesRoute,
