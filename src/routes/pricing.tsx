@@ -70,7 +70,7 @@ const FALLBACK_PLANS: Plan[] = [
       { label: "Acesso a aulas gratuitas selecionadas", included: true },
       { label: "1 simulado por mês", included: true },
       { label: "Banco de questões limitado", included: true },
-      { label: "IA limitada", included: true },
+      { label: "IA de estudos ilimitada", included: true },
       { label: "Recursos premium bloqueados", included: false },
     ],
   },

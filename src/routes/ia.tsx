@@ -133,7 +133,6 @@ function IAPage() {
 
       if (!resp.ok) {
         if (resp.status === 429) toast.error("Muitas requisições — aguarde um momento.");
-        else if (resp.status === 402) toast.error("Créditos de IA esgotados.");
         else toast.error("Erro ao conectar com a IA.");
         setIsLoading(false);
         return;

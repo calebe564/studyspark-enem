@@ -34,7 +34,8 @@ export interface PlanDefinition {
   limits: PlanLimits;
 }
 
-const FREE_FEATURES: FeatureKey[] = [];
+// IA é ilimitada para TODOS os alunos autenticados, em qualquer plano.
+const FREE_FEATURES: FeatureKey[] = ["ai.unlimited"];
 
 const PREMIUM_FEATURES: FeatureKey[] = [
   "courses.full",
@@ -59,7 +60,7 @@ export const PLANS: Record<PlanTier, PlanDefinition> = {
     limits: {
       coursesPerMonth: 3,
       simuladosPerMonth: 3,
-      aiMessagesPerDay: 10,
+      aiMessagesPerDay: -1,
       essaysPerMonth: 0,
     },
   },

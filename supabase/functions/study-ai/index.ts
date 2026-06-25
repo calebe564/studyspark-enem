@@ -94,9 +94,8 @@ async function buildUserContext(req: Request): Promise<
     const roles = (rolesRes.data ?? []).map((r) => r.role);
     const isAdmin = roles.includes("admin");
     const hasActiveSub = subActiveRes.data === true;
-    if (!isAdmin && !hasActiveSub) {
-      return { ok: false, status: 402 };
-    }
+    // IA liberada para todos os usuários autenticados — sem checagem de plano.
+    void isAdmin; void hasActiveSub;
 
     const displayName = profileRes.data?.display_name ?? null;
     const firstName = getFirstName(displayName);
