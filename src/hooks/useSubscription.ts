@@ -105,8 +105,11 @@ export function useSubscription() {
     };
   }, [user, authLoading, fetchSubscription]);
 
-  const FOUNDER_EMAIL = "calebesouzamartins45@gmail.com";
-  const isFounder = !!user?.email && user.email.toLowerCase() === FOUNDER_EMAIL;
+  const FOUNDER_EMAILS = [
+    "calebesouzamartins45@gmail.com",
+    "calebemartinssouza45@gmail.com",
+  ];
+  const isFounder = !!user?.email && FOUNDER_EMAILS.includes(user.email.toLowerCase());
 
   const isActive = (() => {
     if (isFounder) return true;
