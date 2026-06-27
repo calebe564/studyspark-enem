@@ -60,7 +60,6 @@ function AdminLogin() {
         redirectTo: `${window.location.origin}/reset-password`,
       });
       setLoading(false);
-      resetCaptcha();
       if (error) { setErr(error.message); return; }
       setErr("Se o email existir, enviamos instruções de recuperação.");
       return;
@@ -73,7 +72,6 @@ function AdminLogin() {
       const next = { attempts: lock.attempts + 1, until: lock.attempts + 1 >= MAX_ATTEMPTS ? Date.now() + LOCK_MS : undefined };
       setLockout(next); setLock(next);
       await logAdminAccess("admin_login_failed", "fail", { email, attempt: next.attempts });
-      resetCaptcha();
       setErr(error?.message ?? "Credenciais inválidas.");
       return;
     }
@@ -86,7 +84,6 @@ function AdminLogin() {
     if (!roleRow) {
       await supabase.auth.signOut();
       await logAdminAccess("admin_login_denied", "fail", { email });
-      resetCaptcha();
       setErr("Esta conta não possui permissão administrativa.");
       return;
     }
