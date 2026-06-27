@@ -39,19 +39,6 @@ function AdminLogin() {
   const [lock, setLock] = useState<Lockout>({ attempts: 0 });
   const [now, setNow] = useState(Date.now());
 
-  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
-  const [captchaStatus, setCaptchaStatus] = useState<TurnstileStatus>("loading");
-  const verifyCaptcha = useServerFn(verifyTurnstileToken);
-  const handleToken = useCallback((t: string | null) => setCaptchaToken(t), []);
-  const handleStatus = useCallback((s: TurnstileStatus) => setCaptchaStatus(s), []);
-
-  // Modo degradado: se o captcha não está configurado ou está inalcançável,
-  // não bloqueamos o login — caso contrário o admin ficaria fora do sistema.
-  const captchaDegraded =
-    captchaStatus === "unconfigured" || captchaStatus === "unreachable";
-  const captchaReady = captchaStatus === "verified" && !!captchaToken;
-  const canSubmit = captchaReady || captchaDegraded;
-
   useEffect(() => { setLock(getLockout()); }, []);
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -61,43 +48,12 @@ function AdminLogin() {
   const locked = !!lock.until && lock.until > now;
   const remaining = locked ? Math.ceil((lock.until! - now) / 1000) : 0;
 
-  function resetCaptcha() {
-    setCaptchaToken(null);
-    if (typeof window !== "undefined" && window.turnstile) {
-      try { window.turnstile.reset(); } catch { /* noop */ }
-    }
-  }
-
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErr(null);
     if (locked) return;
 
-    if (!canSubmit) {
-      setErr(
-        captchaStatus === "loading"
-          ? "Aguarde a verificação anti-bot carregar."
-          : "Conclua o desafio anti-bot antes de continuar.",
-      );
-      return;
-    }
-
     setLoading(true);
-
-    // Só chama o servidor quando temos um token real. No modo degradado o
-    // servidor já registra a tentativa via fluxos de auth, e mantemos o
-    // bloqueio de 5 tentativas + lockout local como defesa em profundidade.
-    if (captchaReady) {
-      const captchaResult = await verifyCaptcha({
-        data: { token: captchaToken!, context: "admin_login", email: email || undefined },
-      });
-      if (!captchaResult.success) {
-        setLoading(false);
-        resetCaptcha();
-        setErr("Falha na verificação anti-bot. Tente novamente.");
-        return;
-      }
-    }
 
     if (mode === "reset") {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
