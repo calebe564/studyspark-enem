@@ -1,4 +1,6 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { useRoles } from "@/hooks/useRoles";
+import { defaultDashboardFor } from "@/lib/roles";
 import { lazy, Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
