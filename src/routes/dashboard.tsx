@@ -1,4 +1,6 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { useRoles } from "@/hooks/useRoles";
+import { defaultDashboardFor } from "@/lib/roles";
 import { lazy, Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -46,8 +48,13 @@ export const Route = createFileRoute("/dashboard")({
 });
 
 function DashboardRoute() {
-  // Aluno é o único papel que vê este painel. Admin e professor são
-  // redirecionados ao próprio dashboard para evitar vazamento de UI.
+  // Aluno é o único papel que vê este painel. Admin/super_admin/moderator/teacher
+  // são redirecionados ao próprio dashboard mesmo quando também possuem o papel
+  // `student` (o que é o caso do Super Admin Founder).
+  const { primary, hasAnyRole, loading } = useRoles();
+  if (!loading && hasAnyRole(["super_admin", "admin", "moderator", "teacher"])) {
+    return <Navigate to={defaultDashboardFor(primary)} replace />;
+  }
   return (
     <ProtectedRoute allow={["student"]}>
       <Dashboard />
