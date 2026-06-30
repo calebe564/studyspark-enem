@@ -162,9 +162,10 @@ async function buildUserContext(req: Request): Promise<
     };
   } catch (err) {
     console.error("buildUserContext error:", err);
-    return { ok: false, status: 401 };
+    return anon;
   }
 }
+
 
 const MAX_MESSAGES = 50;
 const MAX_MESSAGE_CHARS = 4000;
