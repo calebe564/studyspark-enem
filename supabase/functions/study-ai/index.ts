@@ -259,16 +259,8 @@ serve(async (req) => {
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
     const authResult = await buildUserContext(req);
-    if (!authResult.ok) {
-      const message = authResult.status === 402
-        ? "Assinatura premium necessária."
-        : "Não autenticado.";
-      return new Response(JSON.stringify({ error: message }), {
-        status: authResult.status,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
     const userContext = authResult.context;
+
 
     const visionMode = hasImages(safeMessages);
     const visionPrompt = visionMode
