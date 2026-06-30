@@ -49,8 +49,7 @@ function getFirstName(name?: string | null) {
 }
 
 async function buildUserContext(req: Request): Promise<
-  | { ok: true; context: string; isPremium: boolean }
-  | { ok: false; status: 401 | 402 }
+  { ok: true; context: string; isPremium: boolean }
 > {
   const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
   const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -59,7 +58,14 @@ async function buildUserContext(req: Request): Promise<
 
   const auth = req.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  if (!token) return { ok: false, status: 401 };
+
+  // IA liberada (ilimitada) para todos — sem auth obrigatório.
+  const anon = {
+    ok: true as const,
+    isPremium: true,
+    context: "## Contexto do aluno\n- Visitante (não autenticado). Trate de forma genérica e acolhedora.",
+  };
+  if (!token) return anon;
 
   try {
     const userClient = createClient(SUPABASE_URL, PUBLISHABLE, {
@@ -68,7 +74,8 @@ async function buildUserContext(req: Request): Promise<
     });
     const { data: userData } = await userClient.auth.getUser(token);
     const user = userData?.user;
-    if (!user) return { ok: false, status: 401 };
+    if (!user) return anon;
+
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE, {
       auth: { persistSession: false },
