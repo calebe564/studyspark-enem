@@ -12,7 +12,7 @@ import {
   RefreshCw, Bell, TrendingUp, Filter, Pencil, Save, Eye, BarChart3
 } from "lucide-react";
 
-export const Route = createFileRoute("/automacoes")({
+export const Route = createFileRoute("/admin/automacoes")({
   head: () => ({
     meta: [
       { title: "Automações Email & WhatsApp | Norta Academy" },
@@ -489,7 +489,7 @@ function EditorPanel({
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
