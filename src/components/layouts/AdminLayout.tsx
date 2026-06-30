@@ -3,7 +3,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   LayoutDashboard, Users, BookOpen, FileText, PenLine, DollarSign,
   BarChart3, MessageCircle, Sparkles, Settings, ShieldCheck, LogOut,
-  Search, Bell, ChevronRight, AlertTriangle, GraduationCap,
+  Search, Bell, ChevronRight, AlertTriangle, GraduationCap, Workflow,
 } from "lucide-react";
 import { useAdmin, logAdminAccess } from "@/hooks/useAdmin";
 import { supabase } from "@/integrations/supabase/client";
@@ -32,6 +32,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin/planos", label: "Planos", icon: Sparkles },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/admin/comunidade", label: "Comunidade", icon: MessageCircle },
+  { to: "/admin/automacoes", label: "Automações", icon: Workflow },
   { to: "/admin/ia", label: "IA", icon: Sparkles },
   { to: "/admin/seguranca", label: "Segurança", icon: ShieldCheck },
   { to: "/admin/premium-logs", label: "Logs Premium", icon: ShieldCheck },

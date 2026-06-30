@@ -54,7 +54,6 @@ import { Route as CertificadosRouteImport } from './routes/certificados'
 import { Route as CadastroProfessorRouteImport } from './routes/cadastro-professor'
 import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as AvataresRouteImport } from './routes/avatares'
-import { Route as AutomacoesRouteImport } from './routes/automacoes'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AulaRouteImport } from './routes/aula'
 import { Route as AplicarProfessorSucessoRouteImport } from './routes/aplicar-professor-sucesso'
@@ -100,6 +99,7 @@ import { Route as AdminConteudoRouteImport } from './routes/admin.conteudo'
 import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
 import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
 import { Route as AdminCargosRouteImport } from './routes/admin.cargos'
+import { Route as AdminAutomacoesRouteImport } from './routes/admin.automacoes'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
@@ -334,11 +334,6 @@ const AvataresRoute = AvataresRouteImport.update({
   path: '/avatares',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AutomacoesRoute = AutomacoesRouteImport.update({
-  id: '/automacoes',
-  path: '/automacoes',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -569,6 +564,11 @@ const AdminCargosRoute = AdminCargosRouteImport.update({
   path: '/cargos',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAutomacoesRoute = AdminAutomacoesRouteImport.update({
+  id: '/automacoes',
+  path: '/automacoes',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
   id: '/analytics',
   path: '/analytics',
@@ -620,7 +620,6 @@ export interface FileRoutesByFullPath {
   '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
-  '/automacoes': typeof AutomacoesRoute
   '/avatares': typeof AvataresRoute
   '/busca': typeof BuscaRoute
   '/cadastro-professor': typeof CadastroProfessorRoute
@@ -668,6 +667,7 @@ export interface FileRoutesByFullPath {
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/automacoes': typeof AdminAutomacoesRoute
   '/admin/cargos': typeof AdminCargosRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
@@ -720,7 +720,6 @@ export interface FileRoutesByTo {
   '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
-  '/automacoes': typeof AutomacoesRoute
   '/avatares': typeof AvataresRoute
   '/busca': typeof BuscaRoute
   '/cadastro-professor': typeof CadastroProfessorRoute
@@ -767,6 +766,7 @@ export interface FileRoutesByTo {
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/automacoes': typeof AdminAutomacoesRoute
   '/admin/cargos': typeof AdminCargosRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
@@ -821,7 +821,6 @@ export interface FileRoutesById {
   '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
-  '/automacoes': typeof AutomacoesRoute
   '/avatares': typeof AvataresRoute
   '/busca': typeof BuscaRoute
   '/cadastro-professor': typeof CadastroProfessorRoute
@@ -869,6 +868,7 @@ export interface FileRoutesById {
   '/unauthorized': typeof UnauthorizedRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/automacoes': typeof AdminAutomacoesRoute
   '/admin/cargos': typeof AdminCargosRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
@@ -924,7 +924,6 @@ export interface FileRouteTypes {
     | '/aplicar-professor-sucesso'
     | '/aula'
     | '/auth'
-    | '/automacoes'
     | '/avatares'
     | '/busca'
     | '/cadastro-professor'
@@ -972,6 +971,7 @@ export interface FileRouteTypes {
     | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
+    | '/admin/automacoes'
     | '/admin/cargos'
     | '/admin/comunidade'
     | '/admin/configuracoes'
@@ -1024,7 +1024,6 @@ export interface FileRouteTypes {
     | '/aplicar-professor-sucesso'
     | '/aula'
     | '/auth'
-    | '/automacoes'
     | '/avatares'
     | '/busca'
     | '/cadastro-professor'
@@ -1071,6 +1070,7 @@ export interface FileRouteTypes {
     | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
+    | '/admin/automacoes'
     | '/admin/cargos'
     | '/admin/comunidade'
     | '/admin/configuracoes'
@@ -1124,7 +1124,6 @@ export interface FileRouteTypes {
     | '/aplicar-professor-sucesso'
     | '/aula'
     | '/auth'
-    | '/automacoes'
     | '/avatares'
     | '/busca'
     | '/cadastro-professor'
@@ -1172,6 +1171,7 @@ export interface FileRouteTypes {
     | '/unauthorized'
     | '/admin/alertas'
     | '/admin/analytics'
+    | '/admin/automacoes'
     | '/admin/cargos'
     | '/admin/comunidade'
     | '/admin/configuracoes'
@@ -1226,7 +1226,6 @@ export interface RootRouteChildren {
   AplicarProfessorSucessoRoute: typeof AplicarProfessorSucessoRoute
   AulaRoute: typeof AulaRoute
   AuthRoute: typeof AuthRoute
-  AutomacoesRoute: typeof AutomacoesRoute
   AvataresRoute: typeof AvataresRoute
   BuscaRoute: typeof BuscaRoute
   CadastroProfessorRoute: typeof CadastroProfessorRoute
@@ -1598,13 +1597,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AvataresRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/automacoes': {
-      id: '/automacoes'
-      path: '/automacoes'
-      fullPath: '/automacoes'
-      preLoaderRoute: typeof AutomacoesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -1920,6 +1912,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCargosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/automacoes': {
+      id: '/admin/automacoes'
+      path: '/automacoes'
+      fullPath: '/admin/automacoes'
+      preLoaderRoute: typeof AdminAutomacoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/analytics': {
       id: '/admin/analytics'
       path: '/analytics'
@@ -1994,6 +1993,7 @@ const AdminAlertasRouteWithChildren = AdminAlertasRoute._addFileChildren(
 interface AdminRouteChildren {
   AdminAlertasRoute: typeof AdminAlertasRouteWithChildren
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminAutomacoesRoute: typeof AdminAutomacoesRoute
   AdminCargosRoute: typeof AdminCargosRoute
   AdminComunidadeRoute: typeof AdminComunidadeRoute
   AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
@@ -2013,6 +2013,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAlertasRoute: AdminAlertasRouteWithChildren,
   AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminAutomacoesRoute: AdminAutomacoesRoute,
   AdminCargosRoute: AdminCargosRoute,
   AdminComunidadeRoute: AdminComunidadeRoute,
   AdminConfiguracoesRoute: AdminConfiguracoesRoute,
@@ -2154,7 +2155,6 @@ const rootRouteChildren: RootRouteChildren = {
   AplicarProfessorSucessoRoute: AplicarProfessorSucessoRoute,
   AulaRoute: AulaRoute,
   AuthRoute: AuthRoute,
-  AutomacoesRoute: AutomacoesRoute,
   AvataresRoute: AvataresRoute,
   BuscaRoute: BuscaRoute,
   CadastroProfessorRoute: CadastroProfessorRoute,

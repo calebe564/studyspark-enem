@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Navbar } from "@/components/Navbar";
+
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Progress } from "@/components/ui/progress";
@@ -12,7 +12,7 @@ import {
   RefreshCw, Bell, TrendingUp, Filter, Pencil, Save, Eye, BarChart3
 } from "lucide-react";
 
-export const Route = createFileRoute("/automacoes")({
+export const Route = createFileRoute("/admin/automacoes")({
   head: () => ({
     meta: [
       { title: "Automações Email & WhatsApp | Norta Academy" },
@@ -198,8 +198,9 @@ function AutomacoesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
+    <div className="min-h-full text-foreground">
+
+
 
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-border/50">
@@ -489,7 +490,7 @@ function EditorPanel({
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
