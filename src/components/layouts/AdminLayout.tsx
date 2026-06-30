@@ -3,7 +3,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   LayoutDashboard, Users, BookOpen, FileText, PenLine, DollarSign,
   BarChart3, MessageCircle, Sparkles, Settings, ShieldCheck, LogOut,
-  Search, Bell, ChevronRight, AlertTriangle, GraduationCap,
+  Search, Bell, ChevronRight, AlertTriangle, GraduationCap, Workflow,
 } from "lucide-react";
 import { useAdmin, logAdminAccess } from "@/hooks/useAdmin";
 import { supabase } from "@/integrations/supabase/client";
