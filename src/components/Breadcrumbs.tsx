@@ -20,7 +20,7 @@ const TOOL_ROUTES: Record<string, string> = {
   "/roadmap": "Roadmap",
   "/recompensas": "Loja",
   "/comunidade": "Comunidade",
-  "/automacoes": "Automações",
+  "/admin/automacoes": "Automações",
   "/marca": "Marca",
 };
 
