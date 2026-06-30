@@ -65,7 +65,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-display: "Sora", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
 
   --shadow-glow: 0 20px 60px -20px color-mix(in oklab, var(--primary) 50%, transparent);
