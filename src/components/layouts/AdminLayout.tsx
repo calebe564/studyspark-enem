@@ -32,6 +32,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin/planos", label: "Planos", icon: Sparkles },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/admin/comunidade", label: "Comunidade", icon: MessageCircle },
+  { to: "/admin/automacoes", label: "Automações", icon: Workflow },
   { to: "/admin/ia", label: "IA", icon: Sparkles },
   { to: "/admin/seguranca", label: "Segurança", icon: ShieldCheck },
   { to: "/admin/premium-logs", label: "Logs Premium", icon: ShieldCheck },
