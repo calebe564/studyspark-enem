@@ -198,8 +198,9 @@ function AutomacoesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
+    <div className="min-h-full text-foreground">
+
+
 
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-border/50">
