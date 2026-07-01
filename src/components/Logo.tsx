@@ -40,11 +40,7 @@ type LogoProps = {
 };
 
 export function Logo({ className = "", iconSize = 36 }: LogoProps) {
-  // Logo da marca já inclui o wordmark "Norta" — não adicionamos texto extra.
-  // Proporção aproximada da imagem oficial: ~3.2:1 (largura:altura).
-  const height = iconSize;
-  const width = Math.round(iconSize * 3.2);
-
+  // Logo redonda unificada — mesmo tratamento em sidebar, header e login.
   return (
     <Link
       to="/"
@@ -54,13 +50,13 @@ export function Logo({ className = "", iconSize = 36 }: LogoProps) {
       <img
         src={LOGO_URL}
         alt="Norta"
-        width={width}
-        height={height}
+        width={iconSize}
+        height={iconSize}
+        className="rounded-full"
         style={{
-          height,
-          width: "auto",
-          maxWidth: "100%",
-          objectFit: "contain",
+          height: iconSize,
+          width: iconSize,
+          objectFit: "cover",
           display: "block",
         }}
         decoding="async"
