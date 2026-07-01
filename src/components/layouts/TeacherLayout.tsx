@@ -36,9 +36,7 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-[#070A14] text-white antialiased flex">
       <aside className="w-64 shrink-0 border-r border-white/5 bg-gradient-to-b from-[#06120F] to-[#070A14] flex flex-col">
         <div className="px-5 py-5 border-b border-white/5 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 grid place-items-center shadow-[0_0_24px_rgba(16,185,129,0.35)]">
-            <GraduationCap className="w-5 h-5 text-white" />
-          </div>
+          <NortaAcademyIcon size={36} imgClassName="!w-9 !h-9" />
           <div>
             <div className="text-[10px] tracking-[0.25em] text-white/40 font-bold">NORTA</div>
             <div className="font-display font-bold text-sm">Área do Professor</div>
