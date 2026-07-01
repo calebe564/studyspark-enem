@@ -13,16 +13,17 @@ const LOGO_URL = nortaLogoAsset.url;
 type IconProps = {
   size?: number;
   className?: string;
+  imgClassName?: string;
 };
 
-export function NortaAcademyIcon({ size = 32, className = "" }: IconProps) {
+export function NortaAcademyIcon({ size = 32, className = "", imgClassName = "" }: IconProps) {
   return (
     <img
       src={LOGO_URL}
       alt="Norta"
       width={size}
       height={size}
-      className={`rounded-full ${className}`}
+      className={`rounded-full ${className} ${imgClassName}`}
       style={{ objectFit: "cover", display: "block" }}
       decoding="async"
     />
