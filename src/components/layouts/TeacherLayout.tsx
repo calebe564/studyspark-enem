@@ -3,6 +3,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   GraduationCap, Users, Radio, Sparkles, LogOut, ChevronRight, BookOpen,
 } from "lucide-react";
+import { NortaAcademyIcon } from "@/components/Logo";
 import { useRoles } from "@/hooks/useRoles";
 import { supabase } from "@/integrations/supabase/client";
 
