@@ -22,8 +22,8 @@ export function NortaAcademyIcon({ size = 32, className = "" }: IconProps) {
       alt="Norta"
       width={size}
       height={size}
-      className={className}
-      style={{ objectFit: "contain", display: "block" }}
+      className={`rounded-full ${className}`}
+      style={{ objectFit: "cover", display: "block" }}
       decoding="async"
     />
   );
