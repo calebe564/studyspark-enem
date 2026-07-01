@@ -38,9 +38,10 @@ type LogoProps = {
   showTagline?: boolean;
   variant?: "dark" | "light";
   iconOnly?: boolean;
+  imgClassName?: string;
 };
 
-export function Logo({ className = "", iconSize = 36 }: LogoProps) {
+export function Logo({ className = "", iconSize = 36, imgClassName = "" }: LogoProps) {
   // Logo redonda unificada — mesmo tratamento em sidebar, header e login.
   return (
     <Link
@@ -53,7 +54,7 @@ export function Logo({ className = "", iconSize = 36 }: LogoProps) {
         alt="Norta"
         width={iconSize}
         height={iconSize}
-        className="rounded-full"
+        className={`rounded-full ${imgClassName}`}
         style={{
           height: iconSize,
           width: iconSize,
