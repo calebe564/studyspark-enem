@@ -164,7 +164,7 @@ function AuthPage() {
       <section className="max-w-md mx-auto px-4 py-12">
         <Card className="p-8">
           <div className="flex flex-col items-center mb-4">
-            <NortaIcon size={56} />
+            <NortaIcon size={56} imgClassName="!w-12 !h-12 md:!w-14 md:!h-14" />
             <div className="mt-3 font-display tracking-[0.3em] text-[#c9a96e]" style={{ fontWeight: 200 }}>NORTA</div>
             <div className="mt-1 h-px w-16 bg-[#c9a96e] opacity-60" />
             <div className="mt-2 text-[9px] uppercase tracking-[0.6em] text-[#c9a96e] opacity-50">Plataforma de Estudos</div>
