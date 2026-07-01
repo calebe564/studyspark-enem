@@ -13,16 +13,17 @@ const LOGO_URL = nortaLogoAsset.url;
 type IconProps = {
   size?: number;
   className?: string;
+  imgClassName?: string;
 };
 
-export function NortaAcademyIcon({ size = 32, className = "" }: IconProps) {
+export function NortaAcademyIcon({ size = 32, className = "", imgClassName = "" }: IconProps) {
   return (
     <img
       src={LOGO_URL}
       alt="Norta"
       width={size}
       height={size}
-      className={`rounded-full ${className}`}
+      className={`rounded-full ${className} ${imgClassName}`}
       style={{ objectFit: "cover", display: "block" }}
       decoding="async"
     />
@@ -37,9 +38,10 @@ type LogoProps = {
   showTagline?: boolean;
   variant?: "dark" | "light";
   iconOnly?: boolean;
+  imgClassName?: string;
 };
 
-export function Logo({ className = "", iconSize = 36 }: LogoProps) {
+export function Logo({ className = "", iconSize = 36, imgClassName = "" }: LogoProps) {
   // Logo redonda unificada — mesmo tratamento em sidebar, header e login.
   return (
     <Link
@@ -52,7 +54,7 @@ export function Logo({ className = "", iconSize = 36 }: LogoProps) {
         alt="Norta"
         width={iconSize}
         height={iconSize}
-        className="rounded-full"
+        className={`rounded-full ${imgClassName}`}
         style={{
           height: iconSize,
           width: iconSize,
