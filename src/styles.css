@@ -143,58 +143,58 @@
 
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --radius: 0.75rem;
 
-  /* Norta Academy — preto profundo, vermelho e branco */
-  --background: #090909;
-  --foreground: #FFFFFF;
+  /* Norta Academy — Educational Blue palette */
+  --background: #F8FAFC;
+  --foreground: #1F2937;
 
-  --card: #141414;
-  --card-foreground: #FFFFFF;
-  --popover: #141414;
-  --popover-foreground: #FFFFFF;
+  --card: #FFFFFF;
+  --card-foreground: #1F2937;
+  --popover: #FFFFFF;
+  --popover-foreground: #1F2937;
 
-  /* Norta red — #FF3B30 */
-  --primary: #FF3B30;
+  /* Primary blue — #2563EB */
+  --primary: #2563EB;
   --primary-foreground: #FFFFFF;
-  --primary-glow: #FF5A50;
+  --primary-glow: #60A5FA;
 
-  --secondary: #1D1D1D;
-  --secondary-foreground: #FFFFFF;
+  --secondary: #EFF6FF;
+  --secondary-foreground: #1E3A8A;
 
-  --muted: #141414;
-  --muted-foreground: #B3B3B3;
+  --muted: #F1F5F9;
+  --muted-foreground: #475569;
 
-  --accent: #1D1D1D;
+  --accent: #60A5FA;
   --accent-foreground: #FFFFFF;
 
   --success: #22C55E;
-  --success-foreground: #0A0A0A;
+  --success-foreground: #FFFFFF;
   --warning: #F59E0B;
-  --warning-foreground: #0A0A0A;
+  --warning-foreground: #1F2937;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
 
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.08);
-  --ring: #FF3B30;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #2563EB;
 
   --radius: 1rem; /* 16px */
 
-  --gradient-hero: linear-gradient(180deg, #0A0A0A 0%, #090909 100%);
-  --gradient-card: linear-gradient(180deg, #161616 0%, #121212 100%);
-  --gradient-cta: linear-gradient(135deg, #FF5A50 0%, #FF3B30 100%);
-  --gradient-glow: radial-gradient(circle at 50% 0%, rgba(255, 59, 48, 0.18), transparent 65%);
+  --gradient-hero: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+  --gradient-card: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  --gradient-cta: linear-gradient(135deg, #2563EB 0%, #1E3A8A 100%);
+  --gradient-glow: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.18), transparent 65%);
   --gradient-mesh: none;
 
-  --shadow-glow: 0 10px 40px -20px rgba(255, 59, 48, 0.35);
-  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
-                 0 8px 24px -16px rgba(0, 0, 0, 0.6);
-  --shadow-neon: 0 0 0 1px rgba(255, 59, 48, 0.25);
+  --shadow-glow: 0 10px 40px -20px rgba(37, 99, 235, 0.35);
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
+                 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+  --shadow-neon: 0 0 0 1px rgba(37, 99, 235, 0.25);
 
-  --glass-bg: rgba(20, 20, 20, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(30, 58, 138, 0.08);
 }
 
 /* Keep .dark working for any component checking it */
