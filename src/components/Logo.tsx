@@ -23,8 +23,8 @@ export function NortaAcademyIcon({ size = 32, className = "", imgClassName = "" 
       alt="Norta"
       width={size}
       height={size}
-      className={`animate-logo-pop transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95 ${className} ${imgClassName}`}
-      style={{ objectFit: "contain", display: "block", background: "transparent" }}
+      className={`rounded-full animate-logo-pop transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95 hover:shadow-glow ${className} ${imgClassName}`}
+      style={{ objectFit: "cover", display: "block" }}
       decoding="async"
     />
   );
@@ -54,13 +54,12 @@ export function Logo({ className = "", iconSize = 36, imgClassName = "" }: LogoP
         alt="Norta"
         width={iconSize}
         height={iconSize}
-        className={`animate-logo-pop transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95 ${imgClassName}`}
+        className={`rounded-full animate-logo-pop transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95 hover:shadow-glow ${imgClassName}`}
         style={{
           height: iconSize,
           width: iconSize,
-          objectFit: "contain",
+          objectFit: "cover",
           display: "block",
-          background: "transparent",
         }}
         decoding="async"
       />

@@ -64,6 +64,7 @@ export function SplashScreen() {
         >
           <NortaAcademyIcon
             size={96}
+            className="shadow-glow rounded-full"
             imgClassName="!w-24 !h-24"
           />
         </div>
