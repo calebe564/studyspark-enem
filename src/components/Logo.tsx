@@ -54,7 +54,7 @@ export function Logo({ className = "", iconSize = 36, imgClassName = "" }: LogoP
         alt="Norta"
         width={iconSize}
         height={iconSize}
-        className={`rounded-full ${imgClassName}`}
+        className={`rounded-full animate-logo-pop transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95 hover:shadow-glow ${imgClassName}`}
         style={{
           height: iconSize,
           width: iconSize,
