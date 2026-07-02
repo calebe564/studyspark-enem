@@ -148,6 +148,7 @@ function RootComponent() {
       <SmartNotificationsBoot />
       <OfflineSyncBoot />
       <PwaBoot />
+      <SplashScreen />
       <Outlet />
       <FreeTrialOverlay />
       <Toaster richColors position="top-center" />
