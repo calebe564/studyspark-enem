@@ -20,8 +20,8 @@ export const STAFF_ROLES: StaffRole[] = [
 ];
 
 export const ROLE_LABELS: Record<StaffRole, string> = {
-  super_admin: "Super Admin",
-  admin: "Admin",
+  super_admin: "CEO",
+  admin: "CMO",
   financial: "Financeiro",
   marketing: "Marketing",
   support: "Suporte",

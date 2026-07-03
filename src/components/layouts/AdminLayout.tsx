@@ -3,7 +3,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   LayoutDashboard, Users, BookOpen, FileText, PenLine, DollarSign,
   BarChart3, MessageCircle, Sparkles, Settings, ShieldCheck, LogOut,
-  Search, Bell, ChevronRight, AlertTriangle, GraduationCap, Workflow,
+  Search, Bell, ChevronRight, AlertTriangle, GraduationCap, Workflow, Megaphone,
 } from "lucide-react";
 import { NortaAcademyIcon } from "@/components/Logo";
 import { useAdmin, logAdminAccess } from "@/hooks/useAdmin";
@@ -32,6 +32,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin/financeiro", label: "Financeiro", icon: DollarSign },
   { to: "/admin/planos", label: "Planos", icon: Sparkles },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/admin/marketing", label: "Marketing", icon: Megaphone },
   { to: "/admin/comunidade", label: "Comunidade", icon: MessageCircle },
   { to: "/admin/automacoes", label: "Automações", icon: Workflow },
   { to: "/admin/ia", label: "IA", icon: Sparkles },
@@ -64,7 +65,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           <NortaAcademyIcon size={36} imgClassName="!w-9 !h-9" />
           <div>
             <div className="text-[10px] tracking-[0.25em] text-white/40 font-bold">NORTA</div>
-            <div className="font-display font-bold text-sm">Admin Console</div>
+            <div className="font-display font-bold text-sm">Console Executivo</div>
           </div>
         </div>
 
@@ -98,7 +99,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
             <div className="flex-1 min-w-0">
               <div className="text-xs font-medium truncate">{user.email}</div>
               <div className="text-[10px] text-emerald-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Admin · ativo
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> CMO · ativo
               </div>
             </div>
             <button

@@ -155,7 +155,7 @@ function RolesPage() {
             Matriz de permissões
           </div>
           <div className="text-[10.5px] text-[var(--sa-text-faint)] flex items-center gap-1">
-            <ShieldAlert className="w-3 h-3" /> Super Admin sempre tem acesso total
+            <ShieldAlert className="w-3 h-3" /> CEO sempre tem acesso total
           </div>
         </div>
         <div className="overflow-x-auto">
