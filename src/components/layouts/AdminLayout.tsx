@@ -3,7 +3,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   LayoutDashboard, Users, BookOpen, FileText, PenLine, DollarSign,
   BarChart3, MessageCircle, Sparkles, Settings, ShieldCheck, LogOut,
-  Search, Bell, ChevronRight, AlertTriangle, GraduationCap, Workflow,
+  Search, Bell, ChevronRight, AlertTriangle, GraduationCap, Workflow, Megaphone,
 } from "lucide-react";
 import { NortaAcademyIcon } from "@/components/Logo";
 import { useAdmin, logAdminAccess } from "@/hooks/useAdmin";
@@ -32,6 +32,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin/financeiro", label: "Financeiro", icon: DollarSign },
   { to: "/admin/planos", label: "Planos", icon: Sparkles },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/admin/marketing", label: "Marketing", icon: Megaphone },
   { to: "/admin/comunidade", label: "Comunidade", icon: MessageCircle },
   { to: "/admin/automacoes", label: "Automações", icon: Workflow },
   { to: "/admin/ia", label: "IA", icon: Sparkles },
