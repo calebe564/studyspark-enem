@@ -1,4 +1,4 @@
-// Auditoria de exclusões em massa de usuários (apenas Super Admin).
+// Auditoria de exclusões em massa de usuários (apenas CEO).
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/super-admin/exclusoes-usuarios")({
   component: UserDeletionAuditPage,
   head: () => ({
     meta: [
-      { title: "Exclusões de Usuários · Super Admin" },
+      { title: "Exclusões de Usuários · CEO" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

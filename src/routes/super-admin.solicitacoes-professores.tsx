@@ -1,4 +1,4 @@
-// Painel exclusivo do Super Administrador para revisar candidaturas a
+// Painel exclusivo do CEOistrador para revisar candidaturas a
 // professor. Exibe nome, data de nascimento, sexo, matéria, currículo,
 // documentos enviados, dados bancários, data da solicitação e status,
 // com ações de Aprovar / Rejeitar.
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/super-admin/solicitacoes-professores")({
   component: SuperAdminTeacherRequestsPage,
   head: () => ({
     meta: [
-      { title: "Solicitações de Professores · Super Admin" },
+      { title: "Solicitações de Professores · CEO" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
@@ -144,7 +144,7 @@ function SuperAdminTeacherRequestsPage() {
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
       <header className="space-y-1">
         <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-amber-300/80 font-bold">
-          <Crown className="w-3 h-3" /> Área exclusiva · Super Admin
+          <Crown className="w-3 h-3" /> Área exclusiva · CEO
         </div>
         <h1 className="text-2xl sm:text-3xl font-display font-bold">
           Solicitações de Professores

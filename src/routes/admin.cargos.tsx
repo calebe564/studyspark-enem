@@ -23,7 +23,7 @@ export const Route = createFileRoute("/admin/cargos")({
 });
 
 const ROLE_OPTIONS = [
-  { value: "admin",   label: "Admin",     icon: ShieldCheck,    color: "#a78bfa" },
+  { value: "admin",   label: "CMO",       icon: ShieldCheck,    color: "#a78bfa" },
   { value: "teacher", label: "Professor", icon: GraduationCap,  color: "#60a5fa" },
   { value: "student", label: "Aluno",     icon: BookOpenCheck,  color: "#34d399" },
 ] as const;
@@ -107,7 +107,7 @@ function AdminRolesPage() {
                     <td className="px-3 py-2.5">
                       {isSuper ? (
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300">
-                          <Crown className="w-3 h-3" /> Super Admin
+                          <Crown className="w-3 h-3" /> CEO
                         </span>
                       ) : (
                         <RoleBadge role={u.primary_role} />

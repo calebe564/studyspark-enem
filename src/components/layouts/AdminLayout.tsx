@@ -64,7 +64,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           <NortaAcademyIcon size={36} imgClassName="!w-9 !h-9" />
           <div>
             <div className="text-[10px] tracking-[0.25em] text-white/40 font-bold">NORTA</div>
-            <div className="font-display font-bold text-sm">Admin Console</div>
+            <div className="font-display font-bold text-sm">Console Executivo</div>
           </div>
         </div>
 
@@ -98,7 +98,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
             <div className="flex-1 min-w-0">
               <div className="text-xs font-medium truncate">{user.email}</div>
               <div className="text-[10px] text-emerald-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Admin · ativo
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> CMO · ativo
               </div>
             </div>
             <button
