@@ -93,6 +93,7 @@ import { Route as AdminRedacoesRouteImport } from './routes/admin.redacoes'
 import { Route as AdminProfessoresRouteImport } from './routes/admin.professores'
 import { Route as AdminPremiumLogsRouteImport } from './routes/admin.premium-logs'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
+import { Route as AdminMarketingRouteImport } from './routes/admin.marketing'
 import { Route as AdminIaRouteImport } from './routes/admin.ia'
 import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
 import { Route as AdminConteudoRouteImport } from './routes/admin.conteudo'
@@ -534,6 +535,11 @@ const AdminPlanosRoute = AdminPlanosRouteImport.update({
   path: '/planos',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminMarketingRoute = AdminMarketingRouteImport.update({
+  id: '/marketing',
+  path: '/marketing',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminIaRoute = AdminIaRouteImport.update({
   id: '/ia',
   path: '/ia',
@@ -674,6 +680,7 @@ export interface FileRoutesByFullPath {
   '/admin/conteudo': typeof AdminConteudoRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
+  '/admin/marketing': typeof AdminMarketingRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
   '/admin/professores': typeof AdminProfessoresRoute
@@ -773,6 +780,7 @@ export interface FileRoutesByTo {
   '/admin/conteudo': typeof AdminConteudoRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
+  '/admin/marketing': typeof AdminMarketingRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
   '/admin/professores': typeof AdminProfessoresRoute
@@ -875,6 +883,7 @@ export interface FileRoutesById {
   '/admin/conteudo': typeof AdminConteudoRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
+  '/admin/marketing': typeof AdminMarketingRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/premium-logs': typeof AdminPremiumLogsRoute
   '/admin/professores': typeof AdminProfessoresRoute
@@ -978,6 +987,7 @@ export interface FileRouteTypes {
     | '/admin/conteudo'
     | '/admin/financeiro'
     | '/admin/ia'
+    | '/admin/marketing'
     | '/admin/planos'
     | '/admin/premium-logs'
     | '/admin/professores'
@@ -1077,6 +1087,7 @@ export interface FileRouteTypes {
     | '/admin/conteudo'
     | '/admin/financeiro'
     | '/admin/ia'
+    | '/admin/marketing'
     | '/admin/planos'
     | '/admin/premium-logs'
     | '/admin/professores'
@@ -1178,6 +1189,7 @@ export interface FileRouteTypes {
     | '/admin/conteudo'
     | '/admin/financeiro'
     | '/admin/ia'
+    | '/admin/marketing'
     | '/admin/planos'
     | '/admin/premium-logs'
     | '/admin/professores'
@@ -1870,6 +1882,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPlanosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/marketing': {
+      id: '/admin/marketing'
+      path: '/marketing'
+      fullPath: '/admin/marketing'
+      preLoaderRoute: typeof AdminMarketingRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/ia': {
       id: '/admin/ia'
       path: '/ia'
@@ -2000,6 +2019,7 @@ interface AdminRouteChildren {
   AdminConteudoRoute: typeof AdminConteudoRoute
   AdminFinanceiroRoute: typeof AdminFinanceiroRoute
   AdminIaRoute: typeof AdminIaRoute
+  AdminMarketingRoute: typeof AdminMarketingRoute
   AdminPlanosRoute: typeof AdminPlanosRoute
   AdminPremiumLogsRoute: typeof AdminPremiumLogsRoute
   AdminProfessoresRoute: typeof AdminProfessoresRoute
@@ -2020,6 +2040,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminConteudoRoute: AdminConteudoRoute,
   AdminFinanceiroRoute: AdminFinanceiroRoute,
   AdminIaRoute: AdminIaRoute,
+  AdminMarketingRoute: AdminMarketingRoute,
   AdminPlanosRoute: AdminPlanosRoute,
   AdminPremiumLogsRoute: AdminPremiumLogsRoute,
   AdminProfessoresRoute: AdminProfessoresRoute,
