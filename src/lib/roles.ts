@@ -46,9 +46,22 @@ export function defaultDashboardFor(role: AppRole | null): string {
   }
 }
 
+// Aliases executivos. Internamente o enum permanece super_admin/admin
+// para preservar policies e funções RLS; a UI exibe CEO/CMO.
+// Estrutura preparada para novos cargos executivos (COO, CTO, CFO) —
+// basta adicionar aqui e à hierarquia acima.
 export const ROLE_LABELS: Record<AppRole, string> = {
-  super_admin: "Super Admin",
-  admin: "Administrador",
+  super_admin: "CEO",
+  admin: "CMO",
+  moderator: "Moderador",
+  teacher: "Professor",
+  student: "Aluno",
+};
+
+// Nome completo (para tooltips, telas administrativas).
+export const ROLE_FULL_LABELS: Record<AppRole, string> = {
+  super_admin: "CEO — Chief Executive Officer",
+  admin: "CMO — Chief Marketing Officer",
   moderator: "Moderador",
   teacher: "Professor",
   student: "Aluno",
