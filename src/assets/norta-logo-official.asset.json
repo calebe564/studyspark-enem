@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "asset_id": "f468b51e-07d0-43c0-b720-6da4b67c2cc3",
+  "asset_id": "41aa277a-de91-4a13-817b-bffc2ee06e68",
   "project_id": "b46d44cb-49ab-4266-a589-791c50002c1d",
-  "url": "/__l5e/assets-v1/f468b51e-07d0-43c0-b720-6da4b67c2cc3/norta-logo-official.png",
-  "r2_key": "a/v1/b46d44cb-49ab-4266-a589-791c50002c1d/f468b51e-07d0-43c0-b720-6da4b67c2cc3/norta-logo-official.png",
-  "original_filename": "norta-logo-official.png",
-  "size": 746651,
+  "url": "/__l5e/assets-v1/41aa277a-de91-4a13-817b-bffc2ee06e68/norta-logo-cropped.png",
+  "r2_key": "a/v1/b46d44cb-49ab-4266-a589-791c50002c1d/41aa277a-de91-4a13-817b-bffc2ee06e68/norta-logo-cropped.png",
+  "original_filename": "norta-logo-cropped.png",
+  "size": 280514,
   "content_type": "image/png",
-  "created_at": "2026-07-04T01:26:42Z"
+  "created_at": "2026-07-04T01:39:40Z"
 }
