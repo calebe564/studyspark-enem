@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import nortaLogoAsset from "@/assets/norta-logo.asset.json";
-import nortaLogoTransparent from "@/assets/norta-logo-transparent.asset.json";
-import nortaLogoWhiteText from "@/assets/norta-logo-white-text.asset.json";
+import nortaLogoOfficial from "@/assets/norta-logo-official.asset.json";
 
 /**
  * NORTA — Marca oficial.
@@ -11,13 +10,11 @@ import nortaLogoWhiteText from "@/assets/norta-logo-white-text.asset.json";
  *
  * Versões:
  * - norta-logo.asset.json : ícone redondo (avatar / sidebar / splash)
- * - norta-logo-transparent.asset.json : logo horizontal texto preto (fundo claro)
- * - norta-logo-white-text.asset.json : logo horizontal texto branco (fundo escuro)
+ * - norta-logo-official.asset.json : logo horizontal oficial com fundo branco
  */
 
 const ICON_URL = nortaLogoAsset.url;
-const LOGO_LIGHT_URL = nortaLogoTransparent.url;
-const LOGO_DARK_URL = nortaLogoWhiteText.url;
+const LOGO_OFFICIAL_URL = nortaLogoOfficial.url;
 
 type IconProps = {
   size?: number;
@@ -50,11 +47,8 @@ type LogoProps = {
   imgClassName?: string;
 };
 
-export function Logo({ className = "", iconSize = 36, variant = "light", imgClassName = "" }: LogoProps) {
-  const src = variant === "dark" ? LOGO_DARK_URL : LOGO_LIGHT_URL;
-  // Aspect ratio da logo horizontal ≈ 2.03:1
-  const width = Math.round(iconSize * 2.03);
-
+export function Logo({ className = "", iconSize = 36, imgClassName = "" }: LogoProps) {
+  // Usa a logo oficial horizontal com fundo branco — legível em qualquer fundo.
   return (
     <Link
       to="/"
@@ -62,14 +56,12 @@ export function Logo({ className = "", iconSize = 36, variant = "light", imgClas
       aria-label="Norta — Página inicial"
     >
       <img
-        src={src}
+        src={LOGO_OFFICIAL_URL}
         alt="Norta"
-        width={width}
-        height={iconSize}
         className={`animate-logo-pop transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95 ${imgClassName}`}
         style={{
           height: iconSize,
-          width: width,
+          width: "auto",
           objectFit: "contain",
           display: "block",
         }}
