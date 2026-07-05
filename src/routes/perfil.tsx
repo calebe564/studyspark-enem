@@ -202,6 +202,9 @@ function PerfilPage() {
           </div>
         </div>
 
+        {/* Aparência — Configurações de tema */}
+        <AppearanceSettings />
+
         {/* Grid */}
         <div className="grid lg:grid-cols-[1fr_360px] gap-6 mt-6 pb-12">
           {/* LEFT */}
