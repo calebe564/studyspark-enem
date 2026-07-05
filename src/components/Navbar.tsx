@@ -30,6 +30,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -503,6 +504,9 @@ export function Navbar() {
               </PopoverContent>
             </Popover>
           )}
+
+          {/* Theme toggle */}
+          <ThemeToggle className="hidden sm:inline-flex" />
 
           {/* Mobile: avatar/profile triggers full Sheet with everything */}
           {user ? (

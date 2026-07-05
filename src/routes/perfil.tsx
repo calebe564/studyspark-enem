@@ -8,6 +8,48 @@ import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { useTheme, type ThemeMode } from "@/hooks/useTheme";
+import { Sun, Moon, Monitor } from "lucide-react";
+
+function AppearanceSettings() {
+  const { theme, setTheme } = useTheme();
+  const options: { value: ThemeMode; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+    { value: "light", label: "Claro", icon: Sun },
+    { value: "dark", label: "Escuro", icon: Moon },
+    { value: "system", label: "Seguir o sistema", icon: Monitor },
+  ];
+  return (
+    <section className="mt-6 bg-card border border-border rounded-2xl p-5">
+      <div className="flex items-center gap-2 mb-1">
+        <h2 className="text-lg font-display font-bold">Aparência</h2>
+      </div>
+      <p className="text-sm text-muted-foreground mb-4">
+        Escolha o tema da plataforma. A preferência é salva automaticamente.
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {options.map(({ value, label, icon: Icon }) => {
+          const active = theme === value;
+          return (
+            <button
+              key={value}
+              type="button"
+              onClick={() => setTheme(value)}
+              className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
+                active
+                  ? "border-primary bg-primary/10 text-foreground"
+                  : "border-border bg-background hover:bg-muted text-foreground"
+              }`}
+              aria-pressed={active}
+            >
+              <Icon className="w-5 h-5" />
+              <span className="font-medium">{label}</span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 export const Route = createFileRoute("/perfil")({
   head: () => ({
@@ -201,6 +243,9 @@ function PerfilPage() {
             </div>
           </div>
         </div>
+
+        {/* Aparência — Configurações de tema */}
+        <AppearanceSettings />
 
         {/* Grid */}
         <div className="grid lg:grid-cols-[1fr_360px] gap-6 mt-6 pb-12">
