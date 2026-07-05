@@ -7,6 +7,7 @@ import { useSmartNotificationsTrigger } from "@/hooks/useSmartNotificationsTrigg
 import { useOfflineSync } from "@/hooks/useOfflineSync";
 import { registerPwa } from "@/lib/pwa-register";
 import { SplashScreen } from "@/components/SplashScreen";
+import { ThemeProvider } from "@/hooks/useTheme";
 
 function SmartNotificationsBoot() {
   useSmartNotificationsTrigger();
