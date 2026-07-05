@@ -504,6 +504,9 @@ export function Navbar() {
             </Popover>
           )}
 
+          {/* Theme toggle */}
+          <ThemeToggle className="hidden sm:inline-flex" />
+
           {/* Mobile: avatar/profile triggers full Sheet with everything */}
           {user ? (
             <>
