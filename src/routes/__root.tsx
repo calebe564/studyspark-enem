@@ -119,6 +119,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
       
       {/* Skip links — visíveis ao foco para usuários de teclado/leitor de tela. */}
       <nav aria-label="Atalhos de acessibilidade" className="sr-only focus-within:not-sr-only">
