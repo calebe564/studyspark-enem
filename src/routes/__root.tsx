@@ -157,6 +157,7 @@ function RootComponent() {
       <Outlet />
       <FreeTrialOverlay />
       <Toaster richColors position="top-center" />
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
