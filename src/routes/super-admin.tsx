@@ -9,6 +9,7 @@ import {
   Trash2, Search, Bell, Sparkles, ShieldCheck, ChevronDown,
   Plus, HelpCircle, Megaphone, LifeBuoy, Shield, KeyRound,
 } from "lucide-react";
+import { Logo } from "@/components/Logo";
 import { SaCommandPalette } from "@/components/super-admin/SaCommandPalette";
 
 export const Route = createFileRoute("/super-admin")({
