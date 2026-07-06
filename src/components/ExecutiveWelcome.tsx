@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Crown, Megaphone, X, Sparkles } from "lucide-react";
+import { Crown, Megaphone, X, Sparkles, Users, MegaphoneIcon } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { useRoles } from "@/hooks/useRoles";
 import { useAuth } from "@/hooks/useAuth";
 
