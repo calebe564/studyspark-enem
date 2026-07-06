@@ -5,7 +5,7 @@ import {
   BarChart3, MessageCircle, Sparkles, Settings, ShieldCheck, LogOut,
   Search, Bell, ChevronRight, AlertTriangle, GraduationCap, Workflow, Megaphone,
 } from "lucide-react";
-import { NortaAcademyIcon } from "@/components/Logo";
+import { Logo } from "@/components/Logo";
 import { useAdmin, logAdminAccess } from "@/hooks/useAdmin";
 import { supabase } from "@/integrations/supabase/client";
 
