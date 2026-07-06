@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { getAdminOverview, type AdminOverview } from "@/lib/admin-stats.functions";
 import { ExecutiveWelcome } from "@/components/ExecutiveWelcome";
+import { ExecutiveTour } from "@/components/ExecutiveTour";
 
 export const Route = createFileRoute("/admin/")({
   component: AdminDashboard,
@@ -45,6 +46,7 @@ function AdminDashboard() {
 
   return (
     <div className="p-8 space-y-8">
+      <ExecutiveTour />
       <ExecutiveWelcome />
       <div className="flex items-end justify-between flex-wrap gap-4">
         <div>
