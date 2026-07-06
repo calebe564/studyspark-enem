@@ -71,6 +71,15 @@ export function ExecutiveWelcome() {
               ? "Você está no comando total da plataforma como CEO. Todas as áreas, métricas e configurações estão à sua disposição."
               : "Como CMO, você tem acesso completo às operações de marketing: campanhas, funis, criativos, analytics e relatórios."}
           </p>
+          <div className="mt-4 flex items-center gap-2">
+            <Link
+              to={isCEO ? "/admin/usuarios" : "/admin/marketing"}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20 transition"
+            >
+              {isCEO ? <Users className="w-3.5 h-3.5" /> : <MegaphoneIcon className="w-3.5 h-3.5" />}
+              {isCEO ? "Gerenciar Usuários" : "Hub de Marketing"}
+            </Link>
+          </div>
           <div className="mt-2 text-[11px] text-white/50">{roleFull}</div>
         </div>
       </div>
