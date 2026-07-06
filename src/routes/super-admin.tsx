@@ -215,13 +215,7 @@ function SuperAdminLayout() {
 function Brand() {
   return (
     <div className="flex items-center gap-2.5">
-      <div
-        className="w-9 h-9 rounded-xl grid place-items-center text-white relative overflow-hidden"
-        style={{ background: "var(--sa-gradient)" }}
-      >
-        <Sparkles className="w-4.5 h-4.5 relative z-10" />
-        <span className="absolute inset-0 sa-shimmer" />
-      </div>
+      <Logo iconSize={32} />
       <div className="leading-tight">
         <div className="text-[9.5px] tracking-[0.22em] font-bold text-[var(--sa-primary-hover)]">NORTA · ENTERPRISE</div>
         <div className="font-semibold text-[14px] text-[var(--sa-text)]">Console Admin</div>
