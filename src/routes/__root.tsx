@@ -72,9 +72,9 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", href: "/__l5e/assets-v1/61763921-9a07-4486-909b-89f2fc5af610/norta-logo.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "apple-touch-icon", href: "/__l5e/assets-v1/61763921-9a07-4486-909b-89f2fc5af610/norta-logo.png" },
       // Preload das fontes críticas do hero (Sora 700 — headline H1 = LCP; Inter 400 — body).
       // fetchpriority="high" prioriza a fonte do LCP no Mobile, reduzindo o tempo até render do texto.
       { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous", fetchpriority: "high" },
