@@ -1,0 +1,31 @@
+{
+  "name": "Norta — Direção para a Aprovação",
+  "short_name": "Norta",
+  "description": "Plataforma premium para ENEM, vestibulares e concursos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0A0A",
+  "theme_color": "#FF3B30",
+  "icons": [
+    {
+      "src": "/__l5e/assets-v1/61763921-9a07-4486-909b-89f2fc5af610/norta-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/__l5e/assets-v1/61763921-9a07-4486-909b-89f2fc5af610/norta-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/__l5e/assets-v1/61763921-9a07-4486-909b-89f2fc5af610/norta-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
