@@ -48,7 +48,9 @@ type LogoProps = {
 };
 
 export function Logo({ className = "", iconSize = 36, imgClassName = "" }: LogoProps) {
-  // Usa a logo oficial horizontal com fundo branco — legível em qualquer fundo.
+  // Se imgClassName controla altura (h-*), não aplicamos altura inline
+  // para permitir classes responsivas (ex.: "!h-10 sm:!h-12").
+  const hasHeightClass = /(?:^|\s)!?h-\[?\d/.test(imgClassName);
   return (
     <Link
       to="/"
@@ -60,7 +62,7 @@ export function Logo({ className = "", iconSize = 36, imgClassName = "" }: LogoP
         alt="Norta"
         className={`animate-logo-pop transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95 ${imgClassName}`}
         style={{
-          height: iconSize,
+          ...(hasHeightClass ? {} : { height: iconSize }),
           width: "auto",
           objectFit: "contain",
           display: "block",
