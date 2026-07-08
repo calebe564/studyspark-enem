@@ -60,10 +60,10 @@ function ResetPasswordPage() {
     <div className="min-h-screen">
       <Navbar />
       <main id="main-content">
-        <section className="max-w-md mx-auto px-4 py-12">
-          <Card className="p-8">
-            <div className="flex justify-center mb-6">
-              <Logo iconSize={48} />
+        <section className="max-w-md mx-auto px-4 py-8 sm:py-12">
+          <Card className="p-5 sm:p-8">
+            <div className="flex justify-center mb-4 sm:mb-6">
+              <Logo imgClassName="!h-10 sm:!h-12" />
             </div>
             <h1 className="text-2xl font-bold text-center mb-1">Redefinir senha</h1>
             <p className="text-sm text-muted-foreground text-center mb-6">
