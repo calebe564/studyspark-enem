@@ -181,16 +181,16 @@ function PerformancePage() {
                 <AreaChart data={evolutionData}>
                   <defs>
                     <linearGradient id="evoGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="oklch(0.7 0.2 280)" stopOpacity={0.4} />
-                      <stop offset="100%" stopColor="oklch(0.7 0.2 280)" stopOpacity={0} />
+                      <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.4} />
+                      <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
                   <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={11} />
                   <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} domain={[300, 1000]} />
                   <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-                  <Area type="monotone" dataKey="meta" stroke="oklch(0.75 0.18 60)" strokeDasharray="4 4" fill="transparent" />
-                  <Area type="monotone" dataKey="nota" stroke="oklch(0.7 0.2 280)" strokeWidth={3} fill="url(#evoGrad)" />
+                  <Area type="monotone" dataKey="meta" stroke="var(--chart-3)" strokeDasharray="4 4" fill="transparent" />
+                  <Area type="monotone" dataKey="nota" stroke="var(--chart-1)" strokeWidth={3} fill="url(#evoGrad)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -205,8 +205,8 @@ function PerformancePage() {
                   <PolarGrid stroke="hsl(var(--border))" />
                   <PolarAngleAxis dataKey="area" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
                   <PolarRadiusAxis domain={[0, 100]} tick={{ fontSize: 10 }} stroke="hsl(var(--border))" />
-                  <Radar name="Atual" dataKey="atual" stroke="oklch(0.7 0.2 280)" fill="oklch(0.7 0.2 280)" fillOpacity={0.4} strokeWidth={2} />
-                  <Radar name="Meta" dataKey="meta" stroke="oklch(0.75 0.18 60)" fill="transparent" strokeDasharray="4 4" strokeWidth={1.5} />
+                  <Radar name="Atual" dataKey="atual" stroke="var(--chart-1)" fill="var(--chart-1)" fillOpacity={0.4} strokeWidth={2} />
+                  <Radar name="Meta" dataKey="meta" stroke="var(--chart-3)" fill="transparent" strokeDasharray="4 4" strokeWidth={1.5} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                 </RadarChart>
               </ResponsiveContainer>
@@ -235,8 +235,8 @@ function PerformancePage() {
                   <YAxis yAxisId="l" stroke="hsl(var(--muted-foreground))" fontSize={11} />
                   <YAxis yAxisId="r" orientation="right" stroke="hsl(var(--muted-foreground))" fontSize={11} domain={[0, 100]} />
                   <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-                  <Bar yAxisId="l" dataKey="questoes" fill="oklch(0.7 0.2 280)" radius={[6, 6, 0, 0]} />
-                  <Line yAxisId="r" type="monotone" dataKey="acertos" stroke="oklch(0.7 0.2 320)" strokeWidth={2} dot={{ r: 4 }} />
+                  <Bar yAxisId="l" dataKey="questoes" fill="var(--chart-1)" radius={[6, 6, 0, 0]} />
+                  <Line yAxisId="r" type="monotone" dataKey="acertos" stroke="var(--chart-2)" strokeWidth={2} dot={{ r: 4 }} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -278,7 +278,7 @@ function PerformancePage() {
                     <XAxis type="number" domain={[0, 100]} stroke="hsl(var(--muted-foreground))" fontSize={11} />
                     <YAxis type="category" dataKey="subject" stroke="hsl(var(--muted-foreground))" fontSize={11} width={80} />
                     <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-                    <Bar dataKey="rate" fill="oklch(0.7 0.2 280)" radius={[0, 6, 6, 0]} />
+                    <Bar dataKey="rate" fill="var(--chart-1)" radius={[0, 6, 6, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
