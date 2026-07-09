@@ -9,8 +9,8 @@ export default defineConfig({
       filename: "sw.js",
       devOptions: { enabled: false },
       manifest: {
-        name: "Norta — ENEM",
-        short_name: "Norta",
+        name: "PROVAZ — ENEM",
+        short_name: "PROVAZ",
         description: "Plano de estudos personalizado e gamificado para o ENEM.",
         theme_color: "#6366f1",
         background_color: "#0b0815",

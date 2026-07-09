@@ -2,14 +2,18 @@
 /**
  * Build-time brand guard.
  *
- * Fails the build if any source file contains the legacy brand token "Be."
- * (the old "Bom Estudo" abbreviation). The platform was rebranded to
- * "Norta Academy" / "NA", so any new occurrence is a regression — either in
- * code, in copy that ends up rendered to the user, or in metadata.
+ * The current brand is **PROVAZ**. Any user-visible occurrence of the legacy
+ * tokens below fails the build so that a regression cannot ship silently:
  *
- * Detection rule: case-sensitive `Be.` preceded by a non-letter (or start of
- * line). This catches the brand token while ignoring real words that happen
- * to end in "be" (e.g. "Maybe.", "describe.").
+ *   - `Be.` — old "Bom Estudo" wordmark (case-sensitive, preceded by non-letter).
+ *   - `Norta` / `Norta Academy` — previous brand (case-sensitive, whole word).
+ *
+ * Lowercase internal identifiers such as the `norta-theme` localStorage key,
+ * the `norta-offline` IndexedDB name and JSX component aliases like
+ * `NortaIcon` are intentionally allowed: they are not rendered to end users
+ * and renaming them would churn persisted data. The `\bNorta\b` rule matches
+ * `Norta ` / `Norta.` / `Norta"` but NOT `NortaIcon` (no word boundary
+ * between "Norta" and "Icon").
  *
  * Scans the working tree skipping build artifacts, deps, generated files,
  * and this script itself.
@@ -36,6 +40,12 @@ const IGNORED_DIRS = new Set([
   "public",
 ]);
 
+// Path-prefix ignores (relative, POSIX). Historical migrations record the
+// legacy brand names that were live at the time — do not rewrite them.
+const IGNORED_PREFIXES = [
+  "supabase/migrations/",
+];
+
 const IGNORED_FILES = new Set([
   "src/routeTree.gen.ts",
   "bun.lockb",
@@ -50,8 +60,21 @@ const SCANNED_EXT = new Set([
   ".txt", ".yml", ".yaml", ".toml", ".sql",
 ]);
 
-// `Be.` preceded by non-letter (or start) — case-sensitive on purpose.
-const PATTERN = /(^|[^A-Za-z])Be\./g;
+const RULES = [
+  {
+    // `Be.` preceded by non-letter (or start) — legacy "Bom Estudo" wordmark.
+    name: "Be.",
+    pattern: /(^|[^A-Za-z])Be\./g,
+    offsetGroup: 1,
+  },
+  {
+    // Capitalized whole-word `Norta` / `Norta Academy` — legacy brand.
+    // `\b` excludes identifier tails like `NortaIcon`.
+    name: "Norta",
+    pattern: /\bNorta\b/g,
+    offsetGroup: null,
+  },
+];
 
 const offenders = [];
 
@@ -61,6 +84,7 @@ function walk(dir) {
     const rel = relative(ROOT, full).split(sep).join("/");
     if (IGNORED_DIRS.has(entry)) continue;
     if (IGNORED_FILES.has(rel)) continue;
+    if (IGNORED_PREFIXES.some((p) => rel.startsWith(p))) continue;
     let s;
     try { s = statSync(full); } catch { continue; }
     if (s.isDirectory()) { walk(full); continue; }
@@ -69,12 +93,21 @@ function walk(dir) {
     if (!SCANNED_EXT.has(ext)) continue;
     let content;
     try { content = readFileSync(full, "utf8"); } catch { continue; }
-    let m;
-    PATTERN.lastIndex = 0;
-    while ((m = PATTERN.exec(content)) !== null) {
-      const upTo = content.slice(0, m.index + m[1].length);
-      const line = upTo.split("\n").length;
-      offenders.push({ file: rel, line, snippet: content.split("\n")[line - 1].trim() });
+    const lines = content.split("\n");
+    for (const rule of RULES) {
+      rule.pattern.lastIndex = 0;
+      let m;
+      while ((m = rule.pattern.exec(content)) !== null) {
+        const prefixLen = rule.offsetGroup != null ? m[rule.offsetGroup].length : 0;
+        const upTo = content.slice(0, m.index + prefixLen);
+        const line = upTo.split("\n").length;
+        offenders.push({
+          rule: rule.name,
+          file: rel,
+          line,
+          snippet: lines[line - 1].trim(),
+        });
+      }
     }
   }
 }
@@ -82,10 +115,10 @@ function walk(dir) {
 walk(ROOT);
 
 if (offenders.length > 0) {
-  console.error("\n✘ Brand guard failed: legacy token \"Be.\" found.");
-  console.error("  The platform is \"Norta Academy\" / \"NA\". Replace every occurrence.\n");
+  console.error("\n✘ Brand guard failed: legacy brand tokens found.");
+  console.error("  The platform is \"PROVAZ\". Replace every user-visible occurrence.\n");
   for (const o of offenders.slice(0, 50)) {
-    console.error(`  ${o.file}:${o.line}  ${o.snippet}`);
+    console.error(`  [${o.rule}] ${o.file}:${o.line}  ${o.snippet}`);
   }
   if (offenders.length > 50) {
     console.error(`  …and ${offenders.length - 50} more.`);
@@ -93,4 +126,4 @@ if (offenders.length > 0) {
   process.exit(1);
 }
 
-console.log("✓ Brand guard: no \"Be.\" occurrences found.");
+console.log("✓ Brand guard: no legacy \"Be.\" or \"Norta\" occurrences found.");
