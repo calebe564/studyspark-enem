@@ -597,7 +597,7 @@ function SocialProof() {
 /* ---------------- URGENCY ---------------- */
 function Urgency() {
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+    <section data-track-section="urgency" className="max-w-5xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <Card className="p-6 md:p-12 border-2 border-primary/30 bg-gradient-card relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-glow opacity-30" />
         <div className="relative grid md:grid-cols-2 gap-6 md:gap-8 items-center">
