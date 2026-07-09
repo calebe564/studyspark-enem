@@ -62,7 +62,7 @@ export function SplashScreen() {
             ${phase === "enter" ? "opacity-0 scale-75" : "opacity-100 scale-100"}
           `}
         >
-          <NortaAcademyIcon
+          <ProvazIcon
             size={96}
             className="shadow-glow rounded-full"
             imgClassName="!w-24 !h-24"
@@ -77,11 +77,11 @@ export function SplashScreen() {
             ${phase === "enter" ? "opacity-0 translate-y-3" : "opacity-100 translate-y-0"}
           `}
         >
-          <span className="text-2xl font-bold tracking-tight text-[#1E3A8A]">
-            Norta
+          <span className="text-2xl font-bold tracking-tight text-[#0F1B3D]">
+            PROVAZ
           </span>
-          <span className="text-sm font-medium text-[#475569]">
-            Direção para a Aprovação
+          <span className="text-sm font-medium text-[#4B5675]">
+            Estude com estratégia. Evolua. Passe.
           </span>
         </div>
 
