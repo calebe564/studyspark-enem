@@ -2428,6 +2428,81 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_questions: {
+        Row: {
+          choices: Json
+          correct_answer: string | null
+          course_id: string | null
+          created_at: string
+          difficulty: string
+          explanation: string | null
+          id: string
+          lesson_id: string | null
+          points: number
+          statement: string
+          status: string
+          subject: string | null
+          tags: string[]
+          teacher_id: string
+          topic: string | null
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          choices?: Json
+          correct_answer?: string | null
+          course_id?: string | null
+          created_at?: string
+          difficulty?: string
+          explanation?: string | null
+          id?: string
+          lesson_id?: string | null
+          points?: number
+          statement: string
+          status?: string
+          subject?: string | null
+          tags?: string[]
+          teacher_id: string
+          topic?: string | null
+          type?: string
+          updated_at?: string
+        }
+        Update: {
+          choices?: Json
+          correct_answer?: string | null
+          course_id?: string | null
+          created_at?: string
+          difficulty?: string
+          explanation?: string | null
+          id?: string
+          lesson_id?: string | null
+          points?: number
+          statement?: string
+          status?: string
+          subject?: string | null
+          tags?: string[]
+          teacher_id?: string
+          topic?: string | null
+          type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_questions_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_questions_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "course_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tri_predictions: {
         Row: {
           advice: string | null
