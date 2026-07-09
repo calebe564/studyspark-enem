@@ -18,6 +18,7 @@ import {
   createLesson, listLessons, deleteLesson,
   getRecordingUploadUrl, finalizeRecording, type LessonLive,
 } from "@/lib/lives.functions";
+import { TeacherLayout } from "@/components/layouts/TeacherLayout";
 
 export const Route = createFileRoute("/dashboard-professor/lives")({
   component: () => (
