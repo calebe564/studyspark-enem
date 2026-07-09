@@ -275,7 +275,7 @@ function Hero() {
             <div className="relative isolate w-full sm:w-auto">
               <span className="cta-ring" aria-hidden="true" />
               <Button size="lg" className="cta-pulse w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-14 sm:h-16 px-7 sm:px-10 ring-2 ring-primary/30 ring-offset-2 ring-offset-background" asChild>
-                <Link to="/diagnostico">
+                <Link to="/diagnostico" data-track-cta="hero_primary" data-track-destination="/diagnostico">
                   <Sparkles className="w-5 h-5 mr-1" />
                   Fazer diagnóstico agora
                   <ChevronRight className="w-5 h-5 ml-1" />
