@@ -323,34 +323,93 @@ function LiveCounter() {
   );
 }
 
-/* ---------------- PAIN ---------------- */
+/* ---------------- PAIN — Antes vs Depois ---------------- */
 function Pain() {
-  const items = [
-    { icon: Compass, t: "Não sabe por onde começar", d: "Tanta matéria, tanto conteúdo. Você abre o caderno e trava." },
-    { icon: TrendingDown, t: "Estuda e não evolui", d: "Passa horas estudando, mas a nota nos simulados continua igual." },
-    { icon: AlertCircle, t: "Falta de organização", d: "Sem cronograma, sem foco, sem clareza. O ENEM se aproxima e a ansiedade aumenta." },
+  const antes = [
+    "Abre o caderno e não sabe por onde começar",
+    "Estuda horas e a nota do simulado não sobe",
+    "Cronograma genérico que ninguém segue",
+    "Ansiedade crescendo a cada semana",
+    "Estuda o que 'acha' que cai — e erra o foco",
+  ];
+  const depois = [
+    "Sabe exatamente o que estudar hoje, amanhã e depois",
+    "Missões diárias focadas nas suas maiores lacunas",
+    "Plano feito pelo seu nível real, ajustado toda semana",
+    "Nota projetada subindo — você vê o progresso",
+    "Foco no que mais cai no ENEM, sem perder tempo",
   ];
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
-      <div className="text-center max-w-2xl mx-auto mb-12">
+      <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-destructive/10 text-destructive text-xs font-semibold mb-4">
-          A REALIDADE DE QUEM ESTUDA SOZINHO
+          A DIFERENÇA É BRUTAL
         </div>
-        <h2 className="text-2xl sm:text-4xl font-bold">Você se reconhece em <span className="text-destructive">algum desses</span>?</h2>
+        <h2 className="text-2xl sm:text-4xl font-bold">
+          Estudar sozinho <span className="text-destructive">vs.</span> Estudar com um plano{" "}
+          <span className="text-gradient">feito pra você</span>
+        </h2>
+        <p className="text-muted-foreground mt-3">O que muda quando você para de adivinhar.</p>
       </div>
-      <div className="grid sm:grid-cols-3 gap-5">
-        {items.map((it) => (
-          <Card key={it.t} className="p-6 border-2 border-destructive/10 hover:border-destructive/30 transition-all hover:-translate-y-1">
-            <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4">
-              <it.icon className="w-6 h-6 text-destructive" />
+
+      <div className="grid md:grid-cols-2 gap-5">
+        {/* ANTES */}
+        <Card className="p-6 md:p-8 border-2 border-destructive/20 bg-destructive/5 relative">
+          <div className="flex items-center gap-2 mb-5">
+            <div className="w-10 h-10 rounded-xl bg-destructive/15 flex items-center justify-center">
+              <TrendingDown className="w-5 h-5 text-destructive" />
             </div>
-            <h3 className="font-bold text-lg mb-1.5">{it.t}</h3>
-            <p className="text-sm text-muted-foreground">{it.d}</p>
-          </Card>
-        ))}
+            <div>
+              <div className="text-[11px] uppercase tracking-wider font-bold text-destructive">Antes</div>
+              <h3 className="font-bold text-lg">Estudando no escuro</h3>
+            </div>
+          </div>
+          <ul className="space-y-3">
+            {antes.map((t) => (
+              <li key={t} className="flex items-start gap-3">
+                <div className="mt-0.5 w-5 h-5 rounded-full bg-destructive/15 flex items-center justify-center shrink-0">
+                  <X className="w-3.5 h-3.5 text-destructive" />
+                </div>
+                <span className="text-sm text-foreground/80">{t}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+
+        {/* DEPOIS */}
+        <Card className="p-6 md:p-8 border-2 border-primary/30 bg-gradient-card relative overflow-hidden shadow-glow">
+          <div className="absolute inset-0 bg-gradient-glow opacity-40 pointer-events-none" aria-hidden="true" />
+          <div className="relative">
+            <div className="flex items-center gap-2 mb-5">
+              <div className="w-10 h-10 rounded-xl bg-gradient-cta flex items-center justify-center shadow-glow">
+                <TrendingUp className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <div className="text-[11px] uppercase tracking-wider font-bold text-primary">Depois</div>
+                <h3 className="font-bold text-lg">Com plano da Norta</h3>
+              </div>
+            </div>
+            <ul className="space-y-3">
+              {depois.map((t) => (
+                <li key={t} className="flex items-start gap-3">
+                  <div className="mt-0.5 w-5 h-5 rounded-full bg-success/15 flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-success" />
+                  </div>
+                  <span className="text-sm text-foreground">{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Card>
       </div>
+
       <div className="text-center mt-10">
-        <p className="text-lg text-muted-foreground">Calma. <strong className="text-foreground">Existe um jeito melhor.</strong></p>
+        <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
+          <Link to="/diagnostico">
+            Quero sair do escuro agora <ArrowRight className="w-5 h-5 ml-1" />
+          </Link>
+        </Button>
+        <p className="text-xs text-muted-foreground mt-3">5 minutos · sem cadastro · resultado na hora</p>
       </div>
     </section>
   );
