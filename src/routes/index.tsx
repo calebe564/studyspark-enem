@@ -11,7 +11,15 @@ import { trackFunnelStep } from "@/lib/analytics";
 import {
   ChevronRight, Sparkles, Star, Trophy, Flame, Zap, Target, Brain, Clock,
   AlertCircle, Compass, TrendingDown, CheckCircle2, Rocket, Award, Users, BookOpen, ShieldCheck,
+  CalendarClock, X, ArrowRight, TrendingUp,
 } from "lucide-react";
+
+/** Data alvo do ENEM (1º dia) — ajuste conforme o edital oficial. */
+const ENEM_TARGET = new Date("2026-11-08T13:00:00-03:00");
+function daysUntilEnem() {
+  const diff = ENEM_TARGET.getTime() - Date.now();
+  return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+}
 
 const PremiumUpsellModal = lazy(() =>
   import("@/components/PremiumUpsellModal").then((m) => ({ default: m.PremiumUpsellModal }))
