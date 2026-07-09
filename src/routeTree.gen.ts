@@ -118,6 +118,7 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
 import { Route as DashboardProfessorCursosIdRouteImport } from './routes/dashboard-professor.cursos.$id'
+import { Route as DashboardProfessorAulaLessonIdRouteImport } from './routes/dashboard-professor.aula.$lessonId'
 import { Route as ComunidadeGSlugRouteImport } from './routes/comunidade.g.$slug'
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
 import { Route as AdminAlertasAlertIdRouteImport } from './routes/admin.alertas.$alertId'
@@ -689,6 +690,12 @@ const DashboardProfessorCursosIdRoute =
     path: '/$id',
     getParentRoute: () => DashboardProfessorCursosRoute,
   } as any)
+const DashboardProfessorAulaLessonIdRoute =
+  DashboardProfessorAulaLessonIdRouteImport.update({
+    id: '/aula/$lessonId',
+    path: '/aula/$lessonId',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
 const ComunidadeGSlugRoute = ComunidadeGSlugRouteImport.update({
   id: '/g/$slug',
   path: '/g/$slug',
@@ -841,6 +848,7 @@ export interface FileRoutesByFullPath {
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
+  '/dashboard-professor/aula/$lessonId': typeof DashboardProfessorAulaLessonIdRoute
   '/dashboard-professor/cursos/$id': typeof DashboardProfessorCursosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
@@ -957,6 +965,7 @@ export interface FileRoutesByTo {
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
+  '/dashboard-professor/aula/$lessonId': typeof DashboardProfessorAulaLessonIdRoute
   '/dashboard-professor/cursos/$id': typeof DashboardProfessorCursosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
@@ -1076,6 +1085,7 @@ export interface FileRoutesById {
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
+  '/dashboard-professor/aula/$lessonId': typeof DashboardProfessorAulaLessonIdRoute
   '/dashboard-professor/cursos/$id': typeof DashboardProfessorCursosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
@@ -1196,6 +1206,7 @@ export interface FileRouteTypes {
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
+    | '/dashboard-professor/aula/$lessonId'
     | '/dashboard-professor/cursos/$id'
     | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
@@ -1312,6 +1323,7 @@ export interface FileRouteTypes {
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
+    | '/dashboard-professor/aula/$lessonId'
     | '/dashboard-professor/cursos/$id'
     | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
@@ -1430,6 +1442,7 @@ export interface FileRouteTypes {
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
+    | '/dashboard-professor/aula/$lessonId'
     | '/dashboard-professor/cursos/$id'
     | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
@@ -2267,6 +2280,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfessorCursosIdRouteImport
       parentRoute: typeof DashboardProfessorCursosRoute
     }
+    '/dashboard-professor/aula/$lessonId': {
+      id: '/dashboard-professor/aula/$lessonId'
+      path: '/aula/$lessonId'
+      fullPath: '/dashboard-professor/aula/$lessonId'
+      preLoaderRoute: typeof DashboardProfessorAulaLessonIdRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
     '/comunidade/g/$slug': {
       id: '/comunidade/g/$slug'
       path: '/g/$slug'
@@ -2441,6 +2461,7 @@ interface DashboardProfessorRouteChildren {
   DashboardProfessorRedacoesRoute: typeof DashboardProfessorRedacoesRoute
   DashboardProfessorSimuladosRoute: typeof DashboardProfessorSimuladosRoute
   DashboardProfessorTurmasRoute: typeof DashboardProfessorTurmasRouteWithChildren
+  DashboardProfessorAulaLessonIdRoute: typeof DashboardProfessorAulaLessonIdRoute
 }
 
 const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
@@ -2457,6 +2478,7 @@ const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
   DashboardProfessorRedacoesRoute: DashboardProfessorRedacoesRoute,
   DashboardProfessorSimuladosRoute: DashboardProfessorSimuladosRoute,
   DashboardProfessorTurmasRoute: DashboardProfessorTurmasRouteWithChildren,
+  DashboardProfessorAulaLessonIdRoute: DashboardProfessorAulaLessonIdRoute,
 }
 
 const DashboardProfessorRouteWithChildren =
