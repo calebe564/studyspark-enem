@@ -233,6 +233,6 @@ function Detail() {
           </section>
         ) : null}
       </div>
-    </main>
+    </TeacherLayout>
   );
 }
