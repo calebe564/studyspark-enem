@@ -276,7 +276,7 @@ function Hero() {
       <div className="absolute inset-0 bg-gradient-glow pointer-events-none" aria-hidden="true" />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28 text-center relative">
 
-        <AnimatedGroup preset="blur-slide" className="space-y-5 md:space-y-6 hero-rise flex flex-col items-center">
+        <AnimatedGroup preset="blur-slide" className="space-y-5 md:space-y-6 flex flex-col items-center">
           {/* Urgência: contador de dias */}
           <div
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-destructive/10 text-destructive text-xs sm:text-sm font-semibold ring-1 ring-destructive/20"
