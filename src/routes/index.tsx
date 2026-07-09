@@ -489,7 +489,7 @@ function Solution() {
         </div>
         <div className="text-center">
           <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-            <Link to="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+            <Link to="/diagnostico" data-track-cta="solution_primary" data-track-destination="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
           </Button>
         </div>
       </div>
