@@ -177,13 +177,16 @@ function FinanceiroPage() {
         headStyles: { fillColor: [99, 102, 241], textColor: 255 },
       });
 
-      // Footer
+      // Footer — PROVAZ brand line
       const pages = doc.getNumberOfPages();
       for (let i = 1; i <= pages; i++) {
         doc.setPage(i);
+        doc.setDrawColor(230, 232, 238);
+        doc.line(40, doc.internal.pageSize.getHeight() - 40, pageW - 40, doc.internal.pageSize.getHeight() - 40);
         doc.setFontSize(8);
         doc.setTextColor(120);
-        doc.text(`Página ${i} de ${pages} · Confidencial`, 40, doc.internal.pageSize.getHeight() - 24);
+        doc.text("PROVAZ · Direção para a Aprovação · Confidencial", 40, doc.internal.pageSize.getHeight() - 24);
+        doc.text(`Página ${i} de ${pages}`, pageW - 40, doc.internal.pageSize.getHeight() - 24, { align: "right" });
       }
 
       const stamp = new Date().toISOString().slice(0, 10);
