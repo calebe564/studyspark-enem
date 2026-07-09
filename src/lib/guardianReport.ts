@@ -210,7 +210,8 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   student.weekly.forEach((h, i) => {
     const bx = M + i * (barW + 8) + 4;
     const bh = (h / maxH) * (chartH - 10);
-    doc.setFillColor(168, 85, 247);
+    // Chart bars: PROVAZ Violet (#5B2AE8)
+    doc.setFillColor(91, 42, 232);
     doc.roundedRect(bx, chartTop + chartH - bh, barW, bh, 3, 3, "F");
     doc.setFontSize(8);
     doc.setTextColor(120, 120, 130);
