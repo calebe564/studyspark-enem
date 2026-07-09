@@ -203,6 +203,20 @@ function Diagnostico() {
                 </div>
               </div>
             )}
+            {resumed && (
+              <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm animate-[fade-up_0.4s_ease-out]">
+                <span className="text-muted-foreground">
+                  Retomamos de onde você parou — <strong className="text-foreground">pergunta {step + 1}</strong>.
+                </span>
+                <button
+                  type="button"
+                  onClick={resetProgress}
+                  className="font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                >
+                  Recomeçar
+                </button>
+              </div>
+            )}
             <div className="mb-6">
               <div className="flex items-center justify-between text-sm mb-2">
                 <span className="font-medium">Pergunta {step + 1} de {total}</span>
