@@ -40,6 +40,12 @@ const IGNORED_DIRS = new Set([
   "public",
 ]);
 
+// Path-prefix ignores (relative, POSIX). Historical migrations record the
+// legacy brand names that were live at the time — do not rewrite them.
+const IGNORED_PREFIXES = [
+  "supabase/migrations/",
+];
+
 const IGNORED_FILES = new Set([
   "src/routeTree.gen.ts",
   "bun.lockb",
