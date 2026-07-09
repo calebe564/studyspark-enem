@@ -10,14 +10,14 @@ export type UserRoleRow = {
   roles: string[];
 };
 
-async function requireAdmin(
+async function requireSuperAdmin(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   supabase: any,
   userId: string,
 ) {
-  const { data } = await supabase.rpc("has_any_role", {
+  const { data } = await supabase.rpc("has_role", {
     _user_id: userId,
-    _roles: ["admin", "super_admin"],
+    _role: "super_admin",
   });
   if (!data) throw new Error("Forbidden");
 }
