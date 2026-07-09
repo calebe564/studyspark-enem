@@ -544,7 +544,7 @@ function SocialProof() {
     { n: "Pedro, 20", c: "Tava perdido depois de tentar o ENEM duas vezes. O teste mostrou exatamente onde eu travava. Esse ano vai ser diferente.", a: "Estudante Pré-vestibular", color: 200 },
   ];
   return (
-    <section className="bg-gradient-card py-12 md:py-20">
+    <section data-track-section="social_proof" className="bg-gradient-card py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warning/15 text-warning-foreground text-xs font-semibold mb-4">
