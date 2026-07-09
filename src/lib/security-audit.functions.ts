@@ -124,7 +124,7 @@ const RecordInput = z.object({
   targetId: z.string().optional(),
   description: z.string().optional(),
   status: z.enum(["success", "failure", "warning"]).optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const recordSecurityAudit = createServerFn({ method: "POST" })
