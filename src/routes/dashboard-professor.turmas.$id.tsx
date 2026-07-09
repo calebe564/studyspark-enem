@@ -72,7 +72,9 @@ function Detail() {
 
   if (isLoading || !data) {
     return (
-      <main className="min-h-screen bg-[#070A14] text-white p-10 text-white/40">Carregando…</main>
+      <TeacherLayout>
+        <div className="p-10 text-white/40">Carregando…</div>
+      </TeacherLayout>
     );
   }
   const cls = data.class;
