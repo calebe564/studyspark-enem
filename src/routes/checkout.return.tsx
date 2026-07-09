@@ -119,6 +119,12 @@ function CheckoutReturn() {
             sessionId,
           });
           toast.success("Pagamento confirmado! Seu acesso premium está sendo liberado.");
+          // Refetch imediato + retries curtos: o webhook do Stripe pode
+          // levar 1-3s para gravar a linha em `subscriptions`. Fazemos
+          // pooling agressivo aqui para o overlay/paywall cair na hora.
+          void refreshSubscription();
+          const retries = [800, 1600, 3000, 5000];
+          retries.forEach((ms) => setTimeout(() => { void refreshSubscription(); }, ms));
           setTimeout(() => navigate({ to: "/dashboard", search: { checkout: "success" } as Record<string, string> }), 2200);
           return;
         }
