@@ -156,7 +156,7 @@ function Page() {
     [lessons, form.course_id],
   );
 
-  const questions = (questionsQuery.data?.questions ?? []) as Question[];
+  const questions = (questionsQuery.data?.questions ?? []) as unknown as Question[];
 
   const invalidate = () => qc.invalidateQueries({ queryKey: ["teacher-questions"] });
 
