@@ -4,6 +4,7 @@ import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
   plugins: [
+    mcpPlugin(),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: null,
