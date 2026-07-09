@@ -508,7 +508,7 @@ function Benefits() {
     { icon: ShieldCheck, t: "Acompanhamento real", d: "Veja sua nota projetada subir semana após semana. Saiba que está no caminho certo." },
   ];
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
+    <section data-track-section="benefits" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
       <div className="text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success/10 text-success text-xs font-semibold mb-4">
           O QUE VOCÊ GANHA
