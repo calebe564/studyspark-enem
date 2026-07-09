@@ -84,6 +84,7 @@ function walk(dir) {
     const rel = relative(ROOT, full).split(sep).join("/");
     if (IGNORED_DIRS.has(entry)) continue;
     if (IGNORED_FILES.has(rel)) continue;
+    if (IGNORED_PREFIXES.some((p) => rel.startsWith(p))) continue;
     let s;
     try { s = statSync(full); } catch { continue; }
     if (s.isDirectory()) { walk(full); continue; }
