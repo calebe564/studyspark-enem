@@ -36,11 +36,11 @@ export const Route = createFileRoute("/aplicar-professor")({
   component: ApplyTeacherPage,
   head: () => ({
     meta: [
-      { title: "Cadastro de Professor · Norta Academy" },
+      { title: "Cadastro de Professor · PROVAZ" },
       {
         name: "description",
         content:
-          "Cadastre-se como professor na Norta Academy. Preencha seus dados, envie documentos e dados bancários.",
+          "Cadastre-se como professor na PROVAZ. Preencha seus dados, envie documentos e dados bancários.",
       },
       { name: "robots", content: "noindex,nofollow" },
     ],
@@ -343,7 +343,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
     },
     onSuccess: () => {
       toast.success(
-        "Solicitação enviada com sucesso! Nossa equipe analisará seus dados e retornará uma resposta em até 7 dias úteis. Agradecemos pelo interesse em fazer parte da Norta Academy.",
+        "Solicitação enviada com sucesso! Nossa equipe analisará seus dados e retornará uma resposta em até 7 dias úteis. Agradecemos pelo interesse em fazer parte da PROVAZ.",
         { duration: 8000 }
       );
       qc.invalidateQueries({ queryKey: ["my-teacher-application"] });
@@ -837,7 +837,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
             </button>
             <p className="text-[11px] text-white/40 sm:max-w-md">
               Ao enviar, você confirma que os dados são verdadeiros e autoriza a
-              análise pela equipe Norta Academy.
+              análise pela equipe PROVAZ.
             </p>
           </div>
         )}

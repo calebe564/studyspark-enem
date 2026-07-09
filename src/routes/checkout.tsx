@@ -44,7 +44,7 @@ export const Route = createFileRoute("/checkout")({
   }),
   head: () => ({
     meta: [
-      { title: "Checkout Seguro | Norta Academy" },
+      { title: "Checkout Seguro | PROVAZ" },
       { name: "description", content: "Finalize sua assinatura com pagamento 100% seguro. Cartão ou PIX." },
     ],
   }),
@@ -127,7 +127,7 @@ function CheckoutPage() {
         </Link>
         <Link to="/" className="font-display font-bold flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-gradient-cta flex items-center justify-center text-white text-xs font-bold">N</div>
-          Norta Academy
+          PROVAZ
         </Link>
       </header>
 

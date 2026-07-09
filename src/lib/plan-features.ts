@@ -66,7 +66,7 @@ export const PLANS: Record<PlanTier, PlanDefinition> = {
   },
   premium: {
     tier: "premium",
-    label: "Norta Premium",
+    label: "PROVAZ Premium",
     features: new Set(PREMIUM_FEATURES),
     limits: {
       coursesPerMonth: -1,

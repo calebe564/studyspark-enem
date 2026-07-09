@@ -24,10 +24,10 @@ import {
 export const Route = createFileRoute("/cadastro-professor")({
   head: () => ({
     meta: [
-      { title: "Seja Professor — Norta Academy" },
-      { name: "description", content: "Candidate-se para ser professor na Norta Academy. Compartilhe seu conhecimento e alcance milhares de alunos no ENEM." },
-      { property: "og:title", content: "Seja Professor — Norta Academy" },
-      { property: "og:description", content: "Candidate-se para ser professor na Norta Academy. Compartilhe seu conhecimento e alcance milhares de alunos no ENEM." },
+      { title: "Seja Professor — PROVAZ" },
+      { name: "description", content: "Candidate-se para ser professor na PROVAZ. Compartilhe seu conhecimento e alcance milhares de alunos no ENEM." },
+      { property: "og:title", content: "Seja Professor — PROVAZ" },
+      { property: "og:description", content: "Candidate-se para ser professor na PROVAZ. Compartilhe seu conhecimento e alcance milhares de alunos no ENEM." },
     ],
   }),
   component: CadastroProfessorPage,
@@ -74,7 +74,7 @@ function Hero({ ctaPath, loading }: { ctaPath: string; loading: boolean }) {
             Compartilhe seu conhecimento e <span className="text-gradient">transforme vidas</span>
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl">
-            Junte-se à <strong className="text-foreground">Norta Academy</strong> e alcance milhares de alunos que precisam da sua experiência para conquistar a aprovação no ENEM.
+            Junte-se à <strong className="text-foreground">PROVAZ</strong> e alcance milhares de alunos que precisam da sua experiência para conquistar a aprovação no ENEM.
           </p>
           <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="relative isolate w-full sm:w-auto">
@@ -276,7 +276,7 @@ function FinalCTA({ ctaPath, loading }: { ctaPath: string; loading: boolean }) {
             Pronto para <span className="text-gradient">fazer a diferença</span>?
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto">
-            Candidate-se agora e comece sua jornada como professor da Norta Academy. A análise é rápida e você pode começar a ensinar em poucos dias.
+            Candidate-se agora e comece sua jornada como professor da PROVAZ. A análise é rápida e você pode começar a ensinar em poucos dias.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <div className="relative isolate w-full sm:w-auto">
@@ -305,7 +305,7 @@ function FinalCTA({ ctaPath, loading }: { ctaPath: string; loading: boolean }) {
             </Button>
           </div>
           <div className="text-xs text-muted-foreground pt-2">
-            Dúvidas? Entre em contato com nossa equipe pelo e-mail <span className="text-foreground">professores@norta.academy</span>
+            Dúvidas? Entre em contato com nossa equipe pelo e-mail <span className="text-foreground">professores@provaz.app</span>
           </div>
         </div>
       </div>

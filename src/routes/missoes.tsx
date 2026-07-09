@@ -27,7 +27,7 @@ import {
 export const Route = createFileRoute("/missoes")({
   head: () => ({
     meta: [
-      { title: "Missões & Eventos — Norta Academy" },
+      { title: "Missões & Eventos — PROVAZ" },
       { name: "description", content: "Eventos sazonais, missões personalizadas pela Lume IA e ranking ENEM em tempo real." },
     ],
   }),

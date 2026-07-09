@@ -15,7 +15,7 @@ import {
 export const Route = createFileRoute("/responsavel")({
   head: () => ({
     meta: [
-      { title: "Painel do Responsável | Norta Academy" },
+      { title: "Painel do Responsável | PROVAZ" },
       { name: "description", content: "Acompanhe a frequência, desempenho, simulados e metas do seu filho com relatórios e alertas." },
       { property: "og:title", content: "Painel do Responsável" },
       { property: "og:description", content: "Acompanhamento profissional dos estudos." },

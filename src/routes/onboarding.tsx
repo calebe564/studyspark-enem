@@ -15,7 +15,7 @@ import { RequireAuth } from "@/components/RequireAuth";
 export const Route = createFileRoute("/onboarding")({
   head: () => ({
     meta: [
-      { title: "Configurar meu plano — Norta Academy" },
+      { title: "Configurar meu plano — PROVAZ" },
       { name: "description", content: "Personalize seu plano de estudos: rotina, foco, meta e data do ENEM." },
     ],
   }),

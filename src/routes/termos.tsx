@@ -6,10 +6,10 @@ import { Separator } from "@/components/ui/separator";
 export const Route = createFileRoute("/termos")({
   head: () => ({
     meta: [
-      { title: "Termos de Uso — Norta Academy" },
-      { name: "description", content: "Termos de uso da plataforma Norta Academy. Direção para a Aprovação." },
-      { property: "og:title", content: "Termos de Uso — Norta Academy" },
-      { property: "og:description", content: "Termos de uso da plataforma Norta Academy." },
+      { title: "Termos de Uso — PROVAZ" },
+      { name: "description", content: "Termos de uso da plataforma PROVAZ. Direção para a Aprovação." },
+      { property: "og:title", content: "Termos de Uso — PROVAZ" },
+      { property: "og:description", content: "Termos de uso da plataforma PROVAZ." },
     ],
   }),
   component: TermosPage,
@@ -32,7 +32,7 @@ function TermosPage() {
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-2">1. Aceitação dos Termos</h2>
               <p>
-                Ao acessar e utilizar a plataforma <strong className="text-foreground">Norta Academy</strong>, você concorda em cumprir estes Termos de Uso e todas as leis e regulamentos aplicáveis. Se não concordar com alguma parte destes termos, não utilize nossos serviços.
+                Ao acessar e utilizar a plataforma <strong className="text-foreground">PROVAZ</strong>, você concorda em cumprir estes Termos de Uso e todas as leis e regulamentos aplicáveis. Se não concordar com alguma parte destes termos, não utilize nossos serviços.
               </p>
             </div>
 
@@ -41,7 +41,7 @@ function TermosPage() {
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-2">2. Descrição do Serviço</h2>
               <p>
-                A Norta Academy é uma plataforma premium de alta performance para preparação de ENEM, vestibulares e concursos. Oferecemos planos de estudo personalizados por IA, simulados, aulas ao vivo, comunidade de estudantes, sistema de ranking, conquistas e certificados digitais.
+                A PROVAZ é uma plataforma premium de alta performance para preparação de ENEM, vestibulares e concursos. Oferecemos planos de estudo personalizados por IA, simulados, aulas ao vivo, comunidade de estudantes, sistema de ranking, conquistas e certificados digitais.
               </p>
             </div>
 
@@ -59,7 +59,7 @@ function TermosPage() {
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-2">4. Planos e Pagamentos</h2>
               <p>
-                Alguns recursos da plataforma são disponibilizados mediante assinatura paga. Os valores, periodicidades e formas de pagamento são apresentados na página de planos. A Norta Academy utiliza o Stripe para processamento seguro de pagamentos. Não armazenamos dados de cartão de crédito em nossos servidores.
+                Alguns recursos da plataforma são disponibilizados mediante assinatura paga. Os valores, periodicidades e formas de pagamento são apresentados na página de planos. A PROVAZ utiliza o Stripe para processamento seguro de pagamentos. Não armazenamos dados de cartão de crédito em nossos servidores.
               </p>
               <p className="mt-2">
                 O cancelamento pode ser solicitado a qualquer momento através da área do assinante. Acesso continua até o final do período já pago.
@@ -71,7 +71,7 @@ function TermosPage() {
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-2">5. Propriedade Intelectual</h2>
               <p>
-                Todo o conteúdo da plataforma — incluindo textos, vídeos, questões, design, logotipos, código-fonte e marca — é de propriedade da Norta Academy ou de seus licenciadores, protegido por leis de direitos autorais e propriedade industrial.
+                Todo o conteúdo da plataforma — incluindo textos, vídeos, questões, design, logotipos, código-fonte e marca — é de propriedade da PROVAZ ou de seus licenciadores, protegido por leis de direitos autorais e propriedade industrial.
               </p>
               <p className="mt-2">
                 É vedada a reprodução, distribuição, modificação ou criação de obras derivadas sem autorização expressa.
@@ -83,7 +83,7 @@ function TermosPage() {
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-2">6. Conduta do Usuário</h2>
               <p>
-                Ao utilizar a Norta Academy, você concorda em não:
+                Ao utilizar a PROVAZ, você concorda em não:
               </p>
               <ul className="list-disc pl-5 mt-2 space-y-1">
                 <li>Violar leis ou direitos de terceiros;</li>
@@ -99,7 +99,7 @@ function TermosPage() {
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-2">7. Certificados</h2>
               <p>
-                Certificados emitidos pela Norta Academy atestam a conclusão de cursos e trilhas dentro da plataforma. Não substituem certificações oficiais de órgãos reguladores e são válidos como comprovante de estudo autodidata.
+                Certificados emitidos pela PROVAZ atestam a conclusão de cursos e trilhas dentro da plataforma. Não substituem certificações oficiais de órgãos reguladores e são válidos como comprovante de estudo autodidata.
               </p>
             </div>
 
@@ -108,7 +108,7 @@ function TermosPage() {
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-2">8. Limitação de Responsabilidade</h2>
               <p>
-                A Norta Academy se esforça para manter a plataforma disponível e os conteúdos atualizados, mas não garante resultados específicos em exames ou concursos. O desempenho depende do esforço individual de cada estudante.
+                A PROVAZ se esforça para manter a plataforma disponível e os conteúdos atualizados, mas não garante resultados específicos em exames ou concursos. O desempenho depende do esforço individual de cada estudante.
               </p>
               <p className="mt-2">
                 Em nenhuma hipótese seremos responsáveis por danos indiretos, incidentais ou consequenciais.

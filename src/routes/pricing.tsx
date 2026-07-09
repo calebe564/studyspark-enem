@@ -23,13 +23,13 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Planos — Norta Academy" },
+      { title: "Planos — PROVAZ" },
       {
         name: "description",
         content:
           "Conheça os planos Norta Free, Premium e Elite. Aulas, simulados ilimitados, correções de redação e IA integrada para sua aprovação no ENEM.",
       },
-      { property: "og:title", content: "Planos — Norta Academy" },
+      { property: "og:title", content: "Planos — PROVAZ" },
       {
         property: "og:description",
         content:
@@ -76,7 +76,7 @@ const FALLBACK_PLANS: Plan[] = [
   },
   {
     key: "premium",
-    name: "Norta Premium",
+    name: "PROVAZ Premium",
     icon: Zap,
     tagline: "O plano mais escolhido por quem busca aprovação.",
     monthly: 39.9,

@@ -54,9 +54,9 @@ function AppearanceSettings() {
 export const Route = createFileRoute("/perfil")({
   head: () => ({
     meta: [
-      { title: "Meu Perfil — Norta Academy" },
+      { title: "Meu Perfil — PROVAZ" },
       { name: "description", content: "Avatar, nível, badges, títulos e molduras. Mostre sua jornada." },
-      { property: "og:title", content: "Meu Perfil — Norta Academy" },
+      { property: "og:title", content: "Meu Perfil — PROVAZ" },
       { property: "og:description", content: "Perfil gamificado de estudante." },
     ],
   }),

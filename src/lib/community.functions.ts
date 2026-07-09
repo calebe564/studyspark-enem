@@ -79,7 +79,7 @@ async function moderateWithAI(text: string): Promise<ModerationResult> {
           {
             role: "system",
             content:
-              "Você é o moderador da comunidade Norta Academy (estudantes ENEM/vestibular, em português). " +
+              "Você é o moderador da comunidade PROVAZ (estudantes ENEM/vestibular, em português). " +
               "Avalie conteúdo enviado por alunos. Bloqueie: spam comercial, links suspeitos, ofensas pesadas, conteúdo sexual, " +
               "ameaças, conteúdo ilegal. Sinalize (flag) conteúdo duvidoso. Aprove o resto, mesmo crítico ou irônico, " +
               "desde que não seja ataque pessoal. Seja tolerante com gírias estudantis.",

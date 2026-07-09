@@ -6,10 +6,10 @@ import { Separator } from "@/components/ui/separator";
 export const Route = createFileRoute("/privacidade")({
   head: () => ({
     meta: [
-      { title: "Política de Privacidade — Norta Academy" },
-      { name: "description", content: "Política de privacidade da plataforma Norta Academy. Direção para a Aprovação." },
-      { property: "og:title", content: "Política de Privacidade — Norta Academy" },
-      { property: "og:description", content: "Política de privacidade da plataforma Norta Academy." },
+      { title: "Política de Privacidade — PROVAZ" },
+      { name: "description", content: "Política de privacidade da plataforma PROVAZ. Direção para a Aprovação." },
+      { property: "og:title", content: "Política de Privacidade — PROVAZ" },
+      { property: "og:description", content: "Política de privacidade da plataforma PROVAZ." },
     ],
   }),
   component: PrivacidadePage,
@@ -32,7 +32,7 @@ function PrivacidadePage() {
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-2">1. Introdução</h2>
               <p>
-                A <strong className="text-foreground">Norta Academy</strong> valoriza sua privacidade. Esta política explica como coletamos, usamos, armazenamos e protegemos suas informações pessoais ao utilizar nossa plataforma de preparação para ENEM, vestibulares e concursos.
+                A <strong className="text-foreground">PROVAZ</strong> valoriza sua privacidade. Esta política explica como coletamos, usamos, armazenamos e protegemos suas informações pessoais ao utilizar nossa plataforma de preparação para ENEM, vestibulares e concursos.
               </p>
             </div>
 
