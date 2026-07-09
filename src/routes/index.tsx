@@ -24,6 +24,9 @@ function daysUntilEnem() {
 const PremiumUpsellModal = lazy(() =>
   import("@/components/PremiumUpsellModal").then((m) => ({ default: m.PremiumUpsellModal }))
 );
+const StartNowModal = lazy(() =>
+  import("@/components/StartNowModal").then((m) => ({ default: m.StartNowModal }))
+);
 
 export const Route = createFileRoute("/")({
   head: () => ({
