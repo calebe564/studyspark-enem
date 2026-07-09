@@ -300,7 +300,7 @@ function OnboardingContent() {
           </Link>
         </section>
       </div>
-    </main>
+    </TeacherLayout>
   );
 }
 
