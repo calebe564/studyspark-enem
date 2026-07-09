@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { getCheckoutSessionStatus } from "@/utils/payments.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { useAuth } from "@/hooks/useAuth";
+import { useSubscription } from "@/hooks/useSubscription";
 import { track, trackFunnelStep, resolveContext } from "@/lib/analytics";
 
 type ViewState =
