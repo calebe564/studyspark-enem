@@ -257,6 +257,6 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
     doc.text(`Página ${p} de ${pages}`, W - M, H - 24, { align: "right" });
   }
 
-  const fileName = `bomestudo_${period}_${student.name.toLowerCase().replace(/\s+/g, "-")}.pdf`;
+  const fileName = `provaz_relatorio_${period}_${student.name.toLowerCase().replace(/\s+/g, "-")}.pdf`;
   doc.save(fileName);
 }
