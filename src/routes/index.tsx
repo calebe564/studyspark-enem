@@ -1,6 +1,7 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
+import { AnimatedGroup } from "@/components/ui/animated-group";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
