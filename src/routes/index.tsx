@@ -44,6 +44,8 @@ function Landing() {
   const { user, loading: authLoading } = useAuth();
   const { isActive, loading: subLoading } = useSubscription();
   const [showUpsell, setShowUpsell] = useState(false);
+  const [showStart, setShowStart] = useState(false);
+  const [startSource, setStartSource] = useState<string>("landing_start_now");
 
   // Hooks devem ser chamados incondicionalmente, antes de qualquer return.
   useEffect(() => {
