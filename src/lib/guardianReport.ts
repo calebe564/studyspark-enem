@@ -118,7 +118,8 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   const pct = Math.min(100, Math.round((goalDone / goalTotal) * 100));
   doc.setFillColor(238, 240, 245);
   doc.roundedRect(M, y, W - M * 2, 14, 7, 7, "F");
-  doc.setFillColor(255, 90, 31);
+  // Progress fill: PROVAZ Royal Blue
+  doc.setFillColor(46, 62, 232);
   doc.roundedRect(M, y, ((W - M * 2) * pct) / 100, 14, 7, 7, "F");
   doc.setFontSize(9);
   doc.setTextColor(80, 80, 90);
