@@ -586,7 +586,7 @@ function SocialProof() {
 
         <div className="text-center mt-10">
           <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-            <Link to="/diagnostico">Quero ser o próximo aprovado <ArrowRight className="w-5 h-5 ml-1" /></Link>
+            <Link to="/diagnostico" data-track-cta="social_proof_primary" data-track-destination="/diagnostico">Quero ser o próximo aprovado <ArrowRight className="w-5 h-5 ml-1" /></Link>
           </Button>
         </div>
       </div>
