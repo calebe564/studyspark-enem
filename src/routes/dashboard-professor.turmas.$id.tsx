@@ -83,8 +83,8 @@ function Detail() {
   const inviteUrl = typeof window !== "undefined" ? `${window.location.origin}/turma/${cls.invite_code}` : "";
 
   return (
-    <main className="min-h-screen bg-[#070A14] text-white">
-      <div className="max-w-5xl mx-auto px-6 py-10 space-y-8">
+    <TeacherLayout>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <Link
           to="/dashboard-professor/turmas"
           className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white"
