@@ -33,6 +33,8 @@ async function resolvePostLoginDestination(fallback?: string): Promise<string> {
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>) => ({
     redirect: typeof search.redirect === "string" ? search.redirect : undefined,
+    email: typeof search.email === "string" ? search.email : undefined,
+    name: typeof search.name === "string" ? search.name : undefined,
   }),
   head: () => ({
     meta: [
@@ -57,7 +59,7 @@ function isSafeRedirect(url: string | undefined): url is string {
 
 function AuthPage() {
   const navigate = useNavigate();
-  const { redirect: redirectTo } = Route.useSearch();
+  const { redirect: redirectTo, email: prefEmail, name: prefName } = Route.useSearch();
   const safeRedirect = typeof window !== "undefined" && isSafeRedirect(redirectTo) ? redirectTo : undefined;
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
@@ -74,6 +76,12 @@ function AuthPage() {
     captchaStatus === "unconfigured" || captchaStatus === "unreachable";
   const captchaReady = captchaStatus === "verified" && !!captchaToken;
   const canSubmit = captchaReady || captchaDegraded;
+
+  // Pré-preenche e-mail/nome vindos do modal de captura de lead.
+  useEffect(() => {
+    if (prefEmail) setEmail(prefEmail);
+    if (prefName) setName(prefName);
+  }, [prefEmail, prefName]);
 
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data }) => {

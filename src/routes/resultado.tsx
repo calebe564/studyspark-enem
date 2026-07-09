@@ -42,6 +42,15 @@ function useCountdown(minutes: number) {
 function Resultado() {
   const { plan, loaded, user } = useStudyPlan();
   const countdown = useCountdown(15);
+  const [leadEmail, setLeadEmail] = useState<string | null>(null);
+  const [leadName, setLeadName] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setLeadEmail(localStorage.getItem("provaz_diagnostic_email"));
+      setLeadName(localStorage.getItem("provaz_diagnostic_name"));
+    }
+  }, []);
 
   if (!loaded) return <div className="min-h-screen" />;
 
@@ -266,7 +275,14 @@ function Resultado() {
             {/* CTA */}
             <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
               <Button size="lg" className="h-14 px-8 bg-white text-primary hover:bg-white/90 font-bold text-base w-full sm:w-auto shadow-xl" asChild>
-                <Link to={user ? "/onboarding" : "/auth"} search={user ? undefined : { redirect: "/onboarding" }}>
+                <Link
+                  to="/auth"
+                  search={
+                    user
+                      ? undefined
+                      : { redirect: "/onboarding", email: leadEmail || undefined, name: leadName || undefined }
+                  }
+                >
                   <Sparkles className="w-5 h-5 mr-2" />
                   {user ? "Configurar meu plano" : "Criar conta grátis e salvar plano"}
                   <ChevronRight className="w-5 h-5 ml-1" />

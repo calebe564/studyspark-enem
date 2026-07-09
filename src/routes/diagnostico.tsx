@@ -4,12 +4,16 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ChevronRight, ChevronLeft, Sparkles, Brain } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { QUIZ, generatePlan, AREAS } from "@/lib/studyPlan";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { trackFunnelStep } from "@/lib/analytics";
 
 export const Route = createFileRoute("/diagnostico")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    name: typeof search.name === "string" ? search.name : undefined,
+    email: typeof search.email === "string" ? search.email : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Teste de nível — PROVAZ" },
@@ -20,11 +24,26 @@ export const Route = createFileRoute("/diagnostico")({
 });
 
 function Diagnostico() {
+  const { name: queryName, email: queryEmail } = Route.useSearch();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [generating, setGenerating] = useState(false);
+  const [prefill, setPrefill] = useState<{ name?: string; email?: string }>({});
   const navigate = useNavigate();
   const { setPlan } = useStudyPlan();
+
+  // Persiste e recupera nome/e-mail vindos do modal "Começar agora".
+  useEffect(() => {
+    const name = queryName || (typeof window !== "undefined" ? localStorage.getItem("provaz_diagnostic_name") || undefined : undefined);
+    const email = queryEmail || (typeof window !== "undefined" ? localStorage.getItem("provaz_diagnostic_email") || undefined : undefined);
+    if (name) {
+      try { localStorage.setItem("provaz_diagnostic_name", name); } catch {}
+    }
+    if (email) {
+      try { localStorage.setItem("provaz_diagnostic_email", email); } catch {}
+    }
+    setPrefill({ name, email });
+  }, [queryName, queryEmail]);
 
   // Funil: diagnóstico iniciado
   useEffect(() => {
@@ -107,6 +126,14 @@ function Diagnostico() {
           </Card>
         ) : (
           <>
+            {prefill.name && (
+              <div className="mb-4 animate-[fade-up_0.4s_ease-out]">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold">
+                  <Sparkles className="w-4 h-4" />
+                  Vamos lá, {prefill.name}! 💪
+                </div>
+              </div>
+            )}
             <div className="mb-6">
               <div className="flex items-center justify-between text-sm mb-2">
                 <span className="font-medium">Pergunta {step + 1} de {total}</span>
