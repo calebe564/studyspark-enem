@@ -528,7 +528,7 @@ function Benefits() {
       </div>
       <div className="text-center mt-10">
         <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-          <Link to="/diagnostico">Quero meu plano personalizado <ChevronRight className="w-5 h-5 ml-1" /></Link>
+          <Link to="/diagnostico" data-track-cta="benefits_primary" data-track-destination="/diagnostico">Quero meu plano personalizado <ChevronRight className="w-5 h-5 ml-1" /></Link>
         </Button>
       </div>
     </section>
