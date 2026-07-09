@@ -34,6 +34,7 @@ import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
 import { Route as MissoesRouteImport } from './routes/missoes'
 import { Route as MetasRouteImport } from './routes/metas'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as MarcaRouteImport } from './routes/marca'
 import { Route as LivesRouteImport } from './routes/lives'
@@ -103,10 +104,14 @@ import { Route as AdminCargosRouteImport } from './routes/admin.cargos'
 import { Route as AdminAutomacoesRouteImport } from './routes/admin.automacoes'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
 import { Route as ComunidadeGSlugRouteImport } from './routes/comunidade.g.$slug'
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
 import { Route as AdminAlertasAlertIdRouteImport } from './routes/admin.alertas.$alertId'
+import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
 
@@ -233,6 +238,11 @@ const MissoesRoute = MissoesRouteImport.update({
 const MetasRoute = MetasRouteImport.update({
   id: '/metas',
   path: '/metas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketplaceRoute = MarketplaceRouteImport.update({
@@ -585,6 +595,18 @@ const AdminAlertasRoute = AdminAlertasRouteImport.update({
   path: '/alertas',
   getParentRoute: () => AdminRoute,
 } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DashboardProfessorTurmasIdRoute =
   DashboardProfessorTurmasIdRouteImport.update({
     id: '/$id',
@@ -605,6 +627,17 @@ const AdminAlertasAlertIdRoute = AdminAlertasAlertIdRouteImport.update({
   id: '/$alertId',
   path: '/$alertId',
   getParentRoute: () => AdminAlertasRoute,
+} as any)
+const Char91DotmcpChar93InvokeToolToolRoute =
+  Char91DotmcpChar93InvokeToolToolRouteImport.update({
+    id: '/.mcp/invoke-tool/$tool',
+    path: '/.mcp/invoke-tool/$tool',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
@@ -646,6 +679,7 @@ export interface FileRoutesByFullPath {
   '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
   '/marketplace': typeof MarketplaceRoute
+  '/mcp': typeof McpRoute
   '/metas': typeof MetasRoute
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
@@ -671,6 +705,8 @@ export interface FileRoutesByFullPath {
   '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/automacoes': typeof AdminAutomacoesRoute
@@ -714,6 +750,8 @@ export interface FileRoutesByFullPath {
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
@@ -747,6 +785,7 @@ export interface FileRoutesByTo {
   '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
   '/marketplace': typeof MarketplaceRoute
+  '/mcp': typeof McpRoute
   '/metas': typeof MetasRoute
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
@@ -771,6 +810,8 @@ export interface FileRoutesByTo {
   '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/automacoes': typeof AdminAutomacoesRoute
@@ -814,6 +855,8 @@ export interface FileRoutesByTo {
   '/turma/$code': typeof TurmaCodeRoute
   '/admin': typeof AdminIndexRoute
   '/super-admin': typeof SuperAdminIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
@@ -849,6 +892,7 @@ export interface FileRoutesById {
   '/lives': typeof LivesRouteWithChildren
   '/marca': typeof MarcaRoute
   '/marketplace': typeof MarketplaceRoute
+  '/mcp': typeof McpRoute
   '/metas': typeof MetasRoute
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
@@ -874,6 +918,8 @@ export interface FileRoutesById {
   '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/automacoes': typeof AdminAutomacoesRoute
@@ -917,6 +963,8 @@ export interface FileRoutesById {
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
@@ -953,6 +1001,7 @@ export interface FileRouteTypes {
     | '/lives'
     | '/marca'
     | '/marketplace'
+    | '/mcp'
     | '/metas'
     | '/missoes'
     | '/notificacoes'
@@ -978,6 +1027,8 @@ export interface FileRouteTypes {
     | '/termos'
     | '/turmas'
     | '/unauthorized'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/automacoes'
@@ -1021,6 +1072,8 @@ export interface FileRouteTypes {
     | '/turma/$code'
     | '/admin/'
     | '/super-admin/'
+    | '/.lovable/oauth/consent'
+    | '/.mcp/invoke-tool/$tool'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
@@ -1054,6 +1107,7 @@ export interface FileRouteTypes {
     | '/lives'
     | '/marca'
     | '/marketplace'
+    | '/mcp'
     | '/metas'
     | '/missoes'
     | '/notificacoes'
@@ -1078,6 +1132,8 @@ export interface FileRouteTypes {
     | '/termos'
     | '/turmas'
     | '/unauthorized'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/automacoes'
@@ -1121,6 +1177,8 @@ export interface FileRouteTypes {
     | '/turma/$code'
     | '/admin'
     | '/super-admin'
+    | '/.lovable/oauth/consent'
+    | '/.mcp/invoke-tool/$tool'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
@@ -1155,6 +1213,7 @@ export interface FileRouteTypes {
     | '/lives'
     | '/marca'
     | '/marketplace'
+    | '/mcp'
     | '/metas'
     | '/missoes'
     | '/notificacoes'
@@ -1180,6 +1239,8 @@ export interface FileRouteTypes {
     | '/termos'
     | '/turmas'
     | '/unauthorized'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/admin/alertas'
     | '/admin/analytics'
     | '/admin/automacoes'
@@ -1223,6 +1284,8 @@ export interface FileRouteTypes {
     | '/turma/$code'
     | '/admin/'
     | '/super-admin/'
+    | '/.lovable/oauth/consent'
+    | '/.mcp/invoke-tool/$tool'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
@@ -1258,6 +1321,7 @@ export interface RootRouteChildren {
   LivesRoute: typeof LivesRouteWithChildren
   MarcaRoute: typeof MarcaRoute
   MarketplaceRoute: typeof MarketplaceRoute
+  McpRoute: typeof McpRoute
   MetasRoute: typeof MetasRoute
   MissoesRoute: typeof MissoesRoute
   NotificacoesRoute: typeof NotificacoesRoute
@@ -1283,10 +1347,14 @@ export interface RootRouteChildren {
   TermosRoute: typeof TermosRoute
   TurmasRoute: typeof TurmasRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
+  Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   AdminLoginRoute: typeof AdminLoginRoute
   CursoSlugRoute: typeof CursoSlugRoute
   InviteCodeRoute: typeof InviteCodeRoute
   TurmaCodeRoute: typeof TurmaCodeRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
   ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -1467,6 +1535,13 @@ declare module '@tanstack/react-router' {
       path: '/metas'
       fullPath: '/metas'
       preLoaderRoute: typeof MetasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marketplace': {
@@ -1952,6 +2027,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAlertasRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/list-tools': {
+      id: '/.mcp/list-tools'
+      path: '/.mcp/list-tools'
+      fullPath: '/.mcp/list-tools'
+      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard-professor/turmas/$id': {
       id: '/dashboard-professor/turmas/$id'
       path: '/$id'
@@ -1979,6 +2068,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/alertas/$alertId'
       preLoaderRoute: typeof AdminAlertasAlertIdRouteImport
       parentRoute: typeof AdminAlertasRoute
+    }
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
@@ -2196,6 +2299,7 @@ const rootRouteChildren: RootRouteChildren = {
   LivesRoute: LivesRouteWithChildren,
   MarcaRoute: MarcaRoute,
   MarketplaceRoute: MarketplaceRoute,
+  McpRoute: McpRoute,
   MetasRoute: MetasRoute,
   MissoesRoute: MissoesRoute,
   NotificacoesRoute: NotificacoesRoute,
@@ -2221,10 +2325,15 @@ const rootRouteChildren: RootRouteChildren = {
   TermosRoute: TermosRoute,
   TurmasRoute: TurmasRoute,
   UnauthorizedRoute: UnauthorizedRoute,
+  Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   AdminLoginRoute: AdminLoginRoute,
   CursoSlugRoute: CursoSlugRoute,
   InviteCodeRoute: InviteCodeRoute,
   TurmaCodeRoute: TurmaCodeRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
   ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
@@ -2232,3 +2341,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
