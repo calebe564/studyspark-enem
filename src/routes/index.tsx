@@ -50,6 +50,49 @@ function Landing() {
     }
   }, [authLoading, user]);
 
+  // Tracking de conversão: cliques em CTAs + visualização de seções
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const main = document.getElementById("main-content");
+    if (!main) return;
+
+    // Delegação de clique em qualquer elemento marcado com data-track-cta
+    const onClick = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      const el = target?.closest<HTMLElement>("[data-track-cta]");
+      if (!el) return;
+      const source = el.dataset.trackCta || "unknown_cta";
+      const destination = el.dataset.trackDestination || el.getAttribute("href") || undefined;
+      trackCta(source, { from: window.location.pathname, destination });
+      if (destination === "/diagnostico") {
+        trackFunnelStep("diagnostic_started", { context: "geral", source });
+      }
+    };
+    main.addEventListener("click", onClick);
+
+    // Observador de seções: dispara section_view (uma vez por sessão)
+    const sections = main.querySelectorAll<HTMLElement>("[data-track-section]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+            const name = (entry.target as HTMLElement).dataset.trackSection || "unknown";
+            trackSectionView(name);
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: [0.4] },
+    );
+    sections.forEach((s) => observer.observe(s));
+
+    return () => {
+      main.removeEventListener("click", onClick);
+      observer.disconnect();
+    };
+  }, [authLoading, user]);
+
+
   useEffect(() => {
     if (authLoading || subLoading) return;
     if (user && !isActive) {
