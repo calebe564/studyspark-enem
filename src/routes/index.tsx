@@ -386,7 +386,7 @@ function Pain() {
               </div>
               <div>
                 <div className="text-[11px] uppercase tracking-wider font-bold text-primary">Depois</div>
-                <h3 className="font-bold text-lg">Com plano da Norta</h3>
+                <h3 className="font-bold text-lg">Com plano da PROVAZ</h3>
               </div>
             </div>
             <ul className="space-y-3">
