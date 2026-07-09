@@ -33,6 +33,8 @@ async function resolvePostLoginDestination(fallback?: string): Promise<string> {
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>) => ({
     redirect: typeof search.redirect === "string" ? search.redirect : undefined,
+    email: typeof search.email === "string" ? search.email : undefined,
+    name: typeof search.name === "string" ? search.name : undefined,
   }),
   head: () => ({
     meta: [
