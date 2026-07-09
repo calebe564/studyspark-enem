@@ -203,6 +203,13 @@
                  0 8px 24px -16px rgba(15, 27, 61, 0.12);
   --shadow-neon: 0 0 0 1px rgba(46, 62, 232, 0.25);
 
+  /* Chart palette — PROVAZ */
+  --chart-1: #2E3EE8; /* primary blue */
+  --chart-2: #5B2AE8; /* violet */
+  --chart-3: #F26B2A; /* zuri orange */
+  --chart-4: #22C55E; /* success green */
+  --chart-5: #0EA5E9; /* sky accent */
+
   --glass-bg: rgba(255, 255, 255, 0.72);
   --glass-border: rgba(46, 62, 232, 0.08);
 }
