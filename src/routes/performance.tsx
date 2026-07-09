@@ -121,8 +121,8 @@ function PerformancePage() {
 
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-border/50">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_oklch(0.7_0.2_240/0.18),_transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_oklch(0.7_0.2_320/0.12),_transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_color-mix(in_oklab,var(--chart-1)_18%,transparent),_transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_color-mix(in_oklab,var(--chart-2)_12%,transparent),_transparent_60%)]" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
@@ -224,7 +224,7 @@ function PerformancePage() {
               </div>
               <div className="flex gap-3 text-xs">
                 <span className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-primary" />Questões</span>
-                <span className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-fuchsia-500" />Acerto %</span>
+                <span className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-[var(--chart-2)]" />Acerto %</span>
               </div>
             </div>
             <div className="h-64">
@@ -242,7 +242,7 @@ function PerformancePage() {
             </div>
           </Card>
 
-          <Card className="p-6 bg-gradient-to-br from-primary/5 via-card to-fuchsia-500/5">
+          <Card className="p-6 bg-gradient-to-br from-primary/5 via-card to-[color-mix(in_oklab,var(--chart-2)_10%,transparent)]">
             <h2 className="font-display text-xl font-bold mb-4">Resumo da semana</h2>
             <div className="space-y-4">
               <SummaryRow icon={BookOpen} label="Questões" value={totalQuestions} tint="text-fuchsia-500" />
