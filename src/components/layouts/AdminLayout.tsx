@@ -62,7 +62,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-[#070A14] text-white antialiased flex">
       <aside className="w-64 shrink-0 border-r border-white/5 bg-gradient-to-b from-[#0B0F1E] to-[#070A14] flex flex-col">
         <div className="px-5 py-5 border-b border-white/5 flex items-center gap-2.5">
-          <Logo iconSize={32} />
+          <Logo iconSize={44} />
           <div className="leading-tight">
             <div className="font-display font-bold text-sm text-white/90">Console Executivo</div>
           </div>

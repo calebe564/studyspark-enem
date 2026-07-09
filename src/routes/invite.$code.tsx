@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Sparkles, Gift, Users, Crown, ArrowRight, CheckCircle2 } from "lucide-react";
-import { NortaIcon } from "@/components/Logo";
+import { ProvazIcon } from "@/components/Logo";
 
 export const Route = createFileRoute("/invite/$code")({
   component: InvitePage,
@@ -92,7 +92,7 @@ function InvitePage() {
       </Card>
 
       <div className="mt-6 flex items-center gap-2 text-muted-foreground text-xs">
-        <NortaIcon size={20} /> PROVAZ · Direção para a Aprovação
+        <ProvazIcon size={28} /> PROVAZ · Direção para a Aprovação
       </div>
     </div>
   );

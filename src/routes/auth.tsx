@@ -164,7 +164,7 @@ function AuthPage() {
       <section className="max-w-md mx-auto px-4 py-8 sm:py-12">
         <Card className="p-5 sm:p-8">
           <div className="flex justify-center mb-4 sm:mb-6">
-            <Logo iconSize={40} imgClassName="!h-10 sm:!h-12" />
+            <Logo iconSize={56} imgClassName="!h-14 sm:!h-16" />
           </div>
           <h1 className="text-2xl font-bold text-center mb-1">
             {mode === "signin" ? "Entrar" : "Criar conta"}
