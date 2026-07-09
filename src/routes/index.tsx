@@ -383,7 +383,7 @@ function Pain() {
     "Foco no que mais cai no ENEM, sem perder tempo",
   ];
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
+    <section data-track-section="pain" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
       <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-destructive/10 text-destructive text-xs font-semibold mb-4">
           A DIFERENÇA É BRUTAL
