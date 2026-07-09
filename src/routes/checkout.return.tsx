@@ -169,7 +169,7 @@ function CheckoutReturn() {
         setTimeout(() => navigate({ to: "/dashboard" }), 3000);
       }
     })();
-  }, [sessionId, user, authLoading, fetchStatus, navigate, source, from, plan]);
+  }, [sessionId, user, authLoading, fetchStatus, navigate, source, from, plan, refreshSubscription]);
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-background to-primary/5">
