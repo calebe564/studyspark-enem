@@ -226,7 +226,7 @@ function StickyDiagnosticCTA() {
           </div>
         </div>
         <Button size="lg" className="bg-gradient-cta shadow-glow h-11 sm:h-12 px-4 sm:px-6 text-sm sm:text-base font-semibold shrink-0" asChild>
-          <Link to="/diagnostico">
+          <Link to="/diagnostico" data-track-cta="sticky_cta" data-track-destination="/diagnostico">
             Começar <ChevronRight className="w-4 h-4 ml-1" />
           </Link>
         </Button>
