@@ -15,6 +15,7 @@ import {
   ArrowRight,
   PartyPopper,
 } from "lucide-react";
+import { TeacherLayout } from "@/components/layouts/TeacherLayout";
 
 export const Route = createFileRoute("/dashboard-professor/boas-vindas")({
   component: TeacherOnboarding,
