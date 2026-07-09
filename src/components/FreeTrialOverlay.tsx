@@ -48,7 +48,11 @@ function daysSince(iso: string | null | undefined): number {
 export function FreeTrialOverlay() {
   const { user, loading: authLoading } = useAuth();
   const { isPremium, loading: subLoading } = useSubscription();
+  const { hasAnyRole, loading: rolesLoading } = useRoles();
   const location = useLocation();
+
+  // Papéis com acesso operacional à plataforma não devem cair no paywall.
+  const isStaff = hasAnyRole(["teacher", "moderator", "admin", "super_admin"]);
 
   const created = user?.created_at ?? null;
   const days = useMemo(() => daysSince(created), [created]);
@@ -57,7 +61,7 @@ export function FreeTrialOverlay() {
   const allowed = isPathAllowed(location.pathname);
 
   const shouldBlock =
-    !authLoading && !subLoading && !!user && !isPremium && isExpired && !allowed;
+    !authLoading && !subLoading && !rolesLoading && !!user && !isPremium && !isStaff && isExpired && !allowed;
 
   // Travar scroll do body enquanto bloqueio estiver ativo.
   useEffect(() => {
