@@ -332,7 +332,7 @@ function Hero() {
               {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-warning text-warning" />)}
               <span className="ml-1 font-medium text-foreground">4.9</span> · +12k avaliações
             </div>
-          </div>
+        </AnimatedGroup>
         </div>
       </div>
     </section>
