@@ -24,7 +24,7 @@ import {
 
 export const Route = createFileRoute("/super-admin/marketing")({
   component: MarketingHub,
-  head: () => ({ meta: [{ title: "Central de Marketing · Norta" }, { name: "robots", content: "noindex,nofollow" }] }),
+  head: () => ({ meta: [{ title: "Central de Marketing · PROVAZ" }, { name: "robots", content: "noindex,nofollow" }] }),
 });
 
 type Tab = "dashboard" | "campanhas" | "cupons" | "landings" | "envios" | "leads";

@@ -200,7 +200,7 @@ export default function MarcaPage() {
               <div className="font-display text-4xl md:text-7xl font-black text-white leading-[0.95] max-w-4xl">
                 "{slogans[picked].text}"
               </div>
-              <div className="mt-8 text-xs tracking-[0.3em] text-slate-500">— NORTA · NA {String(picked+1).padStart(2,"0")}/{String(slogans.length).padStart(2,"0")}</div>
+              <div className="mt-8 text-xs tracking-[0.3em] text-slate-500">— PROVAZ · PZ {String(picked+1).padStart(2,"0")}/{String(slogans.length).padStart(2,"0")}</div>
             </div>
           </Card>
 

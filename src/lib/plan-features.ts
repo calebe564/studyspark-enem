@@ -55,7 +55,7 @@ const ELITE_FEATURES: FeatureKey[] = [
 export const PLANS: Record<PlanTier, PlanDefinition> = {
   free: {
     tier: "free",
-    label: "Norta Free",
+    label: "PROVAZ Free",
     features: new Set(FREE_FEATURES),
     limits: {
       coursesPerMonth: 3,
@@ -77,7 +77,7 @@ export const PLANS: Record<PlanTier, PlanDefinition> = {
   },
   elite: {
     tier: "elite",
-    label: "Norta Elite",
+    label: "PROVAZ Elite",
     features: new Set(ELITE_FEATURES),
     limits: {
       coursesPerMonth: -1,
@@ -92,7 +92,7 @@ const TIER_RANK: Record<PlanTier, number> = { free: 0, premium: 1, elite: 2 };
 
 /**
  * Resolve o tier do plano a partir do slug salvo em `subscriptions.plan`
- * e do estado de assinatura. Aceita slugs variados: "premium", "norta_premium",
+ * e do estado de assinatura. Aceita slugs variados: "premium", "provaz_premium",
  * "premium_annual", "elite_monthly", etc.
  */
 export function resolvePlanTier(

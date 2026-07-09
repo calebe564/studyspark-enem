@@ -70,6 +70,6 @@ export function Logo({ className = "", iconSize = 36, imgClassName = "", iconOnl
 }
 
 // Aliases de compatibilidade — mantidos para não quebrar imports existentes.
-export const NortaAcademyIcon = ProvazIcon;
+export const PROVAZIcon = ProvazIcon;
 export const NortaIcon = ProvazIcon;
 export const BomEstudoIcon = ProvazIcon;

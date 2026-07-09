@@ -15,7 +15,7 @@ import { getTeacherBySlug, type Course } from "@/lib/marketplace.functions";
 export const Route = createFileRoute("/professor/$slug")({
   head: () => ({
     meta: [
-      { title: "Professor — Norta Academy" },
+      { title: "Professor — PROVAZ" },
       { name: "description", content: "Perfil público do professor: bio, cursos, avaliações e selos." },
     ],
   }),
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/professor/$slug")({
 });
 
 const BADGE_META: Record<string, { label: string; cls: string }> = {
-  elite: { label: "Elite Norta Academy", cls: "bg-gradient-to-r from-yellow-500 to-orange-500 text-white" },
+  elite: { label: "Elite PROVAZ", cls: "bg-gradient-to-r from-yellow-500 to-orange-500 text-white" },
   destaque: { label: "Professor Destaque", cls: "bg-gradient-to-r from-primary to-accent text-white" },
   top_redacao: { label: "Top Redação", cls: "bg-rose-500 text-white" },
   especialista_tri: { label: "Especialista TRI", cls: "bg-blue-500 text-white" },

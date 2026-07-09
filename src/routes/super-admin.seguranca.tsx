@@ -21,7 +21,7 @@ export const Route = createFileRoute("/super-admin/seguranca")({
   component: SecurityAuditPage,
   head: () => ({
     meta: [
-      { title: "Segurança & Auditoria · Norta" },
+      { title: "Segurança & Auditoria · PROVAZ" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

@@ -27,13 +27,13 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "Conheça os planos Norta Free, Premium e Elite. Aulas, simulados ilimitados, correções de redação e IA integrada para sua aprovação no ENEM.",
+          "Conheça os planos PROVAZ Free, Premium e Elite. Aulas, simulados ilimitados, correções de redação e IA integrada para sua aprovação no ENEM.",
       },
       { property: "og:title", content: "Planos — PROVAZ" },
       {
         property: "og:description",
         content:
-          "Compare Norta Free, Premium e Elite. Comece grátis ou economize até 38% no plano anual.",
+          "Compare PROVAZ Free, Premium e Elite. Comece grátis ou economize até 38% no plano anual.",
       },
     ],
   }),
@@ -59,7 +59,7 @@ type Plan = {
 const FALLBACK_PLANS: Plan[] = [
   {
     key: "free",
-    name: "Norta Free",
+    name: "PROVAZ Free",
     icon: Sparkles,
     tagline: "Comece sua jornada hoje, sem pagar nada.",
     monthly: 0,
@@ -95,7 +95,7 @@ const FALLBACK_PLANS: Plan[] = [
   },
   {
     key: "elite",
-    name: "Norta Elite",
+    name: "PROVAZ Elite",
     icon: Crown,
     tagline: "A melhor experiência para acelerar sua aprovação.",
     monthly: 59.9,
@@ -488,7 +488,7 @@ function Pricing() {
               },
               {
                 q: "Como funciona a garantia de 7 dias?",
-                a: "Se em 7 dias você não amar a Norta, devolvemos 100% do valor pago — sem perguntas e sem burocracia.",
+                a: "Se em 7 dias você não amar a PROVAZ, devolvemos 100% do valor pago — sem perguntas e sem burocracia.",
               },
               {
                 q: "Qual a diferença entre Premium e Elite?",

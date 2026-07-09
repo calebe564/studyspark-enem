@@ -20,7 +20,7 @@ import {
 
 export const Route = createFileRoute("/super-admin/suporte")({
   component: SupportHub,
-  head: () => ({ meta: [{ title: "Central de Suporte · Norta" }, { name: "robots", content: "noindex,nofollow" }] }),
+  head: () => ({ meta: [{ title: "Central de Suporte · PROVAZ" }, { name: "robots", content: "noindex,nofollow" }] }),
 });
 
 const PIE = ["#22d3ee", "#8b5cf6", "#f59e0b", "#ef4444"];
