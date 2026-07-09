@@ -7,7 +7,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminRoute,
   head: () => ({
     meta: [
-      { title: "Admin · Norta Academy" },
+      { title: "Admin · PROVAZ" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

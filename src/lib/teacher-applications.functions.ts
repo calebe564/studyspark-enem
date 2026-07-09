@@ -403,12 +403,12 @@ export const reviewTeacherApplication = createServerFn({ method: "POST" })
         if (email) {
           try {
             const subject = isApproved
-              ? "Sua candidatura foi aprovada — Norta Academy"
-              : "Atualização sobre sua candidatura — Norta Academy";
+              ? "Sua candidatura foi aprovada — PROVAZ"
+              : "Atualização sobre sua candidatura — PROVAZ";
             const html = isApproved
               ? `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0F172A">
                   <h1 style="color:#10B981;margin:0 0 12px">Parabéns, ${firstName}! 🎉</h1>
-                  <p>Sua candidatura para professor(a) na <strong>Norta Academy</strong> foi <strong>aprovada</strong>.</p>
+                  <p>Sua candidatura para professor(a) na <strong>PROVAZ</strong> foi <strong>aprovada</strong>.</p>
                   <p>Já liberamos seu acesso ao <strong>Painel do Professor</strong>. Faça login e comece a criar suas turmas e aulas.</p>
                   <p style="margin:24px 0">
                     <a href="https://studyspark-enem.lovable.app/dashboard-professor" style="background:#10B981;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Acessar Painel do Professor</a>
@@ -417,7 +417,7 @@ export const reviewTeacherApplication = createServerFn({ method: "POST" })
                 </div>`
               : `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0F172A">
                   <h1 style="margin:0 0 12px">Olá, ${firstName}</h1>
-                  <p>Agradecemos o seu interesse em fazer parte da <strong>Norta Academy</strong>.</p>
+                  <p>Agradecemos o seu interesse em fazer parte da <strong>PROVAZ</strong>.</p>
                   <p>Após análise, sua candidatura <strong>não foi aprovada</strong> neste momento.</p>
                   ${data.review_notes ? `<p><strong>Observações da equipe:</strong><br/>${data.review_notes}</p>` : ""}
                   <p>Você poderá se candidatar novamente no futuro. Desejamos sucesso na sua jornada!</p>
@@ -500,7 +500,7 @@ export const requestApplicationCorrection = createServerFn({ method: "POST" })
       if (email) {
         const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0F172A">
             <h1 style="margin:0 0 12px">Olá, ${firstName}</h1>
-            <p>Estamos analisando sua candidatura para professor(a) na <strong>Norta Academy</strong> e precisamos de alguns ajustes antes de finalizar.</p>
+            <p>Estamos analisando sua candidatura para professor(a) na <strong>PROVAZ</strong> e precisamos de alguns ajustes antes de finalizar.</p>
             <p><strong>O que ajustar:</strong><br/>${data.review_notes}</p>
             <p style="margin:24px 0">
               <a href="https://studyspark-enem.lovable.app/aplicar-professor" style="background:#3B82F6;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Atualizar candidatura</a>
@@ -514,7 +514,7 @@ export const requestApplicationCorrection = createServerFn({ method: "POST" })
           },
           body: JSON.stringify({
             to: email,
-            subject: "Correção solicitada na sua candidatura — Norta Academy",
+            subject: "Correção solicitada na sua candidatura — PROVAZ",
             html,
           }),
         }).catch((e) => console.warn("[teacher-correction] email send failed", e));

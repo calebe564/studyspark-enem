@@ -36,7 +36,7 @@ export const Route = createFileRoute("/redacao")({
   ),
   head: () => ({
     meta: [
-      { title: "Redação Premium | Norta Academy" },
+      { title: "Redação Premium | PROVAZ" },
       { name: "description", content: "Envie sua redação e receba correção detalhada estilo ENEM com nota por competência e plano de evolução." },
     ],
   }),

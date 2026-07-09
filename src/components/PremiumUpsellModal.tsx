@@ -30,7 +30,7 @@ export function PremiumUpsellModal({ open, onClose }: Props) {
               <Lock className="w-3 h-3" /> SUA ASSINATURA ESTÁ INATIVA
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-3">
-              Reative o <span className="underline decoration-wavy decoration-white/60">Norta Academy Premium</span> e volte a evoluir hoje
+              Reative o <span className="underline decoration-wavy decoration-white/60">PROVAZ Premium</span> e volte a evoluir hoje
             </h2>
             <p className="text-white/90 text-sm sm:text-base max-w-lg">
               Seu acesso aos recursos completos está bloqueado. Desbloqueie em segundos e continue de onde parou.

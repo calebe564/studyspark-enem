@@ -14,7 +14,7 @@ import { SaPageHeader, SaCard } from "@/components/super-admin/SuperAdminSection
 
 export const Route = createFileRoute("/super-admin/alunos")({
   component: AlunosPage,
-  head: () => ({ meta: [{ title: "Gestão de Alunos · Norta" }] }),
+  head: () => ({ meta: [{ title: "Gestão de Alunos · PROVAZ" }] }),
 });
 
 type Filters = {

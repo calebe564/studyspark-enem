@@ -117,7 +117,7 @@ function FinanceiroPage() {
       doc.text("Relatório Financeiro", 40, 36);
       doc.setFontSize(10);
       doc.setFont("helvetica", "normal");
-      doc.text(`Norta Enterprise · gerado em ${new Date(report.generatedAt).toLocaleString("pt-BR")}`, 40, 56);
+      doc.text(`PROVAZ Enterprise · gerado em ${new Date(report.generatedAt).toLocaleString("pt-BR")}`, 40, 56);
 
       doc.setTextColor(0);
       doc.setFontSize(13);

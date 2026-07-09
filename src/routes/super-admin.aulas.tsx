@@ -7,7 +7,7 @@ export const Route = createFileRoute("/super-admin/aulas")({
     <SuperAdminSection
       eyebrow="Gestão · Aulas"
       title="Gestão de aulas"
-      description="Aulas ao vivo, gravações e biblioteca on-demand da Norta Academy."
+      description="Aulas ao vivo, gravações e biblioteca on-demand da PROVAZ."
       actions={[{ label: "Conteúdo & aulas", to: "/admin/conteudo", primary: true }]}
     >
       <SuperAdminCardGrid

@@ -57,7 +57,7 @@ export const Route = createFileRoute("/admin/marketing")({
   component: MarketingHub,
   head: () => ({
     meta: [
-      { title: "Marketing · CMO · Norta Academy" },
+      { title: "Marketing · CMO · PROVAZ" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

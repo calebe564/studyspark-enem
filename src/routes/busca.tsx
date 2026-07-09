@@ -10,9 +10,9 @@ import { Badge } from "@/components/ui/badge";
 export const Route = createFileRoute("/busca")({
   head: () => ({
     meta: [
-      { title: "Busca Inteligente — Norta Academy" },
+      { title: "Busca Inteligente — PROVAZ" },
       { name: "description", content: "Encontre aulas, questões, simulados, redações e revisões em segundos." },
-      { property: "og:title", content: "Busca Inteligente — Norta Academy" },
+      { property: "og:title", content: "Busca Inteligente — PROVAZ" },
       { property: "og:description", content: "Busca rápida com filtros, sugestões e histórico." },
     ],
   }),

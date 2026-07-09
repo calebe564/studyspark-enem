@@ -17,7 +17,7 @@ import { RequireAuth } from "@/components/RequireAuth";
 export const Route = createFileRoute("/ia")({
   head: () => ({
     meta: [
-      { title: "Lume — IA de Estudos · Norta Academy" },
+      { title: "Lume — IA de Estudos · PROVAZ" },
       { name: "description", content: "Converse com a Lume, sua IA pessoal de estudos. Ela conhece seu progresso, plano e meta para te ajudar de verdade." },
     ],
   }),

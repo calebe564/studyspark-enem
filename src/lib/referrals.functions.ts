@@ -139,7 +139,7 @@ export const getReferrerByCode = createServerFn({ method: "GET" })
       .maybeSingle();
     return {
       code: row.code,
-      display_name: prof?.display_name ?? "Estudante Norta Academy",
+      display_name: prof?.display_name ?? "Estudante PROVAZ",
       avatar_url: prof?.avatar_url ?? null,
       total_converted: stats?.total_converted ?? 0,
       badges: (stats?.badges as string[]) ?? [],
@@ -232,7 +232,7 @@ export const aiSuggestInviteMessages = createServerFn({ method: "POST" })
       .maybeSingle();
     const name = prof?.display_name ?? "Estudante";
 
-    const prompt = `Você é Lume IA do Norta Academy, plataforma EdTech para o ENEM.
+    const prompt = `Você é Lume IA do PROVAZ, plataforma EdTech para o ENEM.
 Gere 3 mensagens curtas (máx 240 caracteres cada) de convite que ${name} pode enviar para amigos.
 - Tom: jovem, animado, brasileiro, emoji.
 - Mensagem 1: WhatsApp (pessoal, urgente).
@@ -264,8 +264,8 @@ Responda APENAS JSON: {"messages":[{"channel":"whatsapp","text":"..."},{"channel
 
 function fallbackMessages() {
   return [
-    { channel: "whatsapp", text: "🚀 Tô estudando pro ENEM no Norta Academy e tá MUITO bom! Bora junto? Use meu link e ganha bônus: {{LINK}}" },
-    { channel: "social", text: "Quem tá na correria do ENEM 2026 precisa conhecer isso 👇 plano de estudos com IA, simulados e ranking. Entra pelo meu link: {{LINK}} #ENEM2026 #NortaAcademy" },
+    { channel: "whatsapp", text: "🚀 Tô estudando pro ENEM no PROVAZ e tá MUITO bom! Bora junto? Use meu link e ganha bônus: {{LINK}}" },
+    { channel: "social", text: "Quem tá na correria do ENEM 2026 precisa conhecer isso 👇 plano de estudos com IA, simulados e ranking. Entra pelo meu link: {{LINK}} #ENEM2026 #PROVAZ" },
     { channel: "generico", text: "Oi! Encontrei uma plataforma top pra estudar pro ENEM, com IA personalizada. Usa meu convite que liberamos benefícios extras: {{LINK}}" },
   ];
 }

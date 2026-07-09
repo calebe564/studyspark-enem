@@ -11,7 +11,7 @@ import { useAdmin } from "@/hooks/useAdmin";
 export const Route = createFileRoute("/admin/planos")({
   component: AdminPlanos,
   head: () => ({
-    meta: [{ title: "Planos · Admin · Norta" }, { name: "robots", content: "noindex,nofollow" }],
+    meta: [{ title: "Planos · Admin · PROVAZ" }, { name: "robots", content: "noindex,nofollow" }],
   }),
 });
 
@@ -322,7 +322,7 @@ function PlanEditor({
               />
             </Field>
             <Field label="Nome" required>
-              <input value={draft.name} onChange={(e) => set("name", e.target.value)} placeholder="Norta Premium" className="input" />
+              <input value={draft.name} onChange={(e) => set("name", e.target.value)} placeholder="PROVAZ Premium" className="input" />
             </Field>
           </div>
 

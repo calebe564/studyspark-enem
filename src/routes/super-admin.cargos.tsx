@@ -22,7 +22,7 @@ export const Route = createFileRoute("/super-admin/cargos")({
   component: RolesPage,
   head: () => ({
     meta: [
-      { title: "Cargos & Permissões · Norta" },
+      { title: "Cargos & Permissões · PROVAZ" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

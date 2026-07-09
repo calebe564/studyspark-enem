@@ -13,7 +13,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Redefinir senha — Norta Academy" },
+      { title: "Redefinir senha — PROVAZ" },
       { name: "description", content: "Defina uma nova senha para sua conta." },
     ],
   }),

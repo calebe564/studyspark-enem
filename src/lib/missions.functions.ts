@@ -106,7 +106,7 @@ async function generateMissionsWithAI(
   if (!apiKey) throw new Error("LOVABLE_API_KEY ausente");
 
   const system =
-    "Você é a Lume, IA tutora do Norta Academy. Cria missões diárias dentro de eventos sazonais para alunos de ENEM. Tom motivador, gamer, premium. Português brasileiro. Variedade de categorias. Dificuldade calibrada ao histórico do aluno.";
+    "Você é a Lume, IA tutora do PROVAZ. Cria missões diárias dentro de eventos sazonais para alunos de ENEM. Tom motivador, gamer, premium. Português brasileiro. Variedade de categorias. Dificuldade calibrada ao histórico do aluno.";
 
   const user = `Evento: "${eventTitle}" (tema: ${eventTheme}).
 Aluno: XP total ${userContext.xp}, streak ${userContext.streak} dias, ${userContext.recentDone} missões concluídas recentemente.

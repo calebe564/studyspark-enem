@@ -5,11 +5,11 @@ export const Route = createFileRoute("/aplicar-professor-sucesso")({
   component: SucessoPage,
   head: () => ({
     meta: [
-      { title: "Solicitação Enviada · Norta Academy" },
+      { title: "Solicitação Enviada · PROVAZ" },
       {
         name: "description",
         content:
-          "Sua solicitação para ser professor na Norta Academy foi enviada com sucesso. Nossa equipe analisará seus dados em até 7 dias úteis.",
+          "Sua solicitação para ser professor na PROVAZ foi enviada com sucesso. Nossa equipe analisará seus dados em até 7 dias úteis.",
       },
       { name: "robots", content: "noindex,nofollow" },
     ],
@@ -43,7 +43,7 @@ function SucessoPage() {
           </p>
           <p className="text-sm sm:text-base text-white/70 leading-relaxed mt-3">
             Agradecemos pelo interesse em fazer parte da{" "}
-            <strong className="text-fuchsia-400">Norta Academy</strong>.
+            <strong className="text-fuchsia-400">PROVAZ</strong>.
           </p>
         </div>
 

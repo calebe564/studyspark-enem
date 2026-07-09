@@ -3,7 +3,7 @@ import { RoleGuard } from "@/components/RoleGuard";
 
 export const Route = createFileRoute("/dashboard-aluno")({
   component: StudentDashboardRedirect,
-  head: () => ({ meta: [{ title: "Painel do Aluno · Norta Academy" }] }),
+  head: () => ({ meta: [{ title: "Painel do Aluno · PROVAZ" }] }),
 });
 
 function StudentDashboardRedirect() {

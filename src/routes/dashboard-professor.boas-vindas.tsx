@@ -20,7 +20,7 @@ export const Route = createFileRoute("/dashboard-professor/boas-vindas")({
   component: TeacherOnboarding,
   head: () => ({
     meta: [
-      { title: "Bem-vindo, Professor · Norta Academy" },
+      { title: "Bem-vindo, Professor · PROVAZ" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
@@ -76,7 +76,7 @@ const STEPS: Step[] = [
     id: "rules",
     title: "Leia as diretrizes do professor",
     description:
-      "Boas práticas pedagógicas, política de conteúdo e regras de pagamento da Norta Academy.",
+      "Boas práticas pedagógicas, política de conteúdo e regras de pagamento da PROVAZ.",
     icon: ShieldCheck,
     to: "/dashboard-professor",
     cta: "Ver diretrizes",
@@ -142,7 +142,7 @@ function OnboardingContent() {
               CADASTRO APROVADO
             </div>
             <h1 className="text-3xl sm:text-4xl font-display font-bold leading-tight">
-              Bem-vindo(a) à Norta Academy,{" "}
+              Bem-vindo(a) à PROVAZ,{" "}
               <span className="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">
                 {displayName}
               </span>

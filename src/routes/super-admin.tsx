@@ -16,7 +16,7 @@ export const Route = createFileRoute("/super-admin")({
   component: SuperAdminLayout,
   head: () => ({
     meta: [
-      { title: "Console Admin · Norta" },
+      { title: "Console Admin · PROVAZ" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
@@ -217,7 +217,7 @@ function Brand() {
     <div className="flex items-center gap-2.5">
       <Logo iconSize={32} />
       <div className="leading-tight">
-        <div className="text-[9.5px] tracking-[0.22em] font-bold text-[var(--sa-primary-hover)]">NORTA · ENTERPRISE</div>
+        <div className="text-[9.5px] tracking-[0.22em] font-bold text-[var(--sa-primary-hover)]">PROVAZ · ENTERPRISE</div>
         <div className="font-semibold text-[14px] text-[var(--sa-text)]">Console Admin</div>
       </div>
     </div>

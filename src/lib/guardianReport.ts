@@ -50,7 +50,7 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(22);
-  doc.text("Norta Academy", M, 40);
+  doc.text("PROVAZ", M, 40);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.setTextColor(200, 200, 210);
@@ -248,7 +248,7 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(130, 130, 140);
-    doc.text("Norta Academy · Direção para a Aprovação.", M, H - 24);
+    doc.text("PROVAZ · Direção para a Aprovação.", M, H - 24);
     doc.text(`Página ${p} de ${pages}`, W - M, H - 24, { align: "right" });
   }
 

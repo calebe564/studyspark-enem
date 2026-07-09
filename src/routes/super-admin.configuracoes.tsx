@@ -7,7 +7,7 @@ export const Route = createFileRoute("/super-admin/configuracoes")({
     <SuperAdminSection
       eyebrow="Plataforma · Configurações"
       title="Configurações da plataforma"
-      description="Parâmetros globais, integrações, IA, segurança e notificações da Norta Academy."
+      description="Parâmetros globais, integrações, IA, segurança e notificações da PROVAZ."
       actions={[{ label: "Abrir configurações", to: "/admin/configuracoes", primary: true }]}
     >
       <SuperAdminCardGrid

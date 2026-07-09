@@ -5,7 +5,7 @@ export const Route = createFileRoute("/professor")({
   component: ProfessorEntry,
   head: () => ({
     meta: [
-      { title: "Painel do Professor · Norta" },
+      { title: "Painel do Professor · PROVAZ" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

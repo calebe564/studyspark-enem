@@ -17,7 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/super-admin/dashboard-executivo")({
   component: ExecutiveDashboardPage,
-  head: () => ({ meta: [{ title: "Dashboard Executivo · Norta" }] }),
+  head: () => ({ meta: [{ title: "Dashboard Executivo · PROVAZ" }] }),
 });
 
 const fmtBRL = (cents: number) =>

@@ -23,7 +23,7 @@ export const Route = createFileRoute("/foco")({
   component: FocoPage,
   head: () => ({
     meta: [
-      { title: "Modo Foco — Norta Academy" },
+      { title: "Modo Foco — PROVAZ" },
       { name: "description", content: "Pomodoro, música ambiente e ambiente sem distrações para estudar." },
     ],
   }),
