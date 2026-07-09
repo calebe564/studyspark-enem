@@ -503,13 +503,29 @@ function SocialProof() {
   return (
     <section className="bg-gradient-card py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warning/15 text-warning-foreground text-xs font-semibold mb-4">
             <Star className="w-3 h-3 fill-current" /> +12.000 AVALIAÇÕES 5 ESTRELAS
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold">Histórias reais de quem <span className="text-gradient">passou</span></h2>
+          <p className="text-muted-foreground mt-3">Não é sorte. É plano.</p>
         </div>
-        <div className="grid md:grid-cols-2 gap-5 mb-10">
+
+        {/* Stats hero — números primeiro pra impacto imediato */}
+        <div className="grid grid-cols-3 gap-3 sm:gap-6 max-w-4xl mx-auto text-center mb-12">
+          {[
+            { v: "+50k", l: "alunos ativos" },
+            { v: "+180", l: "pontos de média" },
+            { v: "94%", l: "de aprovação" },
+          ].map(s => (
+            <Card key={s.l} className="p-4 sm:p-6 border-2 border-primary/10">
+              <div className="text-3xl sm:text-5xl font-display font-bold text-gradient">{s.v}</div>
+              <div className="text-[11px] sm:text-sm text-muted-foreground mt-1 font-medium">{s.l}</div>
+            </Card>
+          ))}
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-5">
           {t.map((x) => (
             <Card key={x.n} className="p-6 hover:shadow-glow transition-all">
               <div className="flex gap-1 mb-3">{[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-warning text-warning" />)}</div>
@@ -524,17 +540,11 @@ function SocialProof() {
             </Card>
           ))}
         </div>
-        <div className="grid grid-cols-3 gap-4 max-w-3xl mx-auto text-center">
-          {[
-            { v: "+50k", l: "alunos ativos" },
-            { v: "+180", l: "pontos de média" },
-            { v: "94%", l: "de aprovação" },
-          ].map(s => (
-            <div key={s.l}>
-              <div className="text-3xl md:text-4xl font-display font-bold text-gradient">{s.v}</div>
-              <div className="text-xs md:text-sm text-muted-foreground mt-1">{s.l}</div>
-            </div>
-          ))}
+
+        <div className="text-center mt-10">
+          <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
+            <Link to="/diagnostico">Quero ser o próximo aprovado <ArrowRight className="w-5 h-5 ml-1" /></Link>
+          </Button>
         </div>
       </div>
     </section>
