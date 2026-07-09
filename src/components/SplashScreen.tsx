@@ -34,7 +34,7 @@ export function SplashScreen() {
       className={`
         fixed inset-0 z-[9999]
         flex flex-col items-center justify-center
-        bg-[#F8FAFC]
+        bg-[#F7F8FC]
         transition-opacity duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]
         ${isExiting ? "pointer-events-none opacity-0" : "opacity-100"}
       `}
@@ -44,7 +44,7 @@ export function SplashScreen() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 50% 45%, rgba(37,99,235,0.10) 0%, transparent 60%)",
+            "radial-gradient(circle at 50% 45%, rgba(91,42,232,0.12) 0%, transparent 60%)",
         }}
       />
 
