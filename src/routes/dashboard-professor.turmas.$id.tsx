@@ -12,6 +12,7 @@ import {
   removeMember,
   updateClass,
 } from "@/lib/classes.functions";
+import { TeacherLayout } from "@/components/layouts/TeacherLayout";
 
 export const Route = createFileRoute("/dashboard-professor/turmas/$id")({
   component: () => (
