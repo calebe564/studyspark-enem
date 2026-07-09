@@ -24,11 +24,26 @@ export const Route = createFileRoute("/diagnostico")({
 });
 
 function Diagnostico() {
+  const { name: queryName, email: queryEmail } = Route.useSearch();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [generating, setGenerating] = useState(false);
+  const [prefill, setPrefill] = useState<{ name?: string; email?: string }>({});
   const navigate = useNavigate();
   const { setPlan } = useStudyPlan();
+
+  // Persiste e recupera nome/e-mail vindos do modal "Começar agora".
+  useEffect(() => {
+    const name = queryName || (typeof window !== "undefined" ? localStorage.getItem("provaz_diagnostic_name") || undefined : undefined);
+    const email = queryEmail || (typeof window !== "undefined" ? localStorage.getItem("provaz_diagnostic_email") || undefined : undefined);
+    if (name) {
+      try { localStorage.setItem("provaz_diagnostic_name", name); } catch {}
+    }
+    if (email) {
+      try { localStorage.setItem("provaz_diagnostic_email", email); } catch {}
+    }
+    setPrefill({ name, email });
+  }, [queryName, queryEmail]);
 
   // Funil: diagnóstico iniciado
   useEffect(() => {
