@@ -64,13 +64,18 @@ function Landing() {
     // Delegação de clique em qualquer elemento marcado com data-track-cta
     const onClick = (e: Event) => {
       const target = e.target as HTMLElement | null;
-      const el = target?.closest<HTMLElement>("[data-track-cta]");
+      const el = target?.closest<HTMLElement>("[data-track-cta], [data-open-start-modal]");
       if (!el) return;
-      const source = el.dataset.trackCta || "unknown_cta";
+      const source = el.dataset.trackCta || el.dataset.openStartModal || "unknown_cta";
       const destination = el.dataset.trackDestination || el.getAttribute("href") || undefined;
       trackCta(source, { from: window.location.pathname, destination });
       if (destination === "/diagnostico") {
         trackFunnelStep("diagnostic_started", { context: "geral", source });
+      }
+      if (el.hasAttribute("data-open-start-modal")) {
+        e.preventDefault();
+        setStartSource(el.dataset.openStartModal || "landing_start_now");
+        setShowStart(true);
       }
     };
     main.addEventListener("click", onClick);
