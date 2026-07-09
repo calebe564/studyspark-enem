@@ -23,14 +23,55 @@ export const Route = createFileRoute("/diagnostico")({
   component: Diagnostico,
 });
 
+const PROGRESS_STORAGE_KEY = "provaz_diagnostic_progress_v1";
+
+type PersistedProgress = {
+  answers: Record<string, number>;
+  step: number;
+  savedAt: number;
+};
+
+function loadProgress(): PersistedProgress | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as PersistedProgress;
+    if (!parsed || typeof parsed !== "object") return null;
+    if (typeof parsed.step !== "number" || !parsed.answers) return null;
+    // Só considera respostas ainda válidas para o QUIZ atual (ignora ids removidos).
+    const validIds = new Set(QUIZ.map((q) => q.id));
+    const filtered: Record<string, number> = {};
+    for (const [k, v] of Object.entries(parsed.answers)) {
+      if (validIds.has(k) && typeof v === "number") filtered[k] = v;
+    }
+    const answeredCount = Object.keys(filtered).length;
+    if (answeredCount === 0) return null;
+    const step = Math.min(Math.max(0, parsed.step), QUIZ.length - 1);
+    return { answers: filtered, step, savedAt: parsed.savedAt ?? Date.now() };
+  } catch {
+    return null;
+  }
+}
+
 function Diagnostico() {
   const { name: queryName, email: queryEmail } = Route.useSearch();
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [{ step, answers }, setProgress] = useState<{ step: number; answers: Record<string, number> }>(() => {
+    const restored = loadProgress();
+    return restored ? { step: restored.step, answers: restored.answers } : { step: 0, answers: {} };
+  });
+  const [resumed, setResumed] = useState<boolean>(() => !!loadProgress());
   const [generating, setGenerating] = useState(false);
   const [prefill, setPrefill] = useState<{ name?: string; email?: string }>({});
   const navigate = useNavigate();
   const { setPlan } = useStudyPlan();
+
+  const setStep = useCallback((updater: number | ((prev: number) => number)) => {
+    setProgress((prev) => ({
+      ...prev,
+      step: typeof updater === "function" ? (updater as (p: number) => number)(prev.step) : updater,
+    }));
+  }, []);
 
   // Persiste e recupera nome/e-mail vindos do modal "Começar agora".
   useEffect(() => {
@@ -45,9 +86,31 @@ function Diagnostico() {
     setPrefill({ name, email });
   }, [queryName, queryEmail]);
 
+  // Auto-save: grava respostas + step atual sempre que qualquer um mudar.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (generating) return;
+    try {
+      if (Object.keys(answers).length === 0) {
+        localStorage.removeItem(PROGRESS_STORAGE_KEY);
+        return;
+      }
+      const payload: PersistedProgress = { answers, step, savedAt: Date.now() };
+      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      /* quota / disabled storage — ignora */
+    }
+  }, [answers, step, generating]);
+
   // Funil: diagnóstico iniciado
   useEffect(() => {
     trackFunnelStep("diagnostic_started", { context: "geral", source: "diagnostico" });
+  }, []);
+
+  const resetProgress = useCallback(() => {
+    try { localStorage.removeItem(PROGRESS_STORAGE_KEY); } catch {}
+    setProgress({ step: 0, answers: {} });
+    setResumed(false);
   }, []);
 
   const total = QUIZ.length;
@@ -57,9 +120,11 @@ function Diagnostico() {
 
   const choose = (weight: number) => {
     const next = { ...answers, [q.id]: weight };
-    setAnswers(next);
-    if (step < total - 1) {
-      setTimeout(() => setStep(step + 1), 150);
+    const isLast = step >= total - 1;
+    setProgress({ answers: next, step });
+    setResumed(false);
+    if (!isLast) {
+      setTimeout(() => setStep((s) => Math.min(total - 1, s + 1)), 150);
     } else {
       setGenerating(true);
       const plan = generatePlan(next);
@@ -101,12 +166,16 @@ function Diagnostico() {
         recommendedSection,
       });
 
+      // Diagnóstico concluído: limpa progresso salvo para não "colar" na próxima tentativa.
+      try { localStorage.removeItem(PROGRESS_STORAGE_KEY); } catch {}
+
       setTimeout(() => {
         setPlan(plan, next);
         navigate({ to: "/resultado" });
       }, 1200);
     }
   };
+
 
   return (
     <div className="min-h-screen">
@@ -132,6 +201,20 @@ function Diagnostico() {
                   <Sparkles className="w-4 h-4" />
                   Vamos lá, {prefill.name}! 💪
                 </div>
+              </div>
+            )}
+            {resumed && (
+              <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm animate-[fade-up_0.4s_ease-out]">
+                <span className="text-muted-foreground">
+                  Retomamos de onde você parou — <strong className="text-foreground">pergunta {step + 1}</strong>.
+                </span>
+                <button
+                  type="button"
+                  onClick={resetProgress}
+                  className="font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                >
+                  Recomeçar
+                </button>
               </div>
             )}
             <div className="mb-6">
