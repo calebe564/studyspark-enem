@@ -277,7 +277,11 @@ function Resultado() {
               <Button size="lg" className="h-14 px-8 bg-white text-primary hover:bg-white/90 font-bold text-base w-full sm:w-auto shadow-xl" asChild>
                 <Link
                   to="/auth"
-                  search={user ? undefined : { redirect: "/onboarding", email: leadEmail || undefined }}
+                  search={
+                    user
+                      ? undefined
+                      : { redirect: "/onboarding", email: leadEmail || undefined, name: leadName || undefined }
+                  }
                 >
                   <Sparkles className="w-5 h-5 mr-2" />
                   {user ? "Configurar meu plano" : "Criar conta grátis e salvar plano"}
