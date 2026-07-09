@@ -45,14 +45,20 @@ function daysSince(iso: string | null | undefined): number {
  *
  * Sem botão de fechar. Única ação: atualizar plano.
  */
+const STAFF_ROLES = ["teacher", "moderator", "admin", "super_admin"] as const;
+
 export function FreeTrialOverlay() {
   const { user, loading: authLoading } = useAuth();
   const { isPremium, loading: subLoading } = useSubscription();
-  const { hasAnyRole, loading: rolesLoading } = useRoles();
+  const { roles, hasAnyRole, loading: rolesLoading } = useRoles();
   const location = useLocation();
 
-  // Papéis com acesso operacional à plataforma não devem cair no paywall.
-  const isStaff = hasAnyRole(["teacher", "moderator", "admin", "super_admin"]);
+  // Regra baseada em PAPEL, não em assinatura:
+  // qualquer usuário com papel operacional (professor/moderador/admin/super_admin)
+  // é liberado independentemente do status de assinatura. Só alunos
+  // (student ou usuários sem papel resolvido ainda) passam pela trial.
+  const isStaff = hasAnyRole([...STAFF_ROLES]);
+  const rolesResolved = !rolesLoading && roles.length > 0;
 
   const created = user?.created_at ?? null;
   const days = useMemo(() => daysSince(created), [created]);
@@ -60,8 +66,18 @@ export function FreeTrialOverlay() {
   const isExpired = !!user && days >= FREE_TRIAL_DAYS;
   const allowed = isPathAllowed(location.pathname);
 
+  // Fail-safe: enquanto os papéis não chegarem, NÃO bloqueamos —
+  // evita flash de paywall para staff em navegação/refresh.
   const shouldBlock =
-    !authLoading && !subLoading && !rolesLoading && !!user && !isPremium && !isStaff && isExpired && !allowed;
+    !authLoading &&
+    !subLoading &&
+    !rolesLoading &&
+    rolesResolved &&
+    !!user &&
+    !isPremium &&
+    !isStaff &&
+    isExpired &&
+    !allowed;
 
   // Travar scroll do body enquanto bloqueio estiver ativo.
   useEffect(() => {
