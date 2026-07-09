@@ -94,9 +94,9 @@ export function SplashScreen() {
             ${isExiting ? "opacity-0" : ""}
           `}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB] animate-[bounce-soft_1.2s_ease-in-out_infinite]" />
-          <span className="h-1.5 w-1.5 rounded-full bg-[#60A5FA] animate-[bounce-soft_1.2s_ease-in-out_infinite_150ms]" />
-          <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB] animate-[bounce-soft_1.2s_ease-in-out_infinite_300ms]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#2E3EE8] animate-[bounce-soft_1.2s_ease-in-out_infinite]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#5B2AE8] animate-[bounce-soft_1.2s_ease-in-out_infinite_150ms]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#F26B2A] animate-[bounce-soft_1.2s_ease-in-out_infinite_300ms]" />
         </div>
       </div>
     </div>
