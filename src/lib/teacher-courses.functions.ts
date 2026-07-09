@@ -1,0 +1,408 @@
+// Gestão de cursos escopada ao professor autenticado.
+// Cada operação exige que o professor seja o dono (teacher_id = userId) ou admin.
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+
+const COURSE_STATUSES = ["draft", "published", "archived"] as const;
+
+function slugify(input: string): string {
+  return (
+    input
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9\s-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-")
+      .slice(0, 80) || `curso-${Date.now()}`
+  );
+}
+
+async function assertCourseOwner(courseId: string, userId: string) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("courses")
+    .select("teacher_id")
+    .eq("id", courseId)
+    .maybeSingle();
+  if (error) throw new Response(error.message, { status: 500 });
+  if (!data) throw new Response("Curso não encontrado", { status: 404 });
+  if (data.teacher_id !== userId) {
+    // permitir admins
+    const { data: roles } = await supabaseAdmin
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", userId);
+    const isAdmin = (roles ?? []).some((r) =>
+      ["admin", "super_admin"].includes(r.role as string),
+    );
+    if (!isAdmin) throw new Response("Sem permissão", { status: 403 });
+  }
+}
+
+// ============================================================
+// LISTA
+// ============================================================
+
+export const listMyCourses = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        search: z.string().trim().max(120).optional(),
+        status: z.enum([...COURSE_STATUSES, "all"]).default("all"),
+      })
+      .parse(d ?? {}),
+  )
+  .handler(async ({ context, data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    let q = supabaseAdmin
+      .from("courses")
+      .select("*")
+      .eq("teacher_id", context.userId)
+      .order("updated_at", { ascending: false });
+    if (data.status !== "all") q = q.eq("status", data.status);
+    if (data.search) q = q.ilike("title", `%${data.search}%`);
+    const { data: rows, error } = await q.limit(200);
+    if (error) throw new Response(error.message, { status: 500 });
+    return { courses: rows ?? [] };
+  });
+
+export const getMyCourseTree = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ courseId: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    await assertCourseOwner(data.courseId, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const [course, modules, lessons] = await Promise.all([
+      supabaseAdmin.from("courses").select("*").eq("id", data.courseId).maybeSingle(),
+      supabaseAdmin
+        .from("course_modules")
+        .select("*")
+        .eq("course_id", data.courseId)
+        .order("order_index"),
+      supabaseAdmin
+        .from("course_lessons")
+        .select("*")
+        .eq("course_id", data.courseId)
+        .order("order_index"),
+    ]);
+    if (course.error) throw new Response(course.error.message, { status: 500 });
+    if (!course.data) throw new Response("Curso não encontrado", { status: 404 });
+    return {
+      course: course.data,
+      modules: modules.data ?? [],
+      lessons: lessons.data ?? [],
+    };
+  });
+
+// ============================================================
+// CURSOS
+// ============================================================
+
+export const createMyCourse = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        title: z.string().trim().min(2).max(160),
+        subject: z.string().trim().min(2).max(80),
+        level: z.enum(["iniciante", "intermediario", "avancado"]).default("iniciante"),
+        description: z.string().trim().max(4000).optional(),
+        is_free: z.boolean().default(true),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const base = slugify(data.title);
+    let slug = base;
+    let i = 1;
+    while (true) {
+      const { data: ex } = await supabaseAdmin
+        .from("courses")
+        .select("id")
+        .eq("slug", slug)
+        .maybeSingle();
+      if (!ex) break;
+      slug = `${base}-${++i}`;
+      if (i > 50) break;
+    }
+    const { data: row, error } = await supabaseAdmin
+      .from("courses")
+      .insert({
+        teacher_id: context.userId,
+        slug,
+        title: data.title,
+        subject: data.subject,
+        level: data.level,
+        description: data.description ?? null,
+        is_free: data.is_free,
+        price_cents: 0,
+        status: "draft",
+      })
+      .select()
+      .single();
+    if (error) throw new Response(error.message, { status: 500 });
+    return { course: row };
+  });
+
+export const updateMyCourse = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        id: z.string().uuid(),
+        title: z.string().trim().min(2).max(160).optional(),
+        subtitle: z.string().trim().max(200).optional().nullable(),
+        description: z.string().trim().max(8000).optional().nullable(),
+        subject: z.string().trim().max(80).optional(),
+        level: z.enum(["iniciante", "intermediario", "avancado"]).optional(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await assertCourseOwner(data.id, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { id, ...patch } = data;
+    const { error } = await supabaseAdmin.from("courses").update(patch).eq("id", id);
+    if (error) throw new Response(error.message, { status: 500 });
+    return { ok: true };
+  });
+
+export const setMyCourseStatus = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z.object({ id: z.string().uuid(), status: z.enum(COURSE_STATUSES) }).parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await assertCourseOwner(data.id, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const patch: Record<string, unknown> = { status: data.status };
+    if (data.status === "published") patch.published_at = new Date().toISOString();
+    const { error } = await supabaseAdmin.from("courses").update(patch).eq("id", data.id);
+    if (error) throw new Response(error.message, { status: 500 });
+    return { ok: true };
+  });
+
+export const deleteMyCourse = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    await assertCourseOwner(data.id, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("courses").delete().eq("id", data.id);
+    if (error) throw new Response(error.message, { status: 500 });
+    return { ok: true };
+  });
+
+// ============================================================
+// MÓDULOS
+// ============================================================
+
+export const createMyModule = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        course_id: z.string().uuid(),
+        title: z.string().trim().min(1).max(160),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await assertCourseOwner(data.course_id, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { count } = await supabaseAdmin
+      .from("course_modules")
+      .select("id", { count: "exact", head: true })
+      .eq("course_id", data.course_id);
+    const { data: row, error } = await supabaseAdmin
+      .from("course_modules")
+      .insert({
+        course_id: data.course_id,
+        title: data.title,
+        order_index: count ?? 0,
+      })
+      .select()
+      .single();
+    if (error) throw new Response(error.message, { status: 500 });
+    return { module: row };
+  });
+
+export const updateMyModule = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        id: z.string().uuid(),
+        title: z.string().trim().min(1).max(160).optional(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: mod, error: fErr } = await supabaseAdmin
+      .from("course_modules")
+      .select("course_id")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (fErr) throw new Response(fErr.message, { status: 500 });
+    if (!mod) throw new Response("Módulo não encontrado", { status: 404 });
+    await assertCourseOwner(mod.course_id, context.userId);
+    const { id, ...patch } = data;
+    const { error } = await supabaseAdmin.from("course_modules").update(patch).eq("id", id);
+    if (error) throw new Response(error.message, { status: 500 });
+    return { ok: true };
+  });
+
+export const deleteMyModule = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: mod } = await supabaseAdmin
+      .from("course_modules")
+      .select("course_id")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (!mod) throw new Response("Módulo não encontrado", { status: 404 });
+    await assertCourseOwner(mod.course_id, context.userId);
+    const { error } = await supabaseAdmin
+      .from("course_modules")
+      .delete()
+      .eq("id", data.id);
+    if (error) throw new Response(error.message, { status: 500 });
+    return { ok: true };
+  });
+
+// ============================================================
+// AULAS
+// ============================================================
+
+export const createMyLesson = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        course_id: z.string().uuid(),
+        module_id: z.string().uuid(),
+        title: z.string().trim().min(1).max(160),
+        video_url: z.string().url().optional().nullable(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await assertCourseOwner(data.course_id, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { count } = await supabaseAdmin
+      .from("course_lessons")
+      .select("id", { count: "exact", head: true })
+      .eq("module_id", data.module_id);
+    const { data: row, error } = await supabaseAdmin
+      .from("course_lessons")
+      .insert({
+        course_id: data.course_id,
+        module_id: data.module_id,
+        title: data.title,
+        video_url: data.video_url ?? null,
+        duration_seconds: 0,
+        is_preview: false,
+        order_index: count ?? 0,
+      })
+      .select()
+      .single();
+    if (error) throw new Response(error.message, { status: 500 });
+    return { lesson: row };
+  });
+
+export const updateMyLesson = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        id: z.string().uuid(),
+        title: z.string().trim().min(1).max(160).optional(),
+        description: z.string().trim().max(4000).optional().nullable(),
+        video_url: z.string().url().optional().nullable(),
+        duration_seconds: z.number().int().min(0).optional(),
+        is_published: z.boolean().optional(),
+        is_preview: z.boolean().optional(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: l } = await supabaseAdmin
+      .from("course_lessons")
+      .select("course_id")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (!l) throw new Response("Aula não encontrada", { status: 404 });
+    await assertCourseOwner(l.course_id, context.userId);
+    const { id, ...patch } = data;
+    const { error } = await supabaseAdmin.from("course_lessons").update(patch).eq("id", id);
+    if (error) throw new Response(error.message, { status: 500 });
+    return { ok: true };
+  });
+
+export const deleteMyLesson = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: l } = await supabaseAdmin
+      .from("course_lessons")
+      .select("course_id")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (!l) throw new Response("Aula não encontrada", { status: 404 });
+    await assertCourseOwner(l.course_id, context.userId);
+    const { error } = await supabaseAdmin
+      .from("course_lessons")
+      .delete()
+      .eq("id", data.id);
+    if (error) throw new Response(error.message, { status: 500 });
+    return { ok: true };
+  });
+
+// ============================================================
+// REORDER (drag-and-drop)
+// ============================================================
+
+export const reorderMyItems = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        course_id: z.string().uuid(),
+        table: z.enum(["course_modules", "course_lessons"]),
+        items: z
+          .array(
+            z.object({
+              id: z.string().uuid(),
+              order_index: z.number().int().min(0),
+              module_id: z.string().uuid().optional(),
+            }),
+          )
+          .min(1)
+          .max(500),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await assertCourseOwner(data.course_id, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const table = data.table;
+    const results = await Promise.all(
+      data.items.map((it) => {
+        const patch: Record<string, unknown> = { order_index: it.order_index };
+        if (table === "course_lessons" && it.module_id) patch.module_id = it.module_id;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        return (supabaseAdmin.from(table) as any).update(patch).eq("id", it.id);
+      }),
+    );
+    for (const r of results) if (r.error) throw new Response(r.error.message, { status: 500 });
+    return { ok: true };
+  });
