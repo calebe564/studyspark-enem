@@ -297,6 +297,15 @@ function Hero() {
                 </Link>
               </Button>
             </div>
+            <Button
+              type="button"
+              size="lg"
+              variant="outline"
+              className="w-full sm:w-auto h-14 sm:h-16 px-6 sm:px-8 text-base sm:text-lg font-semibold border-2"
+              data-open-start-modal="hero_start_now"
+            >
+              Começar agora
+            </Button>
           </div>
 
           <div className="text-xs sm:text-sm text-muted-foreground -mt-2">
