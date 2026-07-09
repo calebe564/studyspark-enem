@@ -142,7 +142,7 @@ function FinanceiroPage() {
           ["Valor reembolsado (30d)", fmtBRLcents(report.kpis.refundedCents30d)],
         ],
         styles: { fontSize: 9, cellPadding: 6 },
-        headStyles: { fillColor: [99, 102, 241], textColor: 255 },
+        headStyles: { fillColor: [46, 62, 232], textColor: 255 },
         alternateRowStyles: { fillColor: [248, 250, 252] },
       });
 
@@ -155,7 +155,7 @@ function FinanceiroPage() {
         head: [["Mês", "Receita (R$)"]],
         body: report.series.revenueMonthly.map((r) => [r.m, r.v.toLocaleString("pt-BR", { minimumFractionDigits: 2 })]),
         styles: { fontSize: 9, cellPadding: 5 },
-        headStyles: { fillColor: [99, 102, 241], textColor: 255 },
+        headStyles: { fillColor: [46, 62, 232], textColor: 255 },
       });
 
       y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 24;
@@ -174,16 +174,19 @@ function FinanceiroPage() {
           fmtBRL(t.amount),
         ]),
         styles: { fontSize: 8, cellPadding: 4 },
-        headStyles: { fillColor: [99, 102, 241], textColor: 255 },
+        headStyles: { fillColor: [46, 62, 232], textColor: 255 },
       });
 
-      // Footer
+      // Footer — PROVAZ brand line
       const pages = doc.getNumberOfPages();
       for (let i = 1; i <= pages; i++) {
         doc.setPage(i);
+        doc.setDrawColor(230, 232, 238);
+        doc.line(40, doc.internal.pageSize.getHeight() - 40, pageW - 40, doc.internal.pageSize.getHeight() - 40);
         doc.setFontSize(8);
         doc.setTextColor(120);
-        doc.text(`Página ${i} de ${pages} · Confidencial`, 40, doc.internal.pageSize.getHeight() - 24);
+        doc.text("PROVAZ · Direção para a Aprovação · Confidencial", 40, doc.internal.pageSize.getHeight() - 24);
+        doc.text(`Página ${i} de ${pages}`, pageW - 40, doc.internal.pageSize.getHeight() - 24, { align: "right" });
       }
 
       const stamp = new Date().toISOString().slice(0, 10);

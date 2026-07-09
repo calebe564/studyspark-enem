@@ -41,10 +41,11 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   const meta = PERIOD_META[period];
   const range = formatPeriodRange(period);
 
-  // Brand header
+  // Brand header — PROVAZ identity
   doc.setFillColor(15, 23, 42);
   doc.rect(0, 0, W, 90, "F");
-  doc.setFillColor(255, 90, 31);
+  // Accent bar: Royal Blue (PROVAZ)
+  doc.setFillColor(46, 62, 232);
   doc.rect(0, 88, W, 4, "F");
 
   doc.setTextColor(255, 255, 255);
@@ -54,10 +55,11 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.setTextColor(200, 200, 210);
-  doc.text("Painel do Responsável · Identidade NA.", M, 58);
+  doc.text("Painel do Responsável · Identidade PROVAZ.", M, 58);
 
   doc.setFontSize(9);
-  doc.setTextColor(255, 165, 100);
+  // Zuri Orange (#F26B2A)
+  doc.setTextColor(242, 107, 42);
   doc.text(meta.title.toUpperCase(), W - M, 40, { align: "right" });
   doc.setTextColor(220, 220, 230);
   doc.text(range, W - M, 58, { align: "right" });
@@ -116,7 +118,8 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   const pct = Math.min(100, Math.round((goalDone / goalTotal) * 100));
   doc.setFillColor(238, 240, 245);
   doc.roundedRect(M, y, W - M * 2, 14, 7, 7, "F");
-  doc.setFillColor(255, 90, 31);
+  // Progress fill: PROVAZ Royal Blue
+  doc.setFillColor(46, 62, 232);
   doc.roundedRect(M, y, ((W - M * 2) * pct) / 100, 14, 7, 7, "F");
   doc.setFontSize(9);
   doc.setTextColor(80, 80, 90);
@@ -145,7 +148,8 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
 
     doc.setFillColor(238, 240, 245);
     doc.roundedRect(M, y + 6, W - M * 2, 8, 4, 4, "F");
-    doc.setFillColor(99, 102, 241);
+    // Subject fill: PROVAZ Violet (#5B2AE8)
+    doc.setFillColor(91, 42, 232);
     doc.roundedRect(M, y + 6, (W - M * 2) * ratio, 8, 4, 4, "F");
     y += 26;
   });
@@ -206,7 +210,8 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   student.weekly.forEach((h, i) => {
     const bx = M + i * (barW + 8) + 4;
     const bh = (h / maxH) * (chartH - 10);
-    doc.setFillColor(168, 85, 247);
+    // Chart bars: PROVAZ Violet (#5B2AE8)
+    doc.setFillColor(91, 42, 232);
     doc.roundedRect(bx, chartTop + chartH - bh, barW, bh, 3, 3, "F");
     doc.setFontSize(8);
     doc.setTextColor(120, 120, 130);
@@ -252,6 +257,6 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
     doc.text(`Página ${p} de ${pages}`, W - M, H - 24, { align: "right" });
   }
 
-  const fileName = `bomestudo_${period}_${student.name.toLowerCase().replace(/\s+/g, "-")}.pdf`;
+  const fileName = `provaz_relatorio_${period}_${student.name.toLowerCase().replace(/\s+/g, "-")}.pdf`;
   doc.save(fileName);
 }
