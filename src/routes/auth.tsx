@@ -265,7 +265,7 @@ function AuthPage() {
           <Link to="/termos" className="text-primary underline">Termos de Uso</Link>{" "}
           e{" "}
           <Link to="/privacidade" className="text-primary underline">Política de Privacidade</Link>{" "}
-          da Norta Academy.
+          da PROVAZ.
         </p>
         <p className="text-xs text-muted-foreground text-center mt-2">
           Quer só testar? <Link to="/diagnostico" className="text-primary underline">Fazer diagnóstico sem login</Link>
