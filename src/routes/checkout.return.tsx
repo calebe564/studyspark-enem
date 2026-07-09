@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { getCheckoutSessionStatus } from "@/utils/payments.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { useAuth } from "@/hooks/useAuth";
+import { useSubscription } from "@/hooks/useSubscription";
 import { track, trackFunnelStep, resolveContext } from "@/lib/analytics";
 
 type ViewState =
@@ -33,6 +34,7 @@ function CheckoutReturn() {
   const { session_id: sessionId, source, from, plan } = Route.useSearch();
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
+  const { refresh: refreshSubscription } = useSubscription();
   const fetchStatus = useServerFn(getCheckoutSessionStatus);
   const [state, setState] = useState<ViewState>({ kind: "loading" });
   const ranRef = useRef(false);
@@ -117,6 +119,12 @@ function CheckoutReturn() {
             sessionId,
           });
           toast.success("Pagamento confirmado! Seu acesso premium está sendo liberado.");
+          // Refetch imediato + retries curtos: o webhook do Stripe pode
+          // levar 1-3s para gravar a linha em `subscriptions`. Fazemos
+          // pooling agressivo aqui para o overlay/paywall cair na hora.
+          void refreshSubscription();
+          const retries = [800, 1600, 3000, 5000];
+          retries.forEach((ms) => setTimeout(() => { void refreshSubscription(); }, ms));
           setTimeout(() => navigate({ to: "/dashboard", search: { checkout: "success" } as Record<string, string> }), 2200);
           return;
         }
@@ -161,7 +169,7 @@ function CheckoutReturn() {
         setTimeout(() => navigate({ to: "/dashboard" }), 3000);
       }
     })();
-  }, [sessionId, user, authLoading, fetchStatus, navigate, source, from, plan]);
+  }, [sessionId, user, authLoading, fetchStatus, navigate, source, from, plan, refreshSubscription]);
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-background to-primary/5">
