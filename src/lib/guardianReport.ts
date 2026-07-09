@@ -41,10 +41,11 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   const meta = PERIOD_META[period];
   const range = formatPeriodRange(period);
 
-  // Brand header
+  // Brand header — PROVAZ identity
   doc.setFillColor(15, 23, 42);
   doc.rect(0, 0, W, 90, "F");
-  doc.setFillColor(255, 90, 31);
+  // Accent bar: Royal Blue (PROVAZ)
+  doc.setFillColor(46, 62, 232);
   doc.rect(0, 88, W, 4, "F");
 
   doc.setTextColor(255, 255, 255);
@@ -54,10 +55,11 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.setTextColor(200, 200, 210);
-  doc.text("Painel do Responsável · Identidade NA.", M, 58);
+  doc.text("Painel do Responsável · Identidade PROVAZ.", M, 58);
 
   doc.setFontSize(9);
-  doc.setTextColor(255, 165, 100);
+  // Zuri Orange (#F26B2A)
+  doc.setTextColor(242, 107, 42);
   doc.text(meta.title.toUpperCase(), W - M, 40, { align: "right" });
   doc.setTextColor(220, 220, 230);
   doc.text(range, W - M, 58, { align: "right" });
