@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogT
 import { Badge } from "@/components/ui/badge";
 import { Users, Plus, Copy, ExternalLink, BookOpen, Tag } from "lucide-react";
 import { createClass, listMyOwnedClasses } from "@/lib/classes.functions";
+import { TeacherLayout } from "@/components/layouts/TeacherLayout";
 
 export const Route = createFileRoute("/dashboard-professor/turmas")({
   component: () => (
