@@ -470,19 +470,33 @@ function LessonRow({ l }: { l: Lesson }) {
           className="flex-1 text-left text-sm hover:text-cyan-300 truncate"
         >
           {l.title}
+          {l.video_url && (
+            <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+              vídeo
+            </span>
+          )}
         </button>
       )}
       {!editing && (
-        <Button
-          size="icon"
-          variant="ghost"
-          className="text-red-400 hover:text-red-300 h-8 w-8"
-          onClick={() => {
-            if (confirm(`Excluir aula "${l.title}"?`)) delMut.mutate();
-          }}
-        >
-          <Trash2 className="w-3.5 h-3.5" />
-        </Button>
+        <>
+          <Link
+            to="/dashboard-professor/aula/$lessonId"
+            params={{ lessonId: l.id }}
+            className="text-xs px-2 py-1 rounded-md border border-white/10 text-white/70 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors"
+          >
+            Estúdio
+          </Link>
+          <Button
+            size="icon"
+            variant="ghost"
+            className="text-red-400 hover:text-red-300 h-8 w-8"
+            onClick={() => {
+              if (confirm(`Excluir aula "${l.title}"?`)) delMut.mutate();
+            }}
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+          </Button>
+        </>
       )}
     </div>
   );
