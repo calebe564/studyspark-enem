@@ -246,7 +246,7 @@ function Hero() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden min-h-[640px] sm:min-h-[680px] md:min-h-[760px]">
+    <section data-track-section="hero" className="relative overflow-hidden min-h-[640px] sm:min-h-[680px] md:min-h-[760px]">
       <div className="absolute inset-0 bg-gradient-glow pointer-events-none" aria-hidden="true" />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28 text-center relative">
 
