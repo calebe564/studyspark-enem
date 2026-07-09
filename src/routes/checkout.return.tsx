@@ -34,6 +34,7 @@ function CheckoutReturn() {
   const { session_id: sessionId, source, from, plan } = Route.useSearch();
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
+  const { refresh: refreshSubscription } = useSubscription();
   const fetchStatus = useServerFn(getCheckoutSessionStatus);
   const [state, setState] = useState<ViewState>({ kind: "loading" });
   const ranRef = useRef(false);
