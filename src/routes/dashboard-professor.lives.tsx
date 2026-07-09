@@ -42,12 +42,12 @@ function Page() {
   });
 
   return (
-    <main className="min-h-screen bg-[#070A14] text-white">
-      <div className="max-w-6xl mx-auto px-6 py-10 space-y-8">
-        <header className="flex items-end justify-between gap-4">
-          <div>
+    <TeacherLayout>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 sm:flex sm:flex-wrap sm:justify-between">
+          <div className="min-w-0">
             <div className="text-[11px] tracking-[0.25em] text-fuchsia-400 font-bold">PROFESSOR</div>
-            <h1 className="text-3xl font-display font-bold mt-1">Minhas lives</h1>
+            <h1 className="text-2xl sm:text-3xl font-display font-bold mt-1">Minhas lives</h1>
             <p className="text-sm text-white/50 mt-1">Agende lives, faça upload de gravações e gere resumos com IA.</p>
           </div>
           <CreateDialog />
@@ -67,7 +67,7 @@ function Page() {
           </div>
         )}
       </div>
-    </main>
+    </TeacherLayout>
   );
 }
 
