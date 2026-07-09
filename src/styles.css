@@ -261,6 +261,13 @@
                  0 8px 24px -16px rgba(0, 0, 0, 0.6);
   --shadow-neon: 0 0 0 1px rgba(138, 91, 255, 0.35);
 
+  /* Chart palette — PROVAZ (dark) */
+  --chart-1: #5B6BFF;
+  --chart-2: #8A5BFF;
+  --chart-3: #FF7A3D;
+  --chart-4: #34D399;
+  --chart-5: #38BDF8;
+
   --glass-bg: rgba(20, 25, 46, 0.72);
   --glass-border: rgba(255, 255, 255, 0.08);
 }
