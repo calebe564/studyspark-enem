@@ -126,6 +126,14 @@ function Diagnostico() {
           </Card>
         ) : (
           <>
+            {prefill.name && (
+              <div className="mb-4 animate-[fade-up_0.4s_ease-out]">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold">
+                  <Sparkles className="w-4 h-4" />
+                  Vamos lá, {prefill.name}! 💪
+                </div>
+              </div>
+            )}
             <div className="mb-6">
               <div className="flex items-center justify-between text-sm mb-2">
                 <span className="font-medium">Pergunta {step + 1} de {total}</span>
