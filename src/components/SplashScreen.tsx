@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NortaAcademyIcon } from "./Logo";
+import { ProvazIcon } from "./Logo";
 
 /**
  * Splash Screen — experiência de abertura mobile-first.
