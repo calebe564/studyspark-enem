@@ -28,7 +28,7 @@ const PremiumUpsellModal = lazy(() =>
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Norta Academy — Direção para a Aprovação no ENEM" },
+      { title: "PROVAZ — Estude com estratégia. Evolua. Passe. (ENEM)" },
       { name: "description", content: "Faça o teste e receba um plano de estudo personalizado baseado no seu nível atual. Pare de estudar no escuro." },
       { property: "og:title", content: "Descubra o que falta para você passar no ENEM" },
       { property: "og:description", content: "Plano de estudo personalizado, gamificado e baseado no seu nível. Comece o teste agora." },
@@ -386,7 +386,7 @@ function Pain() {
               </div>
               <div>
                 <div className="text-[11px] uppercase tracking-wider font-bold text-primary">Depois</div>
-                <h3 className="font-bold text-lg">Com plano da Norta</h3>
+                <h3 className="font-bold text-lg">Com plano da PROVAZ</h3>
               </div>
             </div>
             <ul className="space-y-3">

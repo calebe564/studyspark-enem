@@ -146,105 +146,109 @@
   color-scheme: light;
   --radius: 0.75rem;
 
-  /* Norta Academy — Educational Blue palette */
-  --background: #F8FAFC;
-  --foreground: #1F2937;
+  /* PROVAZ — paleta extraída da nova identidade
+     Primary: azul royal do "P" (#2E3EE8)
+     Secondary: violeta do gradiente do "P" (#5B2AE8)
+     Accent: laranja do mascote Zuri (#F26B2A)
+     Dark: navy quase-preto do wordmark (#0F1B3D) */
+  --background: #F7F8FC;
+  --foreground: #0F1B3D;
 
   --card: #FFFFFF;
-  --card-foreground: #1F2937;
+  --card-foreground: #0F1B3D;
   --popover: #FFFFFF;
-  --popover-foreground: #1F2937;
+  --popover-foreground: #0F1B3D;
 
-  /* Primary blue — #2563EB */
-  --primary: #2563EB;
+  --primary: #2E3EE8;
   --primary-foreground: #FFFFFF;
-  --primary-glow: #60A5FA;
+  --primary-glow: #5B2AE8;
 
-  --secondary: #EFF6FF;
-  --secondary-foreground: #1E3A8A;
+  --secondary: #EEF0FE;
+  --secondary-foreground: #1E2A8A;
 
-  --muted: #F1F5F9;
-  --muted-foreground: #475569;
+  --muted: #F1F3FA;
+  --muted-foreground: #4B5675;
 
-  --accent: #60A5FA;
+  --accent: #F26B2A;
   --accent-foreground: #FFFFFF;
 
   --success: #22C55E;
   --success-foreground: #FFFFFF;
   --warning: #F59E0B;
-  --warning-foreground: #1F2937;
+  --warning-foreground: #0F1B3D;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
 
-  --border: #E2E8F0;
-  --input: #E2E8F0;
-  --ring: #2563EB;
+  --border: #E4E6F2;
+  --input: #E4E6F2;
+  --ring: #2E3EE8;
 
-  --radius: 1rem; /* 16px */
+  --radius: 1rem;
 
-  --gradient-hero: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
-  --gradient-card: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-  --gradient-cta: linear-gradient(135deg, #2563EB 0%, #1E3A8A 100%);
-  --gradient-glow: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.18), transparent 65%);
+  --gradient-hero: linear-gradient(180deg, #F7F8FC 0%, #EEF0FE 100%);
+  --gradient-card: linear-gradient(180deg, #FFFFFF 0%, #F7F8FC 100%);
+  --gradient-cta: linear-gradient(135deg, #2E3EE8 0%, #5B2AE8 100%);
+  --gradient-brand: linear-gradient(135deg, #2E3EE8 0%, #5B2AE8 50%, #F26B2A 100%);
+  --gradient-glow: radial-gradient(circle at 50% 0%, rgba(91, 42, 232, 0.18), transparent 65%);
   --gradient-mesh: none;
 
-  --shadow-glow: 0 10px 40px -20px rgba(37, 99, 235, 0.35);
+  --shadow-glow: 0 10px 40px -20px rgba(46, 62, 232, 0.45);
   --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
-                 0 8px 24px -16px rgba(15, 23, 42, 0.12);
-  --shadow-neon: 0 0 0 1px rgba(37, 99, 235, 0.25);
+                 0 8px 24px -16px rgba(15, 27, 61, 0.12);
+  --shadow-neon: 0 0 0 1px rgba(46, 62, 232, 0.25);
 
   --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(30, 58, 138, 0.08);
+  --glass-border: rgba(46, 62, 232, 0.08);
 }
 
-/* ================= DARK THEME =================
-   Aparência moderna inspirada em Vercel / Linear / GitHub Dark / Notion / Stripe. */
+/* ================= DARK THEME ================= */
 .dark {
   color-scheme: dark;
 
-  --background: #0B0F19;
-  --foreground: #FFFFFF;
+  --background: #0A0E1F;
+  --foreground: #F5F6FB;
 
-  --card: #1F2937;
-  --card-foreground: #FFFFFF;
-  --popover: #111827;
-  --popover-foreground: #FFFFFF;
+  --card: #14192E;
+  --card-foreground: #F5F6FB;
+  --popover: #0F1428;
+  --popover-foreground: #F5F6FB;
 
-  --primary: #2563EB;
+  --primary: #5B6BFF;
   --primary-foreground: #FFFFFF;
-  --primary-glow: #1D4ED8;
+  --primary-glow: #8A5BFF;
 
-  --secondary: #111827;
-  --secondary-foreground: #FFFFFF;
+  --secondary: #14192E;
+  --secondary-foreground: #F5F6FB;
 
-  --muted: #111827;
-  --muted-foreground: #CBD5E1;
+  --muted: #14192E;
+  --muted-foreground: #B8BED6;
 
-  --accent: #1D4ED8;
-  --accent-foreground: #FFFFFF;
+  --accent: #FF7A3D;
+  --accent-foreground: #0A0E1F;
 
   --success: #22C55E;
   --success-foreground: #FFFFFF;
   --warning: #F59E0B;
-  --warning-foreground: #0B0F19;
-  --destructive: #EF4444;
+  --warning-foreground: #0A0E1F;
+  --destructive: #F87171;
   --destructive-foreground: #FFFFFF;
 
-  --border: #374151;
-  --input: #374151;
-  --ring: #2563EB;
+  --border: #262C45;
+  --input: #262C45;
+  --ring: #5B6BFF;
 
-  --gradient-hero: linear-gradient(180deg, #0B0F19 0%, #111827 100%);
-  --gradient-card: linear-gradient(180deg, #1F2937 0%, #111827 100%);
-  --gradient-cta: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-  --gradient-glow: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.25), transparent 65%);
+  --gradient-hero: linear-gradient(180deg, #0A0E1F 0%, #14192E 100%);
+  --gradient-card: linear-gradient(180deg, #14192E 0%, #0F1428 100%);
+  --gradient-cta: linear-gradient(135deg, #5B6BFF 0%, #8A5BFF 100%);
+  --gradient-brand: linear-gradient(135deg, #5B6BFF 0%, #8A5BFF 50%, #FF7A3D 100%);
+  --gradient-glow: radial-gradient(circle at 50% 0%, rgba(138, 91, 255, 0.28), transparent 65%);
 
-  --shadow-glow: 0 10px 40px -20px rgba(37, 99, 235, 0.55);
+  --shadow-glow: 0 10px 40px -20px rgba(138, 91, 255, 0.55);
   --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
                  0 8px 24px -16px rgba(0, 0, 0, 0.6);
-  --shadow-neon: 0 0 0 1px rgba(37, 99, 235, 0.35);
+  --shadow-neon: 0 0 0 1px rgba(138, 91, 255, 0.35);
 
-  --glass-bg: rgba(17, 24, 39, 0.72);
+  --glass-bg: rgba(20, 25, 46, 0.72);
   --glass-border: rgba(255, 255, 255, 0.08);
 }
 
