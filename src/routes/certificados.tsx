@@ -295,27 +295,24 @@ function CertModal({
   const TypeIcon = TYPE_META[cert.type].icon;
   const ref = useRef<HTMLDivElement>(null);
 
-  const downloadPNG = async () => {
-    if (!ref.current) return;
+  const downloadPDF = async () => {
     try {
-      const node = ref.current;
-      // Use foreignObject SVG trick to render HTML to image
-      const w = node.offsetWidth;
-      const h = node.offsetHeight;
-      const cloned = node.cloneNode(true) as HTMLElement;
-      cloned.style.transform = "none";
-      const xhtml = new XMLSerializer().serializeToString(cloned);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">${xhtml}</div></foreignObject></svg>`;
-      const blob = new Blob([svg], { type: "image/svg+xml" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `certificado-${cert.id}.svg`;
-      link.click();
-      URL.revokeObjectURL(url);
-      toast.success("Certificado baixado!");
-    } catch {
-      toast.error("Erro ao baixar certificado");
+      const { exportCertificatePdf } = await import("@/lib/certificate-pdf");
+      await exportCertificatePdf({
+        id: cert.id,
+        title: cert.title,
+        subtitle: cert.subtitle,
+        studentName,
+        date: cert.date,
+        tier: cert.tier,
+        typeLabel: TYPE_META[cert.type].label,
+        score: cert.score,
+        verifyUrl: `provaz.app/v/${cert.id}`,
+      });
+      toast.success("Certificado PDF baixado!");
+    } catch (e) {
+      console.error(e);
+      toast.error("Erro ao gerar PDF do certificado");
     }
   };
 
@@ -427,8 +424,8 @@ function CertModal({
           </div>
           <div className="flex items-center gap-2">
             <Button size="sm" variant="ghost" onClick={onClose}>Fechar</Button>
-            <Button size="sm" onClick={downloadPNG} className="bg-gradient-to-r from-amber-500 to-yellow-500 text-black hover:opacity-90">
-              <Download className="w-4 h-4 mr-1.5" /> Baixar
+            <Button size="sm" onClick={downloadPDF} className="bg-gradient-to-r from-amber-500 to-yellow-500 text-black hover:opacity-90">
+              <Download className="w-4 h-4 mr-1.5" /> Baixar PDF
             </Button>
             <Button size="sm" onClick={() => share("copy")} className="bg-gradient-to-r from-fuchsia-600 to-purple-600">
               <Share2 className="w-4 h-4 mr-1.5" /> Compartilhar
