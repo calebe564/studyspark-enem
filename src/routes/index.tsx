@@ -187,7 +187,7 @@ function StatusBanner({
             </div>
             {!isActive && (
               <Button size="sm" variant="outline" asChild className="shrink-0">
-                <Link to="/pricing">Ver planos</Link>
+                <Link to="/pricing" data-track-cta="status_banner_plans" data-track-destination="/pricing">Ver planos</Link>
               </Button>
             )}
           </>
