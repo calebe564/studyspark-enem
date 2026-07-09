@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogT
 import { Badge } from "@/components/ui/badge";
 import { Users, Plus, Copy, ExternalLink, BookOpen, Tag } from "lucide-react";
 import { createClass, listMyOwnedClasses } from "@/lib/classes.functions";
+import { TeacherLayout } from "@/components/layouts/TeacherLayout";
 
 export const Route = createFileRoute("/dashboard-professor/turmas")({
   component: () => (
@@ -35,12 +36,12 @@ function TurmasPage() {
   });
 
   return (
-    <main className="min-h-screen bg-[#070A14] text-white">
-      <div className="max-w-6xl mx-auto px-6 py-10 space-y-8">
-        <header className="flex items-end justify-between gap-4">
-          <div>
+    <TeacherLayout>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 sm:flex sm:flex-wrap sm:justify-between">
+          <div className="min-w-0">
             <div className="text-[11px] tracking-[0.25em] text-white/40 font-bold">ÁREA DO PROFESSOR</div>
-            <h1 className="text-3xl font-display font-bold mt-1">Minhas turmas</h1>
+            <h1 className="text-2xl sm:text-3xl font-display font-bold mt-1">Minhas turmas</h1>
             <p className="text-sm text-white/50 mt-1">Crie turmas, compartilhe códigos e gerencie alunos.</p>
           </div>
           <CreateClassDialog />
@@ -58,7 +59,7 @@ function TurmasPage() {
           </section>
         )}
       </div>
-    </main>
+    </TeacherLayout>
   );
 }
 
