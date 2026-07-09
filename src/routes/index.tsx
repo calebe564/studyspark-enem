@@ -466,7 +466,7 @@ function Solution() {
     { n: "03", icon: Rocket, t: "Estude com clareza todo dia", d: "Missões diárias gamificadas, simulados e revisões automáticas. Você só precisa abrir e seguir o caminho." },
   ];
   return (
-    <section className="bg-gradient-card py-12 md:py-20">
+    <section data-track-section="solution" className="bg-gradient-card py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
