@@ -24,6 +24,9 @@ function daysUntilEnem() {
 const PremiumUpsellModal = lazy(() =>
   import("@/components/PremiumUpsellModal").then((m) => ({ default: m.PremiumUpsellModal }))
 );
+const StartNowModal = lazy(() =>
+  import("@/components/StartNowModal").then((m) => ({ default: m.StartNowModal }))
+);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,6 +44,8 @@ function Landing() {
   const { user, loading: authLoading } = useAuth();
   const { isActive, loading: subLoading } = useSubscription();
   const [showUpsell, setShowUpsell] = useState(false);
+  const [showStart, setShowStart] = useState(false);
+  const [startSource, setStartSource] = useState<string>("landing_start_now");
 
   // Hooks devem ser chamados incondicionalmente, antes de qualquer return.
   useEffect(() => {
@@ -59,13 +64,18 @@ function Landing() {
     // Delegação de clique em qualquer elemento marcado com data-track-cta
     const onClick = (e: Event) => {
       const target = e.target as HTMLElement | null;
-      const el = target?.closest<HTMLElement>("[data-track-cta]");
+      const el = target?.closest<HTMLElement>("[data-track-cta], [data-open-start-modal]");
       if (!el) return;
-      const source = el.dataset.trackCta || "unknown_cta";
+      const source = el.dataset.trackCta || el.dataset.openStartModal || "unknown_cta";
       const destination = el.dataset.trackDestination || el.getAttribute("href") || undefined;
       trackCta(source, { from: window.location.pathname, destination });
       if (destination === "/diagnostico") {
         trackFunnelStep("diagnostic_started", { context: "geral", source });
+      }
+      if (el.hasAttribute("data-open-start-modal")) {
+        e.preventDefault();
+        setStartSource(el.dataset.openStartModal || "landing_start_now");
+        setShowStart(true);
       }
     };
     main.addEventListener("click", onClick);
@@ -130,6 +140,11 @@ function Landing() {
       {showUpsell && (
         <Suspense fallback={null}>
           <PremiumUpsellModal open={showUpsell} onClose={() => setShowUpsell(false)} />
+        </Suspense>
+      )}
+      {showStart && (
+        <Suspense fallback={null}>
+          <StartNowModal open={showStart} onOpenChange={setShowStart} source={startSource} />
         </Suspense>
       )}
     </div>
@@ -282,6 +297,15 @@ function Hero() {
                 </Link>
               </Button>
             </div>
+            <Button
+              type="button"
+              size="lg"
+              variant="outline"
+              className="w-full sm:w-auto h-14 sm:h-16 px-6 sm:px-8 text-base sm:text-lg font-semibold border-2"
+              data-open-start-modal="hero_start_now"
+            >
+              Começar agora
+            </Button>
           </div>
 
           <div className="text-xs sm:text-sm text-muted-foreground -mt-2">
@@ -645,9 +669,20 @@ function FinalCTA() {
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span className="underline decoration-wavy decoration-white/50">5 minutos</span> daqui.</h2>
           <p className="text-white/90 max-w-xl mx-auto mb-8 text-base sm:text-lg">Faça o teste agora. Seu plano fica pronto na hora.</p>
-          <Button size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 h-14 sm:h-16 px-6 sm:px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
-            <Link to="/diagnostico" data-track-cta="final_cta_primary" data-track-destination="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <Button size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 h-14 sm:h-16 px-6 sm:px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
+              <Link to="/diagnostico" data-track-cta="final_cta_primary" data-track-destination="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+            </Button>
+            <Button
+              type="button"
+              size="lg"
+              variant="outline"
+              className="w-full sm:w-auto h-14 sm:h-16 px-6 sm:px-8 text-base font-bold bg-transparent border-2 border-white text-white hover:bg-white/10 hover:text-white"
+              data-open-start-modal="final_cta_start_now"
+            >
+              Começar agora
+            </Button>
+          </div>
           <div className="mt-5 text-sm text-white/80 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> 5 minutos</span>
             <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Sem cartão</span>
