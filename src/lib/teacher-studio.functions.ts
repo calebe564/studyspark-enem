@@ -165,7 +165,7 @@ export const addLessonMaterial = createServerFn({ method: "POST" })
         lessonId: z.string().uuid(),
         title: z.string().trim().min(1).max(160),
         description: z.string().trim().max(2000).optional().nullable(),
-        kind: z.enum(["pdf", "video", "audio", "image", "link", "file"]).default("pdf"),
+        kind: z.enum(["pdf", "slide", "exercise", "link", "extra"]).default("pdf"),
         path: z.string().max(500).optional().nullable(),
         externalUrl: z.string().url().max(500).optional().nullable(),
         mimeType: z.string().max(120).optional().nullable(),
