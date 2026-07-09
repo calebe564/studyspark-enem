@@ -50,7 +50,7 @@ const STAFF_ROLES = ["teacher", "moderator", "admin", "super_admin"] as const;
 export function FreeTrialOverlay() {
   const { user, loading: authLoading } = useAuth();
   const { isPremium, loading: subLoading } = useSubscription();
-  const { hasAnyRole, loading: rolesLoading } = useRoles();
+  const { roles, primary, hasAnyRole, loading: rolesLoading } = useRoles();
   const location = useLocation();
 
   // Regra baseada em PAPEL, não em assinatura:
@@ -85,16 +85,47 @@ export function FreeTrialOverlay() {
     return () => { document.body.style.overflow = prev; };
   }, [shouldBlock]);
 
-  // Telemetria de visualização.
+  // Telemetria de visualização — inclui papel/rota para diagnosticar bloqueios
+  // indevidos rapidamente via `funnel_events` (event=free_trial_expired_blocked).
   useEffect(() => {
     if (!shouldBlock) return;
+    const payload = {
+      from: location.pathname,
+      days_used: days,
+      user_id: user?.id ?? null,
+      primary_role: primary ?? "none",
+      roles: roles.join(",") || "none",
+      is_premium: isPremium,
+    };
     try {
-      track("free_trial_expired_blocked", {
-        from: location.pathname,
-        days_used: days,
-      });
+      track("free_trial_expired_blocked", payload);
     } catch { /* noop */ }
-  }, [shouldBlock, location.pathname, days]);
+    if (typeof console !== "undefined") {
+      console.info("[FreeTrialOverlay] blocked", payload);
+    }
+  }, [shouldBlock, location.pathname, days, user?.id, primary, roles, isPremium]);
+
+  // Anomalia: se algum dia o usuário for staff mas AINDA cair no ramo de
+  // "quase bloqueio" (trial expirado + sem premium + rota não permitida),
+  // registramos para investigar regressão do guard sem exibir o paywall.
+  useEffect(() => {
+    if (!user || authLoading || subLoading || rolesLoading) return;
+    if (!isStaff) return;
+    if (isPremium || !isExpired || allowed) return;
+    const payload = {
+      from: location.pathname,
+      user_id: user.id,
+      primary_role: primary ?? "none",
+      roles: roles.join(",") || "none",
+      days_used: days,
+    };
+    try {
+      track("free_trial_expired_blocked", { ...payload, anomaly: "staff_reached_paywall_branch" });
+    } catch { /* noop */ }
+    if (typeof console !== "undefined") {
+      console.warn("[FreeTrialOverlay] staff reached paywall branch (bypass ativo)", payload);
+    }
+  }, [user, authLoading, subLoading, rolesLoading, isStaff, isPremium, isExpired, allowed, location.pathname, primary, roles, days]);
 
   if (!shouldBlock) return null;
 
