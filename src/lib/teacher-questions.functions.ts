@@ -123,8 +123,8 @@ export const updateMyQuestion = createServerFn({ method: "POST" })
     await assertQuestionOwner(data.id as string, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { id, ...patch } = data as Record<string, unknown>;
-    const { error } = await supabaseAdmin
-      .from("teacher_questions")
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { error } = await (supabaseAdmin.from("teacher_questions") as any)
       .update(patch)
       .eq("id", id as string);
     if (error) throw new Response(error.message, { status: 500 });
