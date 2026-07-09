@@ -45,7 +45,13 @@ export function StartNowModal({ open, onOpenChange, source = "start_now_modal" }
     } finally {
       setLoading(false);
       onOpenChange(false);
-      navigate({ to: "/diagnostico" });
+      navigate({
+        to: "/diagnostico",
+        search: {
+          name: name.trim() || undefined,
+          email: parsed.data,
+        },
+      });
     }
   };
 
