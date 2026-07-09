@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { NortaIcon } from "@/components/Logo";
+import { ProvazIcon } from "@/components/Logo";
 
 export function Footer() {
   return (
@@ -7,7 +7,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-4 gap-8">
         <div>
           <div className="flex items-center gap-3 mb-3">
-            <NortaIcon size={32} imgClassName="!w-8 !h-8 md:!w-9 md:!h-9" />
+            <ProvazIcon size={44} imgClassName="!w-11 !h-11 md:!w-12 md:!h-12" />
             <span className="font-display tracking-[0.18em] text-foreground" style={{ fontWeight: 700 }}>
               PROVAZ <span className="opacity-60 font-light">Pro</span>
             </span>

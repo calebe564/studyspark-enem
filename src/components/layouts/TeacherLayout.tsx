@@ -36,7 +36,7 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-[#070A14] text-white antialiased flex">
       <aside className="w-64 shrink-0 border-r border-white/5 bg-gradient-to-b from-[#06120F] to-[#070A14] flex flex-col">
         <div className="px-5 py-5 border-b border-white/5 flex items-center gap-3">
-          <PROVAZIcon size={36} imgClassName="!w-9 !h-9" />
+          <PROVAZIcon size={48} imgClassName="!w-12 !h-12" />
           <div>
             <div className="text-[10px] tracking-[0.25em] text-white/40 font-bold">PROVAZ</div>
             <div className="font-display font-bold text-sm">Área do Professor</div>
