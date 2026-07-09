@@ -148,7 +148,8 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
 
     doc.setFillColor(238, 240, 245);
     doc.roundedRect(M, y + 6, W - M * 2, 8, 4, 4, "F");
-    doc.setFillColor(99, 102, 241);
+    // Subject fill: PROVAZ Violet (#5B2AE8)
+    doc.setFillColor(91, 42, 232);
     doc.roundedRect(M, y + 6, (W - M * 2) * ratio, 8, 4, 4, "F");
     y += 26;
   });
