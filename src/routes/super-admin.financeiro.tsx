@@ -142,7 +142,7 @@ function FinanceiroPage() {
           ["Valor reembolsado (30d)", fmtBRLcents(report.kpis.refundedCents30d)],
         ],
         styles: { fontSize: 9, cellPadding: 6 },
-        headStyles: { fillColor: [99, 102, 241], textColor: 255 },
+        headStyles: { fillColor: [46, 62, 232], textColor: 255 },
         alternateRowStyles: { fillColor: [248, 250, 252] },
       });
 
@@ -155,7 +155,7 @@ function FinanceiroPage() {
         head: [["Mês", "Receita (R$)"]],
         body: report.series.revenueMonthly.map((r) => [r.m, r.v.toLocaleString("pt-BR", { minimumFractionDigits: 2 })]),
         styles: { fontSize: 9, cellPadding: 5 },
-        headStyles: { fillColor: [99, 102, 241], textColor: 255 },
+        headStyles: { fillColor: [46, 62, 232], textColor: 255 },
       });
 
       y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 24;
@@ -174,7 +174,7 @@ function FinanceiroPage() {
           fmtBRL(t.amount),
         ]),
         styles: { fontSize: 8, cellPadding: 4 },
-        headStyles: { fillColor: [99, 102, 241], textColor: 255 },
+        headStyles: { fillColor: [46, 62, 232], textColor: 255 },
       });
 
       // Footer — PROVAZ brand line
