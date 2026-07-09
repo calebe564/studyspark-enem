@@ -5,6 +5,7 @@ import {
   TrendingUp, ShieldCheck, Zap, ArrowRight,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { useRoles } from "@/hooks/useRoles";
 import { useSubscription } from "@/hooks/useSubscription";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
