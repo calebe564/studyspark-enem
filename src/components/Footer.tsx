@@ -37,7 +37,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border/50 py-6 text-center text-sm text-muted-foreground">
-        © 2026 Norta Academy. Direção para a Aprovação.
+        © 2026 PROVAZ. Estude com estratégia. Evolua. Passe.
       </div>
     </footer>
   );
