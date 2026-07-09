@@ -1,6 +1,7 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
+import { AnimatedGroup } from "@/components/ui/animated-group";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -275,7 +276,7 @@ function Hero() {
       <div className="absolute inset-0 bg-gradient-glow pointer-events-none" aria-hidden="true" />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28 text-center relative">
 
-        <div className="space-y-5 md:space-y-6 hero-rise flex flex-col items-center">
+        <AnimatedGroup preset="blur-slide" className="space-y-5 md:space-y-6 hero-rise flex flex-col items-center">
           {/* Urgência: contador de dias */}
           <div
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-destructive/10 text-destructive text-xs sm:text-sm font-semibold ring-1 ring-destructive/20"
@@ -332,7 +333,7 @@ function Hero() {
               <span className="ml-1 font-medium text-foreground">4.9</span> · +12k avaliações
             </div>
           </div>
-        </div>
+        </AnimatedGroup>
       </div>
     </section>
   );
