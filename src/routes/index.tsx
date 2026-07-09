@@ -669,9 +669,20 @@ function FinalCTA() {
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span className="underline decoration-wavy decoration-white/50">5 minutos</span> daqui.</h2>
           <p className="text-white/90 max-w-xl mx-auto mb-8 text-base sm:text-lg">Faça o teste agora. Seu plano fica pronto na hora.</p>
-          <Button size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 h-14 sm:h-16 px-6 sm:px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
-            <Link to="/diagnostico" data-track-cta="final_cta_primary" data-track-destination="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <Button size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 h-14 sm:h-16 px-6 sm:px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
+              <Link to="/diagnostico" data-track-cta="final_cta_primary" data-track-destination="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+            </Button>
+            <Button
+              type="button"
+              size="lg"
+              variant="outline"
+              className="w-full sm:w-auto h-14 sm:h-16 px-6 sm:px-8 text-base font-bold bg-transparent border-2 border-white text-white hover:bg-white/10 hover:text-white"
+              data-open-start-modal="final_cta_start_now"
+            >
+              Começar agora
+            </Button>
+          </div>
           <div className="mt-5 text-sm text-white/80 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> 5 minutos</span>
             <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Sem cartão</span>
