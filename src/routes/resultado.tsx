@@ -273,7 +273,10 @@ function Resultado() {
             {/* CTA */}
             <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
               <Button size="lg" className="h-14 px-8 bg-white text-primary hover:bg-white/90 font-bold text-base w-full sm:w-auto shadow-xl" asChild>
-                <Link to={user ? "/onboarding" : "/auth"} search={user ? undefined : { redirect: "/onboarding" }}>
+                <Link
+                  to="/auth"
+                  search={user ? undefined : { redirect: "/onboarding", email: leadEmail || undefined }}
+                >
                   <Sparkles className="w-5 h-5 mr-2" />
                   {user ? "Configurar meu plano" : "Criar conta grátis e salvar plano"}
                   <ChevronRight className="w-5 h-5 ml-1" />
