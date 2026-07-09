@@ -636,7 +636,7 @@ function Urgency() {
 /* ---------------- FINAL CTA ---------------- */
 function FinalCTA() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-12 md:pb-20">
+    <section data-track-section="final_cta" className="max-w-7xl mx-auto px-4 sm:px-6 pb-12 md:pb-20">
       <div className="bg-gradient-cta rounded-2xl md:rounded-3xl p-6 sm:p-10 md:p-16 text-center text-white shadow-glow relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-glow opacity-50" />
         <div className="relative">
