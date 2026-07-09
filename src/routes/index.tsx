@@ -354,7 +354,7 @@ function ProgressBar({ label, value, color }: { label: string; value: number; co
 /* ---------------- LIVE COUNTER ---------------- */
 function LiveCounter() {
   return (
-    <section className="border-y border-border/50 bg-gradient-cta text-white">
+    <section data-track-section="live_counter" className="border-y border-border/50 bg-gradient-cta text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-center gap-3 text-sm md:text-base font-medium text-center">
         <span className="relative flex h-2.5 w-2.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
