@@ -31,7 +31,7 @@ export const listUsersWithRoles = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => ListInput.parse(d))
   .handler(async ({ data, context }) => {
-    await requireAdmin(context.supabase, context.userId);
+    await requireSuperAdmin(context.supabase, context.userId);
 
     let q = context.supabase
       .from("profiles")
@@ -93,7 +93,7 @@ export const setUserRole = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => SetRoleInput.parse(d))
   .handler(async ({ data, context }) => {
-    await requireAdmin(context.supabase, context.userId);
+    await requireSuperAdmin(context.supabase, context.userId);
 
     // Apaga apenas os papéis do escopo gerenciado por esta tela
     const { error: delErr } = await context.supabase
