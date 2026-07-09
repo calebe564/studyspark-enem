@@ -120,9 +120,11 @@ function Diagnostico() {
 
   const choose = (weight: number) => {
     const next = { ...answers, [q.id]: weight };
-    setAnswers(next);
-    if (step < total - 1) {
-      setTimeout(() => setStep(step + 1), 150);
+    const isLast = step >= total - 1;
+    setProgress({ answers: next, step });
+    setResumed(false);
+    if (!isLast) {
+      setTimeout(() => setStep((s) => Math.min(total - 1, s + 1)), 150);
     } else {
       setGenerating(true);
       const plan = generatePlan(next);
@@ -164,12 +166,16 @@ function Diagnostico() {
         recommendedSection,
       });
 
+      // Diagnóstico concluído: limpa progresso salvo para não "colar" na próxima tentativa.
+      try { localStorage.removeItem(PROGRESS_STORAGE_KEY); } catch {}
+
       setTimeout(() => {
         setPlan(plan, next);
         navigate({ to: "/resultado" });
       }, 1200);
     }
   };
+
 
   return (
     <div className="min-h-screen">
