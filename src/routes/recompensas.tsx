@@ -52,8 +52,8 @@ const CATEGORIES: { key: Category | "all"; label: string; icon: any }[] = [
 
 const ITEMS: Item[] = [
   // Skins (avatar)
-  { id: "sk1", name: "Avatar Neon",          description: "Iluminação pulsante neon-violeta.", category: "skin", rarity: "rare",     price: 350,  preview: { kind: "avatar", render: { from: "#8b5cf6", to: "#22d3ee", icon: "✦" } } },
-  { id: "sk2", name: "Cosmonauta",            description: "Avatar inspirado nas estrelas.",   category: "skin", rarity: "epic",     price: 900,  preview: { kind: "avatar", render: { from: "#0ea5e9", to: "#8b5cf6", icon: "★" } } },
+  { id: "sk1", name: "Avatar Neon",          description: "Iluminação pulsante neon-violeta.", category: "skin", rarity: "rare",     price: 350,  preview: { kind: "avatar", render: { from: "#5B2AE8", to: "#38BDF8", icon: "✦" } } },
+  { id: "sk2", name: "Cosmonauta",            description: "Avatar inspirado nas estrelas.",   category: "skin", rarity: "epic",     price: 900,  preview: { kind: "avatar", render: { from: "#0ea5e9", to: "#5B2AE8", icon: "★" } } },
   { id: "sk3", name: "Fênix Dourada",         description: "Edição lendária — apenas top 1%.", category: "skin", rarity: "legendary",price: 2400, unlockXP: 5000, preview: { kind: "avatar", render: { from: "#f59e0b", to: "#ef4444", icon: "✺" } } },
   { id: "sk4", name: "Minimal Mono",          description: "Estética monocromática refinada.", category: "skin", rarity: "common",   price: 120,  preview: { kind: "avatar", render: { from: "#52525b", to: "#a1a1aa", icon: "◆" } } },
 
@@ -73,7 +73,7 @@ const ITEMS: Item[] = [
   { id: "bo3", name: "Streak Shield",         description: "Protege seu streak por 1 dia.",     category: "boost", rarity: "common",  price: 150,  preview: { kind: "boost", render: { mult: "🛡", color: "from-emerald-500 to-teal-400" } } },
 
   // Themes
-  { id: "th1", name: "Tema Midnight",         description: "Modo escuro premium.",              category: "theme", rarity: "rare",    price: 400,  preview: { kind: "theme", render: { colors: ["#0f172a", "#6366f1", "#a78bfa"] } } },
+  { id: "th1", name: "Tema Midnight",         description: "Modo escuro premium.",              category: "theme", rarity: "rare",    price: 400,  preview: { kind: "theme", render: { colors: ["#0f172a", "#2E3EE8", "#8A5BFF"] } } },
   { id: "th2", name: "Tema Sunset",           description: "Quente e motivador.",               category: "theme", rarity: "epic",    price: 700,  preview: { kind: "theme", render: { colors: ["#7c2d12", "#f97316", "#fbbf24"] } } },
   { id: "th3", name: "Tema Carbon Pro",       description: "Limpo, técnico, premium.",          category: "theme", rarity: "legendary",price: 1500, unlockXP: 2500, preview: { kind: "theme", render: { colors: ["#0a0a0a", "#71717a", "#fafafa"] } } },
 ];

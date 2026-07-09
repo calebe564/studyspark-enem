@@ -65,6 +65,12 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
   --font-display: "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
 
@@ -197,6 +203,13 @@
                  0 8px 24px -16px rgba(15, 27, 61, 0.12);
   --shadow-neon: 0 0 0 1px rgba(46, 62, 232, 0.25);
 
+  /* Chart palette — PROVAZ */
+  --chart-1: #2E3EE8; /* primary blue */
+  --chart-2: #5B2AE8; /* violet */
+  --chart-3: #F26B2A; /* zuri orange */
+  --chart-4: #22C55E; /* success green */
+  --chart-5: #0EA5E9; /* sky accent */
+
   --glass-bg: rgba(255, 255, 255, 0.72);
   --glass-border: rgba(46, 62, 232, 0.08);
 }
@@ -247,6 +260,13 @@
   --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
                  0 8px 24px -16px rgba(0, 0, 0, 0.6);
   --shadow-neon: 0 0 0 1px rgba(138, 91, 255, 0.35);
+
+  /* Chart palette — PROVAZ (dark) */
+  --chart-1: #5B6BFF;
+  --chart-2: #8A5BFF;
+  --chart-3: #FF7A3D;
+  --chart-4: #34D399;
+  --chart-5: #38BDF8;
 
   --glass-bg: rgba(20, 25, 46, 0.72);
   --glass-border: rgba(255, 255, 255, 0.08);

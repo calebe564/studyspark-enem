@@ -154,7 +154,7 @@ function SuperAdminOverview() {
               delta={{ value: "+12.4%", positive: true }}
               hint="vs. mês anterior"
               icon={<DollarSign className="w-3.5 h-3.5" />}
-              spark={<Spark data={series.slice(-14)} stroke="#22d3ee" />}
+              spark={<Spark data={series.slice(-14)} stroke="#38BDF8" />}
               delay={0.05}
             />
             <SaKpi
@@ -172,7 +172,7 @@ function SuperAdminOverview() {
               delta={{ value: "+2.0%", positive: true }}
               hint="planos pagos"
               icon={<Activity className="w-3.5 h-3.5" />}
-              spark={<Spark data={series.slice(-14)} stroke="#6366f1" />}
+              spark={<Spark data={series.slice(-14)} stroke="#2E3EE8" />}
               delay={0.15}
             />
             <SaKpi
@@ -204,7 +204,7 @@ function SuperAdminOverview() {
                       <defs>
                         <linearGradient id="sa-area-1" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="0%"  stopColor="#a855f7" stopOpacity={0.55} />
-                          <stop offset="100%" stopColor="#6366f1" stopOpacity={0} />
+                          <stop offset="100%" stopColor="#2E3EE8" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 4" stroke="rgba(148,163,220,0.08)" vertical={false} />
@@ -343,7 +343,7 @@ function SuperAdminOverview() {
                       <Tooltip
                         contentStyle={{ background: "#0c0f1f", border: "1px solid rgba(148,163,220,0.18)", borderRadius: 10, fontSize: 12 }}
                       />
-                      <Line type="monotone" dataKey="n" stroke="#22d3ee" strokeWidth={2} dot={false} />
+                      <Line type="monotone" dataKey="n" stroke="#38BDF8" strokeWidth={2} dot={false} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

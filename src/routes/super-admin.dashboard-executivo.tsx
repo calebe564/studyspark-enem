@@ -138,7 +138,7 @@ function ExecutiveDashboardPage() {
                       <defs>
                         <linearGradient id="rev-g" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="0%" stopColor="#a855f7" stopOpacity={0.55} />
-                          <stop offset="100%" stopColor="#6366f1" stopOpacity={0} />
+                          <stop offset="100%" stopColor="#2E3EE8" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 4" stroke="rgba(148,163,220,0.08)" vertical={false} />
@@ -163,7 +163,7 @@ function ExecutiveDashboardPage() {
                   <BarChart data={data.series.users} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                     <defs>
                       <linearGradient id="u-g" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#22d3ee" />
+                        <stop offset="0%" stopColor="#38BDF8" />
                         <stop offset="100%" stopColor="#2563eb" />
                       </linearGradient>
                     </defs>
@@ -193,7 +193,7 @@ function ExecutiveDashboardPage() {
                     <YAxis tick={tickStyle} axisLine={false} tickLine={false} width={28} />
                     <Tooltip contentStyle={tooltipStyle} />
                     <Legend wrapperStyle={{ fontSize: 11, color: "#aab0d0" }} />
-                    <Line type="monotone" dataKey="signups" name="Cadastros" stroke="#22d3ee" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="signups" name="Cadastros" stroke="#38BDF8" strokeWidth={2} dot={false} />
                     <Line type="monotone" dataKey="subs" name="Assinaturas" stroke="#a855f7" strokeWidth={2} dot={false} />
                     <Line type="monotone" dataKey="rate" name="Taxa %" stroke="#f472b6" strokeWidth={2} dot={false} />
                   </LineChart>
@@ -212,15 +212,15 @@ function ExecutiveDashboardPage() {
                   <AreaChart data={data.series.engagement} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                     <defs>
                       <linearGradient id="e-g" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#22d3ee" stopOpacity={0.6} />
-                        <stop offset="100%" stopColor="#22d3ee" stopOpacity={0} />
+                        <stop offset="0%" stopColor="#38BDF8" stopOpacity={0.6} />
+                        <stop offset="100%" stopColor="#38BDF8" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 4" stroke="rgba(148,163,220,0.08)" vertical={false} />
                     <XAxis dataKey="d" tick={tickStyle} axisLine={false} tickLine={false} />
                     <YAxis tick={tickStyle} axisLine={false} tickLine={false} width={28} />
                     <Tooltip contentStyle={tooltipStyle} />
-                    <Area type="monotone" dataKey="dau" stroke="#22d3ee" strokeWidth={2} fill="url(#e-g)" />
+                    <Area type="monotone" dataKey="dau" stroke="#38BDF8" strokeWidth={2} fill="url(#e-g)" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -238,7 +238,7 @@ function ExecutiveDashboardPage() {
                     <defs>
                       <linearGradient id="r-g" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="#a855f7" />
-                        <stop offset="100%" stopColor="#6366f1" />
+                        <stop offset="100%" stopColor="#2E3EE8" />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 4" stroke="rgba(148,163,220,0.08)" vertical={false} />

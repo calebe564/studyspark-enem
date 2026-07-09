@@ -39,11 +39,11 @@ const CATEGORIES = [
 
 const CATEGORY_COLOR: Record<string, string> = {
   auth: "#60a5fa",
-  admin_auth: "#a78bfa",
+  admin_auth: "#8A5BFF",
   change: "#fbbf24",
   approval: "#34d399",
   cancellation: "#f87171",
-  payment: "#22d3ee",
+  payment: "#38BDF8",
   other: "#94a3b8",
 };
 

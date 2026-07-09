@@ -39,7 +39,7 @@ const TABS: { id: Tab; label: string; icon: typeof Megaphone }[] = [
 ];
 
 const BRL = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const PIE_COLORS = ["#6366f1", "#8b5cf6", "#22d3ee", "#f59e0b", "#ec4899"];
+const PIE_COLORS = ["#2E3EE8", "#5B2AE8", "#38BDF8", "#f59e0b", "#ec4899"];
 
 function MarketingHub() {
   const [tab, setTab] = useState<Tab>("dashboard");
@@ -133,15 +133,15 @@ function DashboardTab() {
             <AreaChart data={data.series.leadsDaily}>
               <defs>
                 <linearGradient id="gLeads" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.6} />
-                  <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0} />
+                  <stop offset="0%" stopColor="#5B2AE8" stopOpacity={0.6} />
+                  <stop offset="100%" stopColor="#5B2AE8" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
               <XAxis dataKey="d" tick={{ fill: "#94a3b8", fontSize: 11 }} />
               <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
               <Tooltip contentStyle={{ background: "#0b1020", border: "1px solid #1f2a44", borderRadius: 8 }} />
-              <Area type="monotone" dataKey="v" stroke="#8b5cf6" strokeWidth={2} fill="url(#gLeads)" />
+              <Area type="monotone" dataKey="v" stroke="#5B2AE8" strokeWidth={2} fill="url(#gLeads)" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -169,7 +169,7 @@ function DashboardTab() {
               <XAxis dataKey="stage" tick={{ fill: "#94a3b8", fontSize: 11 }} />
               <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
               <Tooltip contentStyle={{ background: "#0b1020", border: "1px solid #1f2a44", borderRadius: 8 }} />
-              <Bar dataKey="v" fill="#6366f1" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="v" fill="#2E3EE8" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -185,7 +185,7 @@ function DashboardTab() {
                 formatter={(v: number) => BRL(v)}
                 contentStyle={{ background: "#0b1020", border: "1px solid #1f2a44", borderRadius: 8 }}
               />
-              <Bar dataKey="v" fill="#22d3ee" radius={[0, 6, 6, 0]} />
+              <Bar dataKey="v" fill="#38BDF8" radius={[0, 6, 6, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
