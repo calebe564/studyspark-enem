@@ -142,6 +142,11 @@ function Landing() {
           <PremiumUpsellModal open={showUpsell} onClose={() => setShowUpsell(false)} />
         </Suspense>
       )}
+      {showStart && (
+        <Suspense fallback={null}>
+          <StartNowModal open={showStart} onOpenChange={setShowStart} source={startSource} />
+        </Suspense>
+      )}
     </div>
   );
 }
