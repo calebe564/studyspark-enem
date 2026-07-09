@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
-import { trackFunnelStep } from "@/lib/analytics";
+import { trackCta, trackFunnelStep, trackSectionView } from "@/lib/analytics";
 import {
   ChevronRight, Sparkles, Star, Trophy, Flame, Zap, Target, Brain, Clock,
   AlertCircle, Compass, TrendingDown, CheckCircle2, Rocket, Award, Users, BookOpen, ShieldCheck,
@@ -49,6 +49,49 @@ function Landing() {
       trackFunnelStep("landing_view", { context: "geral", source: "landing" });
     }
   }, [authLoading, user]);
+
+  // Tracking de conversão: cliques em CTAs + visualização de seções
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const main = document.getElementById("main-content");
+    if (!main) return;
+
+    // Delegação de clique em qualquer elemento marcado com data-track-cta
+    const onClick = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      const el = target?.closest<HTMLElement>("[data-track-cta]");
+      if (!el) return;
+      const source = el.dataset.trackCta || "unknown_cta";
+      const destination = el.dataset.trackDestination || el.getAttribute("href") || undefined;
+      trackCta(source, { from: window.location.pathname, destination });
+      if (destination === "/diagnostico") {
+        trackFunnelStep("diagnostic_started", { context: "geral", source });
+      }
+    };
+    main.addEventListener("click", onClick);
+
+    // Observador de seções: dispara section_view (uma vez por sessão)
+    const sections = main.querySelectorAll<HTMLElement>("[data-track-section]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+            const name = (entry.target as HTMLElement).dataset.trackSection || "unknown";
+            trackSectionView(name);
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: [0.4] },
+    );
+    sections.forEach((s) => observer.observe(s));
+
+    return () => {
+      main.removeEventListener("click", onClick);
+      observer.disconnect();
+    };
+  }, [authLoading, user]);
+
 
   useEffect(() => {
     if (authLoading || subLoading) return;
@@ -144,7 +187,7 @@ function StatusBanner({
             </div>
             {!isActive && (
               <Button size="sm" variant="outline" asChild className="shrink-0">
-                <Link to="/pricing">Ver planos</Link>
+                <Link to="/pricing" data-track-cta="status_banner_plans" data-track-destination="/pricing">Ver planos</Link>
               </Button>
             )}
           </>
@@ -183,7 +226,7 @@ function StickyDiagnosticCTA() {
           </div>
         </div>
         <Button size="lg" className="bg-gradient-cta shadow-glow h-11 sm:h-12 px-4 sm:px-6 text-sm sm:text-base font-semibold shrink-0" asChild>
-          <Link to="/diagnostico">
+          <Link to="/diagnostico" data-track-cta="sticky_cta" data-track-destination="/diagnostico">
             Começar <ChevronRight className="w-4 h-4 ml-1" />
           </Link>
         </Button>
@@ -203,7 +246,7 @@ function Hero() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden min-h-[640px] sm:min-h-[680px] md:min-h-[760px]">
+    <section data-track-section="hero" className="relative overflow-hidden min-h-[640px] sm:min-h-[680px] md:min-h-[760px]">
       <div className="absolute inset-0 bg-gradient-glow pointer-events-none" aria-hidden="true" />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28 text-center relative">
 
@@ -232,7 +275,7 @@ function Hero() {
             <div className="relative isolate w-full sm:w-auto">
               <span className="cta-ring" aria-hidden="true" />
               <Button size="lg" className="cta-pulse w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-14 sm:h-16 px-7 sm:px-10 ring-2 ring-primary/30 ring-offset-2 ring-offset-background" asChild>
-                <Link to="/diagnostico">
+                <Link to="/diagnostico" data-track-cta="hero_primary" data-track-destination="/diagnostico">
                   <Sparkles className="w-5 h-5 mr-1" />
                   Fazer diagnóstico agora
                   <ChevronRight className="w-5 h-5 ml-1" />
@@ -311,7 +354,7 @@ function ProgressBar({ label, value, color }: { label: string; value: number; co
 /* ---------------- LIVE COUNTER ---------------- */
 function LiveCounter() {
   return (
-    <section className="border-y border-border/50 bg-gradient-cta text-white">
+    <section data-track-section="live_counter" className="border-y border-border/50 bg-gradient-cta text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-center gap-3 text-sm md:text-base font-medium text-center">
         <span className="relative flex h-2.5 w-2.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
@@ -340,7 +383,7 @@ function Pain() {
     "Foco no que mais cai no ENEM, sem perder tempo",
   ];
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
+    <section data-track-section="pain" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
       <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-destructive/10 text-destructive text-xs font-semibold mb-4">
           A DIFERENÇA É BRUTAL
@@ -405,7 +448,7 @@ function Pain() {
 
       <div className="text-center mt-10">
         <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-          <Link to="/diagnostico">
+          <Link to="/diagnostico" data-track-cta="pain_primary" data-track-destination="/diagnostico">
             Quero sair do escuro agora <ArrowRight className="w-5 h-5 ml-1" />
           </Link>
         </Button>
@@ -423,7 +466,7 @@ function Solution() {
     { n: "03", icon: Rocket, t: "Estude com clareza todo dia", d: "Missões diárias gamificadas, simulados e revisões automáticas. Você só precisa abrir e seguir o caminho." },
   ];
   return (
-    <section className="bg-gradient-card py-12 md:py-20">
+    <section data-track-section="solution" className="bg-gradient-card py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
@@ -446,7 +489,7 @@ function Solution() {
         </div>
         <div className="text-center">
           <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-            <Link to="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+            <Link to="/diagnostico" data-track-cta="solution_primary" data-track-destination="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
           </Button>
         </div>
       </div>
@@ -465,7 +508,7 @@ function Benefits() {
     { icon: ShieldCheck, t: "Acompanhamento real", d: "Veja sua nota projetada subir semana após semana. Saiba que está no caminho certo." },
   ];
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
+    <section data-track-section="benefits" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
       <div className="text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success/10 text-success text-xs font-semibold mb-4">
           O QUE VOCÊ GANHA
@@ -485,7 +528,7 @@ function Benefits() {
       </div>
       <div className="text-center mt-10">
         <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-          <Link to="/diagnostico">Quero meu plano personalizado <ChevronRight className="w-5 h-5 ml-1" /></Link>
+          <Link to="/diagnostico" data-track-cta="benefits_primary" data-track-destination="/diagnostico">Quero meu plano personalizado <ChevronRight className="w-5 h-5 ml-1" /></Link>
         </Button>
       </div>
     </section>
@@ -501,7 +544,7 @@ function SocialProof() {
     { n: "Pedro, 20", c: "Tava perdido depois de tentar o ENEM duas vezes. O teste mostrou exatamente onde eu travava. Esse ano vai ser diferente.", a: "Estudante Pré-vestibular", color: 200 },
   ];
   return (
-    <section className="bg-gradient-card py-12 md:py-20">
+    <section data-track-section="social_proof" className="bg-gradient-card py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warning/15 text-warning-foreground text-xs font-semibold mb-4">
@@ -543,7 +586,7 @@ function SocialProof() {
 
         <div className="text-center mt-10">
           <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-            <Link to="/diagnostico">Quero ser o próximo aprovado <ArrowRight className="w-5 h-5 ml-1" /></Link>
+            <Link to="/diagnostico" data-track-cta="social_proof_primary" data-track-destination="/diagnostico">Quero ser o próximo aprovado <ArrowRight className="w-5 h-5 ml-1" /></Link>
           </Button>
         </div>
       </div>
@@ -554,7 +597,7 @@ function SocialProof() {
 /* ---------------- URGENCY ---------------- */
 function Urgency() {
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+    <section data-track-section="urgency" className="max-w-5xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <Card className="p-6 md:p-12 border-2 border-primary/30 bg-gradient-card relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-glow opacity-30" />
         <div className="relative grid md:grid-cols-2 gap-6 md:gap-8 items-center">
@@ -593,7 +636,7 @@ function Urgency() {
 /* ---------------- FINAL CTA ---------------- */
 function FinalCTA() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-12 md:pb-20">
+    <section data-track-section="final_cta" className="max-w-7xl mx-auto px-4 sm:px-6 pb-12 md:pb-20">
       <div className="bg-gradient-cta rounded-2xl md:rounded-3xl p-6 sm:p-10 md:p-16 text-center text-white shadow-glow relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-glow opacity-50" />
         <div className="relative">
@@ -603,7 +646,7 @@ function FinalCTA() {
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span className="underline decoration-wavy decoration-white/50">5 minutos</span> daqui.</h2>
           <p className="text-white/90 max-w-xl mx-auto mb-8 text-base sm:text-lg">Faça o teste agora. Seu plano fica pronto na hora.</p>
           <Button size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 h-14 sm:h-16 px-6 sm:px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
-            <Link to="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+            <Link to="/diagnostico" data-track-cta="final_cta_primary" data-track-destination="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
           </Button>
           <div className="mt-5 text-sm text-white/80 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> 5 minutos</span>

@@ -19,8 +19,29 @@ export type AnalyticsEvent =
   | "checkout_completed"
   | "free_trial_expired_blocked"
   | "free_trial_upgrade_clicked"
+  // Conversão / Landing
+  | "cta_click"
+  | "section_view"
   // Funil
   | "funnel_step";
+
+/** Dispara o evento `cta_click` para medir conversão de botões da landing. */
+export function trackCta(source: string, props: BaseProps = {}) {
+  track("cta_click", { ...props, source, context: props.context ?? resolveContext(source) });
+}
+
+/** Dispara o evento `section_view` uma única vez por sessão para cada seção. */
+export function trackSectionView(section: string, props: BaseProps = {}) {
+  if (typeof window === "undefined") return;
+  try {
+    const key = `lovable:section_view:${section}`;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+  } catch {
+    // ignore
+  }
+  track("section_view", { ...props, source: section, context: props.context ?? "geral" });
+}
 
 /**
  * Passos canônicos do funil de conversão.
