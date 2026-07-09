@@ -132,8 +132,8 @@ function OnboardingContent() {
     "Professor";
 
   return (
-    <main className="min-h-screen bg-[#070A14] text-white">
-      <div className="max-w-4xl mx-auto px-6 py-10 space-y-10">
+    <TeacherLayout>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
         {/* Hero */}
         <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-emerald-500/15 via-cyan-500/10 to-fuchsia-500/15 p-8 sm:p-10">
           <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-emerald-400/20 blur-3xl" />
