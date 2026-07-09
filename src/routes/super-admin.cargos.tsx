@@ -39,10 +39,10 @@ const ROLE_ICON: Record<StaffRole, typeof Crown> = {
 
 const ROLE_COLOR: Record<StaffRole, string> = {
   super_admin: "#facc15",
-  admin: "#a78bfa",
+  admin: "#8A5BFF",
   financial: "#34d399",
   marketing: "#fb923c",
-  support: "#22d3ee",
+  support: "#38BDF8",
   teacher: "#60a5fa",
 };
 

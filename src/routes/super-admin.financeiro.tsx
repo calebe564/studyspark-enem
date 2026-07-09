@@ -17,7 +17,7 @@ export const Route = createFileRoute("/super-admin/financeiro")({
   component: FinanceiroPage,
 });
 
-const PIE_COLORS = ["#6366f1", "#a855f7", "#22d3ee", "#f59e0b", "#ef4444", "#10b981", "#94a3b8"];
+const PIE_COLORS = ["#2E3EE8", "#a855f7", "#38BDF8", "#f59e0b", "#ef4444", "#10b981", "#94a3b8"];
 
 const fmtBRL = (n: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(n);
 const fmtBRLcents = (cents: number) => fmtBRL(cents / 100);
@@ -252,15 +252,15 @@ function FinanceiroPage() {
                 <AreaChart data={report.series.revenueDaily} margin={{ top: 5, right: 10, left: -8, bottom: 0 }}>
                   <defs>
                     <linearGradient id="revArea" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#6366f1" stopOpacity={0.5} />
-                      <stop offset="100%" stopColor="#6366f1" stopOpacity={0} />
+                      <stop offset="0%" stopColor="#2E3EE8" stopOpacity={0.5} />
+                      <stop offset="100%" stopColor="#2E3EE8" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid stroke="rgba(255,255,255,0.04)" />
                   <XAxis dataKey="d" stroke="#94a3b8" fontSize={11} />
                   <YAxis stroke="#94a3b8" fontSize={11} tickFormatter={(v) => `R$ ${v}`} />
                   <Tooltip content={<TooltipBox formatter={(v) => fmtBRL(v as number)} />} />
-                  <Area type="monotone" dataKey="v" stroke="#6366f1" strokeWidth={2} fill="url(#revArea)" />
+                  <Area type="monotone" dataKey="v" stroke="#2E3EE8" strokeWidth={2} fill="url(#revArea)" />
                 </AreaChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -308,7 +308,7 @@ function FinanceiroPage() {
                   <XAxis type="number" stroke="#94a3b8" fontSize={11} tickFormatter={(v) => `R$ ${v}`} />
                   <YAxis type="category" dataKey="plan" stroke="#94a3b8" fontSize={11} width={110} />
                   <Tooltip content={<TooltipBox formatter={(v) => fmtBRL(v as number)} />} />
-                  <Bar dataKey="v" radius={[0, 6, 6, 0]} fill="#22d3ee" />
+                  <Bar dataKey="v" radius={[0, 6, 6, 0]} fill="#38BDF8" />
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>

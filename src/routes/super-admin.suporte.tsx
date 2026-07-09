@@ -23,7 +23,7 @@ export const Route = createFileRoute("/super-admin/suporte")({
   head: () => ({ meta: [{ title: "Central de Suporte · PROVAZ" }, { name: "robots", content: "noindex,nofollow" }] }),
 });
 
-const PIE = ["#22d3ee", "#8b5cf6", "#f59e0b", "#ef4444"];
+const PIE = ["#38BDF8", "#5B2AE8", "#f59e0b", "#ef4444"];
 
 function SupportHub() {
   const overviewFn = useServerFn(getSupportOverview);
@@ -78,15 +78,15 @@ function SupportHub() {
               <AreaChart data={overview.series.ticketsDaily}>
                 <defs>
                   <linearGradient id="gSup" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#6366f1" stopOpacity={0.6} />
-                    <stop offset="100%" stopColor="#6366f1" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#2E3EE8" stopOpacity={0.6} />
+                    <stop offset="100%" stopColor="#2E3EE8" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
                 <XAxis dataKey="d" tick={{ fill: "#94a3b8", fontSize: 11 }} />
                 <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
                 <Tooltip contentStyle={{ background: "#0b1020", border: "1px solid #1f2a44", borderRadius: 8 }} />
-                <Area type="monotone" dataKey="v" stroke="#6366f1" strokeWidth={2} fill="url(#gSup)" />
+                <Area type="monotone" dataKey="v" stroke="#2E3EE8" strokeWidth={2} fill="url(#gSup)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>

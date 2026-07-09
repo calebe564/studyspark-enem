@@ -23,7 +23,7 @@ export const Route = createFileRoute("/admin/cargos")({
 });
 
 const ROLE_OPTIONS = [
-  { value: "admin",   label: "CMO",       icon: ShieldCheck,    color: "#a78bfa" },
+  { value: "admin",   label: "CMO",       icon: ShieldCheck,    color: "#8A5BFF" },
   { value: "teacher", label: "Professor", icon: GraduationCap,  color: "#60a5fa" },
   { value: "student", label: "Aluno",     icon: BookOpenCheck,  color: "#34d399" },
 ] as const;
