@@ -43,10 +43,12 @@ function Resultado() {
   const { plan, loaded, user } = useStudyPlan();
   const countdown = useCountdown(15);
   const [leadEmail, setLeadEmail] = useState<string | null>(null);
+  const [leadName, setLeadName] = useState<string | null>(null);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       setLeadEmail(localStorage.getItem("provaz_diagnostic_email"));
+      setLeadName(localStorage.getItem("provaz_diagnostic_name"));
     }
   }, []);
 
