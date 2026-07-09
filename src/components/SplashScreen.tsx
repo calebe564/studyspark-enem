@@ -63,9 +63,9 @@ export function SplashScreen() {
           `}
         >
           <ProvazIcon
-            size={96}
+            size={128}
             className="shadow-glow rounded-full"
-            imgClassName="!w-24 !h-24"
+            imgClassName="!w-32 !h-32"
           />
         </div>
 
