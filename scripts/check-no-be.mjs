@@ -17,12 +17,33 @@
  *
  * Scans the working tree skipping build artifacts, deps, generated files,
  * and this script itself.
+ *
+ * Output:
+ *   Human-readable report grouped by file, with line:col, the offending token
+ *   highlighted, and 2 lines of surrounding context. Emits GitHub Actions
+ *   `::error` annotations when GITHUB_ACTIONS=true so failures surface inline
+ *   on PRs. Pass `--json` to emit a machine-readable JSON report on stdout
+ *   (still exits non-zero on offenses); pass `--report=<path>` to also write
+ *   a JSON artifact next to the CI logs.
  */
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative, resolve, sep } from "node:path";
+import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join, relative, resolve, sep } from "node:path";
 
 const ROOT = resolve(process.cwd());
 const SELF = relative(ROOT, new URL(import.meta.url).pathname);
+const ARGS = process.argv.slice(2);
+const JSON_MODE = ARGS.includes("--json");
+const REPORT_ARG = ARGS.find((a) => a.startsWith("--report="));
+const REPORT_PATH = REPORT_ARG ? REPORT_ARG.slice("--report=".length) : null;
+const IS_GHA = process.env.GITHUB_ACTIONS === "true";
+// Force color when the terminal supports it; disable in CI/JSON modes for cleaner logs.
+const USE_COLOR = !JSON_MODE && !IS_GHA && process.stdout.isTTY;
+const c = (code, s) => (USE_COLOR ? `\x1b[${code}m${s}\x1b[0m` : s);
+const red = (s) => c("31", s);
+const yellow = (s) => c("33", s);
+const green = (s) => c("32", s);
+const dim = (s) => c("2", s);
+const bold = (s) => c("1", s);
 
 const IGNORED_DIRS = new Set([
   "node_modules",
@@ -64,19 +85,25 @@ const RULES = [
   {
     // `Be.` preceded by non-letter (or start) — legacy "Bom Estudo" wordmark.
     name: "Be.",
+    hint: 'Substitua por "PROVAZ" (marca atual).',
     pattern: /(^|[^A-Za-z])Be\./g,
     offsetGroup: 1,
+    matchLength: 3, // "Be."
   },
   {
     // Capitalized whole-word `Norta` / `Norta Academy` — legacy brand.
     // `\b` excludes identifier tails like `NortaIcon`.
     name: "Norta",
+    hint: 'Substitua por "PROVAZ" (marca atual). Identificadores minúsculos como `norta-theme` são permitidos.',
     pattern: /\bNorta\b/g,
     offsetGroup: null,
+    matchLength: 5, // "Norta"
   },
 ];
 
+/** @type {{rule:string, hint:string, file:string, line:number, col:number, snippet:string, before:string[], after:string[]}[]} */
 const offenders = [];
+let scannedFiles = 0;
 
 function walk(dir) {
   for (const entry of readdirSync(dir)) {
@@ -93,19 +120,37 @@ function walk(dir) {
     if (!SCANNED_EXT.has(ext)) continue;
     let content;
     try { content = readFileSync(full, "utf8"); } catch { continue; }
+    scannedFiles++;
     const lines = content.split("\n");
+    // Precompute line-start offsets to derive column numbers cheaply.
+    const lineStarts = [0];
+    for (let i = 0; i < content.length; i++) {
+      if (content.charCodeAt(i) === 10) lineStarts.push(i + 1);
+    }
     for (const rule of RULES) {
       rule.pattern.lastIndex = 0;
       let m;
       while ((m = rule.pattern.exec(content)) !== null) {
         const prefixLen = rule.offsetGroup != null ? m[rule.offsetGroup].length : 0;
-        const upTo = content.slice(0, m.index + prefixLen);
-        const line = upTo.split("\n").length;
+        const tokenStart = m.index + prefixLen;
+        // Binary search for the line index of tokenStart.
+        let lo = 0, hi = lineStarts.length - 1;
+        while (lo < hi) {
+          const mid = (lo + hi + 1) >> 1;
+          if (lineStarts[mid] <= tokenStart) lo = mid; else hi = mid - 1;
+        }
+        const line = lo + 1;
+        const col = tokenStart - lineStarts[lo] + 1;
         offenders.push({
           rule: rule.name,
+          hint: rule.hint,
           file: rel,
           line,
-          snippet: lines[line - 1].trim(),
+          col,
+          snippet: lines[line - 1] ?? "",
+          before: lines.slice(Math.max(0, line - 3), line - 1),
+          after: lines.slice(line, Math.min(lines.length, line + 2)),
+          matchLength: rule.matchLength,
         });
       }
     }
@@ -114,16 +159,95 @@ function walk(dir) {
 
 walk(ROOT);
 
-if (offenders.length > 0) {
-  console.error("\n✘ Brand guard failed: legacy brand tokens found.");
-  console.error("  The platform is \"PROVAZ\". Replace every user-visible occurrence.\n");
-  for (const o of offenders.slice(0, 50)) {
-    console.error(`  [${o.rule}] ${o.file}:${o.line}  ${o.snippet}`);
+if (offenders.length === 0) {
+  if (JSON_MODE) {
+    process.stdout.write(JSON.stringify({ ok: true, scannedFiles, offenders: [] }, null, 2) + "\n");
+  } else {
+    console.log(green("✓ Brand guard"), dim(`(${scannedFiles} files scanned)`), "— no legacy \"Be.\" or \"Norta\" occurrences found.");
   }
-  if (offenders.length > 50) {
-    console.error(`  …and ${offenders.length - 50} more.`);
+  process.exit(0);
+}
+
+// Emit a machine-readable artifact if requested.
+if (REPORT_PATH) {
+  try {
+    mkdirSync(dirname(resolve(REPORT_PATH)), { recursive: true });
+    writeFileSync(
+      resolve(REPORT_PATH),
+      JSON.stringify({ ok: false, scannedFiles, offenders }, null, 2),
+    );
+  } catch (e) {
+    console.error(yellow(`! Could not write report to ${REPORT_PATH}: ${e?.message ?? e}`));
   }
+}
+
+if (JSON_MODE) {
+  process.stdout.write(JSON.stringify({ ok: false, scannedFiles, offenders }, null, 2) + "\n");
   process.exit(1);
 }
 
-console.log("✓ Brand guard: no legacy \"Be.\" or \"Norta\" occurrences found.");
+// GitHub Actions inline annotations — clickable on the PR "Files changed" view.
+if (IS_GHA) {
+  for (const o of offenders) {
+    const msg = `[${o.rule}] ${o.snippet.trim()} — ${o.hint}`
+      .replace(/%/g, "%25")
+      .replace(/\r/g, "%0D")
+      .replace(/\n/g, "%0A");
+    console.log(`::error file=${o.file},line=${o.line},col=${o.col},title=Brand guard (${o.rule})::${msg}`);
+  }
+}
+
+// Human-readable, grouped report.
+const byFile = new Map();
+for (const o of offenders) {
+  if (!byFile.has(o.file)) byFile.set(o.file, []);
+  byFile.get(o.file).push(o);
+}
+const ruleCounts = new Map();
+for (const o of offenders) ruleCounts.set(o.rule, (ruleCounts.get(o.rule) ?? 0) + 1);
+
+console.error("");
+console.error(red(bold("✘ Brand guard failed")) + dim(` — ${offenders.length} occurrence(s) in ${byFile.size} file(s) (${scannedFiles} scanned).`));
+console.error(dim("  A marca atual é ") + bold("PROVAZ") + dim(". Substitua todas as ocorrências visíveis ao usuário abaixo.\n"));
+
+const summary = [...ruleCounts.entries()].map(([r, n]) => `${bold(r)}×${n}`).join("  ");
+console.error("  " + dim("Resumo por regra: ") + summary + "\n");
+
+const MAX_FILES = 40;
+let shownFiles = 0;
+for (const [file, list] of byFile) {
+  if (shownFiles >= MAX_FILES) {
+    console.error(dim(`  …and ${byFile.size - shownFiles} more file(s).`));
+    break;
+  }
+  shownFiles++;
+  console.error(bold(file) + dim(`  (${list.length} occurrence(s))`));
+  for (const o of list.slice(0, 10)) {
+    const lineLabel = `${o.line}:${o.col}`.padStart(7, " ");
+    // Highlight the offending token within the snippet.
+    const tokenStart = o.col - 1;
+    const tokenEnd = tokenStart + o.matchLength;
+    const raw = o.snippet;
+    const highlighted =
+      raw.slice(0, tokenStart) +
+      red(bold(raw.slice(tokenStart, tokenEnd))) +
+      raw.slice(tokenEnd);
+    for (let i = 0; i < o.before.length; i++) {
+      const ln = o.line - o.before.length + i;
+      console.error(dim(`   ${String(ln).padStart(5)} │ `) + dim(o.before[i]));
+    }
+    console.error(`  ${yellow(lineLabel)} ${red("│")} ${highlighted}   ${dim("[" + o.rule + "]")}`);
+    for (let i = 0; i < o.after.length; i++) {
+      const ln = o.line + 1 + i;
+      console.error(dim(`   ${String(ln).padStart(5)} │ `) + dim(o.after[i]));
+    }
+    console.error(dim(`         ↳ ${o.hint}`));
+    console.error("");
+  }
+  if (list.length > 10) {
+    console.error(dim(`  …and ${list.length - 10} more occurrence(s) in this file.\n`));
+  }
+}
+
+console.error(dim("Dica: rode ") + bold("npm run check:brand") + dim(" localmente. Para JSON: ") + bold("node scripts/check-no-be.mjs --json") + dim(" ou --report=path/to/brand-report.json"));
+process.exit(1);
