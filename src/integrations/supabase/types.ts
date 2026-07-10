@@ -2359,6 +2359,120 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_exam_questions: {
+        Row: {
+          created_at: string
+          exam_id: string
+          id: string
+          order_index: number
+          points: number
+          question_id: string
+        }
+        Insert: {
+          created_at?: string
+          exam_id: string
+          id?: string
+          order_index?: number
+          points?: number
+          question_id: string
+        }
+        Update: {
+          created_at?: string
+          exam_id?: string
+          id?: string
+          order_index?: number
+          points?: number
+          question_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_exam_questions_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "teacher_exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_exam_questions_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "teacher_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teacher_exams: {
+        Row: {
+          closes_at: string | null
+          course_id: string | null
+          created_at: string
+          description: string | null
+          duration_minutes: number
+          id: string
+          instructions: string | null
+          lesson_id: string | null
+          opens_at: string | null
+          passing_score: number | null
+          shuffle_choices: boolean
+          shuffle_questions: boolean
+          status: string
+          teacher_id: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          closes_at?: string | null
+          course_id?: string | null
+          created_at?: string
+          description?: string | null
+          duration_minutes?: number
+          id?: string
+          instructions?: string | null
+          lesson_id?: string | null
+          opens_at?: string | null
+          passing_score?: number | null
+          shuffle_choices?: boolean
+          shuffle_questions?: boolean
+          status?: string
+          teacher_id: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          closes_at?: string | null
+          course_id?: string | null
+          created_at?: string
+          description?: string | null
+          duration_minutes?: number
+          id?: string
+          instructions?: string | null
+          lesson_id?: string | null
+          opens_at?: string | null
+          passing_score?: number | null
+          shuffle_choices?: boolean
+          shuffle_questions?: boolean
+          status?: string
+          teacher_id?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_exams_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_exams_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "course_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       teacher_profiles: {
         Row: {
           avatar_url: string | null
