@@ -51,7 +51,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: "/dashboard-professor/banco-questoes", label: "Banco de questões", icon: ClipboardList, soon: true },
       { to: "/dashboard-professor/simulados", label: "Simulados", icon: FileText },
-      { to: "/dashboard-professor/redacoes", label: "Redações", icon: PenSquare, soon: true },
+      { to: "/dashboard-professor/redacoes", label: "Redações", icon: PenSquare },
     ],
   },
   {
