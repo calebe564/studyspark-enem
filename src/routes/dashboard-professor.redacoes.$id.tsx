@@ -49,6 +49,13 @@ const COMPETENCIAS = [
   { key: "c5_score", label: "C5 · Proposta" },
 ] as const;
 
+type CorrectPayload = {
+  submission_id: string;
+  c1_score: number; c2_score: number; c3_score: number; c4_score: number; c5_score: number;
+  general_comment: string | null; next_steps: string | null;
+  annotations: never[]; release: boolean;
+};
+
 function CorrectionView({ id }: { id: string }) {
   const qc = useQueryClient();
   const fetchPrompt = useServerFn(getPrompt);
