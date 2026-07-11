@@ -2359,6 +2359,152 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_essay_prompts: {
+        Row: {
+          course_id: string | null
+          created_at: string
+          criteria: string | null
+          due_at: string | null
+          id: string
+          lesson_id: string | null
+          max_words: number
+          min_words: number
+          motivational_text: string | null
+          owner_id: string
+          status: string
+          theme: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          course_id?: string | null
+          created_at?: string
+          criteria?: string | null
+          due_at?: string | null
+          id?: string
+          lesson_id?: string | null
+          max_words?: number
+          min_words?: number
+          motivational_text?: string | null
+          owner_id: string
+          status?: string
+          theme: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          course_id?: string | null
+          created_at?: string
+          criteria?: string | null
+          due_at?: string | null
+          id?: string
+          lesson_id?: string | null
+          max_words?: number
+          min_words?: number
+          motivational_text?: string | null
+          owner_id?: string
+          status?: string
+          theme?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_essay_prompts_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_essay_prompts_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "course_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teacher_essay_submissions: {
+        Row: {
+          annotations: Json
+          c1_score: number | null
+          c2_score: number | null
+          c3_score: number | null
+          c4_score: number | null
+          c5_score: number | null
+          content: string
+          corrected_at: string | null
+          created_at: string
+          feedback_media_url: string | null
+          general_comment: string | null
+          id: string
+          next_steps: string | null
+          prompt_id: string
+          status: string
+          student_id: string
+          submitted_at: string | null
+          teacher_id: string
+          total_score: number | null
+          updated_at: string
+          word_count: number
+        }
+        Insert: {
+          annotations?: Json
+          c1_score?: number | null
+          c2_score?: number | null
+          c3_score?: number | null
+          c4_score?: number | null
+          c5_score?: number | null
+          content?: string
+          corrected_at?: string | null
+          created_at?: string
+          feedback_media_url?: string | null
+          general_comment?: string | null
+          id?: string
+          next_steps?: string | null
+          prompt_id: string
+          status?: string
+          student_id: string
+          submitted_at?: string | null
+          teacher_id: string
+          total_score?: number | null
+          updated_at?: string
+          word_count?: number
+        }
+        Update: {
+          annotations?: Json
+          c1_score?: number | null
+          c2_score?: number | null
+          c3_score?: number | null
+          c4_score?: number | null
+          c5_score?: number | null
+          content?: string
+          corrected_at?: string | null
+          created_at?: string
+          feedback_media_url?: string | null
+          general_comment?: string | null
+          id?: string
+          next_steps?: string | null
+          prompt_id?: string
+          status?: string
+          student_id?: string
+          submitted_at?: string | null
+          teacher_id?: string
+          total_score?: number | null
+          updated_at?: string
+          word_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_essay_submissions_prompt_id_fkey"
+            columns: ["prompt_id"]
+            isOneToOne: false
+            referencedRelation: "teacher_essay_prompts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       teacher_exam_questions: {
         Row: {
           created_at: string
