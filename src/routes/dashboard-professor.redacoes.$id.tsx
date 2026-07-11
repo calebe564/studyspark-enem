@@ -66,7 +66,7 @@ function CorrectionView({ id }: { id: string }) {
   }, [subs, activeId]);
 
   const correctMut = useMutation({
-    mutationFn: (payload: Parameters<typeof runCorrect>[0]["data"]) => runCorrect({ data: payload }),
+    mutationFn: (payload: CorrectPayload) => runCorrect({ data: payload }),
     onSuccess: () => {
       toast.success("Correção salva");
       qc.invalidateQueries({ queryKey: ["essay-prompt", id] });
