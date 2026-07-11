@@ -125,7 +125,7 @@ export const updatePrompt = createServerFn({ method: "POST" })
     const { id, ...patch } = data;
     const clean: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(patch)) if (v !== undefined) clean[k] = v;
-    const { error } = await supabaseAdmin.from("teacher_essay_prompts").update(clean).eq("id", id);
+    const { error } = await supabaseAdmin.from("teacher_essay_prompts").update(clean as never).eq("id", id);
     if (error) throw new Response(error.message, { status: 500 });
     return { ok: true };
   });
