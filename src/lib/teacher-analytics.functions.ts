@@ -78,7 +78,7 @@ export const getTeacherAnalytics = createServerFn({ method: "GET" })
         .from("teacher_essay_submissions")
         .select("id,prompt_id,student_id,status,total_score,submitted_at,corrected_at,created_at")
         .eq("teacher_id", userId),
-      supabase.from("teacher_essay_prompts").select("id,course_id").eq("teacher_id", userId),
+      supabase.from("teacher_essay_prompts").select("id,course_id").eq("owner_id", userId),
     ]);
 
     const courses = coursesRes.data ?? [];
