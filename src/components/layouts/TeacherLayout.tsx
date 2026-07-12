@@ -57,7 +57,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     title: "Crescimento",
     items: [
-      { to: "/dashboard-professor/analytics", label: "Analytics", icon: BarChart3, soon: true },
+      { to: "/dashboard-professor/analytics", label: "Analytics", icon: BarChart3 },
       { to: "/dashboard-professor/comunicacao", label: "Comunicação", icon: MessagesSquare, soon: true },
     ],
   },
