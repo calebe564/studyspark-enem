@@ -143,8 +143,10 @@ export const setAnnouncementStatus = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await assertOwner(data.id, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const patch: Record<string, unknown> = { status: data.status };
-    if (data.status === "published") patch.published_at = new Date().toISOString();
+    const patch = {
+      status: data.status,
+      ...(data.status === "published" ? { published_at: new Date().toISOString() } : {}),
+    };
     const { error } = await supabaseAdmin
       .from("teacher_announcements")
       .update(patch)
