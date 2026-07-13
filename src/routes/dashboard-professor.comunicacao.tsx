@@ -97,7 +97,7 @@ function Announcements() {
   const invalidate = () => qc.invalidateQueries({ queryKey: ["teacher-announcements"] });
 
   const createMut = useMutation({
-    mutationFn: (data: Parameters<typeof createFn>[0]["data"]) => createFn({ data }),
+    mutationFn: (data: FormPayload) => createFn({ data }),
     onSuccess: () => {
       toast.success("Aviso criado");
       invalidate();
@@ -105,7 +105,14 @@ function Announcements() {
     onError: (e: Error) => toast.error(e.message),
   });
   const updateMut = useMutation({
-    mutationFn: (data: Parameters<typeof updateFn>[0]["data"]) => updateFn({ data }),
+    mutationFn: (data: {
+      id: string;
+      title?: string;
+      body?: string;
+      course_id?: string | null;
+      lesson_id?: string | null;
+      priority?: "low" | "normal" | "high";
+    }) => updateFn({ data }),
     onSuccess: () => {
       toast.success("Aviso atualizado");
       invalidate();
@@ -113,7 +120,8 @@ function Announcements() {
     onError: (e: Error) => toast.error(e.message),
   });
   const statusMut = useMutation({
-    mutationFn: (data: Parameters<typeof statusFn>[0]["data"]) => statusFn({ data }),
+    mutationFn: (data: { id: string; status: "draft" | "published" | "archived" }) =>
+      statusFn({ data }),
     onSuccess: () => invalidate(),
     onError: (e: Error) => toast.error(e.message),
   });
