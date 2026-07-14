@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { RoleGuard } from "@/components/RoleGuard";
 import { Button } from "@/components/ui/button";
@@ -10,9 +10,12 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Users, Plus, Copy, ExternalLink, BookOpen, Tag } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Users, Plus, Copy, ExternalLink, BookOpen, Tag, GraduationCap, PlayCircle } from "lucide-react";
 import { createClass, listMyOwnedClasses } from "@/lib/classes.functions";
+import { listMyCoursesForPicker } from "@/lib/teacher-questions.functions";
 import { TeacherLayout } from "@/components/layouts/TeacherLayout";
+
 
 export const Route = createFileRoute("/dashboard-professor/turmas")({
   component: () => (
