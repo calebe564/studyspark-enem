@@ -283,6 +283,32 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
             <Label>Descrição</Label>
             <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />
           </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <Label>Curso</Label>
+              <Select value={courseId} onValueChange={(v) => { setCourseId(v); setLessonId("none"); }}>
+                <SelectTrigger><SelectValue placeholder="Sem curso" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">Sem curso vinculado</SelectItem>
+                  {(picker?.courses ?? []).map((c) => (
+                    <SelectItem key={c.id} value={c.id}>{c.title}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label>Aula</Label>
+              <Select value={lessonId} onValueChange={setLessonId} disabled={courseId === "none"}>
+                <SelectTrigger><SelectValue placeholder="Sem aula" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">Sem aula vinculada</SelectItem>
+                  {lessonsForCourse.map((l) => (
+                    <SelectItem key={l.id} value={l.id}>{l.title}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
           <div>
             <Label>Vincular a um plano (matrícula automática)</Label>
             <Input
@@ -294,6 +320,7 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
               Quando um aluno comprar o plano com este identificador, será matriculado automaticamente.
             </p>
           </div>
+
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={() => setOpen(false)}>Cancelar</Button>
