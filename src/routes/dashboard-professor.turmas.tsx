@@ -33,10 +33,34 @@ export const Route = createFileRoute("/dashboard-professor/turmas")({
 
 function TurmasPage() {
   const fetchList = useServerFn(listMyOwnedClasses);
+  const fetchPicker = useServerFn(listMyCoursesForPicker);
   const { data, isLoading } = useQuery({
     queryKey: ["my-owned-classes"],
     queryFn: () => fetchList(),
   });
+  const { data: picker } = useQuery({
+    queryKey: ["teacher-course-picker"],
+    queryFn: () => fetchPicker(),
+  });
+  const [courseFilter, setCourseFilter] = useState<string>("all");
+
+  const courseMap = useMemo(() => {
+    const m = new Map<string, string>();
+    (picker?.courses ?? []).forEach((c) => m.set(c.id, c.title));
+    return m;
+  }, [picker]);
+  const lessonMap = useMemo(() => {
+    const m = new Map<string, string>();
+    (picker?.lessons ?? []).forEach((l) => m.set(l.id, l.title));
+    return m;
+  }, [picker]);
+
+  const filtered = useMemo(() => {
+    const all = data?.classes ?? [];
+    if (courseFilter === "all") return all;
+    if (courseFilter === "none") return all.filter((c) => !c.course_id);
+    return all.filter((c) => c.course_id === courseFilter);
+  }, [data, courseFilter]);
 
   return (
     <TeacherLayout>
@@ -45,19 +69,35 @@ function TurmasPage() {
           <div className="min-w-0">
             <div className="text-[11px] tracking-[0.25em] text-white/40 font-bold">ÁREA DO PROFESSOR</div>
             <h1 className="text-2xl sm:text-3xl font-display font-bold mt-1">Minhas turmas</h1>
-            <p className="text-sm text-white/50 mt-1">Crie turmas, compartilhe códigos e gerencie alunos.</p>
+            <p className="text-sm text-white/50 mt-1">Organize alunos por curso e aula, compartilhe códigos e gerencie matrículas.</p>
           </div>
-          <CreateClassDialog />
+          <CreateClassDialog picker={picker} />
         </header>
+
+        {picker?.courses.length ? (
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-white/50">Filtrar por curso:</span>
+            <Select value={courseFilter} onValueChange={setCourseFilter}>
+              <SelectTrigger className="w-64 h-9"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todos os cursos</SelectItem>
+                <SelectItem value="none">Sem curso vinculado</SelectItem>
+                {picker.courses.map((c) => (
+                  <SelectItem key={c.id} value={c.id}>{c.title}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        ) : null}
 
         {isLoading ? (
           <div className="text-white/40 text-sm">Carregando…</div>
-        ) : !data?.classes.length ? (
+        ) : !filtered.length ? (
           <EmptyState />
         ) : (
           <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {data.classes.map((c) => (
-              <ClassCard key={c.id} cls={c} />
+            {filtered.map((c) => (
+              <ClassCard key={c.id} cls={c} courseTitle={c.course_id ? courseMap.get(c.course_id) : undefined} lessonTitle={c.lesson_id ? lessonMap.get(c.lesson_id) : undefined} />
             ))}
           </section>
         )}
@@ -65,6 +105,7 @@ function TurmasPage() {
     </TeacherLayout>
   );
 }
+
 
 function EmptyState() {
   return (
