@@ -105,11 +105,13 @@ export type Database = {
       }
       classes: {
         Row: {
+          course_id: string | null
           created_at: string
           description: string | null
           id: string
           invite_code: string
           is_active: boolean
+          lesson_id: string | null
           max_students: number | null
           name: string
           owner_id: string
@@ -118,11 +120,13 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          course_id?: string | null
           created_at?: string
           description?: string | null
           id?: string
           invite_code: string
           is_active?: boolean
+          lesson_id?: string | null
           max_students?: number | null
           name: string
           owner_id: string
@@ -131,11 +135,13 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          course_id?: string | null
           created_at?: string
           description?: string | null
           id?: string
           invite_code?: string
           is_active?: boolean
+          lesson_id?: string | null
           max_students?: number | null
           name?: string
           owner_id?: string
@@ -143,7 +149,22 @@ export type Database = {
           subject?: string | null
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "classes_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "classes_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "course_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       community_comments: {
         Row: {
