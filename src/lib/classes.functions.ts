@@ -25,9 +25,12 @@ export type ClassRow = {
   plan_slug: string | null;
   is_active: boolean;
   max_students: number | null;
+  course_id: string | null;
+  lesson_id: string | null;
   created_at: string;
   updated_at: string;
 };
+
 
 export type ClassMemberRow = {
   id: string;
