@@ -82,6 +82,8 @@ export const createClass = createServerFn({ method: "POST" })
         subject: data.subject ?? null,
         plan_slug: data.plan_slug ?? null,
         max_students: data.max_students ?? null,
+        course_id: data.course_id ?? null,
+        lesson_id: data.lesson_id ?? null,
         // invite_code é gerado pelo trigger BEFORE INSERT — passamos placeholder
         // para satisfazer o type gerado (NOT NULL).
         invite_code: "______",
@@ -91,6 +93,7 @@ export const createClass = createServerFn({ method: "POST" })
     if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
     return { class: row as ClassRow };
   });
+
 
 // -------- Listagens --------
 
