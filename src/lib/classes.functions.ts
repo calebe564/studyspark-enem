@@ -369,7 +369,10 @@ export const updateClass = createServerFn({ method: "POST" })
           .optional(),
         max_students: z.number().int().positive().max(10_000).nullable().optional(),
         is_active: z.boolean().optional(),
+        course_id: z.string().uuid().nullable().optional(),
+        lesson_id: z.string().uuid().nullable().optional(),
       })
+
       .parse(d),
   )
   .handler(async ({ data, context }) => {
