@@ -55,7 +55,10 @@ const createInput = z.object({
     .optional()
     .nullable(),
   max_students: z.number().int().positive().max(10_000).optional().nullable(),
+  course_id: z.string().uuid().optional().nullable(),
+  lesson_id: z.string().uuid().optional().nullable(),
 });
+
 
 export const createClass = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
