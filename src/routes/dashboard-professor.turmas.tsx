@@ -218,14 +218,23 @@ function CodeBlock({ code }: { code: string }) {
   );
 }
 
-function CreateClassDialog() {
+type PickerData = Awaited<ReturnType<typeof listMyCoursesForPicker>>;
+
+function CreateClassDialog({ picker }: { picker?: PickerData }) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [subject, setSubject] = useState("");
   const [description, setDescription] = useState("");
   const [planSlug, setPlanSlug] = useState("");
+  const [courseId, setCourseId] = useState<string>("none");
+  const [lessonId, setLessonId] = useState<string>("none");
   const qc = useQueryClient();
   const fn = useServerFn(createClass);
+
+  const lessonsForCourse = useMemo(
+    () => (picker?.lessons ?? []).filter((l) => l.course_id === courseId),
+    [picker, courseId],
+  );
 
   const m = useMutation({
     mutationFn: () =>
@@ -235,19 +244,20 @@ function CreateClassDialog() {
           subject: subject.trim() || null,
           description: description.trim() || null,
           plan_slug: planSlug.trim() ? planSlug.trim().toLowerCase() : null,
+          course_id: courseId !== "none" ? courseId : null,
+          lesson_id: lessonId !== "none" ? lessonId : null,
         },
       }),
     onSuccess: () => {
       toast.success("Turma criada!");
       setOpen(false);
-      setName("");
-      setSubject("");
-      setDescription("");
-      setPlanSlug("");
+      setName(""); setSubject(""); setDescription(""); setPlanSlug("");
+      setCourseId("none"); setLessonId("none");
       qc.invalidateQueries({ queryKey: ["my-owned-classes"] });
     },
     onError: (e: Error) => toast.error(e.message),
   });
+
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
