@@ -121,8 +121,12 @@ function EmptyState() {
 
 function ClassCard({
   cls,
+  courseTitle,
+  lessonTitle,
 }: {
   cls: Awaited<ReturnType<typeof listMyOwnedClasses>>["classes"][number];
+  courseTitle?: string;
+  lessonTitle?: string;
 }) {
   return (
     <div className="p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition space-y-3">
@@ -140,14 +144,27 @@ function ClassCard({
         )}
       </div>
 
-      <div className="flex items-center gap-2 text-xs text-white/60">
-        <Users className="w-3.5 h-3.5" /> {cls.student_count} aluno{cls.student_count === 1 ? "" : "s"}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/60">
+        <span className="inline-flex items-center gap-1">
+          <Users className="w-3.5 h-3.5" /> {cls.student_count} aluno{cls.student_count === 1 ? "" : "s"}
+        </span>
         {cls.plan_slug ? (
-          <span className="ml-2 inline-flex items-center gap-1 text-cyan-300">
+          <span className="inline-flex items-center gap-1 text-cyan-300">
             <Tag className="w-3.5 h-3.5" /> {cls.plan_slug}
           </span>
         ) : null}
+        {courseTitle ? (
+          <span className="inline-flex items-center gap-1 text-violet-300 max-w-full truncate">
+            <GraduationCap className="w-3.5 h-3.5" /> <span className="truncate">{courseTitle}</span>
+          </span>
+        ) : null}
+        {lessonTitle ? (
+          <span className="inline-flex items-center gap-1 text-amber-300 max-w-full truncate">
+            <PlayCircle className="w-3.5 h-3.5" /> <span className="truncate">{lessonTitle}</span>
+          </span>
+        ) : null}
       </div>
+
 
       <CodeBlock code={cls.invite_code} />
 
