@@ -25,9 +25,12 @@ export type ClassRow = {
   plan_slug: string | null;
   is_active: boolean;
   max_students: number | null;
+  course_id: string | null;
+  lesson_id: string | null;
   created_at: string;
   updated_at: string;
 };
+
 
 export type ClassMemberRow = {
   id: string;
@@ -52,7 +55,10 @@ const createInput = z.object({
     .optional()
     .nullable(),
   max_students: z.number().int().positive().max(10_000).optional().nullable(),
+  course_id: z.string().uuid().optional().nullable(),
+  lesson_id: z.string().uuid().optional().nullable(),
 });
+
 
 export const createClass = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -76,6 +82,8 @@ export const createClass = createServerFn({ method: "POST" })
         subject: data.subject ?? null,
         plan_slug: data.plan_slug ?? null,
         max_students: data.max_students ?? null,
+        course_id: data.course_id ?? null,
+        lesson_id: data.lesson_id ?? null,
         // invite_code é gerado pelo trigger BEFORE INSERT — passamos placeholder
         // para satisfazer o type gerado (NOT NULL).
         invite_code: "______",
@@ -85,6 +93,7 @@ export const createClass = createServerFn({ method: "POST" })
     if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
     return { class: row as ClassRow };
   });
+
 
 // -------- Listagens --------
 
@@ -360,7 +369,10 @@ export const updateClass = createServerFn({ method: "POST" })
           .optional(),
         max_students: z.number().int().positive().max(10_000).nullable().optional(),
         is_active: z.boolean().optional(),
+        course_id: z.string().uuid().nullable().optional(),
+        lesson_id: z.string().uuid().nullable().optional(),
       })
+
       .parse(d),
   )
   .handler(async ({ data, context }) => {

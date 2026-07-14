@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { RoleGuard } from "@/components/RoleGuard";
 import { Button } from "@/components/ui/button";
@@ -10,9 +10,12 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Users, Plus, Copy, ExternalLink, BookOpen, Tag } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Users, Plus, Copy, ExternalLink, BookOpen, Tag, GraduationCap, PlayCircle } from "lucide-react";
 import { createClass, listMyOwnedClasses } from "@/lib/classes.functions";
+import { listMyCoursesForPicker } from "@/lib/teacher-questions.functions";
 import { TeacherLayout } from "@/components/layouts/TeacherLayout";
+
 
 export const Route = createFileRoute("/dashboard-professor/turmas")({
   component: () => (
@@ -30,10 +33,34 @@ export const Route = createFileRoute("/dashboard-professor/turmas")({
 
 function TurmasPage() {
   const fetchList = useServerFn(listMyOwnedClasses);
+  const fetchPicker = useServerFn(listMyCoursesForPicker);
   const { data, isLoading } = useQuery({
     queryKey: ["my-owned-classes"],
     queryFn: () => fetchList(),
   });
+  const { data: picker } = useQuery({
+    queryKey: ["teacher-course-picker"],
+    queryFn: () => fetchPicker(),
+  });
+  const [courseFilter, setCourseFilter] = useState<string>("all");
+
+  const courseMap = useMemo(() => {
+    const m = new Map<string, string>();
+    (picker?.courses ?? []).forEach((c) => m.set(c.id, c.title));
+    return m;
+  }, [picker]);
+  const lessonMap = useMemo(() => {
+    const m = new Map<string, string>();
+    (picker?.lessons ?? []).forEach((l) => m.set(l.id, l.title));
+    return m;
+  }, [picker]);
+
+  const filtered = useMemo(() => {
+    const all = data?.classes ?? [];
+    if (courseFilter === "all") return all;
+    if (courseFilter === "none") return all.filter((c) => !c.course_id);
+    return all.filter((c) => c.course_id === courseFilter);
+  }, [data, courseFilter]);
 
   return (
     <TeacherLayout>
@@ -42,19 +69,35 @@ function TurmasPage() {
           <div className="min-w-0">
             <div className="text-[11px] tracking-[0.25em] text-white/40 font-bold">ÁREA DO PROFESSOR</div>
             <h1 className="text-2xl sm:text-3xl font-display font-bold mt-1">Minhas turmas</h1>
-            <p className="text-sm text-white/50 mt-1">Crie turmas, compartilhe códigos e gerencie alunos.</p>
+            <p className="text-sm text-white/50 mt-1">Organize alunos por curso e aula, compartilhe códigos e gerencie matrículas.</p>
           </div>
-          <CreateClassDialog />
+          <CreateClassDialog picker={picker} />
         </header>
+
+        {picker?.courses.length ? (
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-white/50">Filtrar por curso:</span>
+            <Select value={courseFilter} onValueChange={setCourseFilter}>
+              <SelectTrigger className="w-64 h-9"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todos os cursos</SelectItem>
+                <SelectItem value="none">Sem curso vinculado</SelectItem>
+                {picker.courses.map((c) => (
+                  <SelectItem key={c.id} value={c.id}>{c.title}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        ) : null}
 
         {isLoading ? (
           <div className="text-white/40 text-sm">Carregando…</div>
-        ) : !data?.classes.length ? (
+        ) : !filtered.length ? (
           <EmptyState />
         ) : (
           <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {data.classes.map((c) => (
-              <ClassCard key={c.id} cls={c} />
+            {filtered.map((c) => (
+              <ClassCard key={c.id} cls={c} courseTitle={c.course_id ? courseMap.get(c.course_id) : undefined} lessonTitle={c.lesson_id ? lessonMap.get(c.lesson_id) : undefined} />
             ))}
           </section>
         )}
@@ -62,6 +105,7 @@ function TurmasPage() {
     </TeacherLayout>
   );
 }
+
 
 function EmptyState() {
   return (
@@ -77,8 +121,12 @@ function EmptyState() {
 
 function ClassCard({
   cls,
+  courseTitle,
+  lessonTitle,
 }: {
   cls: Awaited<ReturnType<typeof listMyOwnedClasses>>["classes"][number];
+  courseTitle?: string;
+  lessonTitle?: string;
 }) {
   return (
     <div className="p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition space-y-3">
@@ -96,14 +144,27 @@ function ClassCard({
         )}
       </div>
 
-      <div className="flex items-center gap-2 text-xs text-white/60">
-        <Users className="w-3.5 h-3.5" /> {cls.student_count} aluno{cls.student_count === 1 ? "" : "s"}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/60">
+        <span className="inline-flex items-center gap-1">
+          <Users className="w-3.5 h-3.5" /> {cls.student_count} aluno{cls.student_count === 1 ? "" : "s"}
+        </span>
         {cls.plan_slug ? (
-          <span className="ml-2 inline-flex items-center gap-1 text-cyan-300">
+          <span className="inline-flex items-center gap-1 text-cyan-300">
             <Tag className="w-3.5 h-3.5" /> {cls.plan_slug}
           </span>
         ) : null}
+        {courseTitle ? (
+          <span className="inline-flex items-center gap-1 text-violet-300 max-w-full truncate">
+            <GraduationCap className="w-3.5 h-3.5" /> <span className="truncate">{courseTitle}</span>
+          </span>
+        ) : null}
+        {lessonTitle ? (
+          <span className="inline-flex items-center gap-1 text-amber-300 max-w-full truncate">
+            <PlayCircle className="w-3.5 h-3.5" /> <span className="truncate">{lessonTitle}</span>
+          </span>
+        ) : null}
       </div>
+
 
       <CodeBlock code={cls.invite_code} />
 
@@ -157,14 +218,23 @@ function CodeBlock({ code }: { code: string }) {
   );
 }
 
-function CreateClassDialog() {
+type PickerData = Awaited<ReturnType<typeof listMyCoursesForPicker>>;
+
+function CreateClassDialog({ picker }: { picker?: PickerData }) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [subject, setSubject] = useState("");
   const [description, setDescription] = useState("");
   const [planSlug, setPlanSlug] = useState("");
+  const [courseId, setCourseId] = useState<string>("none");
+  const [lessonId, setLessonId] = useState<string>("none");
   const qc = useQueryClient();
   const fn = useServerFn(createClass);
+
+  const lessonsForCourse = useMemo(
+    () => (picker?.lessons ?? []).filter((l) => l.course_id === courseId),
+    [picker, courseId],
+  );
 
   const m = useMutation({
     mutationFn: () =>
@@ -174,19 +244,20 @@ function CreateClassDialog() {
           subject: subject.trim() || null,
           description: description.trim() || null,
           plan_slug: planSlug.trim() ? planSlug.trim().toLowerCase() : null,
+          course_id: courseId !== "none" ? courseId : null,
+          lesson_id: lessonId !== "none" ? lessonId : null,
         },
       }),
     onSuccess: () => {
       toast.success("Turma criada!");
       setOpen(false);
-      setName("");
-      setSubject("");
-      setDescription("");
-      setPlanSlug("");
+      setName(""); setSubject(""); setDescription(""); setPlanSlug("");
+      setCourseId("none"); setLessonId("none");
       qc.invalidateQueries({ queryKey: ["my-owned-classes"] });
     },
     onError: (e: Error) => toast.error(e.message),
   });
+
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -212,6 +283,32 @@ function CreateClassDialog() {
             <Label>Descrição</Label>
             <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />
           </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <Label>Curso</Label>
+              <Select value={courseId} onValueChange={(v) => { setCourseId(v); setLessonId("none"); }}>
+                <SelectTrigger><SelectValue placeholder="Sem curso" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">Sem curso vinculado</SelectItem>
+                  {(picker?.courses ?? []).map((c) => (
+                    <SelectItem key={c.id} value={c.id}>{c.title}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label>Aula</Label>
+              <Select value={lessonId} onValueChange={setLessonId} disabled={courseId === "none"}>
+                <SelectTrigger><SelectValue placeholder="Sem aula" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">Sem aula vinculada</SelectItem>
+                  {lessonsForCourse.map((l) => (
+                    <SelectItem key={l.id} value={l.id}>{l.title}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
           <div>
             <Label>Vincular a um plano (matrícula automática)</Label>
             <Input
@@ -223,6 +320,7 @@ function CreateClassDialog() {
               Quando um aluno comprar o plano com este identificador, será matriculado automaticamente.
             </p>
           </div>
+
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={() => setOpen(false)}>Cancelar</Button>
