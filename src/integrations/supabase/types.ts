@@ -969,10 +969,12 @@ export type Database = {
           class_id: string | null
           created_at: string
           description: string | null
+          duration_minutes: number | null
           ended_at: string | null
           flashcards: Json
           id: string
           is_public: boolean
+          meeting_url: string | null
           owner_id: string
           recording_mime: string | null
           recording_path: string | null
@@ -991,10 +993,12 @@ export type Database = {
           class_id?: string | null
           created_at?: string
           description?: string | null
+          duration_minutes?: number | null
           ended_at?: string | null
           flashcards?: Json
           id?: string
           is_public?: boolean
+          meeting_url?: string | null
           owner_id: string
           recording_mime?: string | null
           recording_path?: string | null
@@ -1013,10 +1017,12 @@ export type Database = {
           class_id?: string | null
           created_at?: string
           description?: string | null
+          duration_minutes?: number | null
           ended_at?: string | null
           flashcards?: Json
           id?: string
           is_public?: boolean
+          meeting_url?: string | null
           owner_id?: string
           recording_mime?: string | null
           recording_path?: string | null

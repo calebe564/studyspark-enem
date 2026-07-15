@@ -62,7 +62,7 @@ export const createLesson = createServerFn({ method: "POST" })
       .select("*")
       .single();
     if (error) throw new Error(error.message);
-    return row as LessonLive;
+    return row as unknown as LessonLive;
   });
 
 const updateSchema = z.object({
@@ -94,7 +94,7 @@ export const updateLesson = createServerFn({ method: "POST" })
       .select("*")
       .single();
     if (error) throw new Error(error.message);
-    return row as LessonLive;
+    return row as unknown as LessonLive;
   });
 
 export const deleteLesson = createServerFn({ method: "POST" })
@@ -128,7 +128,7 @@ export const listLessons = createServerFn({ method: "GET" })
     if (data.scope === "ended") q = q.eq("status", "ended");
     const { data: rows, error } = await q.limit(200);
     if (error) throw new Error(error.message);
-    return (rows ?? []) as LessonLive[];
+    return (rows ?? []) as unknown as LessonLive[];
   });
 
 export const getLesson = createServerFn({ method: "GET" })
@@ -152,7 +152,7 @@ export const getLesson = createServerFn({ method: "GET" })
         .createSignedUrl(row.recording_path, 60 * 60);
       recording_url = signed?.signedUrl ?? null;
     }
-    return { lesson: row as LessonLive, recording_url };
+    return { lesson: row as unknown as LessonLive, recording_url };
   });
 
 // -------- Live controls --------
