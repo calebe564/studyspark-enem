@@ -115,7 +115,9 @@ export const updateFile = createServerFn({ method: "POST" })
     }).parse(d),
   )
   .handler(async ({ context, data }) => {
-    const patch: Record<string, unknown> = {};
+    const patch: {
+      title?: string; description?: string | null; folder?: string; tags?: string[];
+    } = {};
     if (data.title !== undefined) patch.title = data.title;
     if (data.description !== undefined) patch.description = data.description;
     if (data.folder !== undefined) patch.folder = data.folder;
