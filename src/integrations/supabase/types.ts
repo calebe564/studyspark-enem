@@ -2703,6 +2703,54 @@ export type Database = {
           },
         ]
       }
+      teacher_files: {
+        Row: {
+          created_at: string
+          description: string | null
+          external_url: string | null
+          file_url: string | null
+          folder: string
+          id: string
+          kind: string
+          mime_type: string | null
+          size_bytes: number | null
+          tags: string[]
+          teacher_id: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          external_url?: string | null
+          file_url?: string | null
+          folder?: string
+          id?: string
+          kind?: string
+          mime_type?: string | null
+          size_bytes?: number | null
+          tags?: string[]
+          teacher_id: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          external_url?: string | null
+          file_url?: string | null
+          folder?: string
+          id?: string
+          kind?: string
+          mime_type?: string | null
+          size_bytes?: number | null
+          tags?: string[]
+          teacher_id?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       teacher_profiles: {
         Row: {
           avatar_url: string | null
