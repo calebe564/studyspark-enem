@@ -232,7 +232,23 @@ Monte um plano de aula completo, prático e realista em português do Brasil.`,
       },
     );
 
-    return { plan: ai as Record<string, unknown> & { [key: string]: unknown } };
+    return {
+      plan: {
+        titulo: String(ai.titulo ?? ""),
+        objetivos: Array.isArray(ai.objetivos) ? (ai.objetivos as unknown[]).map((v) => String(v)) : [],
+        recursos: Array.isArray(ai.recursos) ? (ai.recursos as unknown[]).map((v) => String(v)) : [],
+        etapas: Array.isArray(ai.etapas)
+          ? (ai.etapas as Array<Record<string, unknown>>).map((e) => ({
+              nome: String(e.nome ?? ""),
+              minutos: Number(e.minutos ?? 0),
+              descricao: String(e.descricao ?? ""),
+            }))
+          : [],
+        atividade_pratica: String(ai.atividade_pratica ?? ""),
+        tarefa_casa: String(ai.tarefa_casa ?? ""),
+        avaliacao: String(ai.avaliacao ?? ""),
+      },
+    };
   });
 
 // -------------------- REESCRITA / SIMPLIFICAÇÃO --------------------
