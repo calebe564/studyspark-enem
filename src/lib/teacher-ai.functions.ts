@@ -232,7 +232,7 @@ Monte um plano de aula completo, prático e realista em português do Brasil.`,
       },
     );
 
-    return { plan: ai };
+    return { plan: ai as Record<string, unknown> & { [key: string]: unknown } };
   });
 
 // -------------------- REESCRITA / SIMPLIFICAÇÃO --------------------
