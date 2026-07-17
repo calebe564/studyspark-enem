@@ -66,7 +66,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: "/dashboard-professor/calendario", label: "Calendário", icon: Calendar },
       { to: "/dashboard-professor/arquivos", label: "Arquivos", icon: FolderOpen, soon: true },
-      { to: "/dashboard-professor/ia", label: "IA para professores", icon: Bot, soon: true },
+      { to: "/dashboard-professor/ia", label: "IA para professores", icon: Bot },
     ],
   },
 ];
