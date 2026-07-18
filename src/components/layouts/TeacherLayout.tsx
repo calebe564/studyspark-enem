@@ -60,6 +60,7 @@ const NAV_GROUPS: NavGroup[] = [
       { to: "/dashboard-professor/analytics", label: "Analytics", icon: BarChart3 },
       { to: "/dashboard-professor/comunicacao", label: "Comunicação", icon: MessagesSquare },
     ],
+  },
   {
     title: "Monetização",
     items: [
