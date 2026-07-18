@@ -79,7 +79,7 @@ export const updateCoursePricing = createServerFn({ method: "POST" })
     is_free: z.boolean().optional(),
   }).parse(d))
   .handler(async ({ context, data }) => {
-    const patch: Record<string, unknown> = {
+    const patch: { price_cents: number; is_free: boolean; original_price_cents?: number | null } = {
       price_cents: data.is_free ? 0 : data.price_cents,
       is_free: !!data.is_free,
     };
