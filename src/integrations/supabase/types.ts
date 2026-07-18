@@ -2443,6 +2443,62 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_coupons: {
+        Row: {
+          code: string
+          course_id: string | null
+          created_at: string
+          discount_type: string
+          discount_value: number
+          id: string
+          is_active: boolean
+          max_uses: number | null
+          teacher_id: string
+          updated_at: string
+          uses_count: number
+          valid_from: string
+          valid_until: string | null
+        }
+        Insert: {
+          code: string
+          course_id?: string | null
+          created_at?: string
+          discount_type: string
+          discount_value: number
+          id?: string
+          is_active?: boolean
+          max_uses?: number | null
+          teacher_id: string
+          updated_at?: string
+          uses_count?: number
+          valid_from?: string
+          valid_until?: string | null
+        }
+        Update: {
+          code?: string
+          course_id?: string | null
+          created_at?: string
+          discount_type?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          max_uses?: number | null
+          teacher_id?: string
+          updated_at?: string
+          uses_count?: number
+          valid_from?: string
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_coupons_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       teacher_essay_prompts: {
         Row: {
           course_id: string | null
@@ -2891,6 +2947,66 @@ export type Database = {
             columns: ["lesson_id"]
             isOneToOne: false
             referencedRelation: "course_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teacher_sales: {
+        Row: {
+          coupon_id: string | null
+          course_id: string
+          created_at: string
+          discount_cents: number
+          external_ref: string | null
+          gross_cents: number
+          id: string
+          net_cents: number
+          platform_fee_cents: number
+          status: string
+          student_id: string | null
+          teacher_id: string
+        }
+        Insert: {
+          coupon_id?: string | null
+          course_id: string
+          created_at?: string
+          discount_cents?: number
+          external_ref?: string | null
+          gross_cents?: number
+          id?: string
+          net_cents?: number
+          platform_fee_cents?: number
+          status?: string
+          student_id?: string | null
+          teacher_id: string
+        }
+        Update: {
+          coupon_id?: string | null
+          course_id?: string
+          created_at?: string
+          discount_cents?: number
+          external_ref?: string | null
+          gross_cents?: number
+          id?: string
+          net_cents?: number
+          platform_fee_cents?: number
+          status?: string
+          student_id?: string | null
+          teacher_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_sales_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "teacher_coupons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_sales_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
             referencedColumns: ["id"]
           },
         ]
