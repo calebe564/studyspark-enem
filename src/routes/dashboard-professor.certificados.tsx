@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
-import { exportCertificatePDF } from "@/lib/certificate-pdf";
+import { exportCertificatePdf } from "@/lib/certificate-pdf";
 import {
   listCertTemplates,
   upsertCertTemplate,
@@ -148,7 +148,7 @@ function CertificatesPage() {
 
   function handleDownload(cert: IssuedCertificate) {
     const tpl = templates.find((t) => t.id === cert.template_id) ?? null;
-    exportCertificatePDF({
+    void exportCertificatePdf({
       id: cert.verification_code,
       title: "Certificado de Conclusão",
       subtitle: tpl?.name,
