@@ -2443,6 +2443,128 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_certificate_templates: {
+        Row: {
+          body_text: string
+          course_id: string | null
+          created_at: string
+          id: string
+          is_active: boolean
+          is_default: boolean
+          logo_url: string | null
+          name: string
+          primary_color: string
+          secondary_color: string
+          signature_name: string
+          signature_title: string
+          teacher_id: string
+          updated_at: string
+        }
+        Insert: {
+          body_text?: string
+          course_id?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          logo_url?: string | null
+          name: string
+          primary_color?: string
+          secondary_color?: string
+          signature_name?: string
+          signature_title?: string
+          teacher_id: string
+          updated_at?: string
+        }
+        Update: {
+          body_text?: string
+          course_id?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_default?: boolean
+          logo_url?: string | null
+          name?: string
+          primary_color?: string
+          secondary_color?: string
+          signature_name?: string
+          signature_title?: string
+          teacher_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_certificate_templates_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teacher_certificates_issued: {
+        Row: {
+          completed_at: string
+          course_id: string | null
+          course_title: string
+          created_at: string
+          final_score: number | null
+          id: string
+          status: string
+          student_id: string
+          student_name: string
+          teacher_id: string
+          template_id: string | null
+          updated_at: string
+          verification_code: string
+        }
+        Insert: {
+          completed_at?: string
+          course_id?: string | null
+          course_title: string
+          created_at?: string
+          final_score?: number | null
+          id?: string
+          status?: string
+          student_id: string
+          student_name: string
+          teacher_id: string
+          template_id?: string | null
+          updated_at?: string
+          verification_code?: string
+        }
+        Update: {
+          completed_at?: string
+          course_id?: string | null
+          course_title?: string
+          created_at?: string
+          final_score?: number | null
+          id?: string
+          status?: string
+          student_id?: string
+          student_name?: string
+          teacher_id?: string
+          template_id?: string | null
+          updated_at?: string
+          verification_code?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_certificates_issued_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_certificates_issued_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "teacher_certificate_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       teacher_coupons: {
         Row: {
           code: string
