@@ -104,17 +104,11 @@ function CertificatesPage() {
     }) =>
       issue({
         data: {
-          // aluno externo: usamos o próprio professor como placeholder do id
-          // (a etapa de vincular aluno real virá do módulo turmas).
-          student_id: "00000000-0000-0000-0000-000000000000",
           student_name: payload.student_name,
           course_title: payload.course_title,
           template_id: payload.template_id,
           final_score: payload.final_score,
         },
-      }).catch(async (err) => {
-        // fallback: se student_id fixo violar FK, usamos o próprio user id via server
-        throw err;
       }),
     onSuccess: () => {
       toast.success("Certificado emitido");

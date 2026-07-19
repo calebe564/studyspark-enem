@@ -122,7 +122,7 @@ export const issueCertificate = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) =>
     z.object({
-      student_id: z.string().uuid(),
+      student_id: z.string().uuid().nullable().optional(),
       student_name: z.string().trim().min(2).max(200),
       course_id: z.string().uuid().nullable().optional(),
       course_title: z.string().trim().min(2).max(200),
@@ -131,9 +131,19 @@ export const issueCertificate = createServerFn({ method: "POST" })
     }).parse(d),
   )
   .handler(async ({ context, data }) => {
+    // Fallback: sem aluno vinculado, usamos o próprio professor (registro manual).
+    const student_id = data.student_id ?? context.userId;
     const { data: row, error } = await context.supabase
       .from("teacher_certificates_issued")
-      .insert({ ...data, teacher_id: context.userId })
+      .insert({
+        teacher_id: context.userId,
+        student_id,
+        student_name: data.student_name,
+        course_id: data.course_id ?? null,
+        course_title: data.course_title,
+        template_id: data.template_id ?? null,
+        final_score: data.final_score ?? null,
+      })
       .select("*")
       .single();
     if (error) throw error;
