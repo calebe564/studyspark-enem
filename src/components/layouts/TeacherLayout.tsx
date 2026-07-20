@@ -74,6 +74,7 @@ const NAV_GROUPS: NavGroup[] = [
       { to: "/dashboard-professor/arquivos", label: "Arquivos", icon: FolderOpen, soon: true },
       { to: "/dashboard-professor/certificados", label: "Certificados", icon: GraduationCap },
       { to: "/dashboard-professor/ia", label: "IA para professores", icon: Bot },
+      { to: "/dashboard-professor/configuracoes", label: "Configurações", icon: Settings },
     ],
   },
 ];
