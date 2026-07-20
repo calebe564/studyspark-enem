@@ -2940,6 +2940,8 @@ export type Database = {
           display_name: string
           headline: string | null
           is_featured: boolean
+          payout: Json
+          preferences: Json
           ranking_score: number
           rating_count: number
           slug: string
@@ -2962,6 +2964,8 @@ export type Database = {
           display_name: string
           headline?: string | null
           is_featured?: boolean
+          payout?: Json
+          preferences?: Json
           ranking_score?: number
           rating_count?: number
           slug: string
@@ -2984,6 +2988,8 @@ export type Database = {
           display_name?: string
           headline?: string | null
           is_featured?: boolean
+          payout?: Json
+          preferences?: Json
           ranking_score?: number
           rating_count?: number
           slug?: string

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   GraduationCap, Users, Radio, Sparkles, LogOut, ChevronRight, BookOpen,
   Menu, X, Search, Bell, Command, LayoutDashboard, ClipboardList, FileText,
-  PenSquare, BarChart3, MessagesSquare, Video, Calendar, FolderOpen, Bot,
+  PenSquare, BarChart3, MessagesSquare, Video, Calendar, FolderOpen, Bot, Settings,
 } from "lucide-react";
 import { PROVAZIcon } from "@/components/Logo";
 import { useRoles } from "@/hooks/useRoles";
@@ -74,6 +74,7 @@ const NAV_GROUPS: NavGroup[] = [
       { to: "/dashboard-professor/arquivos", label: "Arquivos", icon: FolderOpen, soon: true },
       { to: "/dashboard-professor/certificados", label: "Certificados", icon: GraduationCap },
       { to: "/dashboard-professor/ia", label: "IA para professores", icon: Bot },
+      { to: "/dashboard-professor/configuracoes", label: "Configurações", icon: Settings },
     ],
   },
 ];
