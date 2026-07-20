@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   GraduationCap, Users, Radio, Sparkles, LogOut, ChevronRight, BookOpen,
   Menu, X, Search, Bell, Command, LayoutDashboard, ClipboardList, FileText,
-  PenSquare, BarChart3, MessagesSquare, Video, Calendar, FolderOpen, Bot,
+  PenSquare, BarChart3, MessagesSquare, Video, Calendar, FolderOpen, Bot, Settings,
 } from "lucide-react";
 import { PROVAZIcon } from "@/components/Logo";
 import { useRoles } from "@/hooks/useRoles";
