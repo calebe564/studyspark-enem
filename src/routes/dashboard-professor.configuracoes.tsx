@@ -28,7 +28,7 @@ export const Route = createFileRoute("/dashboard-professor/configuracoes")({
     ],
   }),
   component: () => (
-    <ProtectedRoute allowedRoles={["teacher", "admin", "super_admin"]}>
+    <ProtectedRoute allow={["teacher", "admin", "super_admin"]}>
       <TeacherLayout>
         <Suspense fallback={<LoadingState />}>
           <SettingsContent />
