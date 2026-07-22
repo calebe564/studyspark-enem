@@ -266,6 +266,14 @@
   --background: #0A0E1F;
   --foreground: #F5F6FB;
 
+  /* Onda 1.2 — Superfícies neutras premium (escuro) */
+  --surface:          #14192E;
+  --surface-muted:    #10152A;
+  --surface-elevated: #1A2140;
+  --surface-sunken:   #0A0E1F;
+
+  --border-strong: #3A4166;
+
   --card: #14192E;
   --card-foreground: #F5F6FB;
   --popover: #0F1428;
@@ -279,7 +287,7 @@
   --secondary-foreground: #F5F6FB;
 
   --muted: #14192E;
-  --muted-foreground: #B8BED6;
+  --muted-foreground: #C7CDE3; /* Onda 1.4 — AA no dark */
 
   --accent: #FF7A3D;
   --accent-foreground: #0A0E1F;
