@@ -343,15 +343,42 @@ html.theme-transition *::after {
 
 @layer base {
   * { border-color: var(--color-border); }
-  html { background-color: var(--color-background); }
+  html {
+    background-color: var(--color-background);
+    font-size: 16px;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
+    font-size: var(--fs-md);
+    line-height: var(--lh-normal);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  /* Onda 1.1 — hierarquia tipográfica */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--lh-tight);
+    font-weight: 700;
+  }
+  h1 { font-size: var(--fs-3xl); }
+  h2 { font-size: var(--fs-2xl); }
+  h3 { font-size: var(--fs-xl); letter-spacing: var(--tracking-snug); }
+  h4 { font-size: var(--fs-lg); letter-spacing: var(--tracking-snug); font-weight: 600; }
+  h5 { font-size: var(--fs-md); font-weight: 600; letter-spacing: 0; }
+  h6 { font-size: var(--fs-sm); font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+  small { font-size: var(--fs-xs); }
+
+  /* Onda 1.4 — focus ring padronizado */
+  :where(button, [role="button"], a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: calc(var(--radius) * 0.5);
+  }
+
   ::selection { background: color-mix(in oklab, var(--primary) 45%, transparent); color: var(--foreground); }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: transparent; }
