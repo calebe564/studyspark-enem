@@ -437,9 +437,11 @@ html.theme-transition *::after {
   .text-h1       { font-family: var(--font-display); font-size: var(--fs-3xl); line-height: var(--lh-tight); letter-spacing: var(--tracking-tight); font-weight: 700; }
   .text-h2       { font-family: var(--font-display); font-size: var(--fs-2xl); line-height: var(--lh-tight); letter-spacing: var(--tracking-tight); font-weight: 700; }
   .text-h3       { font-family: var(--font-display); font-size: var(--fs-xl);  line-height: var(--lh-snug);  letter-spacing: var(--tracking-snug);  font-weight: 600; }
+  .text-h4       { font-family: var(--font-display); font-size: var(--fs-lg);  line-height: var(--lh-snug);  letter-spacing: var(--tracking-snug);  font-weight: 600; }
   .text-body-lg  { font-size: var(--fs-lg); line-height: var(--lh-relaxed); }
   .text-body     { font-size: var(--fs-md); line-height: var(--lh-normal); }
   .text-body-sm  { font-size: var(--fs-sm); line-height: var(--lh-normal); }
+  .text-body-xs  { font-size: var(--fs-xs); line-height: var(--lh-snug); }
   .text-caption  { font-size: var(--fs-xs); line-height: var(--lh-snug); color: var(--muted-foreground); }
   .text-eyebrow  { font-size: var(--fs-2xs); line-height: 1; letter-spacing: var(--tracking-caps); text-transform: uppercase; font-weight: 600; color: var(--muted-foreground); }
 
