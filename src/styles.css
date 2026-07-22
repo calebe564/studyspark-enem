@@ -210,7 +210,7 @@
   --secondary-foreground: #1E2A8A;
 
   --muted: #F1F3FA;
-  --muted-foreground: #4B5675;
+  --muted-foreground: #3B4568; /* Onda 1.4 — AA sobre --card e --background */
 
   --accent: #F26B2A;
   --accent-foreground: #FFFFFF;
