@@ -197,6 +197,14 @@
   --background: #F7F8FC;
   --foreground: #0F1B3D;
 
+  /* Onda 1.2 — Superfícies neutras premium (claro) */
+  --surface:          #FFFFFF;
+  --surface-muted:    #F4F5FB;
+  --surface-elevated: #FFFFFF;
+  --surface-sunken:   #EEF0F7;
+
+  --border-strong: #C9CEE0;
+
   --card: #FFFFFF;
   --card-foreground: #0F1B3D;
   --popover: #FFFFFF;
