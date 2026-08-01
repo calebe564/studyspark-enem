@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { PageHeader, StatusBadge, EmptyState } from "@/components/core";
 import {
   Dialog,
   DialogContent,
@@ -106,11 +107,11 @@ const typeLabels: Record<Question["type"], string> = {
   true_false: "V/F",
   discursive: "Discursiva",
 };
-const statusStyles: Record<Question["status"], string> = {
-  draft: "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300",
-  published: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300",
-  archived: "bg-slate-200 text-slate-700 dark:bg-slate-700/40 dark:text-slate-300",
-};
+const statusTones = {
+  draft: "warning",
+  published: "success",
+  archived: "muted",
+} as const;
 
 function Page() {
   const qc = useQueryClient();
@@ -263,25 +264,17 @@ function Page() {
     <RoleGuard allow={["super_admin", "admin", "teacher"]}>
       <TeacherLayout>
         <div className="space-y-6">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-wrap items-center justify-between gap-4"
-          >
-            <div>
-              <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
-                <ClipboardList className="h-3.5 w-3.5" /> Avaliação
-              </div>
-              <h1 className="mt-1 text-2xl font-semibold tracking-tight">Banco de questões</h1>
-              <p className="text-sm text-muted-foreground">
-                Crie, edite, publique e reutilize questões nos seus cursos e aulas.
-              </p>
-            </div>
-            <Button onClick={openCreate} className="gap-2">
-              <Plus className="h-4 w-4" /> Nova questão
-            </Button>
-          </motion.div>
+          <PageHeader
+            eyebrow="Avaliação"
+            title="Banco de questões"
+            description="Crie, edite, publique e reutilize questões nos seus cursos e aulas."
+            className="pb-4 mb-0"
+            actions={
+              <Button onClick={openCreate} className="gap-2">
+                <Plus className="h-4 w-4" /> Nova questão
+              </Button>
+            }
+          />
 
           {/* Filters */}
           <Card className="p-4">
@@ -328,13 +321,19 @@ function Page() {
           {/* List */}
           <div className="space-y-3">
             {questionsQuery.isLoading ? (
-              <Card className="p-8 text-center text-sm text-muted-foreground">Carregando…</Card>
+              <Card className="p-8 text-center text-body-sm text-muted-foreground">Carregando…</Card>
             ) : questions.length === 0 ? (
-              <Card className="p-10 text-center">
-                <FileText className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
-                <p className="text-sm text-muted-foreground">
-                  Nenhuma questão encontrada. Crie a primeira agora.
-                </p>
+              <Card>
+                <EmptyState
+                  icon={<FileText className="h-5 w-5" />}
+                  title="Nenhuma questão encontrada"
+                  description="Ajuste os filtros ou crie a primeira questão do seu banco."
+                  action={
+                    <Button onClick={openCreate} className="gap-2">
+                      <Plus className="h-4 w-4" /> Nova questão
+                    </Button>
+                  }
+                />
               </Card>
             ) : (
               questions.map((q) => {
@@ -350,13 +349,13 @@ function Page() {
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="min-w-0 flex-1">
                           <div className="mb-2 flex flex-wrap items-center gap-2">
-                            <Badge className={statusStyles[q.status]}>
+                            <StatusBadge dot tone={statusTones[q.status]}>
                               {q.status === "draft"
                                 ? "Rascunho"
                                 : q.status === "published"
                                 ? "Publicada"
                                 : "Arquivada"}
-                            </Badge>
+                            </StatusBadge>
                             <Badge variant="outline">{typeLabels[q.type]}</Badge>
                             <Badge variant="outline">{diffLabels[q.difficulty]}</Badge>
                             {q.subject && <Badge variant="secondary">{q.subject}</Badge>}
@@ -366,7 +365,7 @@ function Page() {
                               </span>
                             )}
                           </div>
-                          <p className="line-clamp-2 text-sm">{q.statement}</p>
+                          <p className="line-clamp-2 text-body-sm text-foreground">{q.statement}</p>
                           {(course || lesson) && (
                             <p className="mt-1 text-xs text-muted-foreground">
                               {course?.title}

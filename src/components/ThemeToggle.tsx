@@ -1,10 +1,14 @@
+import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/hooks/useTheme";
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, toggle } = useTheme();
-  const isDark = resolvedTheme === "dark";
+  // Evita hydration mismatch: no SSR o tema resolvido é sempre "light".
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const isDark = mounted && resolvedTheme === "dark";
   return (
     <Button
       variant="ghost"
