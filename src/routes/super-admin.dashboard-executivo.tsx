@@ -100,29 +100,29 @@ function ExecutiveDashboardPage() {
           {/* === USUÁRIOS === */}
           <SectionTitle>Base de usuários</SectionTitle>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-            <SaKpi label="Total de alunos" value={fmtNum(data.users.total)} hint="cadastrados na plataforma" icon={<Users className="w-3.5 h-3.5" />} />
-            <SaKpi label="Alunos ativos" value={fmtNum(data.users.active)} hint="ativos nos últimos 30 dias" icon={<UserCheck className="w-3.5 h-3.5" />} delta={{ value: pct(data.users.active, data.users.total), positive: true }} />
-            <SaKpi label="Alunos inativos" value={fmtNum(data.users.inactive)} hint="sem atividade recente" icon={<UserX className="w-3.5 h-3.5" />} delta={{ value: pct(data.users.inactive, data.users.total), positive: false }} />
-            <SaKpi label="Total de assinantes" value={fmtNum(data.subscriptions.total)} hint="planos ativos" icon={<CreditCard className="w-3.5 h-3.5" />} />
+            <Kpi label="Total de alunos" value={fmtNum(data.users.total)} hint="cadastrados na plataforma" icon={<Users className="w-3.5 h-3.5" />} />
+            <Kpi label="Alunos ativos" value={fmtNum(data.users.active)} hint="ativos nos últimos 30 dias" icon={<UserCheck className="w-3.5 h-3.5" />} delta={{ value: pct(data.users.active, data.users.total), positive: true }} />
+            <Kpi label="Alunos inativos" value={fmtNum(data.users.inactive)} hint="sem atividade recente" icon={<UserX className="w-3.5 h-3.5" />} delta={{ value: pct(data.users.inactive, data.users.total), positive: false }} />
+            <Kpi label="Total de assinantes" value={fmtNum(data.subscriptions.total)} hint="planos ativos" icon={<CreditCard className="w-3.5 h-3.5" />} />
           </div>
 
           {/* === RECEITA === */}
           <SectionTitle>Receita</SectionTitle>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-            <SaKpi label="Hoje" value={fmtBRL(data.revenue.dayCents)} hint="receita do dia" icon={<DollarSign className="w-3.5 h-3.5" />} />
-            <SaKpi label="Esta semana" value={fmtBRL(data.revenue.weekCents)} hint="últimos 7 dias" icon={<Calendar className="w-3.5 h-3.5" />} />
-            <SaKpi label="Este mês" value={fmtBRL(data.revenue.monthCents)} hint="desde o dia 1" icon={<CalendarDays className="w-3.5 h-3.5" />} />
-            <SaKpi label="Últimos 12 meses" value={fmtBRL(data.revenue.yearCents)} hint="receita anual" icon={<CalendarRange className="w-3.5 h-3.5" />} />
+            <Kpi label="Hoje" value={fmtBRL(data.revenue.dayCents)} hint="receita do dia" icon={<DollarSign className="w-3.5 h-3.5" />} />
+            <Kpi label="Esta semana" value={fmtBRL(data.revenue.weekCents)} hint="últimos 7 dias" icon={<Calendar className="w-3.5 h-3.5" />} />
+            <Kpi label="Este mês" value={fmtBRL(data.revenue.monthCents)} hint="desde o dia 1" icon={<CalendarDays className="w-3.5 h-3.5" />} />
+            <Kpi label="Últimos 12 meses" value={fmtBRL(data.revenue.yearCents)} hint="receita anual" icon={<CalendarRange className="w-3.5 h-3.5" />} />
           </div>
 
           {/* === CATÁLOGO === */}
           <SectionTitle>Catálogo & operação</SectionTitle>
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
-            <SaKpi label="Professores" value={fmtNum(data.users.teachers)} icon={<GraduationCap className="w-3.5 h-3.5" />} />
-            <SaKpi label="Cursos" value={fmtNum(data.catalog.courses)} icon={<BookOpen className="w-3.5 h-3.5" />} />
-            <SaKpi label="Aulas" value={fmtNum(data.catalog.lessons)} icon={<PlayCircle className="w-3.5 h-3.5" />} />
-            <SaKpi label="Simulados" value={fmtNum(data.catalog.simulados)} icon={<FileText className="w-3.5 h-3.5" />} />
-            <SaKpi label="Redações" value={fmtNum(data.catalog.redacoes)} hint="módulo em breve" icon={<PenTool className="w-3.5 h-3.5" />} />
+            <Kpi label="Professores" value={fmtNum(data.users.teachers)} icon={<GraduationCap className="w-3.5 h-3.5" />} />
+            <Kpi label="Cursos" value={fmtNum(data.catalog.courses)} icon={<BookOpen className="w-3.5 h-3.5" />} />
+            <Kpi label="Aulas" value={fmtNum(data.catalog.lessons)} icon={<PlayCircle className="w-3.5 h-3.5" />} />
+            <Kpi label="Simulados" value={fmtNum(data.catalog.simulados)} icon={<FileText className="w-3.5 h-3.5" />} />
+            <Kpi label="Redações" value={fmtNum(data.catalog.redacoes)} hint="módulo em breve" icon={<PenTool className="w-3.5 h-3.5" />} />
           </div>
 
           {/* === GRÁFICOS principais === */}
