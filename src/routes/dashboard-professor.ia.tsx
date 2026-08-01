@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { motion } from "framer-motion";
 import { Bot, Sparkles, ClipboardList, BookOpen, Wand2, Loader2, Check, Copy } from "lucide-react";
 import { RoleGuard } from "@/components/RoleGuard";
+import { Card, Field, PageHeader, ActionButton, StatusBadge } from "@/components/core";
 import { TeacherLayout } from "@/components/layouts/TeacherLayout";
 import {
   generateQuestions,
@@ -33,19 +34,12 @@ function Page() {
     <RoleGuard allow={["super_admin", "admin", "teacher"]}>
       <TeacherLayout>
         <div className="p-6 max-w-6xl mx-auto space-y-6">
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-3"
-          >
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 grid place-items-center shadow-lg shadow-violet-500/20">
-              <Bot className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="text-[10px] tracking-[0.25em] font-bold text-white/40">FERRAMENTAS</div>
-              <h1 className="font-display font-bold text-2xl">IA para professores</h1>
-            </div>
-          </motion.div>
+          <PageHeader
+            eyebrow="Ferramentas"
+            title="IA para professores"
+            description="Gere questões no padrão ENEM, planos de aula estruturados e explicações simplificadas."
+            className="pb-4 mb-0"
+          />
 
           <div className="flex flex-wrap gap-2">
             <TabButton active={tab === "questoes"} onClick={() => setTab("questoes")} icon={ClipboardList} label="Gerar questões" />
@@ -70,37 +64,22 @@ function TabButton({
       onClick={onClick}
       className={`flex items-center gap-2 px-3.5 h-9 rounded-lg text-sm transition-all border ${
         active
-          ? "bg-white/[0.06] border-violet-400/30 text-white"
-          : "bg-white/[0.02] border-white/5 text-white/60 hover:text-white hover:border-white/15"
+          ? "bg-primary/10 border-primary/30 text-foreground"
+          : "bg-surface-muted/40 border-border text-muted-foreground hover:text-foreground hover:border-primary/30"
       }`}
     >
-      <Icon className={`w-4 h-4 ${active ? "text-violet-300" : ""}`} />
+      <Icon className={`w-4 h-4 ${active ? "text-primary" : ""}`} />
       {label}
     </button>
   );
 }
 
-function Card({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-5 space-y-4">{children}</div>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <label className="block space-y-1.5">
-      <span className="text-xs font-medium text-white/60">{label}</span>
-      {children}
-    </label>
-  );
-}
-
 const inputCls =
-  "w-full px-3 h-10 rounded-lg bg-black/40 border border-white/10 text-sm text-white placeholder:text-white/30 focus:border-violet-400/50 focus:outline-none";
+  "w-full px-3 h-10 rounded-lg bg-surface-muted border border-border text-body-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none";
 const textareaCls =
-  "w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-sm text-white placeholder:text-white/30 focus:border-violet-400/50 focus:outline-none min-h-[110px]";
+  "w-full px-3 py-2 rounded-lg bg-surface-muted border border-border text-body-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none min-h-[110px]";
 const btnPrimary =
-  "inline-flex items-center gap-2 px-4 h-10 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white font-medium text-sm shadow-lg shadow-violet-500/20 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex items-center gap-2 px-4 h-10 rounded-lg bg-primary text-primary-foreground font-semibold text-body-sm shadow-sm hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed";
 
 // -------------------- QUESTIONS --------------------
 
@@ -179,7 +158,7 @@ function QuestionsTool() {
           Gerar questões
         </button>
         {questions.length > 0 && (
-          <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-4 h-10 rounded-lg bg-white/5 border border-white/10 text-sm hover:bg-white/10 disabled:opacity-50">
+          <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-4 h-10 rounded-lg bg-surface-muted border border-border text-body-sm text-foreground hover:bg-surface-muted/70 disabled:opacity-50">
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
             Salvar todas no Banco
           </button>
@@ -194,16 +173,16 @@ function QuestionsTool() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.03 }}
-              className="rounded-xl border border-white/5 bg-black/30 p-4 space-y-2"
+              className="rounded-xl border border-border bg-surface-muted/40 p-4 space-y-2"
             >
-              <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] text-white/40">
+              <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] text-muted-foreground">
                 <span>QUESTÃO {i + 1}</span>
-                <span className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">{q.difficulty.toUpperCase()}</span>
+                <span className="px-1.5 py-0.5 rounded bg-surface-muted border border-border">{q.difficulty.toUpperCase()}</span>
               </div>
-              <p className="text-sm text-white/90 whitespace-pre-wrap">{q.statement}</p>
-              <ol className="text-sm space-y-1 pl-1">
+              <p className="text-body-sm text-foreground whitespace-pre-wrap">{q.statement}</p>
+              <ol className="text-body-sm space-y-1 pl-1">
                 {q.choices.map((c, j) => (
-                  <li key={j} className={`flex gap-2 ${c.correct ? "text-emerald-300" : "text-white/70"}`}>
+                  <li key={j} className={`flex gap-2 ${c.correct ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`}>
                     <span className="font-bold w-5">{String.fromCharCode(65 + j)})</span>
                     <span>{c.text}</span>
                     {c.correct && <Check className="w-3.5 h-3.5 shrink-0 mt-1" />}
@@ -211,8 +190,8 @@ function QuestionsTool() {
                 ))}
               </ol>
               {q.explanation && (
-                <div className="text-xs text-white/50 border-t border-white/5 pt-2">
-                  <span className="text-white/70 font-medium">Gabarito comentado: </span>{q.explanation}
+                <div className="text-body-xs text-muted-foreground border-t border-border pt-2">
+                  <span className="text-foreground font-semibold">Gabarito comentado: </span>{q.explanation}
                 </div>
               )}
             </motion.div>
@@ -270,39 +249,39 @@ function LessonPlanTool() {
       </button>
 
       {plan && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-white/5 bg-black/30 p-5 space-y-4">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-border bg-surface-muted/40 p-5 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="text-[10px] tracking-[0.2em] font-bold text-violet-300">PLANO DE AULA</div>
+              <div className="text-[10px] tracking-[0.2em] font-bold text-primary">PLANO DE AULA</div>
               <h3 className="font-display font-bold text-lg">{plan.titulo}</h3>
             </div>
             <button
               onClick={() => { navigator.clipboard.writeText(JSON.stringify(plan, null, 2)); toast.success("Plano copiado."); }}
-              className="p-2 rounded-lg hover:bg-white/5 text-white/50 hover:text-white" aria-label="Copiar"
+              className="p-2 rounded-lg hover:bg-surface-muted text-muted-foreground hover:text-foreground" aria-label="Copiar"
             ><Copy className="w-4 h-4" /></button>
           </div>
 
           {plan.objetivos?.length > 0 && (
-            <section><h4 className="text-xs font-bold uppercase tracking-[0.15em] text-white/50 mb-1.5">Objetivos</h4>
-              <ul className="list-disc pl-5 text-sm text-white/80 space-y-0.5">{plan.objetivos.map((o, i) => <li key={i}>{o}</li>)}</ul>
+            <section><h4 className="text-body-xs font-bold uppercase tracking-[0.15em] text-muted-foreground mb-1.5">Objetivos</h4>
+              <ul className="list-disc pl-5 text-sm text-foreground space-y-0.5">{plan.objetivos.map((o, i) => <li key={i}>{o}</li>)}</ul>
             </section>
           )}
 
           {plan.recursos?.length > 0 && (
-            <section><h4 className="text-xs font-bold uppercase tracking-[0.15em] text-white/50 mb-1.5">Recursos</h4>
-              <ul className="list-disc pl-5 text-sm text-white/80 space-y-0.5">{plan.recursos.map((r, i) => <li key={i}>{r}</li>)}</ul>
+            <section><h4 className="text-body-xs font-bold uppercase tracking-[0.15em] text-muted-foreground mb-1.5">Recursos</h4>
+              <ul className="list-disc pl-5 text-sm text-foreground space-y-0.5">{plan.recursos.map((r, i) => <li key={i}>{r}</li>)}</ul>
             </section>
           )}
 
           {plan.etapas?.length > 0 && (
-            <section><h4 className="text-xs font-bold uppercase tracking-[0.15em] text-white/50 mb-1.5">Etapas</h4>
+            <section><h4 className="text-body-xs font-bold uppercase tracking-[0.15em] text-muted-foreground mb-1.5">Etapas</h4>
               <div className="space-y-2">{plan.etapas.map((e, i) => (
-                <div key={i} className="rounded-lg border border-white/5 bg-white/[0.02] p-3">
+                <div key={i} className="rounded-lg border border-border bg-surface-muted/40 p-3">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-bold text-violet-300">{i + 1}. {e.nome}</span>
-                    <span className="text-[10px] text-white/40 px-1.5 py-0.5 rounded bg-white/5 border border-white/10">{e.minutos} min</span>
+                    <span className="text-body-xs font-bold text-primary">{i + 1}. {e.nome}</span>
+                    <span className="text-[10px] text-muted-foreground px-1.5 py-0.5 rounded bg-surface-muted border border-border">{e.minutos} min</span>
                   </div>
-                  <p className="text-sm text-white/70">{e.descricao}</p>
+                  <p className="text-body-sm text-muted-foreground">{e.descricao}</p>
                 </div>
               ))}</div>
             </section>
@@ -320,8 +299,8 @@ function LessonPlanTool() {
 function Section({ title, body }: { title: string; body: string }) {
   return (
     <section>
-      <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-white/50 mb-1.5">{title}</h4>
-      <p className="text-sm text-white/80 whitespace-pre-wrap">{body}</p>
+      <h4 className="text-body-xs font-bold uppercase tracking-[0.15em] text-muted-foreground mb-1.5">{title}</h4>
+      <p className="text-body-sm text-foreground whitespace-pre-wrap">{body}</p>
     </section>
   );
 }
@@ -369,14 +348,14 @@ function SimplifyTool() {
       </div>
 
       {result && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-white/5 bg-black/30 p-5 space-y-4">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-border bg-surface-muted/40 p-5 space-y-4">
           {result.summary && <Section title="Resumo" body={result.summary} />}
           <Section title="Versão simples" body={result.simplified} />
           {result.analogy && <Section title="Analogia" body={result.analogy} />}
           {result.keyPoints.length > 0 && (
             <section>
-              <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-white/50 mb-1.5">Pontos-chave</h4>
-              <ul className="list-disc pl-5 text-sm text-white/80 space-y-0.5">{result.keyPoints.map((p, i) => <li key={i}>{p}</li>)}</ul>
+              <h4 className="text-body-xs font-bold uppercase tracking-[0.15em] text-muted-foreground mb-1.5">Pontos-chave</h4>
+              <ul className="list-disc pl-5 text-sm text-foreground space-y-0.5">{result.keyPoints.map((p, i) => <li key={i}>{p}</li>)}</ul>
             </section>
           )}
         </motion.div>
