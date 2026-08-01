@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { motion } from "framer-motion";
 import { Bot, Sparkles, ClipboardList, BookOpen, Wand2, Loader2, Check, Copy } from "lucide-react";
 import { RoleGuard } from "@/components/RoleGuard";
-import { Card, Field, PageHeader, ActionButton, StatusBadge } from "@/components/core";
+import { Card, Field, PageHeader } from "@/components/core";
 import { TeacherLayout } from "@/components/layouts/TeacherLayout";
 import {
   generateQuestions,
