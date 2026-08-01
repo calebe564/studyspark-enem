@@ -135,7 +135,7 @@ function QuestionsTool() {
   }
 
   return (
-    <Card>
+    <Card bodyClassName="space-y-4">
       <div className="grid md:grid-cols-2 gap-4">
         <Field label="Tópico ou tema"><input className={inputCls} value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Ex.: Termoquímica — entalpia de reação" /></Field>
         <Field label="Matéria (opcional)"><input className={inputCls} value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Química" /></Field>
@@ -237,7 +237,7 @@ function LessonPlanTool() {
   }
 
   return (
-    <Card>
+    <Card bodyClassName="space-y-4">
       <div className="grid md:grid-cols-3 gap-4">
         <div className="md:col-span-2"><Field label="Tópico da aula"><input className={inputCls} value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Ex.: Função quadrática e vértice da parábola" /></Field></div>
         <Field label="Duração (min)"><input type="number" min={20} max={240} className={inputCls} value={duration} onChange={(e) => setDuration(Math.max(20, Math.min(240, Number(e.target.value) || 50)))} /></Field>
@@ -329,7 +329,7 @@ function SimplifyTool() {
   }
 
   return (
-    <Card>
+    <Card bodyClassName="space-y-4">
       <Field label="Texto para simplificar">
         <textarea className={textareaCls} value={text} onChange={(e) => setText(e.target.value)} placeholder="Cole aqui a explicação que quer reescrever…" />
       </Field>
