@@ -12,7 +12,7 @@ import {
   BarChart, Bar, LineChart, Line, Legend,
 } from "recharts";
 import { getExecutiveDashboard } from "@/lib/executive-dashboard.functions";
-import { SaPageHeader, SaKpi, SaCard } from "@/components/super-admin/SuperAdminSection";
+import { PageHeader, Card, Kpi, StatusBadge } from "@/components/core";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/super-admin/dashboard-executivo")({
@@ -25,12 +25,14 @@ const fmtBRL = (cents: number) =>
 const fmtNum = (n: number) => new Intl.NumberFormat("pt-BR").format(n);
 
 const tooltipStyle = {
-  background: "#0c0f1f",
-  border: "1px solid rgba(148,163,220,0.18)",
+  background: "var(--surface-elevated)",
+  border: "1px solid var(--border)",
+  color: "var(--foreground)",
   borderRadius: 10,
   fontSize: 12,
 } as const;
-const tickStyle = { fill: "#6f769a", fontSize: 10 } as const;
+const tickStyle = { fill: "var(--muted-foreground)", fontSize: 10 } as const;
+const gridStroke = "color-mix(in oklab, var(--foreground) 10%, transparent)";
 
 function ExecutiveDashboardPage() {
   const fetchDash = useServerFn(getExecutiveDashboard);
