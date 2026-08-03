@@ -14,6 +14,15 @@ import {
   AlertCircle, Compass, TrendingDown, CheckCircle2, Rocket, Award, Users, BookOpen, ShieldCheck,
   CalendarClock, X, ArrowRight, TrendingUp,
 } from "lucide-react";
+import { motion } from "framer-motion";
+
+/** Entrada escalonada dos blocos do bento (blur-slide). */
+const bentoEnter = (index: number) => ({
+  initial: { opacity: 0, filter: "blur(12px)", y: 12 },
+  animate: { opacity: 1, filter: "blur(0px)", y: 0 },
+  transition: { duration: 0.7, delay: 0.08 + index * 0.12, ease: [0.22, 1, 0.36, 1] as const },
+});
+
 
 /** Data alvo do ENEM (1º dia) — ajuste conforme o edital oficial. */
 const ENEM_TARGET = new Date("2026-11-08T13:00:00-03:00");
