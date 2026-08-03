@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
-import { AnimatedGroup } from "@/components/ui/animated-group";
+
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -14,6 +14,15 @@ import {
   AlertCircle, Compass, TrendingDown, CheckCircle2, Rocket, Award, Users, BookOpen, ShieldCheck,
   CalendarClock, X, ArrowRight, TrendingUp,
 } from "lucide-react";
+import { motion } from "framer-motion";
+
+/** Entrada escalonada dos blocos do bento (blur-slide). */
+const bentoEnter = (index: number) => ({
+  initial: { opacity: 0, filter: "blur(12px)", y: 12 },
+  animate: { opacity: 1, filter: "blur(0px)", y: 0 },
+  transition: { duration: 0.7, delay: 0.08 + index * 0.12, ease: [0.22, 1, 0.36, 1] as const },
+});
+
 
 /** Data alvo do ENEM (1º dia) — ajuste conforme o edital oficial. */
 const ENEM_TARGET = new Date("2026-11-08T13:00:00-03:00");
@@ -272,68 +281,117 @@ function Hero() {
   }, []);
 
   return (
-    <section data-track-section="hero" className="relative overflow-hidden min-h-[640px] sm:min-h-[680px] md:min-h-[760px]">
-      <div className="absolute inset-0 bg-gradient-glow pointer-events-none" aria-hidden="true" />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28 text-center relative">
+    // `dark` escopa os tokens escuros da identidade "High-Energy Bento"
+    // só para o hero, sem hardcodar cores.
+    <section
+      data-track-section="hero"
+      className="dark relative overflow-hidden bg-background text-foreground"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-16">
+        <div className="bento-grid">
+          {/* ---------- Bloco dominante: promessa + CTA ---------- */}
+          <motion.div {...bentoEnter(0)} className="bento-card md:col-span-4 md:row-span-2 flex flex-col justify-center p-8 sm:p-12">
+            <div className="bento-glow -top-24 -left-24" aria-hidden="true" />
+            <div className="relative z-10">
+              <span
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-destructive/10 text-destructive text-eyebrow ring-1 ring-destructive/20"
+                aria-live="polite"
+              >
+                <CalendarClock className="w-3.5 h-3.5" />
+                {days === null ? (
+                  <span>Faltam poucos dias para o ENEM</span>
+                ) : (
+                  <span>Faltam <strong className="tabular-nums">{days}</strong> dias para o ENEM</span>
+                )}
+              </span>
 
-        <AnimatedGroup preset="blur-slide" className="space-y-5 md:space-y-6 flex flex-col items-center">
-          {/* Urgência: contador de dias */}
-          <div
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-destructive/10 text-destructive text-xs sm:text-sm font-semibold ring-1 ring-destructive/20"
-            aria-live="polite"
-          >
-            <CalendarClock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            {days === null ? (
-              <span>Faltam poucos dias para o ENEM</span>
-            ) : (
-              <span>Faltam <strong className="tabular-nums">{days}</strong> dias para o ENEM</span>
-            )}
-          </div>
+              <h1 className="mt-6 font-display font-bold tracking-tight leading-[1.05] text-4xl sm:text-5xl lg:text-6xl">
+                Pare de estudar no escuro.{" "}
+                <span className="text-primary">Descubra em 5 minutos</span> o que falta pra você passar no ENEM.
+              </h1>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.6rem] font-bold leading-[1.1]">
-            Pare de estudar no escuro. <span className="text-gradient">Descubra em 5 minutos</span> o que falta pra você passar no ENEM.
-          </h1>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-xl">
-            Um <strong>plano de estudo personalizado</strong>, feito com base no seu nível real — não em achismo. Você vai saber exatamente o que estudar amanhã, depois de amanhã e todo dia até a prova.
-          </p>
+              <p className="mt-6 text-body-lg text-muted-foreground max-w-lg">
+                Um <strong className="text-foreground">plano de estudo personalizado</strong>, feito com base no seu
+                nível real — não em achismo. Você vai saber exatamente o que estudar todo dia até a prova.
+              </p>
 
-          <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <div className="relative isolate w-full sm:w-auto">
-              <span className="cta-ring" aria-hidden="true" />
-              <Button size="lg" className="cta-pulse w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-14 sm:h-16 px-7 sm:px-10 ring-2 ring-primary/30 ring-offset-2 ring-offset-background" asChild>
-                <Link to="/diagnostico" data-track-cta="hero_primary" data-track-destination="/diagnostico">
-                  <Sparkles className="w-5 h-5 mr-1" />
-                  Fazer diagnóstico agora
-                  <ChevronRight className="w-5 h-5 ml-1" />
-                </Link>
-              </Button>
+              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+                <Button
+                  size="lg"
+                  className="w-full sm:w-auto h-14 px-8 text-base font-bold rounded-xl bg-primary text-primary-foreground shadow-glow hover:bg-primary/90 transition-transform hover:scale-[1.03]"
+                  asChild
+                >
+                  <Link to="/diagnostico" data-track-cta="hero_primary" data-track-destination="/diagnostico">
+                    <Sparkles className="w-5 h-5 mr-1" />
+                    Fazer diagnóstico agora
+                    <ChevronRight className="w-5 h-5 ml-1" />
+                  </Link>
+                </Button>
+                <Button
+                  type="button"
+                  size="lg"
+                  variant="outline"
+                  className="w-full sm:w-auto h-14 px-8 text-base font-medium rounded-xl border-border hover:border-border-strong bg-transparent"
+                  data-open-start-modal="hero_start_now"
+                >
+                  Ver como funciona
+                </Button>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-body-sm text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5"><Clock className="w-4 h-4" /> 5 minutos</span>
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão</span>
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora</span>
+              </div>
             </div>
-            <Button
-              type="button"
-              size="lg"
-              variant="outline"
-              className="w-full sm:w-auto h-14 sm:h-16 px-6 sm:px-8 text-base sm:text-lg font-semibold border-2"
-              data-open-start-modal="hero_start_now"
-            >
-              Começar agora
-            </Button>
-          </div>
+          </motion.div>
 
-          <div className="text-xs sm:text-sm text-muted-foreground -mt-2">
-            ⏱️ Leva só 5 minutos · sem cadastro pra começar · grátis
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-muted-foreground">
-            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão</div>
-            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora</div>
-            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> +50 mil alunos</div>
-          </div>
-          <div className="flex items-center justify-center gap-3 pt-1 text-xs sm:text-sm text-muted-foreground">
+          {/* ---------- Prova social ---------- */}
+          <motion.div {...bentoEnter(1)} className="bento-card md:col-span-2 flex flex-col justify-between gap-6">
             <div className="flex items-center gap-1">
-              {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-warning text-warning" />)}
-              <span className="ml-1 font-medium text-foreground">4.9</span> · +12k avaliações
+              {[1, 2, 3, 4, 5].map((i) => (
+                <Star key={i} className="w-4 h-4 fill-warning text-warning" />
+              ))}
+              <span className="ml-2 text-body-sm font-semibold text-foreground tabular-nums">4.9</span>
+              <span className="text-body-sm text-muted-foreground">· +12k avaliações</span>
             </div>
-          </div>
-        </AnimatedGroup>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-success" />
+                </span>
+                <p className="font-display font-bold text-xl text-foreground tabular-nums">+50 mil alunos</p>
+              </div>
+              <p className="text-body-sm text-muted-foreground">
+                A maior comunidade de estudo para o ENEM do país — 2.847 começaram o teste só hoje.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* ---------- Comparativo: estudo comum ---------- */}
+          <motion.div {...bentoEnter(2)} className="bento-card md:col-span-1 opacity-80">
+            <p className="text-eyebrow mb-4">Estudo comum</p>
+            <div className="space-y-3" aria-hidden="true">
+              <div className="h-2 w-full rounded-full bg-muted-foreground/15" />
+              <div className="h-2 w-3/4 rounded-full bg-muted-foreground/15" />
+              <div className="h-2 w-1/2 rounded-full bg-muted-foreground/15" />
+            </div>
+            <p className="mt-4 text-body-xs text-muted-foreground">Cansaço, achismo e nota parada.</p>
+          </motion.div>
+
+          {/* ---------- Comparativo: com PROVAZ ---------- */}
+          <motion.div {...bentoEnter(3)} className="bento-card bento-card-primary md:col-span-1">
+            <Zap className="absolute top-4 right-4 w-5 h-5 text-accent" aria-hidden="true" />
+            <p className="text-eyebrow text-accent mb-4">Com a PROVAZ</p>
+            <div className="space-y-3" aria-hidden="true">
+              <div className="h-2 w-full rounded-full bg-primary" />
+              <div className="h-2 w-full rounded-full bg-primary" />
+              <div className="h-2 w-full rounded-full bg-accent" />
+            </div>
+            <p className="mt-4 text-body-xs font-semibold text-foreground">Foco no que cai. Nota subindo.</p>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
