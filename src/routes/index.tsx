@@ -279,9 +279,9 @@ function Hero() {
       className="dark relative overflow-hidden bg-background text-foreground"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-16">
-        <AnimatedGroup preset="blur-slide" className="bento-grid">
+        <div className="bento-grid">
           {/* ---------- Bloco dominante: promessa + CTA ---------- */}
-          <div className="bento-card md:col-span-4 md:row-span-2 flex flex-col justify-center p-8 sm:p-12">
+          <motion.div {...bentoEnter(0)} className="bento-card md:col-span-4 md:row-span-2 flex flex-col justify-center p-8 sm:p-12">
             <div className="bento-glow -top-24 -left-24" aria-hidden="true" />
             <div className="relative z-10">
               <span
