@@ -335,10 +335,10 @@ function Hero() {
                 <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora</span>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* ---------- Prova social ---------- */}
-          <div className="bento-card md:col-span-2 flex flex-col justify-between gap-6">
+          <motion.div {...bentoEnter(1)} className="bento-card md:col-span-2 flex flex-col justify-between gap-6">
             <div className="flex items-center gap-1">
               {[1, 2, 3, 4, 5].map((i) => (
                 <Star key={i} className="w-4 h-4 fill-warning text-warning" />
@@ -358,10 +358,10 @@ function Hero() {
                 A maior comunidade de estudo para o ENEM do país — 2.847 começaram o teste só hoje.
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* ---------- Comparativo: estudo comum ---------- */}
-          <div className="bento-card md:col-span-1 opacity-80">
+          <motion.div {...bentoEnter(2)} className="bento-card md:col-span-1 opacity-80">
             <p className="text-eyebrow mb-4">Estudo comum</p>
             <div className="space-y-3" aria-hidden="true">
               <div className="h-2 w-full rounded-full bg-muted-foreground/15" />
@@ -369,10 +369,10 @@ function Hero() {
               <div className="h-2 w-1/2 rounded-full bg-muted-foreground/15" />
             </div>
             <p className="mt-4 text-body-xs text-muted-foreground">Cansaço, achismo e nota parada.</p>
-          </div>
+          </motion.div>
 
           {/* ---------- Comparativo: com PROVAZ ---------- */}
-          <div className="bento-card bento-card-primary md:col-span-1">
+          <motion.div {...bentoEnter(3)} className="bento-card bento-card-primary md:col-span-1">
             <Zap className="absolute top-4 right-4 w-5 h-5 text-accent" aria-hidden="true" />
             <p className="text-eyebrow text-accent mb-4">Com a PROVAZ</p>
             <div className="space-y-3" aria-hidden="true">
@@ -381,8 +381,8 @@ function Hero() {
               <div className="h-2 w-full rounded-full bg-accent" />
             </div>
             <p className="mt-4 text-body-xs font-semibold text-foreground">Foco no que cai. Nota subindo.</p>
-          </div>
-        </AnimatedGroup>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
