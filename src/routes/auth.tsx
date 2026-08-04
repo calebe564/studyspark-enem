@@ -162,7 +162,7 @@ function AuthPage() {
         await tryClaimInvite();
         toast.success("Bem-vindo de volta!");
         const dest = await resolvePostLoginDestination(safeRedirect);
-        navigate({ to: dest as never });
+        navigate({ to: dest as never, replace: true });
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Erro ao autenticar");
@@ -207,7 +207,7 @@ function AuthPage() {
                 onSuccess={async () => {
                   await tryClaimInvite();
                   const dest = await resolvePostLoginDestination(safeRedirect);
-                  navigate({ to: dest as never });
+                  navigate({ to: dest as never, replace: true });
                 }}
               />
             </div>
