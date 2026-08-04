@@ -83,14 +83,25 @@ function AuthPage() {
     if (prefName) setName(prefName);
   }, [prefEmail, prefName]);
 
+  // Sessão já ativa (inclusive logo após retorno do OAuth) → vai direto pro painel.
   useEffect(() => {
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (data.session) {
-        const dest = await resolvePostLoginDestination(safeRedirect);
-        navigate({ to: dest as never });
-      }
+    let cancelled = false;
+    const go = async () => {
+      const dest = await resolvePostLoginDestination(safeRedirect);
+      if (!cancelled) navigate({ to: dest as never, replace: true });
+    };
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) void go();
     });
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) void go();
+    });
+    return () => {
+      cancelled = true;
+      sub.subscription.unsubscribe();
+    };
   }, [navigate, safeRedirect]);
+
 
 
   const tryClaimInvite = async () => {
@@ -135,7 +146,7 @@ function AuthPage() {
         const { data: signUpData, error } = await supabase.auth.signUp({
           email, password,
           options: {
-            emailRedirectTo: window.location.origin,
+            emailRedirectTo: `${window.location.origin}/auth?redirect=/dashboard`,
             data: { display_name: name || email.split("@")[0] },
           },
         });
@@ -151,7 +162,7 @@ function AuthPage() {
         await tryClaimInvite();
         toast.success("Bem-vindo de volta!");
         const dest = await resolvePostLoginDestination(safeRedirect);
-        navigate({ to: dest as never });
+        navigate({ to: dest as never, replace: true });
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Erro ao autenticar");
@@ -161,9 +172,12 @@ function AuthPage() {
   };
 
   const google = async () => {
-    const redirectUri = safeRedirect
-      ? `${window.location.origin}/auth?redirect=${encodeURIComponent(safeRedirect)}`
-      : window.location.origin;
+    // Sempre volta para /auth (rota pública), que hidrata a sessão e então
+    // encaminha para o painel correto — nunca para a landing.
+    const redirectUri = `${window.location.origin}/auth?redirect=${encodeURIComponent(
+      safeRedirect ?? "/dashboard",
+    )}`;
+
     const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: redirectUri });
     if (r.error) toast.error("Erro com Google");
   };
@@ -196,7 +210,7 @@ function AuthPage() {
                 onSuccess={async () => {
                   await tryClaimInvite();
                   const dest = await resolvePostLoginDestination(safeRedirect);
-                  navigate({ to: dest as never });
+                  navigate({ to: dest as never, replace: true });
                 }}
               />
             </div>
