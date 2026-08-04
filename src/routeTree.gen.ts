@@ -95,6 +95,7 @@ import { Route as DashboardProfessorCertificadosRouteImport } from './routes/das
 import { Route as DashboardProfessorCalendarioRouteImport } from './routes/dashboard-professor.calendario'
 import { Route as DashboardProfessorBoasVindasRouteImport } from './routes/dashboard-professor.boas-vindas'
 import { Route as DashboardProfessorBancoQuestoesRouteImport } from './routes/dashboard-professor.banco-questoes'
+import { Route as DashboardProfessorAvaliacoesRouteImport } from './routes/dashboard-professor.avaliacoes'
 import { Route as DashboardProfessorArquivosRouteImport } from './routes/dashboard-professor.arquivos'
 import { Route as DashboardProfessorAnalyticsRouteImport } from './routes/dashboard-professor.analytics'
 import { Route as DashboardProfessorAlunosRouteImport } from './routes/dashboard-professor.alunos'
@@ -578,6 +579,12 @@ const DashboardProfessorBancoQuestoesRoute =
     path: '/banco-questoes',
     getParentRoute: () => DashboardProfessorRoute,
   } as any)
+const DashboardProfessorAvaliacoesRoute =
+  DashboardProfessorAvaliacoesRouteImport.update({
+    id: '/avaliacoes',
+    path: '/avaliacoes',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
 const DashboardProfessorArquivosRoute =
   DashboardProfessorArquivosRouteImport.update({
     id: '/arquivos',
@@ -855,6 +862,7 @@ export interface FileRoutesByFullPath {
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRoute
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
   '/dashboard-professor/arquivos': typeof DashboardProfessorArquivosRoute
+  '/dashboard-professor/avaliacoes': typeof DashboardProfessorAvaliacoesRoute
   '/dashboard-professor/banco-questoes': typeof DashboardProfessorBancoQuestoesRoute
   '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
   '/dashboard-professor/calendario': typeof DashboardProfessorCalendarioRoute
@@ -978,6 +986,7 @@ export interface FileRoutesByTo {
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRoute
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
   '/dashboard-professor/arquivos': typeof DashboardProfessorArquivosRoute
+  '/dashboard-professor/avaliacoes': typeof DashboardProfessorAvaliacoesRoute
   '/dashboard-professor/banco-questoes': typeof DashboardProfessorBancoQuestoesRoute
   '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
   '/dashboard-professor/calendario': typeof DashboardProfessorCalendarioRoute
@@ -1104,6 +1113,7 @@ export interface FileRoutesById {
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRoute
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
   '/dashboard-professor/arquivos': typeof DashboardProfessorArquivosRoute
+  '/dashboard-professor/avaliacoes': typeof DashboardProfessorAvaliacoesRoute
   '/dashboard-professor/banco-questoes': typeof DashboardProfessorBancoQuestoesRoute
   '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
   '/dashboard-professor/calendario': typeof DashboardProfessorCalendarioRoute
@@ -1231,6 +1241,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
     | '/dashboard-professor/arquivos'
+    | '/dashboard-professor/avaliacoes'
     | '/dashboard-professor/banco-questoes'
     | '/dashboard-professor/boas-vindas'
     | '/dashboard-professor/calendario'
@@ -1354,6 +1365,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
     | '/dashboard-professor/arquivos'
+    | '/dashboard-professor/avaliacoes'
     | '/dashboard-professor/banco-questoes'
     | '/dashboard-professor/boas-vindas'
     | '/dashboard-professor/calendario'
@@ -1479,6 +1491,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
     | '/dashboard-professor/arquivos'
+    | '/dashboard-professor/avaliacoes'
     | '/dashboard-professor/banco-questoes'
     | '/dashboard-professor/boas-vindas'
     | '/dashboard-professor/calendario'
@@ -2197,6 +2210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfessorBancoQuestoesRouteImport
       parentRoute: typeof DashboardProfessorRoute
     }
+    '/dashboard-professor/avaliacoes': {
+      id: '/dashboard-professor/avaliacoes'
+      path: '/avaliacoes'
+      fullPath: '/dashboard-professor/avaliacoes'
+      preLoaderRoute: typeof DashboardProfessorAvaliacoesRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
     '/dashboard-professor/arquivos': {
       id: '/dashboard-professor/arquivos'
       path: '/arquivos'
@@ -2599,6 +2619,7 @@ interface DashboardProfessorRouteChildren {
   DashboardProfessorAlunosRoute: typeof DashboardProfessorAlunosRoute
   DashboardProfessorAnalyticsRoute: typeof DashboardProfessorAnalyticsRoute
   DashboardProfessorArquivosRoute: typeof DashboardProfessorArquivosRoute
+  DashboardProfessorAvaliacoesRoute: typeof DashboardProfessorAvaliacoesRoute
   DashboardProfessorBancoQuestoesRoute: typeof DashboardProfessorBancoQuestoesRoute
   DashboardProfessorBoasVindasRoute: typeof DashboardProfessorBoasVindasRoute
   DashboardProfessorCalendarioRoute: typeof DashboardProfessorCalendarioRoute
@@ -2620,6 +2641,7 @@ const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
   DashboardProfessorAlunosRoute: DashboardProfessorAlunosRoute,
   DashboardProfessorAnalyticsRoute: DashboardProfessorAnalyticsRoute,
   DashboardProfessorArquivosRoute: DashboardProfessorArquivosRoute,
+  DashboardProfessorAvaliacoesRoute: DashboardProfessorAvaliacoesRoute,
   DashboardProfessorBancoQuestoesRoute: DashboardProfessorBancoQuestoesRoute,
   DashboardProfessorBoasVindasRoute: DashboardProfessorBoasVindasRoute,
   DashboardProfessorCalendarioRoute: DashboardProfessorCalendarioRoute,
