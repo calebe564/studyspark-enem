@@ -172,9 +172,12 @@ function AuthPage() {
   };
 
   const google = async () => {
-    const redirectUri = safeRedirect
-      ? `${window.location.origin}/auth?redirect=${encodeURIComponent(safeRedirect)}`
-      : window.location.origin;
+    // Sempre volta para /auth (rota pública), que hidrata a sessão e então
+    // encaminha para o painel correto — nunca para a landing.
+    const redirectUri = `${window.location.origin}/auth?redirect=${encodeURIComponent(
+      safeRedirect ?? "/dashboard",
+    )}`;
+
     const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: redirectUri });
     if (r.error) toast.error("Erro com Google");
   };
