@@ -48,7 +48,7 @@ export const listTeacherStudents = createServerFn({ method: "POST" })
 
     let memberQuery = supabase
       .from("class_members")
-      .select("user_id,class_id,role,joined_at:created_at")
+      .select("user_id,class_id,role,joined_at")
       .in("class_id", data.classId ? [data.classId] : classIds);
     memberQuery = memberQuery.neq("user_id", userId);
     const { data: members, error: mErr } = await memberQuery;
