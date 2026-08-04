@@ -27,8 +27,8 @@ function PwaBoot() {
 }
 
 import appCss from "../styles.css?url";
-import spaceGrotesk700 from "@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url";
-import dmSans400 from "@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?url";
+import soraLatin700 from "@fontsource/sora/files/sora-latin-700-normal.woff2?url";
+import interLatin400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
 
 function NotFoundComponent() {
   return (
@@ -73,9 +73,10 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/png", href: "/provaz-favicon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/provaz-favicon.png" },
-      // Preload das fontes críticas do hero (Space Grotesk 700 — headline H1 = LCP; DM Sans 400 — body).
-      { rel: "preload", as: "font", type: "font/woff2", href: spaceGrotesk700, crossOrigin: "anonymous" },
-      { rel: "preload", as: "font", type: "font/woff2", href: dmSans400, crossOrigin: "anonymous" },
+      // Preload das fontes críticas do hero (Sora 700 — headline H1 = LCP; Inter 400 — body).
+      // fetchpriority="high" prioriza a fonte do LCP no Mobile, reduzindo o tempo até render do texto.
+      { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous", fetchpriority: "high" },
+      { rel: "preload", as: "font", type: "font/woff2", href: interLatin400, crossOrigin: "anonymous" },
     ],
   }),
   shellComponent: RootShell,
