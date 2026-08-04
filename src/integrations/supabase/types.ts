@@ -2929,6 +2929,42 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_payouts: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          id: string
+          method: string | null
+          notes: string | null
+          processed_at: string | null
+          status: string
+          teacher_id: string
+          updated_at: string
+        }
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          id?: string
+          method?: string | null
+          notes?: string | null
+          processed_at?: string | null
+          status?: string
+          teacher_id: string
+          updated_at?: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          id?: string
+          method?: string | null
+          notes?: string | null
+          processed_at?: string | null
+          status?: string
+          teacher_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       teacher_profiles: {
         Row: {
           avatar_url: string | null
@@ -3079,6 +3115,56 @@ export type Database = {
           },
         ]
       }
+      teacher_reviews: {
+        Row: {
+          comment: string | null
+          course_id: string | null
+          created_at: string
+          id: string
+          is_published: boolean
+          rating: number
+          replied_at: string | null
+          reply: string | null
+          student_id: string
+          teacher_id: string
+          updated_at: string
+        }
+        Insert: {
+          comment?: string | null
+          course_id?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          rating: number
+          replied_at?: string | null
+          reply?: string | null
+          student_id: string
+          teacher_id: string
+          updated_at?: string
+        }
+        Update: {
+          comment?: string | null
+          course_id?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          rating?: number
+          replied_at?: string | null
+          reply?: string | null
+          student_id?: string
+          teacher_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_reviews_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       teacher_sales: {
         Row: {
           coupon_id: string | null
@@ -3138,6 +3224,80 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      teacher_thread_messages: {
+        Row: {
+          attachment_name: string | null
+          attachment_url: string | null
+          body: string
+          created_at: string
+          id: string
+          read_at: string | null
+          sender_id: string
+          thread_id: string
+        }
+        Insert: {
+          attachment_name?: string | null
+          attachment_url?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          sender_id: string
+          thread_id: string
+        }
+        Update: {
+          attachment_name?: string | null
+          attachment_url?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          sender_id?: string
+          thread_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_thread_messages_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "teacher_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teacher_threads: {
+        Row: {
+          created_at: string
+          id: string
+          last_message_at: string
+          peer_id: string
+          peer_kind: string
+          subject: string | null
+          teacher_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          peer_id: string
+          peer_kind?: string
+          subject?: string | null
+          teacher_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          peer_id?: string
+          peer_kind?: string
+          subject?: string | null
+          teacher_id?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       tri_predictions: {
         Row: {
@@ -3432,6 +3592,10 @@ export type Database = {
         Returns: boolean
       }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
+      is_thread_participant: {
+        Args: { _thread_id: string; _user_id: string }
+        Returns: boolean
+      }
       list_user_permissions: {
         Args: { _user_id: string }
         Returns: {

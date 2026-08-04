@@ -84,9 +84,11 @@ import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 import { Route as DashboardProfessorTurmasRouteImport } from './routes/dashboard-professor.turmas'
 import { Route as DashboardProfessorSimuladosRouteImport } from './routes/dashboard-professor.simulados'
 import { Route as DashboardProfessorRedacoesRouteImport } from './routes/dashboard-professor.redacoes'
+import { Route as DashboardProfessorMensagensRouteImport } from './routes/dashboard-professor.mensagens'
 import { Route as DashboardProfessorMarketplaceRouteImport } from './routes/dashboard-professor.marketplace'
 import { Route as DashboardProfessorLivesRouteImport } from './routes/dashboard-professor.lives'
 import { Route as DashboardProfessorIaRouteImport } from './routes/dashboard-professor.ia'
+import { Route as DashboardProfessorFinanceiroRouteImport } from './routes/dashboard-professor.financeiro'
 import { Route as DashboardProfessorEstudioRouteImport } from './routes/dashboard-professor.estudio'
 import { Route as DashboardProfessorCursosRouteImport } from './routes/dashboard-professor.cursos'
 import { Route as DashboardProfessorConfiguracoesRouteImport } from './routes/dashboard-professor.configuracoes'
@@ -95,8 +97,10 @@ import { Route as DashboardProfessorCertificadosRouteImport } from './routes/das
 import { Route as DashboardProfessorCalendarioRouteImport } from './routes/dashboard-professor.calendario'
 import { Route as DashboardProfessorBoasVindasRouteImport } from './routes/dashboard-professor.boas-vindas'
 import { Route as DashboardProfessorBancoQuestoesRouteImport } from './routes/dashboard-professor.banco-questoes'
+import { Route as DashboardProfessorAvaliacoesRouteImport } from './routes/dashboard-professor.avaliacoes'
 import { Route as DashboardProfessorArquivosRouteImport } from './routes/dashboard-professor.arquivos'
 import { Route as DashboardProfessorAnalyticsRouteImport } from './routes/dashboard-professor.analytics'
+import { Route as DashboardProfessorAlunosRouteImport } from './routes/dashboard-professor.alunos'
 import { Route as CursoSlugRouteImport } from './routes/curso.$slug'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
@@ -513,6 +517,12 @@ const DashboardProfessorRedacoesRoute =
     path: '/redacoes',
     getParentRoute: () => DashboardProfessorRoute,
   } as any)
+const DashboardProfessorMensagensRoute =
+  DashboardProfessorMensagensRouteImport.update({
+    id: '/mensagens',
+    path: '/mensagens',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
 const DashboardProfessorMarketplaceRoute =
   DashboardProfessorMarketplaceRouteImport.update({
     id: '/marketplace',
@@ -529,6 +539,12 @@ const DashboardProfessorIaRoute = DashboardProfessorIaRouteImport.update({
   path: '/ia',
   getParentRoute: () => DashboardProfessorRoute,
 } as any)
+const DashboardProfessorFinanceiroRoute =
+  DashboardProfessorFinanceiroRouteImport.update({
+    id: '/financeiro',
+    path: '/financeiro',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
 const DashboardProfessorEstudioRoute =
   DashboardProfessorEstudioRouteImport.update({
     id: '/estudio',
@@ -577,6 +593,12 @@ const DashboardProfessorBancoQuestoesRoute =
     path: '/banco-questoes',
     getParentRoute: () => DashboardProfessorRoute,
   } as any)
+const DashboardProfessorAvaliacoesRoute =
+  DashboardProfessorAvaliacoesRouteImport.update({
+    id: '/avaliacoes',
+    path: '/avaliacoes',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
 const DashboardProfessorArquivosRoute =
   DashboardProfessorArquivosRouteImport.update({
     id: '/arquivos',
@@ -587,6 +609,12 @@ const DashboardProfessorAnalyticsRoute =
   DashboardProfessorAnalyticsRouteImport.update({
     id: '/analytics',
     path: '/analytics',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorAlunosRoute =
+  DashboardProfessorAlunosRouteImport.update({
+    id: '/alunos',
+    path: '/alunos',
     getParentRoute: () => DashboardProfessorRoute,
   } as any)
 const CursoSlugRoute = CursoSlugRouteImport.update({
@@ -845,8 +873,10 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
+  '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRoute
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
   '/dashboard-professor/arquivos': typeof DashboardProfessorArquivosRoute
+  '/dashboard-professor/avaliacoes': typeof DashboardProfessorAvaliacoesRoute
   '/dashboard-professor/banco-questoes': typeof DashboardProfessorBancoQuestoesRoute
   '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
   '/dashboard-professor/calendario': typeof DashboardProfessorCalendarioRoute
@@ -855,9 +885,11 @@ export interface FileRoutesByFullPath {
   '/dashboard-professor/configuracoes': typeof DashboardProfessorConfiguracoesRoute
   '/dashboard-professor/cursos': typeof DashboardProfessorCursosRouteWithChildren
   '/dashboard-professor/estudio': typeof DashboardProfessorEstudioRoute
+  '/dashboard-professor/financeiro': typeof DashboardProfessorFinanceiroRoute
   '/dashboard-professor/ia': typeof DashboardProfessorIaRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/marketplace': typeof DashboardProfessorMarketplaceRoute
+  '/dashboard-professor/mensagens': typeof DashboardProfessorMensagensRoute
   '/dashboard-professor/redacoes': typeof DashboardProfessorRedacoesRouteWithChildren
   '/dashboard-professor/simulados': typeof DashboardProfessorSimuladosRouteWithChildren
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
@@ -967,8 +999,10 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
+  '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRoute
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
   '/dashboard-professor/arquivos': typeof DashboardProfessorArquivosRoute
+  '/dashboard-professor/avaliacoes': typeof DashboardProfessorAvaliacoesRoute
   '/dashboard-professor/banco-questoes': typeof DashboardProfessorBancoQuestoesRoute
   '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
   '/dashboard-professor/calendario': typeof DashboardProfessorCalendarioRoute
@@ -977,9 +1011,11 @@ export interface FileRoutesByTo {
   '/dashboard-professor/configuracoes': typeof DashboardProfessorConfiguracoesRoute
   '/dashboard-professor/cursos': typeof DashboardProfessorCursosRouteWithChildren
   '/dashboard-professor/estudio': typeof DashboardProfessorEstudioRoute
+  '/dashboard-professor/financeiro': typeof DashboardProfessorFinanceiroRoute
   '/dashboard-professor/ia': typeof DashboardProfessorIaRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/marketplace': typeof DashboardProfessorMarketplaceRoute
+  '/dashboard-professor/mensagens': typeof DashboardProfessorMensagensRoute
   '/dashboard-professor/redacoes': typeof DashboardProfessorRedacoesRouteWithChildren
   '/dashboard-professor/simulados': typeof DashboardProfessorSimuladosRouteWithChildren
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
@@ -1092,8 +1128,10 @@ export interface FileRoutesById {
   '/admin_/login': typeof AdminLoginRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
+  '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRoute
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
   '/dashboard-professor/arquivos': typeof DashboardProfessorArquivosRoute
+  '/dashboard-professor/avaliacoes': typeof DashboardProfessorAvaliacoesRoute
   '/dashboard-professor/banco-questoes': typeof DashboardProfessorBancoQuestoesRoute
   '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
   '/dashboard-professor/calendario': typeof DashboardProfessorCalendarioRoute
@@ -1102,9 +1140,11 @@ export interface FileRoutesById {
   '/dashboard-professor/configuracoes': typeof DashboardProfessorConfiguracoesRoute
   '/dashboard-professor/cursos': typeof DashboardProfessorCursosRouteWithChildren
   '/dashboard-professor/estudio': typeof DashboardProfessorEstudioRoute
+  '/dashboard-professor/financeiro': typeof DashboardProfessorFinanceiroRoute
   '/dashboard-professor/ia': typeof DashboardProfessorIaRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/marketplace': typeof DashboardProfessorMarketplaceRoute
+  '/dashboard-professor/mensagens': typeof DashboardProfessorMensagensRoute
   '/dashboard-professor/redacoes': typeof DashboardProfessorRedacoesRouteWithChildren
   '/dashboard-professor/simulados': typeof DashboardProfessorSimuladosRouteWithChildren
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
@@ -1218,8 +1258,10 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/checkout/return'
     | '/curso/$slug'
+    | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
     | '/dashboard-professor/arquivos'
+    | '/dashboard-professor/avaliacoes'
     | '/dashboard-professor/banco-questoes'
     | '/dashboard-professor/boas-vindas'
     | '/dashboard-professor/calendario'
@@ -1228,9 +1270,11 @@ export interface FileRouteTypes {
     | '/dashboard-professor/configuracoes'
     | '/dashboard-professor/cursos'
     | '/dashboard-professor/estudio'
+    | '/dashboard-professor/financeiro'
     | '/dashboard-professor/ia'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/marketplace'
+    | '/dashboard-professor/mensagens'
     | '/dashboard-professor/redacoes'
     | '/dashboard-professor/simulados'
     | '/dashboard-professor/turmas'
@@ -1340,8 +1384,10 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/checkout/return'
     | '/curso/$slug'
+    | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
     | '/dashboard-professor/arquivos'
+    | '/dashboard-professor/avaliacoes'
     | '/dashboard-professor/banco-questoes'
     | '/dashboard-professor/boas-vindas'
     | '/dashboard-professor/calendario'
@@ -1350,9 +1396,11 @@ export interface FileRouteTypes {
     | '/dashboard-professor/configuracoes'
     | '/dashboard-professor/cursos'
     | '/dashboard-professor/estudio'
+    | '/dashboard-professor/financeiro'
     | '/dashboard-professor/ia'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/marketplace'
+    | '/dashboard-professor/mensagens'
     | '/dashboard-professor/redacoes'
     | '/dashboard-professor/simulados'
     | '/dashboard-professor/turmas'
@@ -1464,8 +1512,10 @@ export interface FileRouteTypes {
     | '/admin_/login'
     | '/checkout/return'
     | '/curso/$slug'
+    | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
     | '/dashboard-professor/arquivos'
+    | '/dashboard-professor/avaliacoes'
     | '/dashboard-professor/banco-questoes'
     | '/dashboard-professor/boas-vindas'
     | '/dashboard-professor/calendario'
@@ -1474,9 +1524,11 @@ export interface FileRouteTypes {
     | '/dashboard-professor/configuracoes'
     | '/dashboard-professor/cursos'
     | '/dashboard-professor/estudio'
+    | '/dashboard-professor/financeiro'
     | '/dashboard-professor/ia'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/marketplace'
+    | '/dashboard-professor/mensagens'
     | '/dashboard-professor/redacoes'
     | '/dashboard-professor/simulados'
     | '/dashboard-professor/turmas'
@@ -2107,6 +2159,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfessorRedacoesRouteImport
       parentRoute: typeof DashboardProfessorRoute
     }
+    '/dashboard-professor/mensagens': {
+      id: '/dashboard-professor/mensagens'
+      path: '/mensagens'
+      fullPath: '/dashboard-professor/mensagens'
+      preLoaderRoute: typeof DashboardProfessorMensagensRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
     '/dashboard-professor/marketplace': {
       id: '/dashboard-professor/marketplace'
       path: '/marketplace'
@@ -2126,6 +2185,13 @@ declare module '@tanstack/react-router' {
       path: '/ia'
       fullPath: '/dashboard-professor/ia'
       preLoaderRoute: typeof DashboardProfessorIaRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/financeiro': {
+      id: '/dashboard-professor/financeiro'
+      path: '/financeiro'
+      fullPath: '/dashboard-professor/financeiro'
+      preLoaderRoute: typeof DashboardProfessorFinanceiroRouteImport
       parentRoute: typeof DashboardProfessorRoute
     }
     '/dashboard-professor/estudio': {
@@ -2184,6 +2250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfessorBancoQuestoesRouteImport
       parentRoute: typeof DashboardProfessorRoute
     }
+    '/dashboard-professor/avaliacoes': {
+      id: '/dashboard-professor/avaliacoes'
+      path: '/avaliacoes'
+      fullPath: '/dashboard-professor/avaliacoes'
+      preLoaderRoute: typeof DashboardProfessorAvaliacoesRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
     '/dashboard-professor/arquivos': {
       id: '/dashboard-professor/arquivos'
       path: '/arquivos'
@@ -2196,6 +2269,13 @@ declare module '@tanstack/react-router' {
       path: '/analytics'
       fullPath: '/dashboard-professor/analytics'
       preLoaderRoute: typeof DashboardProfessorAnalyticsRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/alunos': {
+      id: '/dashboard-professor/alunos'
+      path: '/alunos'
+      fullPath: '/dashboard-professor/alunos'
+      preLoaderRoute: typeof DashboardProfessorAlunosRouteImport
       parentRoute: typeof DashboardProfessorRoute
     }
     '/curso/$slug': {
@@ -2576,8 +2656,10 @@ const DashboardProfessorTurmasRouteWithChildren =
   )
 
 interface DashboardProfessorRouteChildren {
+  DashboardProfessorAlunosRoute: typeof DashboardProfessorAlunosRoute
   DashboardProfessorAnalyticsRoute: typeof DashboardProfessorAnalyticsRoute
   DashboardProfessorArquivosRoute: typeof DashboardProfessorArquivosRoute
+  DashboardProfessorAvaliacoesRoute: typeof DashboardProfessorAvaliacoesRoute
   DashboardProfessorBancoQuestoesRoute: typeof DashboardProfessorBancoQuestoesRoute
   DashboardProfessorBoasVindasRoute: typeof DashboardProfessorBoasVindasRoute
   DashboardProfessorCalendarioRoute: typeof DashboardProfessorCalendarioRoute
@@ -2586,9 +2668,11 @@ interface DashboardProfessorRouteChildren {
   DashboardProfessorConfiguracoesRoute: typeof DashboardProfessorConfiguracoesRoute
   DashboardProfessorCursosRoute: typeof DashboardProfessorCursosRouteWithChildren
   DashboardProfessorEstudioRoute: typeof DashboardProfessorEstudioRoute
+  DashboardProfessorFinanceiroRoute: typeof DashboardProfessorFinanceiroRoute
   DashboardProfessorIaRoute: typeof DashboardProfessorIaRoute
   DashboardProfessorLivesRoute: typeof DashboardProfessorLivesRoute
   DashboardProfessorMarketplaceRoute: typeof DashboardProfessorMarketplaceRoute
+  DashboardProfessorMensagensRoute: typeof DashboardProfessorMensagensRoute
   DashboardProfessorRedacoesRoute: typeof DashboardProfessorRedacoesRouteWithChildren
   DashboardProfessorSimuladosRoute: typeof DashboardProfessorSimuladosRouteWithChildren
   DashboardProfessorTurmasRoute: typeof DashboardProfessorTurmasRouteWithChildren
@@ -2596,8 +2680,10 @@ interface DashboardProfessorRouteChildren {
 }
 
 const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
+  DashboardProfessorAlunosRoute: DashboardProfessorAlunosRoute,
   DashboardProfessorAnalyticsRoute: DashboardProfessorAnalyticsRoute,
   DashboardProfessorArquivosRoute: DashboardProfessorArquivosRoute,
+  DashboardProfessorAvaliacoesRoute: DashboardProfessorAvaliacoesRoute,
   DashboardProfessorBancoQuestoesRoute: DashboardProfessorBancoQuestoesRoute,
   DashboardProfessorBoasVindasRoute: DashboardProfessorBoasVindasRoute,
   DashboardProfessorCalendarioRoute: DashboardProfessorCalendarioRoute,
@@ -2606,9 +2692,11 @@ const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
   DashboardProfessorConfiguracoesRoute: DashboardProfessorConfiguracoesRoute,
   DashboardProfessorCursosRoute: DashboardProfessorCursosRouteWithChildren,
   DashboardProfessorEstudioRoute: DashboardProfessorEstudioRoute,
+  DashboardProfessorFinanceiroRoute: DashboardProfessorFinanceiroRoute,
   DashboardProfessorIaRoute: DashboardProfessorIaRoute,
   DashboardProfessorLivesRoute: DashboardProfessorLivesRoute,
   DashboardProfessorMarketplaceRoute: DashboardProfessorMarketplaceRoute,
+  DashboardProfessorMensagensRoute: DashboardProfessorMensagensRoute,
   DashboardProfessorRedacoesRoute: DashboardProfessorRedacoesRouteWithChildren,
   DashboardProfessorSimuladosRoute:
     DashboardProfessorSimuladosRouteWithChildren,

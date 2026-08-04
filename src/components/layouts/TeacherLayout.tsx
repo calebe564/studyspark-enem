@@ -41,37 +41,41 @@ const NAV_GROUPS: NavGroup[] = [
     title: "Ensino",
     items: [
       { to: "/dashboard-professor/turmas", label: "Minhas turmas", icon: Users },
-      { to: "/dashboard-professor/cursos", label: "Cursos & aulas", icon: BookOpen, soon: true },
+      { to: "/dashboard-professor/alunos", label: "Alunos", icon: Users },
+      { to: "/dashboard-professor/cursos", label: "Cursos & aulas", icon: BookOpen },
       { to: "/dashboard-professor/lives", label: "Lives & Replays", icon: Radio },
-      { to: "/dashboard-professor/estudio", label: "Estúdio", icon: Video, soon: true },
+      { to: "/dashboard-professor/estudio", label: "Estúdio", icon: Video },
     ],
   },
   {
     title: "Avaliação",
     items: [
-      { to: "/dashboard-professor/banco-questoes", label: "Banco de questões", icon: ClipboardList, soon: true },
+      { to: "/dashboard-professor/banco-questoes", label: "Banco de questões", icon: ClipboardList },
       { to: "/dashboard-professor/simulados", label: "Simulados", icon: FileText },
-      { to: "/dashboard-professor/redacoes", label: "Redações", icon: PenSquare },
+      { to: "/dashboard-professor/redacoes", label: "Correções", icon: PenSquare },
     ],
   },
   {
     title: "Crescimento",
     items: [
       { to: "/dashboard-professor/analytics", label: "Analytics", icon: BarChart3 },
-      { to: "/dashboard-professor/comunicacao", label: "Comunicação", icon: MessagesSquare },
+      { to: "/dashboard-professor/comunicacao", label: "Comunicados", icon: MessagesSquare },
+      { to: "/dashboard-professor/mensagens", label: "Mensagens", icon: MessagesSquare },
+      { to: "/dashboard-professor/avaliacoes", label: "Avaliações", icon: Sparkles },
     ],
   },
   {
     title: "Monetização",
     items: [
+      { to: "/dashboard-professor/financeiro", label: "Financeiro", icon: BarChart3 },
       { to: "/dashboard-professor/marketplace", label: "Marketplace", icon: BarChart3 },
     ],
   },
   {
     title: "Ferramentas",
     items: [
-      { to: "/dashboard-professor/calendario", label: "Calendário", icon: Calendar },
-      { to: "/dashboard-professor/arquivos", label: "Arquivos", icon: FolderOpen, soon: true },
+      { to: "/dashboard-professor/calendario", label: "Agenda", icon: Calendar },
+      { to: "/dashboard-professor/arquivos", label: "Arquivos", icon: FolderOpen },
       { to: "/dashboard-professor/certificados", label: "Certificados", icon: GraduationCap },
       { to: "/dashboard-professor/ia", label: "IA para professores", icon: Bot },
       { to: "/dashboard-professor/configuracoes", label: "Configurações", icon: Settings },
