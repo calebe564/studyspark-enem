@@ -84,6 +84,7 @@ import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 import { Route as DashboardProfessorTurmasRouteImport } from './routes/dashboard-professor.turmas'
 import { Route as DashboardProfessorSimuladosRouteImport } from './routes/dashboard-professor.simulados'
 import { Route as DashboardProfessorRedacoesRouteImport } from './routes/dashboard-professor.redacoes'
+import { Route as DashboardProfessorMensagensRouteImport } from './routes/dashboard-professor.mensagens'
 import { Route as DashboardProfessorMarketplaceRouteImport } from './routes/dashboard-professor.marketplace'
 import { Route as DashboardProfessorLivesRouteImport } from './routes/dashboard-professor.lives'
 import { Route as DashboardProfessorIaRouteImport } from './routes/dashboard-professor.ia'
@@ -515,6 +516,12 @@ const DashboardProfessorRedacoesRoute =
     path: '/redacoes',
     getParentRoute: () => DashboardProfessorRoute,
   } as any)
+const DashboardProfessorMensagensRoute =
+  DashboardProfessorMensagensRouteImport.update({
+    id: '/mensagens',
+    path: '/mensagens',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
 const DashboardProfessorMarketplaceRoute =
   DashboardProfessorMarketplaceRouteImport.update({
     id: '/marketplace',
@@ -874,6 +881,7 @@ export interface FileRoutesByFullPath {
   '/dashboard-professor/ia': typeof DashboardProfessorIaRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/marketplace': typeof DashboardProfessorMarketplaceRoute
+  '/dashboard-professor/mensagens': typeof DashboardProfessorMensagensRoute
   '/dashboard-professor/redacoes': typeof DashboardProfessorRedacoesRouteWithChildren
   '/dashboard-professor/simulados': typeof DashboardProfessorSimuladosRouteWithChildren
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
@@ -998,6 +1006,7 @@ export interface FileRoutesByTo {
   '/dashboard-professor/ia': typeof DashboardProfessorIaRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/marketplace': typeof DashboardProfessorMarketplaceRoute
+  '/dashboard-professor/mensagens': typeof DashboardProfessorMensagensRoute
   '/dashboard-professor/redacoes': typeof DashboardProfessorRedacoesRouteWithChildren
   '/dashboard-professor/simulados': typeof DashboardProfessorSimuladosRouteWithChildren
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
@@ -1125,6 +1134,7 @@ export interface FileRoutesById {
   '/dashboard-professor/ia': typeof DashboardProfessorIaRoute
   '/dashboard-professor/lives': typeof DashboardProfessorLivesRoute
   '/dashboard-professor/marketplace': typeof DashboardProfessorMarketplaceRoute
+  '/dashboard-professor/mensagens': typeof DashboardProfessorMensagensRoute
   '/dashboard-professor/redacoes': typeof DashboardProfessorRedacoesRouteWithChildren
   '/dashboard-professor/simulados': typeof DashboardProfessorSimuladosRouteWithChildren
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
@@ -1253,6 +1263,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/ia'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/marketplace'
+    | '/dashboard-professor/mensagens'
     | '/dashboard-professor/redacoes'
     | '/dashboard-professor/simulados'
     | '/dashboard-professor/turmas'
@@ -1377,6 +1388,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/ia'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/marketplace'
+    | '/dashboard-professor/mensagens'
     | '/dashboard-professor/redacoes'
     | '/dashboard-professor/simulados'
     | '/dashboard-professor/turmas'
@@ -1503,6 +1515,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/ia'
     | '/dashboard-professor/lives'
     | '/dashboard-professor/marketplace'
+    | '/dashboard-professor/mensagens'
     | '/dashboard-professor/redacoes'
     | '/dashboard-professor/simulados'
     | '/dashboard-professor/turmas'
@@ -2133,6 +2146,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfessorRedacoesRouteImport
       parentRoute: typeof DashboardProfessorRoute
     }
+    '/dashboard-professor/mensagens': {
+      id: '/dashboard-professor/mensagens'
+      path: '/mensagens'
+      fullPath: '/dashboard-professor/mensagens'
+      preLoaderRoute: typeof DashboardProfessorMensagensRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
     '/dashboard-professor/marketplace': {
       id: '/dashboard-professor/marketplace'
       path: '/marketplace'
@@ -2631,6 +2651,7 @@ interface DashboardProfessorRouteChildren {
   DashboardProfessorIaRoute: typeof DashboardProfessorIaRoute
   DashboardProfessorLivesRoute: typeof DashboardProfessorLivesRoute
   DashboardProfessorMarketplaceRoute: typeof DashboardProfessorMarketplaceRoute
+  DashboardProfessorMensagensRoute: typeof DashboardProfessorMensagensRoute
   DashboardProfessorRedacoesRoute: typeof DashboardProfessorRedacoesRouteWithChildren
   DashboardProfessorSimuladosRoute: typeof DashboardProfessorSimuladosRouteWithChildren
   DashboardProfessorTurmasRoute: typeof DashboardProfessorTurmasRouteWithChildren
@@ -2653,6 +2674,7 @@ const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
   DashboardProfessorIaRoute: DashboardProfessorIaRoute,
   DashboardProfessorLivesRoute: DashboardProfessorLivesRoute,
   DashboardProfessorMarketplaceRoute: DashboardProfessorMarketplaceRoute,
+  DashboardProfessorMensagensRoute: DashboardProfessorMensagensRoute,
   DashboardProfessorRedacoesRoute: DashboardProfessorRedacoesRouteWithChildren,
   DashboardProfessorSimuladosRoute:
     DashboardProfessorSimuladosRouteWithChildren,
