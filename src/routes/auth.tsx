@@ -83,14 +83,25 @@ function AuthPage() {
     if (prefName) setName(prefName);
   }, [prefEmail, prefName]);
 
+  // Sessão já ativa (inclusive logo após retorno do OAuth) → vai direto pro painel.
   useEffect(() => {
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (data.session) {
-        const dest = await resolvePostLoginDestination(safeRedirect);
-        navigate({ to: dest as never });
-      }
+    let cancelled = false;
+    const go = async () => {
+      const dest = await resolvePostLoginDestination(safeRedirect);
+      if (!cancelled) navigate({ to: dest as never, replace: true });
+    };
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) void go();
     });
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) void go();
+    });
+    return () => {
+      cancelled = true;
+      sub.subscription.unsubscribe();
+    };
   }, [navigate, safeRedirect]);
+
 
 
   const tryClaimInvite = async () => {
