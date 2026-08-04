@@ -146,7 +146,7 @@ function AuthPage() {
         const { data: signUpData, error } = await supabase.auth.signUp({
           email, password,
           options: {
-            emailRedirectTo: window.location.origin,
+            emailRedirectTo: `${window.location.origin}/auth?redirect=/dashboard`,
             data: { display_name: name || email.split("@")[0] },
           },
         });
