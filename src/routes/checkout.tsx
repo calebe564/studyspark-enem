@@ -30,7 +30,7 @@ import {
 import { trackFunnelStep, resolveContext } from "@/lib/analytics";
 
 type CheckoutSearch = {
-  plan: CheckoutPlanKey;
+  plan?: CheckoutPlanKey;
   source?: string;
   from?: string;
 };
