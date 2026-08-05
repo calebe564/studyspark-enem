@@ -51,7 +51,8 @@ export const Route = createFileRoute("/checkout")({
 });
 
 function CheckoutPage() {
-  const { plan, source, from } = Route.useSearch();
+  const { plan: planParam, source, from } = Route.useSearch();
+  const plan = planParam ?? DEFAULT_PLAN;
   const navigate = useNavigate();
   const display = getPlanDisplay(plan);
   const priceId = resolvePriceId(plan);
