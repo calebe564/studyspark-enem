@@ -10,7 +10,9 @@ import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { trackFunnelStep } from "@/lib/analytics";
 
 export const Route = createFileRoute("/diagnostico")({
-  validateSearch: (search: Record<string, unknown>) => ({
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { name?: string; email?: string } => ({
     name: typeof search.name === "string" ? search.name : undefined,
     email: typeof search.email === "string" ? search.email : undefined,
   }),
