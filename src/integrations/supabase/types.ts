@@ -68,6 +68,50 @@ export type Database = {
         }
         Relationships: []
       }
+      class_attendance: {
+        Row: {
+          class_id: string
+          created_at: string
+          id: string
+          note: string | null
+          recorded_by: string | null
+          session_date: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          class_id: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          recorded_by?: string | null
+          session_date?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          class_id?: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          recorded_by?: string | null
+          session_date?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_attendance_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       class_members: {
         Row: {
           class_id: string
@@ -103,8 +147,44 @@ export type Database = {
           },
         ]
       }
+      class_messages: {
+        Row: {
+          body: string
+          class_id: string
+          created_at: string
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          class_id: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          class_id?: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_messages_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       classes: {
         Row: {
+          archived_at: string | null
           course_id: string | null
           created_at: string
           description: string | null
@@ -120,6 +200,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          archived_at?: string | null
           course_id?: string | null
           created_at?: string
           description?: string | null
@@ -135,6 +216,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          archived_at?: string | null
           course_id?: string | null
           created_at?: string
           description?: string | null
@@ -2623,6 +2705,7 @@ export type Database = {
       }
       teacher_essay_prompts: {
         Row: {
+          class_id: string | null
           course_id: string | null
           created_at: string
           criteria: string | null
@@ -2639,6 +2722,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          class_id?: string | null
           course_id?: string | null
           created_at?: string
           criteria?: string | null
@@ -2655,6 +2739,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          class_id?: string | null
           course_id?: string | null
           created_at?: string
           criteria?: string | null
@@ -2671,6 +2756,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "teacher_essay_prompts_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "teacher_essay_prompts_course_id_fkey"
             columns: ["course_id"]
@@ -2811,6 +2903,7 @@ export type Database = {
       }
       teacher_exams: {
         Row: {
+          class_id: string | null
           closes_at: string | null
           course_id: string | null
           created_at: string
@@ -2829,6 +2922,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          class_id?: string | null
           closes_at?: string | null
           course_id?: string | null
           created_at?: string
@@ -2847,6 +2941,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          class_id?: string | null
           closes_at?: string | null
           course_id?: string | null
           created_at?: string
@@ -2865,6 +2960,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "teacher_exams_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "teacher_exams_course_id_fkey"
             columns: ["course_id"]
