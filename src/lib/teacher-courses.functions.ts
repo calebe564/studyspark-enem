@@ -440,32 +440,31 @@ export const duplicateMyCourse = createServerFn({ method: "POST" })
       if (i > 50) break;
     }
 
-    const {
-      id: _id,
-      created_at: _c,
-      updated_at: _u,
-      published_at: _p,
-      total_students: _ts,
-      total_lessons: _tl,
-      rating: _r,
-      rating_count: _rc,
-      ...rest
-    } = src as Record<string, unknown> as never as Record<string, never> & typeof src;
-
     const { data: newCourse, error: insErr } = await supabaseAdmin
       .from("courses")
       .insert({
-        ...(rest as Record<string, unknown>),
         teacher_id: context.userId,
         slug,
         title: `${src.title} (cópia)`,
+        subtitle: src.subtitle,
+        description: src.description,
+        cover_url: src.cover_url,
+        trailer_url: src.trailer_url,
+        subject: src.subject,
+        level: src.level,
+        language: src.language,
+        price_cents: src.price_cents,
+        original_price_cents: src.original_price_cents,
+        is_free: src.is_free,
+        duration_minutes: src.duration_minutes,
+        what_you_learn: src.what_you_learn,
+        requirements: src.requirements,
+        tags: src.tags,
         status: "draft",
         published_at: null,
         total_students: 0,
         total_lessons: 0,
-        rating: 0,
-        rating_count: 0,
-      } as never)
+      })
       .select()
       .single();
     if (insErr) throw new Response(insErr.message, { status: 500 });
@@ -478,11 +477,14 @@ export const duplicateMyCourse = createServerFn({ method: "POST" })
 
     const moduleMap = new Map<string, string>();
     for (const m of modules ?? []) {
-      const { id: _mid, created_at, updated_at, course_id, ...mrest } = m as never as Record<string, unknown> & { id: string };
-      void created_at; void updated_at; void course_id;
       const { data: nm, error } = await supabaseAdmin
         .from("course_modules")
-        .insert({ ...(mrest as Record<string, unknown>), course_id: newCourse.id } as never)
+        .insert({
+          course_id: newCourse.id,
+          title: m.title,
+          description: m.description,
+          order_index: m.order_index,
+        })
         .select("id")
         .single();
       if (error) throw new Response(error.message, { status: 500 });
@@ -491,13 +493,21 @@ export const duplicateMyCourse = createServerFn({ method: "POST" })
 
     const lessonMap = new Map<string, string>();
     for (const l of lessons ?? []) {
-      const { id: _lid, created_at, updated_at, course_id, module_id, ...lrest } = l as never as Record<string, unknown> & { id: string; module_id: string };
-      void created_at; void updated_at; void course_id;
       const newModuleId = moduleMap.get(l.module_id);
       if (!newModuleId) continue;
       const { data: nl, error } = await supabaseAdmin
         .from("course_lessons")
-        .insert({ ...(lrest as Record<string, unknown>), course_id: newCourse.id, module_id: newModuleId } as never)
+        .insert({
+          course_id: newCourse.id,
+          module_id: newModuleId,
+          title: l.title,
+          description: l.description,
+          video_url: l.video_url,
+          duration_seconds: l.duration_seconds,
+          order_index: l.order_index,
+          is_published: false,
+          is_preview: l.is_preview,
+        })
         .select("id")
         .single();
       if (error) throw new Response(error.message, { status: 500 });
