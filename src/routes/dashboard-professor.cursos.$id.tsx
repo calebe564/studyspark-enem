@@ -20,7 +20,23 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { ArrowLeft, ChevronDown, ChevronRight, GripVertical, Plus, Trash2, Video } from "lucide-react";
+import {
+  ArrowLeft,
+  ChevronDown,
+  ChevronRight,
+  Copy,
+  Eye,
+  EyeOff,
+  FileText,
+  GripVertical,
+  Link2,
+  Loader2,
+  Paperclip,
+  Plus,
+  Trash2,
+  Upload,
+  Video,
+} from "lucide-react";
 import { RoleGuard } from "@/components/RoleGuard";
 import { TeacherLayout } from "@/components/layouts/TeacherLayout";
 import { Button } from "@/components/ui/button";
@@ -30,12 +46,22 @@ import {
   createMyModule,
   deleteMyLesson,
   deleteMyModule,
+  duplicateMyCourse,
+  duplicateMyLesson,
+  duplicateMyModule,
   getMyCourseTree,
   reorderMyItems,
+  setMyCourseStatus,
   updateMyCourse,
   updateMyLesson,
   updateMyModule,
 } from "@/lib/teacher-courses.functions";
+import {
+  addLessonMaterial,
+  createLessonUploadUrl,
+  deleteLessonMaterial,
+  getLessonAssetUrl,
+} from "@/lib/teacher-studio.functions";
 
 export const Route = createFileRoute("/dashboard-professor/cursos/$id")({
   component: Page,
