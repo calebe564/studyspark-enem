@@ -359,7 +359,7 @@ export function Navbar() {
               <ArrowLeft className="w-5 h-5" />
             </button>
           )}
-          <Logo variant="dark" iconSize={44} />
+          <Logo variant="dark" iconSize={36} className="sm:[&_img]:h-11 sm:[&_img]:w-11" />
         </div>
 
         {/* Desktop primary nav */}
