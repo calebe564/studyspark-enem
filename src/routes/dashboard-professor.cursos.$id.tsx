@@ -178,6 +178,13 @@ function Editor() {
     return <div className="p-10 text-white/40">Carregando…</div>;
   }
   const course = data.course as { id: string; title: string; subject: string; status: string };
+  const allMaterials = ((data.materials ?? []) as Material[]) ?? [];
+  const materialCounts = allMaterials.reduce<Record<string, number>>((acc, m) => {
+    if (m.lesson_id) acc[m.lesson_id] = (acc[m.lesson_id] ?? 0) + 1;
+    return acc;
+  }, {});
+  const totalLessons = lessons.length;
+  const publishedLessons = lessons.filter((l) => l.is_published).length;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -190,9 +197,16 @@ function Editor() {
 
       <CourseHeader courseId={course.id} title={course.title} subject={course.subject} status={course.status} />
 
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <StatBox label="Módulos" value={modules.length} />
+        <StatBox label="Aulas" value={totalLessons} />
+        <StatBox label="Aulas publicadas" value={publishedLessons} />
+        <StatBox label="Materiais" value={allMaterials.length} />
+      </div>
+
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Módulos</h2>
+          <h2 className="text-lg font-semibold">Conteúdo do curso</h2>
           <CreateModuleButton courseId={course.id} />
         </div>
 
@@ -209,10 +223,28 @@ function Editor() {
                     key={m.id}
                     m={m}
                     lessons={lessons.filter((l) => l.module_id === m.id)}
+                    materialCounts={materialCounts}
                     onDragEndLessons={onDragEndLessons(m.id)}
                     sensors={sensors}
                   />
                 ))}
+              </div>
+            </SortableContext>
+          </DndContext>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function StatBox({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
+      <div className="text-[11px] uppercase tracking-wider text-white/40">{label}</div>
+      <div className="text-xl font-bold tabular-nums">{value}</div>
+    </div>
+  );
+}
               </div>
             </SortableContext>
           </DndContext>
