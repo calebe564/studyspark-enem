@@ -80,6 +80,22 @@ type Lesson = {
   video_url: string | null;
   is_published: boolean;
 };
+type Material = {
+  id: string;
+  lesson_id: string | null;
+  kind: string;
+  title: string;
+  file_url: string | null;
+  external_url: string | null;
+};
+
+const MATERIAL_KINDS = [
+  { value: "pdf", label: "PDF" },
+  { value: "exercise", label: "Exercício" },
+  { value: "slide", label: "Slide" },
+  { value: "link", label: "Link" },
+  { value: "extra", label: "Arquivo extra" },
+] as const;
 
 function Page() {
   return (
