@@ -359,7 +359,7 @@ export function Navbar() {
               <ArrowLeft className="w-5 h-5" />
             </button>
           )}
-          <Logo variant="dark" iconSize={44} />
+          <Logo variant="dark" imgClassName="h-9 sm:h-11" />
         </div>
 
         {/* Desktop primary nav */}
@@ -726,11 +726,8 @@ export function Navbar() {
             </>
           ) : (
             <>
-              <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
-                <Link to="/auth">Entrar</Link>
-              </Button>
-              <Button size="sm" className="bg-gradient-cta shadow-glow hover:opacity-90" asChild>
-                <Link to="/diagnostico">Começar agora</Link>
+              <Button size="sm" className="bg-gradient-cta shadow-glow hover:opacity-90 shrink-0" asChild>
+                <Link to="/auth">Login</Link>
               </Button>
             </>
           )}
