@@ -261,7 +261,10 @@ function CourseHeader({
   const [t, setT] = useState(title);
   const [s, setS] = useState(subject);
   const qc = useQueryClient();
+  const navigate = useNavigate();
   const update = useServerFn(updateMyCourse);
+  const setStatus = useServerFn(setMyCourseStatus);
+  const duplicate = useServerFn(duplicateMyCourse);
   const mut = useMutation({
     mutationFn: () => update({ data: { id: courseId, title: t, subject: s } }),
     onSuccess: () => {
@@ -272,19 +275,75 @@ function CourseHeader({
     },
     onError: (e: Error) => toast.error(e.message),
   });
+  const statusMut = useMutation({
+    mutationFn: (next: "draft" | "published" | "archived") =>
+      setStatus({ data: { id: courseId, status: next } }),
+    onSuccess: () => {
+      toast.success("Status atualizado");
+      qc.invalidateQueries({ queryKey: ["my-course-tree", courseId] });
+      qc.invalidateQueries({ queryKey: ["my-courses"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  const dupMut = useMutation({
+    mutationFn: () => duplicate({ data: { id: courseId } }),
+    onSuccess: (res) => {
+      toast.success("Curso duplicado");
+      qc.invalidateQueries({ queryKey: ["my-courses"] });
+      const newId = (res as { course?: { id?: string } }).course?.id;
+      if (newId) navigate({ to: "/dashboard-professor/cursos/$id", params: { id: newId } });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const statusLabel =
+    status === "published" ? "Publicado" : status === "archived" ? "Arquivado" : "Rascunho";
 
   if (!editing) {
     return (
-      <header className="flex items-start justify-between gap-4">
+      <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <div className="text-[11px] tracking-[0.25em] text-cyan-400 font-bold">
-            {subject.toUpperCase()} · {status.toUpperCase()}
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-[11px] tracking-[0.25em] text-cyan-400 font-bold">
+              {subject.toUpperCase()}
+            </span>
+            <span
+              className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                status === "published"
+                  ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
+                  : status === "archived"
+                    ? "bg-white/5 text-white/50 border-white/15"
+                    : "bg-amber-500/10 text-amber-300 border-amber-500/30"
+              }`}
+            >
+              {statusLabel}
+            </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-display font-bold mt-1">{title}</h1>
         </div>
-        <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
-          Editar
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          {status !== "published" ? (
+            <Button size="sm" onClick={() => statusMut.mutate("published")} disabled={statusMut.isPending}>
+              Publicar
+            </Button>
+          ) : (
+            <Button size="sm" variant="outline" onClick={() => statusMut.mutate("draft")} disabled={statusMut.isPending}>
+              Voltar a rascunho
+            </Button>
+          )}
+          {status !== "archived" && (
+            <Button size="sm" variant="outline" onClick={() => statusMut.mutate("archived")} disabled={statusMut.isPending}>
+              Arquivar
+            </Button>
+          )}
+          <Button size="sm" variant="outline" className="gap-2" onClick={() => dupMut.mutate()} disabled={dupMut.isPending}>
+            {dupMut.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Copy className="w-4 h-4" />}
+            Duplicar
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
+            Editar
+          </Button>
+        </div>
       </header>
     );
   }
