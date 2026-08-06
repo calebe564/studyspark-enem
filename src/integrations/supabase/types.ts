@@ -3144,15 +3144,20 @@ export type Database = {
       }
       teacher_questions: {
         Row: {
+          area: string | null
           choices: Json
+          competency: string | null
           correct_answer: string | null
           course_id: string | null
           created_at: string
           difficulty: string
           explanation: string | null
           id: string
+          image_url: string | null
           lesson_id: string | null
           points: number
+          skill: string | null
+          source: string | null
           statement: string
           status: string
           subject: string | null
@@ -3161,17 +3166,23 @@ export type Database = {
           topic: string | null
           type: string
           updated_at: string
+          year: number | null
         }
         Insert: {
+          area?: string | null
           choices?: Json
+          competency?: string | null
           correct_answer?: string | null
           course_id?: string | null
           created_at?: string
           difficulty?: string
           explanation?: string | null
           id?: string
+          image_url?: string | null
           lesson_id?: string | null
           points?: number
+          skill?: string | null
+          source?: string | null
           statement: string
           status?: string
           subject?: string | null
@@ -3180,17 +3191,23 @@ export type Database = {
           topic?: string | null
           type?: string
           updated_at?: string
+          year?: number | null
         }
         Update: {
+          area?: string | null
           choices?: Json
+          competency?: string | null
           correct_answer?: string | null
           course_id?: string | null
           created_at?: string
           difficulty?: string
           explanation?: string | null
           id?: string
+          image_url?: string | null
           lesson_id?: string | null
           points?: number
+          skill?: string | null
+          source?: string | null
           statement?: string
           status?: string
           subject?: string | null
@@ -3199,6 +3216,7 @@ export type Database = {
           topic?: string | null
           type?: string
           updated_at?: string
+          year?: number | null
         }
         Relationships: [
           {
