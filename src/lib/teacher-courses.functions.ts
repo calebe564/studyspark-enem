@@ -406,3 +406,229 @@ export const reorderMyItems = createServerFn({ method: "POST" })
     for (const r of results) if (r.error) throw new Response(r.error.message, { status: 500 });
     return { ok: true };
   });
+
+// ============================================================
+// DUPLICAÇÃO (curso / módulo / aula) — cópia profunda no banco
+// ============================================================
+
+export const duplicateMyCourse = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    await assertCourseOwner(data.id, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const { data: src, error: srcErr } = await supabaseAdmin
+      .from("courses")
+      .select("*")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (srcErr) throw new Response(srcErr.message, { status: 500 });
+    if (!src) throw new Response("Curso não encontrado", { status: 404 });
+
+    const base = slugify(`${src.title} copia`);
+    let slug = base;
+    let i = 1;
+    while (true) {
+      const { data: ex } = await supabaseAdmin
+        .from("courses")
+        .select("id")
+        .eq("slug", slug)
+        .maybeSingle();
+      if (!ex) break;
+      slug = `${base}-${++i}`;
+      if (i > 50) break;
+    }
+
+    const {
+      id: _id,
+      created_at: _c,
+      updated_at: _u,
+      published_at: _p,
+      total_students: _ts,
+      total_lessons: _tl,
+      rating: _r,
+      rating_count: _rc,
+      ...rest
+    } = src as Record<string, unknown> as never as Record<string, never> & typeof src;
+
+    const { data: newCourse, error: insErr } = await supabaseAdmin
+      .from("courses")
+      .insert({
+        ...(rest as Record<string, unknown>),
+        teacher_id: context.userId,
+        slug,
+        title: `${src.title} (cópia)`,
+        status: "draft",
+        published_at: null,
+        total_students: 0,
+        total_lessons: 0,
+        rating: 0,
+        rating_count: 0,
+      } as never)
+      .select()
+      .single();
+    if (insErr) throw new Response(insErr.message, { status: 500 });
+
+    const [{ data: modules }, { data: lessons }, { data: materials }] = await Promise.all([
+      supabaseAdmin.from("course_modules").select("*").eq("course_id", data.id).order("order_index"),
+      supabaseAdmin.from("course_lessons").select("*").eq("course_id", data.id).order("order_index"),
+      supabaseAdmin.from("course_materials").select("*").eq("course_id", data.id).order("order_index"),
+    ]);
+
+    const moduleMap = new Map<string, string>();
+    for (const m of modules ?? []) {
+      const { id: _mid, created_at, updated_at, course_id, ...mrest } = m as never as Record<string, unknown> & { id: string };
+      void created_at; void updated_at; void course_id;
+      const { data: nm, error } = await supabaseAdmin
+        .from("course_modules")
+        .insert({ ...(mrest as Record<string, unknown>), course_id: newCourse.id } as never)
+        .select("id")
+        .single();
+      if (error) throw new Response(error.message, { status: 500 });
+      moduleMap.set(m.id, nm.id);
+    }
+
+    const lessonMap = new Map<string, string>();
+    for (const l of lessons ?? []) {
+      const { id: _lid, created_at, updated_at, course_id, module_id, ...lrest } = l as never as Record<string, unknown> & { id: string; module_id: string };
+      void created_at; void updated_at; void course_id;
+      const newModuleId = moduleMap.get(l.module_id);
+      if (!newModuleId) continue;
+      const { data: nl, error } = await supabaseAdmin
+        .from("course_lessons")
+        .insert({ ...(lrest as Record<string, unknown>), course_id: newCourse.id, module_id: newModuleId } as never)
+        .select("id")
+        .single();
+      if (error) throw new Response(error.message, { status: 500 });
+      lessonMap.set(l.id, nl.id);
+    }
+
+    for (const mat of materials ?? []) {
+      const { id: _matid, created_at, updated_at, course_id, module_id, lesson_id, ...mrest } = mat as never as Record<string, unknown> & {
+        id: string;
+        module_id: string | null;
+        lesson_id: string | null;
+      };
+      void created_at; void updated_at; void course_id;
+      const { error } = await supabaseAdmin.from("course_materials").insert({
+        ...(mrest as Record<string, unknown>),
+        course_id: newCourse.id,
+        module_id: mat.module_id ? (moduleMap.get(mat.module_id) ?? null) : null,
+        lesson_id: mat.lesson_id ? (lessonMap.get(mat.lesson_id) ?? null) : null,
+      } as never);
+      if (error) throw new Response(error.message, { status: 500 });
+    }
+
+    return { course: newCourse };
+  });
+
+export const duplicateMyModule = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: mod } = await supabaseAdmin
+      .from("course_modules")
+      .select("*")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (!mod) throw new Response("Módulo não encontrado", { status: 404 });
+    await assertCourseOwner(mod.course_id, context.userId);
+
+    const { count } = await supabaseAdmin
+      .from("course_modules")
+      .select("id", { count: "exact", head: true })
+      .eq("course_id", mod.course_id);
+
+    const { data: nm, error } = await supabaseAdmin
+      .from("course_modules")
+      .insert({
+        course_id: mod.course_id,
+        title: `${mod.title} (cópia)`,
+        description: mod.description ?? null,
+        order_index: count ?? 0,
+      } as never)
+      .select("id")
+      .single();
+    if (error) throw new Response(error.message, { status: 500 });
+
+    const { data: lessons } = await supabaseAdmin
+      .from("course_lessons")
+      .select("*")
+      .eq("module_id", data.id)
+      .order("order_index");
+    for (const l of lessons ?? []) {
+      await supabaseAdmin.from("course_lessons").insert({
+        course_id: mod.course_id,
+        module_id: nm.id,
+        title: l.title,
+        description: l.description,
+        video_url: l.video_url,
+        duration_seconds: l.duration_seconds,
+        order_index: l.order_index,
+        is_published: false,
+        is_preview: l.is_preview,
+      } as never);
+    }
+    return { ok: true, moduleId: nm.id };
+  });
+
+export const duplicateMyLesson = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: l } = await supabaseAdmin
+      .from("course_lessons")
+      .select("*")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (!l) throw new Response("Aula não encontrada", { status: 404 });
+    await assertCourseOwner(l.course_id, context.userId);
+
+    const { count } = await supabaseAdmin
+      .from("course_lessons")
+      .select("id", { count: "exact", head: true })
+      .eq("module_id", l.module_id);
+
+    const { data: nl, error } = await supabaseAdmin
+      .from("course_lessons")
+      .insert({
+        course_id: l.course_id,
+        module_id: l.module_id,
+        title: `${l.title} (cópia)`,
+        description: l.description,
+        video_url: l.video_url,
+        duration_seconds: l.duration_seconds,
+        order_index: count ?? 0,
+        is_published: false,
+        is_preview: l.is_preview,
+      } as never)
+      .select("id")
+      .single();
+    if (error) throw new Response(error.message, { status: 500 });
+
+    const { data: mats } = await supabaseAdmin
+      .from("course_materials")
+      .select("*")
+      .eq("lesson_id", data.id)
+      .order("order_index");
+    for (const m of mats ?? []) {
+      await supabaseAdmin.from("course_materials").insert({
+        course_id: l.course_id,
+        module_id: l.module_id,
+        lesson_id: nl.id,
+        kind: m.kind,
+        title: m.title,
+        description: m.description,
+        file_url: m.file_url,
+        external_url: m.external_url,
+        mime_type: m.mime_type,
+        file_size_bytes: m.file_size_bytes,
+        order_index: m.order_index,
+        is_published: m.is_published,
+      } as never);
+    }
+    return { ok: true, lessonId: nl.id };
+  });
