@@ -515,18 +515,20 @@ export const duplicateMyCourse = createServerFn({ method: "POST" })
     }
 
     for (const mat of materials ?? []) {
-      const { id: _matid, created_at, updated_at, course_id, module_id, lesson_id, ...mrest } = mat as never as Record<string, unknown> & {
-        id: string;
-        module_id: string | null;
-        lesson_id: string | null;
-      };
-      void created_at; void updated_at; void course_id;
       const { error } = await supabaseAdmin.from("course_materials").insert({
-        ...(mrest as Record<string, unknown>),
         course_id: newCourse.id,
         module_id: mat.module_id ? (moduleMap.get(mat.module_id) ?? null) : null,
         lesson_id: mat.lesson_id ? (lessonMap.get(mat.lesson_id) ?? null) : null,
-      } as never);
+        kind: mat.kind,
+        title: mat.title,
+        description: mat.description,
+        file_url: mat.file_url,
+        external_url: mat.external_url,
+        mime_type: mat.mime_type,
+        file_size_bytes: mat.file_size_bytes,
+        order_index: mat.order_index,
+        is_published: mat.is_published,
+      });
       if (error) throw new Response(error.message, { status: 500 });
     }
 
