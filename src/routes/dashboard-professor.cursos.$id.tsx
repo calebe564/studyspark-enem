@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -20,7 +20,23 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { ArrowLeft, ChevronDown, ChevronRight, GripVertical, Plus, Trash2, Video } from "lucide-react";
+import {
+  ArrowLeft,
+  ChevronDown,
+  ChevronRight,
+  Copy,
+  Eye,
+  EyeOff,
+  FileText,
+  GripVertical,
+  Link2,
+  Loader2,
+  Paperclip,
+  Plus,
+  Trash2,
+  Upload,
+  Video,
+} from "lucide-react";
 import { RoleGuard } from "@/components/RoleGuard";
 import { TeacherLayout } from "@/components/layouts/TeacherLayout";
 import { Button } from "@/components/ui/button";
@@ -30,12 +46,23 @@ import {
   createMyModule,
   deleteMyLesson,
   deleteMyModule,
+  duplicateMyCourse,
+  duplicateMyLesson,
+  duplicateMyModule,
   getMyCourseTree,
   reorderMyItems,
+  setMyCourseStatus,
   updateMyCourse,
   updateMyLesson,
   updateMyModule,
 } from "@/lib/teacher-courses.functions";
+import {
+  addLessonMaterial,
+  createLessonUploadUrl,
+  deleteLessonMaterial,
+  getLessonAssetUrl,
+  listLessonMaterials,
+} from "@/lib/teacher-studio.functions";
 
 export const Route = createFileRoute("/dashboard-professor/cursos/$id")({
   component: Page,
@@ -54,6 +81,22 @@ type Lesson = {
   video_url: string | null;
   is_published: boolean;
 };
+type Material = {
+  id: string;
+  lesson_id: string | null;
+  kind: string;
+  title: string;
+  file_url: string | null;
+  external_url: string | null;
+};
+
+const MATERIAL_KINDS = [
+  { value: "pdf", label: "PDF" },
+  { value: "exercise", label: "Exercício" },
+  { value: "slide", label: "Slide" },
+  { value: "link", label: "Link" },
+  { value: "extra", label: "Arquivo extra" },
+] as const;
 
 function Page() {
   return (
@@ -136,6 +179,13 @@ function Editor() {
     return <div className="p-10 text-white/40">Carregando…</div>;
   }
   const course = data.course as { id: string; title: string; subject: string; status: string };
+  const allMaterials = (data.materials ?? []) as Material[];
+  const materialCounts = allMaterials.reduce<Record<string, number>>((acc, m) => {
+    if (m.lesson_id) acc[m.lesson_id] = (acc[m.lesson_id] ?? 0) + 1;
+    return acc;
+  }, {});
+  const totalLessons = lessons.length;
+  const publishedLessons = lessons.filter((l) => l.is_published).length;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -148,9 +198,16 @@ function Editor() {
 
       <CourseHeader courseId={course.id} title={course.title} subject={course.subject} status={course.status} />
 
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <StatBox label="Módulos" value={modules.length} />
+        <StatBox label="Aulas" value={totalLessons} />
+        <StatBox label="Aulas publicadas" value={publishedLessons} />
+        <StatBox label="Materiais" value={allMaterials.length} />
+      </div>
+
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Módulos</h2>
+          <h2 className="text-lg font-semibold">Conteúdo do curso</h2>
           <CreateModuleButton courseId={course.id} />
         </div>
 
@@ -167,6 +224,7 @@ function Editor() {
                     key={m.id}
                     m={m}
                     lessons={lessons.filter((l) => l.module_id === m.id)}
+                    materialCounts={materialCounts}
                     onDragEndLessons={onDragEndLessons(m.id)}
                     sensors={sensors}
                   />
@@ -176,6 +234,15 @@ function Editor() {
           </DndContext>
         )}
       </section>
+    </div>
+  );
+}
+
+function StatBox({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
+      <div className="text-[11px] uppercase tracking-wider text-white/40">{label}</div>
+      <div className="text-xl font-bold tabular-nums">{value}</div>
     </div>
   );
 }
@@ -195,7 +262,10 @@ function CourseHeader({
   const [t, setT] = useState(title);
   const [s, setS] = useState(subject);
   const qc = useQueryClient();
+  const navigate = useNavigate();
   const update = useServerFn(updateMyCourse);
+  const setStatus = useServerFn(setMyCourseStatus);
+  const duplicate = useServerFn(duplicateMyCourse);
   const mut = useMutation({
     mutationFn: () => update({ data: { id: courseId, title: t, subject: s } }),
     onSuccess: () => {
@@ -206,19 +276,75 @@ function CourseHeader({
     },
     onError: (e: Error) => toast.error(e.message),
   });
+  const statusMut = useMutation({
+    mutationFn: (next: "draft" | "published" | "archived") =>
+      setStatus({ data: { id: courseId, status: next } }),
+    onSuccess: () => {
+      toast.success("Status atualizado");
+      qc.invalidateQueries({ queryKey: ["my-course-tree", courseId] });
+      qc.invalidateQueries({ queryKey: ["my-courses"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  const dupMut = useMutation({
+    mutationFn: () => duplicate({ data: { id: courseId } }),
+    onSuccess: (res) => {
+      toast.success("Curso duplicado");
+      qc.invalidateQueries({ queryKey: ["my-courses"] });
+      const newId = (res as { course?: { id?: string } }).course?.id;
+      if (newId) navigate({ to: "/dashboard-professor/cursos/$id", params: { id: newId } });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const statusLabel =
+    status === "published" ? "Publicado" : status === "archived" ? "Arquivado" : "Rascunho";
 
   if (!editing) {
     return (
-      <header className="flex items-start justify-between gap-4">
+      <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <div className="text-[11px] tracking-[0.25em] text-cyan-400 font-bold">
-            {subject.toUpperCase()} · {status.toUpperCase()}
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-[11px] tracking-[0.25em] text-cyan-400 font-bold">
+              {subject.toUpperCase()}
+            </span>
+            <span
+              className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                status === "published"
+                  ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
+                  : status === "archived"
+                    ? "bg-white/5 text-white/50 border-white/15"
+                    : "bg-amber-500/10 text-amber-300 border-amber-500/30"
+              }`}
+            >
+              {statusLabel}
+            </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-display font-bold mt-1">{title}</h1>
         </div>
-        <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
-          Editar
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          {status !== "published" ? (
+            <Button size="sm" onClick={() => statusMut.mutate("published")} disabled={statusMut.isPending}>
+              Publicar
+            </Button>
+          ) : (
+            <Button size="sm" variant="outline" onClick={() => statusMut.mutate("draft")} disabled={statusMut.isPending}>
+              Voltar a rascunho
+            </Button>
+          )}
+          {status !== "archived" && (
+            <Button size="sm" variant="outline" onClick={() => statusMut.mutate("archived")} disabled={statusMut.isPending}>
+              Arquivar
+            </Button>
+          )}
+          <Button size="sm" variant="outline" className="gap-2" onClick={() => dupMut.mutate()} disabled={dupMut.isPending}>
+            {dupMut.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Copy className="w-4 h-4" />}
+            Duplicar
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
+            Editar
+          </Button>
+        </div>
       </header>
     );
   }
@@ -281,14 +407,17 @@ function CreateModuleButton({ courseId }: { courseId: string }) {
   );
 }
 
+
 function ModuleRow({
   m,
   lessons,
+  materialCounts,
   onDragEndLessons,
   sensors,
 }: {
   m: Module;
   lessons: Lesson[];
+  materialCounts: Record<string, number>;
   onDragEndLessons: (e: DragEndEvent) => void;
   sensors: ReturnType<typeof useSensors>;
 }) {
@@ -301,11 +430,13 @@ function ModuleRow({
   const qc = useQueryClient();
   const update = useServerFn(updateMyModule);
   const del = useServerFn(deleteMyModule);
+  const dup = useServerFn(duplicateMyModule);
+  const invalidate = () => qc.invalidateQueries({ queryKey: ["my-course-tree", m.course_id] });
   const updateMut = useMutation({
     mutationFn: () => update({ data: { id: m.id, title } }),
     onSuccess: () => {
       toast.success("Módulo atualizado");
-      qc.invalidateQueries({ queryKey: ["my-course-tree", m.course_id] });
+      invalidate();
       setEditing(false);
     },
     onError: (e: Error) => toast.error(e.message),
@@ -314,7 +445,15 @@ function ModuleRow({
     mutationFn: () => del({ data: { id: m.id } }),
     onSuccess: () => {
       toast.success("Módulo excluído");
-      qc.invalidateQueries({ queryKey: ["my-course-tree", m.course_id] });
+      invalidate();
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  const dupMut = useMutation({
+    mutationFn: () => dup({ data: { id: m.id } }),
+    onSuccess: () => {
+      toast.success("Módulo duplicado");
+      invalidate();
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -370,9 +509,20 @@ function ModuleRow({
         <Button
           size="icon"
           variant="ghost"
+          className="h-8 w-8 text-white/50 hover:text-cyan-300"
+          title="Duplicar módulo"
+          onClick={() => dupMut.mutate()}
+          disabled={dupMut.isPending}
+        >
+          {dupMut.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Copy className="w-4 h-4" />}
+        </Button>
+        <Button
+          size="icon"
+          variant="ghost"
           className="text-red-400 hover:text-red-300"
+          title="Excluir módulo"
           onClick={() => {
-            if (confirm(`Excluir módulo "${m.title}"?`)) delMut.mutate();
+            if (confirm(`Excluir módulo "${m.title}" e todas as suas aulas?`)) delMut.mutate();
           }}
         >
           <Trash2 className="w-4 h-4" />
@@ -384,7 +534,7 @@ function ModuleRow({
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEndLessons}>
             <SortableContext items={lessons.map((l) => l.id)} strategy={verticalListSortingStrategy}>
               {lessons.map((l) => (
-                <LessonRow key={l.id} l={l} />
+                <LessonRow key={l.id} l={l} materialCount={materialCounts[l.id] ?? 0} />
               ))}
             </SortableContext>
           </DndContext>
@@ -395,16 +545,19 @@ function ModuleRow({
   );
 }
 
-function LessonRow({ l }: { l: Lesson }) {
+function LessonRow({ l, materialCount }: { l: Lesson; materialCount: number }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: l.id,
   });
   const [editing, setEditing] = useState(false);
+  const [showMaterials, setShowMaterials] = useState(false);
   const [title, setTitle] = useState(l.title);
   const [video, setVideo] = useState(l.video_url ?? "");
   const qc = useQueryClient();
   const update = useServerFn(updateMyLesson);
   const del = useServerFn(deleteMyLesson);
+  const dup = useServerFn(duplicateMyLesson);
+  const invalidate = () => qc.invalidateQueries({ queryKey: ["my-course-tree", l.course_id] });
   const updateMut = useMutation({
     mutationFn: () =>
       update({
@@ -416,8 +569,16 @@ function LessonRow({ l }: { l: Lesson }) {
       }),
     onSuccess: () => {
       toast.success("Aula atualizada");
-      qc.invalidateQueries({ queryKey: ["my-course-tree", l.course_id] });
+      invalidate();
       setEditing(false);
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  const publishMut = useMutation({
+    mutationFn: () => update({ data: { id: l.id, is_published: !l.is_published } }),
+    onSuccess: () => {
+      toast.success(l.is_published ? "Aula em rascunho" : "Aula publicada");
+      invalidate();
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -425,7 +586,15 @@ function LessonRow({ l }: { l: Lesson }) {
     mutationFn: () => del({ data: { id: l.id } }),
     onSuccess: () => {
       toast.success("Aula excluída");
-      qc.invalidateQueries({ queryKey: ["my-course-tree", l.course_id] });
+      invalidate();
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  const dupMut = useMutation({
+    mutationFn: () => dup({ data: { id: l.id } }),
+    onSuccess: () => {
+      toast.success("Aula duplicada");
+      invalidate();
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -437,67 +606,303 @@ function LessonRow({ l }: { l: Lesson }) {
   };
 
   return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      className="flex items-center gap-2 p-2 rounded-lg border border-white/5 bg-white/[0.02]"
-    >
-      <button
-        {...attributes}
-        {...listeners}
-        className="text-white/40 hover:text-white cursor-grab"
-        aria-label="Arrastar aula"
-      >
-        <GripVertical className="w-4 h-4" />
-      </button>
-      <Video className="w-4 h-4 text-cyan-400 shrink-0" />
-      {editing ? (
-        <div className="flex-1 grid gap-2">
-          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Título da aula" />
-          <Input value={video} onChange={(e) => setVideo(e.target.value)} placeholder="URL do vídeo (opcional)" />
-          <div className="flex gap-2 justify-end">
-            <Button size="sm" variant="ghost" onClick={() => setEditing(false)}>
-              Cancelar
-            </Button>
-            <Button size="sm" onClick={() => updateMut.mutate()} disabled={updateMut.isPending}>
-              Salvar
-            </Button>
-          </div>
-        </div>
-      ) : (
+    <div ref={setNodeRef} style={style} className="rounded-lg border border-white/5 bg-white/[0.02]">
+      <div className="flex items-center gap-2 p-2">
         <button
-          onClick={() => setEditing(true)}
-          className="flex-1 text-left text-sm hover:text-cyan-300 truncate"
+          {...attributes}
+          {...listeners}
+          className="text-white/40 hover:text-white cursor-grab"
+          aria-label="Arrastar aula"
         >
-          {l.title}
-          {l.video_url && (
-            <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
-              vídeo
-            </span>
-          )}
+          <GripVertical className="w-4 h-4" />
         </button>
-      )}
-      {!editing && (
-        <>
-          <Link
-            to="/dashboard-professor/aula/$lessonId"
-            params={{ lessonId: l.id }}
-            className="text-xs px-2 py-1 rounded-md border border-white/10 text-white/70 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors"
+        <Video className="w-4 h-4 text-cyan-400 shrink-0" />
+        {editing ? (
+          <div className="flex-1 grid gap-2">
+            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Título da aula" />
+            <Input value={video} onChange={(e) => setVideo(e.target.value)} placeholder="URL do vídeo (opcional)" />
+            <div className="flex gap-2 justify-end">
+              <Button size="sm" variant="ghost" onClick={() => setEditing(false)}>
+                Cancelar
+              </Button>
+              <Button size="sm" onClick={() => updateMut.mutate()} disabled={updateMut.isPending}>
+                Salvar
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <button
+            onClick={() => setEditing(true)}
+            className="flex-1 text-left text-sm hover:text-cyan-300 truncate"
           >
-            Estúdio
-          </Link>
-          <Button
-            size="icon"
-            variant="ghost"
-            className="text-red-400 hover:text-red-300 h-8 w-8"
-            onClick={() => {
-              if (confirm(`Excluir aula "${l.title}"?`)) delMut.mutate();
+            {l.title}
+            {l.video_url && (
+              <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                vídeo
+              </span>
+            )}
+            <span
+              className={`ml-2 text-[10px] px-1.5 py-0.5 rounded border ${
+                l.is_published
+                  ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/25"
+                  : "bg-amber-500/10 text-amber-300 border-amber-500/25"
+              }`}
+            >
+              {l.is_published ? "publicada" : "rascunho"}
+            </span>
+          </button>
+        )}
+        {!editing && (
+          <>
+            <button
+              onClick={() => setShowMaterials((v) => !v)}
+              className="text-xs px-2 py-1 rounded-md border border-white/10 text-white/70 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors inline-flex items-center gap-1"
+              title="Materiais da aula"
+            >
+              <Paperclip className="w-3.5 h-3.5" />
+              {materialCount}
+            </button>
+            <Button
+              size="icon"
+              variant="ghost"
+              className="h-8 w-8 text-white/50 hover:text-emerald-300"
+              title={l.is_published ? "Despublicar" : "Publicar"}
+              onClick={() => publishMut.mutate()}
+              disabled={publishMut.isPending}
+            >
+              {l.is_published ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+            </Button>
+            <Button
+              size="icon"
+              variant="ghost"
+              className="h-8 w-8 text-white/50 hover:text-cyan-300"
+              title="Duplicar aula"
+              onClick={() => dupMut.mutate()}
+              disabled={dupMut.isPending}
+            >
+              {dupMut.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Copy className="w-3.5 h-3.5" />}
+            </Button>
+            <Link
+              to="/dashboard-professor/aula/$lessonId"
+              params={{ lessonId: l.id }}
+              className="text-xs px-2 py-1 rounded-md border border-white/10 text-white/70 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors"
+            >
+              Estúdio
+            </Link>
+            <Button
+              size="icon"
+              variant="ghost"
+              className="text-red-400 hover:text-red-300 h-8 w-8"
+              title="Excluir aula"
+              onClick={() => {
+                if (confirm(`Excluir aula "${l.title}"?`)) delMut.mutate();
+              }}
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </Button>
+          </>
+        )}
+      </div>
+
+      {showMaterials && <MaterialsPanel lesson={l} />}
+    </div>
+  );
+}
+
+function MaterialsPanel({ lesson }: { lesson: Lesson }) {
+  const qc = useQueryClient();
+  const listFn = useServerFn(listLessonMaterials);
+  const addFn = useServerFn(addLessonMaterial);
+  const delFn = useServerFn(deleteLessonMaterial);
+  const uploadUrlFn = useServerFn(createLessonUploadUrl);
+  const assetUrlFn = useServerFn(getLessonAssetUrl);
+
+  const [title, setTitle] = useState("");
+  const [kind, setKind] = useState<(typeof MATERIAL_KINDS)[number]["value"]>("pdf");
+  const [url, setUrl] = useState("");
+  const [uploading, setUploading] = useState(false);
+
+  const { data, isLoading } = useQuery({
+    queryKey: ["lesson-materials", lesson.id],
+    queryFn: () => listFn({ data: { lessonId: lesson.id } }),
+  });
+  const materials = ((data?.materials ?? []) as Material[]) || [];
+
+  const refresh = () => {
+    qc.invalidateQueries({ queryKey: ["lesson-materials", lesson.id] });
+    qc.invalidateQueries({ queryKey: ["my-course-tree", lesson.course_id] });
+  };
+
+  const addLinkMut = useMutation({
+    mutationFn: () =>
+      addFn({
+        data: {
+          lessonId: lesson.id,
+          title: title.trim() || url.trim(),
+          kind,
+          externalUrl: url.trim(),
+        },
+      }),
+    onSuccess: () => {
+      toast.success("Material adicionado");
+      setTitle("");
+      setUrl("");
+      refresh();
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const delMut = useMutation({
+    mutationFn: (materialId: string) => delFn({ data: { materialId } }),
+    onSuccess: () => {
+      toast.success("Material removido");
+      refresh();
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  async function handleUpload(file: File) {
+    setUploading(true);
+    try {
+      const signed = await uploadUrlFn({
+        data: {
+          lessonId: lesson.id,
+          filename: file.name,
+          kind: "material",
+          contentType: file.type || "application/octet-stream",
+          sizeBytes: file.size,
+        },
+      });
+      const res = await fetch(signed.signedUrl, {
+        method: "PUT",
+        headers: { "content-type": file.type || "application/octet-stream" },
+        body: file,
+      });
+      if (!res.ok) throw new Error("Falha no upload do arquivo");
+      await addFn({
+        data: {
+          lessonId: lesson.id,
+          title: title.trim() || file.name,
+          kind,
+          path: signed.path,
+          mimeType: file.type || null,
+          sizeBytes: file.size,
+        },
+      });
+      toast.success("Arquivo enviado");
+      setTitle("");
+      refresh();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Falha no upload");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  async function openMaterial(m: Material) {
+    try {
+      if (m.external_url) {
+        window.open(m.external_url, "_blank", "noopener");
+        return;
+      }
+      if (!m.file_url) return;
+      const { url: signed } = await assetUrlFn({ data: { lessonId: lesson.id, path: m.file_url } });
+      window.open(signed, "_blank", "noopener");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Não foi possível abrir o material");
+    }
+  }
+
+  return (
+    <div className="border-t border-white/5 px-3 py-3 space-y-3">
+      {isLoading ? (
+        <div className="text-xs text-white/40">Carregando materiais…</div>
+      ) : materials.length === 0 ? (
+        <div className="text-xs text-white/40">Nenhum material nesta aula ainda.</div>
+      ) : (
+        <ul className="space-y-1.5">
+          {materials.map((m) => (
+            <li
+              key={m.id}
+              className="flex items-center gap-2 text-xs rounded-md border border-white/5 bg-white/[0.02] px-2 py-1.5"
+            >
+              {m.external_url ? (
+                <Link2 className="w-3.5 h-3.5 text-cyan-400" />
+              ) : (
+                <FileText className="w-3.5 h-3.5 text-cyan-400" />
+              )}
+              <button onClick={() => openMaterial(m)} className="flex-1 text-left truncate hover:text-cyan-300">
+                {m.title}
+              </button>
+              <span className="text-[10px] uppercase text-white/40">{m.kind}</span>
+              <Button
+                size="icon"
+                variant="ghost"
+                className="h-7 w-7 text-red-400 hover:text-red-300"
+                onClick={() => {
+                  if (confirm(`Remover "${m.title}"?`)) delMut.mutate(m.id);
+                }}
+              >
+                <Trash2 className="w-3 h-3" />
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
+        <div className="grid gap-2 sm:grid-cols-[1fr_140px]">
+          <Input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Título do material"
+            className="h-9 text-sm"
+          />
+          <select
+            value={kind}
+            onChange={(e) => setKind(e.target.value as typeof kind)}
+            className="h-9 rounded-md border border-white/10 bg-transparent px-2 text-sm"
+          >
+            {MATERIAL_KINDS.map((k) => (
+              <option key={k.value} value={k.value} className="bg-slate-900">
+                {k.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <label className="inline-flex items-center justify-center gap-2 h-9 px-3 rounded-md border border-white/10 text-xs text-white/70 hover:text-cyan-300 hover:border-cyan-400/40 cursor-pointer transition-colors">
+          {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+          Enviar arquivo
+          <input
+            type="file"
+            className="hidden"
+            disabled={uploading}
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (f) void handleUpload(f);
             }}
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-          </Button>
-        </>
-      )}
+          />
+        </label>
+      </div>
+
+      <div className="flex gap-2">
+        <Input
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          placeholder="…ou cole um link (https://)"
+          className="h-9 text-sm"
+        />
+        <Button
+          size="sm"
+          variant="outline"
+          className="gap-1"
+          disabled={!url.trim() || addLinkMut.isPending}
+          onClick={() => addLinkMut.mutate()}
+        >
+          <Plus className="w-3.5 h-3.5" /> Link
+        </Button>
+      </div>
     </div>
   );
 }
