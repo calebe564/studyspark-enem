@@ -290,10 +290,10 @@ function Hero() {
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.6rem] font-bold leading-[1.1]">
+          <h1 className="text-[1.7rem] leading-tight sm:text-5xl lg:text-[3.6rem] font-bold sm:leading-[1.1] text-balance">
             Pare de estudar no escuro. <span className="text-gradient">Descubra em 5 minutos</span> o que falta pra você passar no ENEM.
           </h1>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-xl">
+          <p className="text-sm sm:text-lg text-muted-foreground max-w-xl">
             Um <strong>plano de estudo personalizado</strong>, feito com base no seu nível real — não em achismo. Você vai saber exatamente o que estudar amanhã, depois de amanhã e todo dia até a prova.
           </p>
 
