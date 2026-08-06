@@ -300,7 +300,7 @@ function Hero() {
           <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="relative isolate w-full sm:w-auto">
               <span className="cta-ring" aria-hidden="true" />
-              <Button size="lg" className="cta-pulse w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-14 sm:h-16 px-7 sm:px-10 ring-2 ring-primary/30 ring-offset-2 ring-offset-background" asChild>
+              <Button size="lg" className="cta-pulse w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-12 sm:h-16 px-5 sm:px-10 ring-2 ring-primary/30 ring-offset-2 ring-offset-background" asChild>
                 <Link to="/diagnostico" data-track-cta="hero_primary" data-track-destination="/diagnostico">
                   <Sparkles className="w-5 h-5 mr-1" />
                   Fazer diagnóstico agora
@@ -312,7 +312,7 @@ function Hero() {
               type="button"
               size="lg"
               variant="outline"
-              className="w-full sm:w-auto h-14 sm:h-16 px-6 sm:px-8 text-base sm:text-lg font-semibold border-2"
+              className="w-full sm:w-auto h-12 sm:h-16 px-5 sm:px-8 text-base sm:text-lg font-semibold border-2"
               data-open-start-modal="hero_start_now"
             >
               Começar agora
