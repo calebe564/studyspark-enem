@@ -560,7 +560,7 @@ export const duplicateMyModule = createServerFn({ method: "POST" })
         title: `${mod.title} (cópia)`,
         description: mod.description ?? null,
         order_index: count ?? 0,
-      } as never)
+      })
       .select("id")
       .single();
     if (error) throw new Response(error.message, { status: 500 });
@@ -581,7 +581,7 @@ export const duplicateMyModule = createServerFn({ method: "POST" })
         order_index: l.order_index,
         is_published: false,
         is_preview: l.is_preview,
-      } as never);
+      });
     }
     return { ok: true, moduleId: nm.id };
   });
@@ -616,7 +616,7 @@ export const duplicateMyLesson = createServerFn({ method: "POST" })
         order_index: count ?? 0,
         is_published: false,
         is_preview: l.is_preview,
-      } as never)
+      })
       .select("id")
       .single();
     if (error) throw new Response(error.message, { status: 500 });
@@ -640,7 +640,7 @@ export const duplicateMyLesson = createServerFn({ method: "POST" })
         file_size_bytes: m.file_size_bytes,
         order_index: m.order_index,
         is_published: m.is_published,
-      } as never);
+      });
     }
     return { ok: true, lessonId: nl.id };
   });
