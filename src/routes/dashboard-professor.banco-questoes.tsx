@@ -13,6 +13,8 @@ import {
   CheckCircle2,
   FileText,
   X,
+  Copy,
+  Upload,
 } from "lucide-react";
 import { RoleGuard } from "@/components/RoleGuard";
 import { TeacherLayout } from "@/components/layouts/TeacherLayout";
@@ -45,6 +47,9 @@ import {
   setMyQuestionStatus,
   deleteMyQuestion,
   listMyCoursesForPicker,
+  listMyQuestionFacets,
+  bulkImportMyQuestions,
+  duplicateMyQuestion,
 } from "@/lib/teacher-questions.functions";
 
 export const Route = createFileRoute("/dashboard-professor/banco-questoes")({
@@ -64,6 +69,12 @@ type Question = {
   lesson_id: string | null;
   subject: string | null;
   topic: string | null;
+  area: string | null;
+  competency: string | null;
+  skill: string | null;
+  year: number | null;
+  image_url: string | null;
+  source: string | null;
   difficulty: "facil" | "media" | "dificil";
   type: "multiple_choice" | "true_false" | "discursive";
   statement: string;
@@ -82,6 +93,12 @@ const emptyForm = {
   lesson_id: "",
   subject: "",
   topic: "",
+  area: "",
+  competency: "",
+  skill: "",
+  year: "",
+  image_url: "",
+  source: "",
   difficulty: "media" as Question["difficulty"],
   type: "multiple_choice" as Question["type"],
   statement: "",
@@ -121,11 +138,21 @@ function Page() {
   const updateFn = useServerFn(updateMyQuestion);
   const setStatusFn = useServerFn(setMyQuestionStatus);
   const deleteFn = useServerFn(deleteMyQuestion);
+  const facetsFn = useServerFn(listMyQuestionFacets);
+  const importFn = useServerFn(bulkImportMyQuestions);
+  const duplicateFn = useServerFn(duplicateMyQuestion);
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<"all" | Question["status"]>("all");
   const [difficulty, setDifficulty] = useState<"all" | Question["difficulty"]>("all");
   const [courseFilter, setCourseFilter] = useState<string>("all");
+  const [subjectFilter, setSubjectFilter] = useState<string>("all");
+  const [areaFilter, setAreaFilter] = useState<string>("all");
+  const [competencyFilter, setCompetencyFilter] = useState<string>("all");
+  const [yearFilter, setYearFilter] = useState<string>("all");
+  const [importOpen, setImportOpen] = useState(false);
+  const [importText, setImportText] = useState("");
+  const [importPublish, setImportPublish] = useState(false);
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
@@ -133,7 +160,10 @@ function Page() {
   const isEditing = Boolean(form.id);
 
   const questionsQuery = useQuery({
-    queryKey: ["teacher-questions", { search, status, difficulty, courseFilter }],
+    queryKey: [
+      "teacher-questions",
+      { search, status, difficulty, courseFilter, subjectFilter, areaFilter, competencyFilter, yearFilter },
+    ],
     queryFn: () =>
       listFn({
         data: {
@@ -141,9 +171,19 @@ function Page() {
           status,
           difficulty,
           course_id: courseFilter === "all" ? undefined : courseFilter,
+          subject: subjectFilter === "all" ? undefined : subjectFilter,
+          area: areaFilter === "all" ? undefined : areaFilter,
+          competency: competencyFilter === "all" ? undefined : competencyFilter,
+          year: yearFilter === "all" ? undefined : Number(yearFilter),
         },
       }),
   });
+
+  const facetsQuery = useQuery({
+    queryKey: ["teacher-questions-facets"],
+    queryFn: () => facetsFn(),
+  });
+  const facets = facetsQuery.data ?? { subjects: [], areas: [], competencies: [], years: [] };
 
   const pickerQuery = useQuery({
     queryKey: ["teacher-questions-picker"],
@@ -159,7 +199,10 @@ function Page() {
 
   const questions = (questionsQuery.data?.questions ?? []) as unknown as Question[];
 
-  const invalidate = () => qc.invalidateQueries({ queryKey: ["teacher-questions"] });
+  const invalidate = () => {
+    qc.invalidateQueries({ queryKey: ["teacher-questions"] });
+    qc.invalidateQueries({ queryKey: ["teacher-questions-facets"] });
+  };
 
   const saveMutation = useMutation({
     mutationFn: async () => {
@@ -168,6 +211,12 @@ function Page() {
         lesson_id: form.lesson_id || null,
         subject: form.subject || null,
         topic: form.topic || null,
+        area: form.area || null,
+        competency: form.competency || null,
+        skill: form.skill || null,
+        year: form.year ? Number(form.year) : null,
+        image_url: form.image_url || null,
+        source: form.source || null,
         difficulty: form.difficulty,
         type: form.type,
         statement: form.statement,
@@ -216,6 +265,30 @@ function Page() {
     onError: (e: Error) => toast.error(e.message || "Erro"),
   });
 
+  const duplicateMutation = useMutation({
+    mutationFn: (id: string) => duplicateFn({ data: { id } }),
+    onSuccess: () => {
+      toast.success("Questão duplicada");
+      invalidate();
+    },
+    onError: (e: Error) => toast.error(e.message || "Erro ao duplicar"),
+  });
+
+  const importMutation = useMutation({
+    mutationFn: async () => {
+      const parsed = parseBulkQuestions(importText);
+      if (parsed.length === 0) throw new Error("Nenhuma questão válida encontrada");
+      return importFn({ data: { questions: parsed, publish: importPublish } });
+    },
+    onSuccess: (res) => {
+      toast.success(`${res.imported} questões importadas`);
+      setImportOpen(false);
+      setImportText("");
+      invalidate();
+    },
+    onError: (e: Error) => toast.error(e.message || "Erro na importação"),
+  });
+
   const openCreate = () => {
     setForm(emptyForm);
     setTagInput("");
@@ -229,6 +302,12 @@ function Page() {
       lesson_id: q.lesson_id ?? "",
       subject: q.subject ?? "",
       topic: q.topic ?? "",
+      area: q.area ?? "",
+      competency: q.competency ?? "",
+      skill: q.skill ?? "",
+      year: q.year ? String(q.year) : "",
+      image_url: q.image_url ?? "",
+      source: q.source ?? "",
       difficulty: q.difficulty,
       type: q.type,
       statement: q.statement,
@@ -270,9 +349,14 @@ function Page() {
             description="Crie, edite, publique e reutilize questões nos seus cursos e aulas."
             className="pb-4 mb-0"
             actions={
-              <Button onClick={openCreate} className="gap-2">
-                <Plus className="h-4 w-4" /> Nova questão
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <Button variant="outline" className="gap-2" onClick={() => setImportOpen(true)}>
+                  <Upload className="h-4 w-4" /> Importar em massa
+                </Button>
+                <Button onClick={openCreate} className="gap-2">
+                  <Plus className="h-4 w-4" /> Nova questão
+                </Button>
+              </div>
             }
           />
 
@@ -307,11 +391,47 @@ function Page() {
                 </SelectContent>
               </Select>
               <Select value={courseFilter} onValueChange={setCourseFilter}>
-                <SelectTrigger className="md:col-span-4"><SelectValue placeholder="Curso" /></SelectTrigger>
+                <SelectTrigger><SelectValue placeholder="Curso" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">Todos os cursos</SelectItem>
                   {courses.map((c) => (
                     <SelectItem key={c.id} value={c.id}>{c.title}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select value={subjectFilter} onValueChange={setSubjectFilter}>
+                <SelectTrigger><SelectValue placeholder="Matéria" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todas as matérias</SelectItem>
+                  {facets.subjects.map((s) => (
+                    <SelectItem key={s} value={s}>{s}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select value={areaFilter} onValueChange={setAreaFilter}>
+                <SelectTrigger><SelectValue placeholder="Área" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todas as áreas</SelectItem>
+                  {facets.areas.map((a) => (
+                    <SelectItem key={a} value={a}>{a}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select value={competencyFilter} onValueChange={setCompetencyFilter}>
+                <SelectTrigger><SelectValue placeholder="Competência" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todas as competências</SelectItem>
+                  {facets.competencies.map((c) => (
+                    <SelectItem key={c} value={c}>{c}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select value={yearFilter} onValueChange={setYearFilter}>
+                <SelectTrigger><SelectValue placeholder="Ano" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todos os anos</SelectItem>
+                  {facets.years.map((y) => (
+                    <SelectItem key={y} value={String(y)}>{y}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -359,13 +479,27 @@ function Page() {
                             <Badge variant="outline">{typeLabels[q.type]}</Badge>
                             <Badge variant="outline">{diffLabels[q.difficulty]}</Badge>
                             {q.subject && <Badge variant="secondary">{q.subject}</Badge>}
+                            {q.area && <Badge variant="outline">{q.area}</Badge>}
+                            {q.year && <Badge variant="outline">ENEM {q.year}</Badge>}
+                            {q.competency && <Badge variant="outline">C: {q.competency}</Badge>}
+                            {q.skill && <Badge variant="outline">H: {q.skill}</Badge>}
                             {q.points > 0 && (
                               <span className="text-xs text-muted-foreground">
                                 {q.points} pt{q.points === 1 ? "" : "s"}
                               </span>
                             )}
                           </div>
-                          <p className="line-clamp-2 text-body-sm text-foreground">{q.statement}</p>
+                          <div className="flex gap-3">
+                            {q.image_url && (
+                              <img
+                                src={q.image_url}
+                                alt="Imagem de apoio da questão"
+                                loading="lazy"
+                                className="h-16 w-16 shrink-0 rounded-md border object-cover"
+                              />
+                            )}
+                            <p className="line-clamp-2 text-body-sm text-foreground">{q.statement}</p>
+                          </div>
                           {(course || lesson) && (
                             <p className="mt-1 text-xs text-muted-foreground">
                               {course?.title}
@@ -409,6 +543,15 @@ function Page() {
                           )}
                           <Button size="sm" variant="ghost" onClick={() => openEdit(q)}>
                             <Pencil className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            title="Duplicar"
+                            onClick={() => duplicateMutation.mutate(q.id)}
+                            disabled={duplicateMutation.isPending}
+                          >
+                            <Copy className="h-4 w-4" />
                           </Button>
                           <Button
                             size="sm"
@@ -507,6 +650,70 @@ function Page() {
                     value={form.topic}
                     onChange={(e) => setForm((f) => ({ ...f, topic: e.target.value }))}
                     placeholder="Ex: Funções quadráticas"
+                  />
+                </div>
+              </div>
+
+              <div className="grid gap-3 md:grid-cols-4">
+                <div>
+                  <Label>Área do conhecimento</Label>
+                  <Input
+                    value={form.area}
+                    onChange={(e) => setForm((f) => ({ ...f, area: e.target.value }))}
+                    placeholder="Ex: Ciências da Natureza"
+                  />
+                </div>
+                <div>
+                  <Label>Competência</Label>
+                  <Input
+                    value={form.competency}
+                    onChange={(e) => setForm((f) => ({ ...f, competency: e.target.value }))}
+                    placeholder="Ex: C5"
+                  />
+                </div>
+                <div>
+                  <Label>Habilidade</Label>
+                  <Input
+                    value={form.skill}
+                    onChange={(e) => setForm((f) => ({ ...f, skill: e.target.value }))}
+                    placeholder="Ex: H17"
+                  />
+                </div>
+                <div>
+                  <Label>Ano</Label>
+                  <Input
+                    type="number"
+                    min={1990}
+                    max={2100}
+                    value={form.year}
+                    onChange={(e) => setForm((f) => ({ ...f, year: e.target.value }))}
+                    placeholder="Ex: 2023"
+                  />
+                </div>
+              </div>
+
+              <div className="grid gap-3 md:grid-cols-2">
+                <div>
+                  <Label>Imagem (URL)</Label>
+                  <Input
+                    value={form.image_url}
+                    onChange={(e) => setForm((f) => ({ ...f, image_url: e.target.value }))}
+                    placeholder="https://…"
+                  />
+                  {form.image_url && (
+                    <img
+                      src={form.image_url}
+                      alt="Pré-visualização da imagem da questão"
+                      className="mt-2 max-h-40 rounded-md border object-contain"
+                    />
+                  )}
+                </div>
+                <div>
+                  <Label>Fonte</Label>
+                  <Input
+                    value={form.source}
+                    onChange={(e) => setForm((f) => ({ ...f, source: e.target.value }))}
+                    placeholder="Ex: ENEM 2023 · Caderno Azul · Q. 132"
                   />
                 </div>
               </div>
@@ -687,7 +894,168 @@ function Page() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+        {/* Bulk import dialog */}
+        <Dialog open={importOpen} onOpenChange={setImportOpen}>
+          <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Importação em massa</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-3">
+              <p className="text-body-sm text-muted-foreground">
+                Cole um <strong>JSON</strong> (array de questões) ou um <strong>CSV</strong> com cabeçalho.
+                Colunas aceitas: statement, image_url, a, b, c, d, e, correct_answer, explanation,
+                competency, skill, subject, topic, area, year, difficulty, points, source.
+              </p>
+              <Textarea
+                rows={12}
+                value={importText}
+                onChange={(e) => setImportText(e.target.value)}
+                placeholder={'statement,a,b,c,d,e,correct_answer,subject,competency,skill,year,difficulty\n"Qual o valor de x?","1","2","3","4","5",B,Matemática,C5,H17,2023,media'}
+                className="font-mono text-xs"
+              />
+              <label className="flex items-center gap-2 text-body-sm">
+                <input
+                  type="checkbox"
+                  checked={importPublish}
+                  onChange={(e) => setImportPublish(e.target.checked)}
+                />
+                Publicar as questões importadas imediatamente
+              </label>
+            </div>
+            <DialogFooter>
+              <Button variant="ghost" onClick={() => setImportOpen(false)}>
+                Cancelar
+              </Button>
+              <Button
+                onClick={() => importMutation.mutate()}
+                disabled={importMutation.isPending || importText.trim().length < 5}
+              >
+                {importMutation.isPending ? "Importando…" : "Importar"}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </TeacherLayout>
     </RoleGuard>
   );
+}
+
+type BulkQuestion = {
+  statement: string;
+  image_url: string | null;
+  subject: string | null;
+  topic: string | null;
+  area: string | null;
+  competency: string | null;
+  skill: string | null;
+  source: string | null;
+  year: number | null;
+  difficulty: Question["difficulty"];
+  type: Question["type"];
+  explanation: string | null;
+  choices: Choice[];
+  correct_answer: string | null;
+  tags: string[];
+  points: number;
+};
+
+function splitCsvLine(line: string): string[] {
+  const out: string[] = [];
+  let cur = "";
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else if (ch === '"') {
+        quoted = false;
+      } else cur += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === "," || ch === ";") {
+      out.push(cur.trim());
+      cur = "";
+    } else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+function normalizeBulkRow(raw: Record<string, unknown>): BulkQuestion | null {
+  const str = (k: string) => {
+    const v = raw[k];
+    return typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "";
+  };
+  const statement = str("statement") || str("enunciado");
+  if (statement.length < 3) return null;
+
+  let choices: Choice[] = [];
+  if (Array.isArray(raw.choices)) {
+    choices = (raw.choices as unknown[])
+      .map((c, i) => {
+        if (typeof c === "string") return { key: String.fromCharCode(65 + i), text: c.trim() };
+        const obj = c as { key?: string; text?: string };
+        return { key: (obj.key ?? String.fromCharCode(65 + i)).trim(), text: (obj.text ?? "").trim() };
+      })
+      .filter((c) => c.text.length > 0);
+  } else {
+    choices = ["a", "b", "c", "d", "e"]
+      .map((k, i) => ({ key: String.fromCharCode(65 + i), text: str(k) }))
+      .filter((c) => c.text.length > 0);
+  }
+
+  const diffRaw = (str("difficulty") || str("dificuldade")).toLowerCase();
+  const difficulty: Question["difficulty"] =
+    diffRaw.startsWith("f") ? "facil" : diffRaw.startsWith("d") ? "dificil" : "media";
+
+  const yearNum = Number(str("year") || str("ano"));
+  const pointsNum = Number(str("points") || str("pontos"));
+  const tagsRaw = raw.tags;
+
+  return {
+    statement: statement.slice(0, 8000),
+    image_url: (str("image_url") || str("imagem")) || null,
+    subject: (str("subject") || str("materia") || str("matéria")) || null,
+    topic: (str("topic") || str("assunto")) || null,
+    area: str("area") || str("área") || null,
+    competency: (str("competency") || str("competencia") || str("competência")) || null,
+    skill: (str("skill") || str("habilidade")) || null,
+    source: (str("source") || str("fonte")) || null,
+    year: Number.isFinite(yearNum) && yearNum >= 1990 && yearNum <= 2100 ? yearNum : null,
+    difficulty,
+    type: choices.length > 0 ? "multiple_choice" : "discursive",
+    explanation: (str("explanation") || str("explicacao") || str("explicação")) || null,
+    choices,
+    correct_answer:
+      (str("correct_answer") || str("resposta") || str("gabarito")).toUpperCase() || null,
+    tags: Array.isArray(tagsRaw)
+      ? (tagsRaw as unknown[]).map((t) => String(t).trim()).filter(Boolean).slice(0, 20)
+      : [],
+    points: Number.isFinite(pointsNum) && pointsNum > 0 ? Math.min(pointsNum, 100) : 1,
+  };
+}
+
+export function parseBulkQuestions(text: string): BulkQuestion[] {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+  if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+    const parsed = JSON.parse(trimmed);
+    const arr = Array.isArray(parsed) ? parsed : [parsed];
+    return arr
+      .map((r) => normalizeBulkRow(r as Record<string, unknown>))
+      .filter((r): r is BulkQuestion => r !== null);
+  }
+  const lines = trimmed.split(/\r?\n/).filter((l) => l.trim());
+  if (lines.length < 2) return [];
+  const headers = splitCsvLine(lines[0]).map((h) => h.toLowerCase());
+  return lines
+    .slice(1)
+    .map((line) => {
+      const cells = splitCsvLine(line);
+      const row: Record<string, unknown> = {};
+      headers.forEach((h, i) => (row[h] = cells[i] ?? ""));
+      return normalizeBulkRow(row);
+    })
+    .filter((r): r is BulkQuestion => r !== null);
 }
