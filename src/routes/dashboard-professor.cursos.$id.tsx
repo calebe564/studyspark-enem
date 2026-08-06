@@ -245,14 +245,6 @@ function StatBox({ label, value }: { label: string; value: number }) {
     </div>
   );
 }
-              </div>
-            </SortableContext>
-          </DndContext>
-        )}
-      </section>
-    </div>
-  );
-}
 
 function CourseHeader({
   courseId,
