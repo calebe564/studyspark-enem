@@ -75,7 +75,7 @@ export const getMyCourseTree = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await assertCourseOwner(data.courseId, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const [course, modules, lessons] = await Promise.all([
+    const [course, modules, lessons, materials] = await Promise.all([
       supabaseAdmin.from("courses").select("*").eq("id", data.courseId).maybeSingle(),
       supabaseAdmin
         .from("course_modules")
@@ -87,6 +87,11 @@ export const getMyCourseTree = createServerFn({ method: "POST" })
         .select("*")
         .eq("course_id", data.courseId)
         .order("order_index"),
+      supabaseAdmin
+        .from("course_materials")
+        .select("*")
+        .eq("course_id", data.courseId)
+        .order("order_index"),
     ]);
     if (course.error) throw new Response(course.error.message, { status: 500 });
     if (!course.data) throw new Response("Curso não encontrado", { status: 404 });
@@ -94,6 +99,7 @@ export const getMyCourseTree = createServerFn({ method: "POST" })
       course: course.data,
       modules: modules.data ?? [],
       lessons: lessons.data ?? [],
+      materials: materials.data ?? [],
     };
   });
 
