@@ -1,4 +1,4 @@
-// Lume Missions — Eventos sazonais + missões personalizadas + ranking.
+// Zuri Missions — Eventos sazonais + missões personalizadas + ranking.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -54,7 +54,7 @@ export type RankingEntry = {
   rank: number;
 };
 
-// ---------------- Lume IA ----------------
+// ---------------- Zuri IA ----------------
 
 const missionsToolSchema = {
   name: "criar_missoes_evento",
@@ -106,7 +106,7 @@ async function generateMissionsWithAI(
   if (!apiKey) throw new Error("LOVABLE_API_KEY ausente");
 
   const system =
-    "Você é a Lume, IA tutora do PROVAZ. Cria missões diárias dentro de eventos sazonais para alunos de ENEM. Tom motivador, gamer, premium. Português brasileiro. Variedade de categorias. Dificuldade calibrada ao histórico do aluno.";
+    "Você é a Zuri, IA tutora do PROVAZ. Cria missões diárias dentro de eventos sazonais para alunos de ENEM. Tom motivador, gamer, premium. Português brasileiro. Variedade de categorias. Dificuldade calibrada ao histórico do aluno.";
 
   const user = `Evento: "${eventTitle}" (tema: ${eventTheme}).
 Aluno: XP total ${userContext.xp}, streak ${userContext.streak} dias, ${userContext.recentDone} missões concluídas recentemente.
@@ -128,13 +128,13 @@ Crie EXATAMENTE 5 missões variadas para hoje. Misture dificuldade (1 fácil, 2 
 
   if (!resp.ok) {
     const txt = await resp.text();
-    if (resp.status === 429) throw new Error("Lume IA está sobrecarregada. Tente em 1 minuto.");
-    if (resp.status === 402) throw new Error("Créditos da Lume IA acabaram. Recarregue para continuar.");
-    throw new Error(`Lume IA falhou: ${resp.status} ${txt.slice(0, 200)}`);
+    if (resp.status === 429) throw new Error("Zuri IA está sobrecarregada. Tente em 1 minuto.");
+    if (resp.status === 402) throw new Error("Créditos da Zuri IA acabaram. Recarregue para continuar.");
+    throw new Error(`Zuri IA falhou: ${resp.status} ${txt.slice(0, 200)}`);
   }
   const data = await resp.json();
   const call = data?.choices?.[0]?.message?.tool_calls?.[0];
-  if (!call) throw new Error("Lume IA não respondeu com missões.");
+  if (!call) throw new Error("Zuri IA não respondeu com missões.");
   const args = JSON.parse(call.function.arguments);
   return args.missoes as Array<{
     title: string;
@@ -234,7 +234,7 @@ export const getMyEventMissions = createServerFn({ method: "POST" })
     const hasActive = (existing ?? []).some((m) => m.status === "pending");
     if (hasActive) return { missions: (existing ?? []) as EventMission[] };
 
-    // Otherwise generate a fresh batch with Lume IA
+    // Otherwise generate a fresh batch with Zuri IA
     const { data: event } = await supabase
       .from("season_events")
       .select("title, theme")

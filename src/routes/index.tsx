@@ -497,7 +497,7 @@ function Pain() {
 function Solution() {
   const steps = [
     { n: "01", icon: Brain, t: "Faça o teste de nível", d: "5 minutos respondendo perguntas inteligentes. Mapeamos exatamente o que você sabe e o que ainda precisa aprender." },
-    { n: "02", icon: Sparkles, t: "Nossa IA monta seu plano", d: "Em segundos, criamos uma trilha 100% personalizada com foco no que mais cai no ENEM e nas suas maiores fraquezas." },
+    { n: "02", icon: Sparkles, t: "Seu plano é montado na hora", d: "Em segundos, montamos uma trilha personalizada com foco no que mais cai no ENEM e nas suas maiores fraquezas." },
     { n: "03", icon: Rocket, t: "Estude com clareza todo dia", d: "Missões diárias gamificadas, simulados e revisões automáticas. Você só precisa abrir e seguir o caminho." },
   ];
   return (

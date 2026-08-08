@@ -1,4 +1,4 @@
-// Lume IA — Cronograma inteligente.
+// Zuri IA — Cronograma inteligente.
 // Geração + reorganização adaptativa + previsão TRI via Lovable AI Gateway.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
@@ -57,7 +57,7 @@ export type TriPrediction = {
 
 // ---------------- helpers ----------------
 
-async function callLumeAI(
+async function callZuriAI(
   apiKey: string,
   system: string,
   user: string,
@@ -78,19 +78,19 @@ async function callLumeAI(
   });
   if (!resp.ok) {
     const txt = await resp.text();
-    if (resp.status === 429) throw new Error("A Lume IA está em alta demanda. Tente novamente em alguns segundos.");
+    if (resp.status === 429) throw new Error("A Zuri IA está em alta demanda. Tente novamente em alguns segundos.");
     if (resp.status === 402) throw new Error("Créditos de IA esgotados. Avise um admin.");
     console.error("[cronograma] lume ai error", resp.status, txt.slice(0, 400));
-    throw new Error("A Lume IA não conseguiu responder agora.");
+    throw new Error("A Zuri IA não conseguiu responder agora.");
   }
   const json = await resp.json();
   const call = json?.choices?.[0]?.message?.tool_calls?.[0];
   const raw = call?.function?.arguments;
-  if (!raw) throw new Error("Resposta inesperada da Lume IA.");
+  if (!raw) throw new Error("Resposta inesperada da Zuri IA.");
   try {
     return typeof raw === "string" ? JSON.parse(raw) : raw;
   } catch {
-    throw new Error("Resposta da Lume IA mal formatada.");
+    throw new Error("Resposta da Zuri IA mal formatada.");
   }
 }
 
@@ -165,7 +165,7 @@ export const generatePlan = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const apiKey = process.env.LOVABLE_API_KEY;
-    if (!apiKey) throw new Error("Lume IA indisponível no momento.");
+    if (!apiKey) throw new Error("Zuri IA indisponível no momento.");
 
     // Arquiva planos antigos
     await supabase
@@ -208,9 +208,9 @@ export const generatePlan = createServerFn({ method: "POST" })
     const today = new Date();
     const startISO = today.toISOString().slice(0, 10);
 
-    const ai = await callLumeAI(
+    const ai = await callZuriAI(
       apiKey,
-      `Você é a Lume IA, uma mentora de aprovação no ENEM extremamente personalizada.
+      `Você é a Zuri IA, uma mentora de aprovação no ENEM extremamente personalizada.
 Monte um cronograma de 14 dias, realista, com repetição espaçada, alternando áreas,
 priorizando matérias fracas e os assuntos mais cobrados no ENEM.
 Inclua pelo menos 1 simulado curto por semana, blocos de revisão e uma sessão de redação por semana.
@@ -396,7 +396,7 @@ export const reorganizePlan = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
     const apiKey = process.env.LOVABLE_API_KEY;
-    if (!apiKey) throw new Error("Lume IA indisponível.");
+    if (!apiKey) throw new Error("Zuri IA indisponível.");
 
     const { data: plan } = await supabase
       .from("study_plans")
@@ -427,9 +427,9 @@ export const reorganizePlan = createServerFn({ method: "POST" })
       return { ok: true, moved: 0, message: "Tudo em dia! Nada para reorganizar." };
     }
 
-    const ai = await callLumeAI(
+    const ai = await callZuriAI(
       apiKey,
-      `Você é a Lume IA. O aluno perdeu algumas tarefas. Redistribua as tarefas atrasadas
+      `Você é a Zuri IA. O aluno perdeu algumas tarefas. Redistribua as tarefas atrasadas
 nos próximos 7 dias, respeitando o tempo diário (${plan.daily_minutes} min) e os dias disponíveis (${plan.available_days.join(",")}).
 Não acumule mais de 130% do tempo diário em um único dia. Priorize as tarefas com maior 'prioridade'.`,
       JSON.stringify({
@@ -487,7 +487,7 @@ export const predictTri = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
     const apiKey = process.env.LOVABLE_API_KEY;
-    if (!apiKey) throw new Error("Lume IA indisponível.");
+    if (!apiKey) throw new Error("Zuri IA indisponível.");
 
     const { data: plan } = await supabase
       .from("study_plans")
@@ -534,9 +534,9 @@ export const predictTri = createServerFn({ method: "POST" })
       .limit(1)
       .maybeSingle();
 
-    const ai = await callLumeAI(
+    const ai = await callZuriAI(
       apiKey,
-      `Você é a Lume IA, especialista em TRI do ENEM. Estime a nota TRI provável do aluno (0–1000),
+      `Você é a Zuri IA, especialista em TRI do ENEM. Estime a nota TRI provável do aluno (0–1000),
 a chance de aprovação no curso desejado (0–100%), liste pontos fracos críticos, fortalezas
 e um conselho curto e motivador. Seja realista e baseado em dados.`,
       JSON.stringify({

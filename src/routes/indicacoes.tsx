@@ -108,7 +108,7 @@ function Dashboard() {
   const aiMut = useMutation({
     mutationFn: () => askAi(),
     onSuccess: (r) => setAiMsgs(r.messages),
-    onError: () => toast.error("Lume IA indisponível agora."),
+    onError: () => toast.error("Zuri IA indisponível agora."),
   });
 
   const dash = dashQ.data as ReferralDashboard | undefined;
@@ -293,7 +293,7 @@ function Dashboard() {
                     <Bot className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <p className="font-semibold text-sm">Lume IA</p>
+                    <p className="font-semibold text-sm">Zuri IA</p>
                     <p className="text-xs text-muted-foreground">Mensagens personalizadas pra você não precisar pensar</p>
                   </div>
                 </div>
