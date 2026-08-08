@@ -190,7 +190,7 @@ function Diagnostico() {
               <Brain className="w-10 h-10 text-white" />
             </div>
             <h2 className="text-2xl font-bold mb-2">Gerando seu plano personalizado...</h2>
-            <p className="text-muted-foreground">Analisando suas respostas com IA 🧠</p>
+            <p className="text-muted-foreground">Analisando suas respostas 🧠</p>
             <div className="mt-6 h-2 rounded-full bg-muted overflow-hidden max-w-xs mx-auto">
               <div className="h-full bg-gradient-cta animate-[fade-up_1.2s_ease-out]" style={{ width: "100%" }} />
             </div>

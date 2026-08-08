@@ -232,7 +232,7 @@ export const aiSuggestInviteMessages = createServerFn({ method: "POST" })
       .maybeSingle();
     const name = prof?.display_name ?? "Estudante";
 
-    const prompt = `Você é Lume IA do PROVAZ, plataforma EdTech para o ENEM.
+    const prompt = `Você é Zuri IA do PROVAZ, plataforma EdTech para o ENEM.
 Gere 3 mensagens curtas (máx 240 caracteres cada) de convite que ${name} pode enviar para amigos.
 - Tom: jovem, animado, brasileiro, emoji.
 - Mensagem 1: WhatsApp (pessoal, urgente).

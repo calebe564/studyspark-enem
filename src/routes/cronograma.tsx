@@ -26,8 +26,8 @@ import { completeTaskResilient } from "@/lib/offline-actions";
 export const Route = createFileRoute("/cronograma")({
   head: () => ({
     meta: [
-      { title: "Cronograma Inteligente — Lume IA" },
-      { name: "description", content: "A Lume IA monta seu cronograma de estudos personalizado e adapta em tempo real." },
+      { title: "Cronograma Inteligente — Zuri IA" },
+      { name: "description", content: "A Zuri IA monta seu cronograma de estudos personalizado e adapta em tempo real." },
     ],
   }),
   component: () => (
@@ -121,7 +121,7 @@ function Onboarding({ onCreated }: { onCreated: () => void }) {
           ...(form.exam_date ? { exam_date: form.exam_date } : {}),
         },
       });
-      toast.success("A Lume IA montou seu cronograma!");
+      toast.success("A Zuri IA montou seu cronograma!");
       onCreated();
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Falha ao gerar cronograma.");
@@ -135,7 +135,7 @@ function Onboarding({ onCreated }: { onCreated: () => void }) {
       <div className="text-center mb-8">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary mb-4">
           <Sparkles className="h-4 w-4" />
-          <span className="text-sm font-medium">Lume IA</span>
+          <span className="text-sm font-medium">Zuri IA</span>
         </div>
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Vamos montar seu cronograma</h1>
         <p className="text-muted-foreground">Responda em 1 minuto. A IA personaliza tudo pra você.</p>
@@ -207,7 +207,7 @@ function Onboarding({ onCreated }: { onCreated: () => void }) {
         </div>
 
         <Button size="lg" className="w-full" disabled={loading} onClick={submit}>
-          {loading ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Lume IA pensando…</> : <><Sparkles className="h-4 w-4 mr-2" /> Gerar meu cronograma</>}
+          {loading ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Zuri IA pensando…</> : <><Sparkles className="h-4 w-4 mr-2" /> Gerar meu cronograma</>}
         </Button>
       </Card>
     </div>
@@ -288,7 +288,7 @@ function PlanView({ data }: { data: PlanData }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-2">
-            <Sparkles className="h-3 w-3" /> Lume IA
+            <Sparkles className="h-3 w-3" /> Zuri IA
           </div>
           <h1 className="text-3xl md:text-4xl font-bold">Seu cronograma</h1>
           <p className="text-muted-foreground mt-1">
@@ -349,7 +349,7 @@ function PlanView({ data }: { data: PlanData }) {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <Brain className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">Previsão da Lume IA</h3>
+              <h3 className="font-semibold">Previsão da Zuri IA</h3>
               {prediction.trend ? <Badge variant="outline">{prediction.trend}</Badge> : null}
             </div>
             <div className="text-right">

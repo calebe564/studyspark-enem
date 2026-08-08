@@ -94,7 +94,7 @@ function Resultado() {
         {/* 1. RESULTADO */}
         <div className="text-center mb-10 animate-[fade-up_0.6s_ease-out]">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/15 text-success text-sm font-medium mb-4">
-            <Sparkles className="w-4 h-4" /> Análise concluída com IA
+            <Sparkles className="w-4 h-4" /> Análise concluída
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-3">
             Seu nível: <span className="text-gradient">{plan.level}</span>

@@ -17,8 +17,8 @@ import { RequireAuth } from "@/components/RequireAuth";
 export const Route = createFileRoute("/ia")({
   head: () => ({
     meta: [
-      { title: "Lume — IA de Estudos · PROVAZ" },
-      { name: "description", content: "Converse com a Lume, sua IA pessoal de estudos. Ela conhece seu progresso, plano e meta para te ajudar de verdade." },
+      { title: "Zuri — IA de Estudos · PROVAZ" },
+      { name: "description", content: "Converse com a Zuri, sua IA pessoal de estudos. Ela conhece seu progresso, plano e meta para te ajudar de verdade." },
     ],
   }),
   component: () => (
@@ -190,7 +190,7 @@ function IAPage() {
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-xl sm:text-2xl font-display font-bold">Lume</h1>
+              <h1 className="text-xl sm:text-2xl font-display font-bold">Zuri</h1>
               <Badge className="bg-success/15 text-success border-success/30 hover:bg-success/20 gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Online
               </Badge>
@@ -211,7 +211,7 @@ function IAPage() {
                     <Bot className="w-5 h-5 text-white" />
                   </div>
                   <div className="flex-1">
-                    <p className="font-semibold mb-1">Oi! 👋 Eu sou a Lume.</p>
+                    <p className="font-semibold mb-1">Oi! 👋 Eu sou a Zuri.</p>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       Sua IA pessoal de estudos. Eu conheço seu nome, seu plano, sua meta e seu progresso — então posso explicar questões, sugerir revisões e montar planos sob medida pra você. Comece com uma sugestão abaixo ou me pergunte o que quiser.
                     </p>
@@ -332,7 +332,7 @@ function IAPage() {
                   </button>
                 </div>
               ))}
-              <span className="self-center text-[11px] text-muted-foreground px-1">{images.length}/{MAX_IMAGES} imagem(ns) · A Lume vai ler texto, fórmulas e gráficos.</span>
+              <span className="self-center text-[11px] text-muted-foreground px-1">{images.length}/{MAX_IMAGES} imagem(ns) · A Zuri vai ler texto, fórmulas e gráficos.</span>
             </div>
           )}
 

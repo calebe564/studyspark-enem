@@ -55,7 +55,7 @@ function CommunityPage() {
         <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-2">
-              <Sparkles className="h-3 w-3" /> Moderada pela Lume IA
+              <Sparkles className="h-3 w-3" /> Moderada pela Zuri IA
             </div>
             <h1 className="text-3xl md:text-4xl font-bold">Comunidade</h1>
             <p className="text-muted-foreground mt-1">Grupos, dúvidas e conquistas dos estudantes.</p>
@@ -271,7 +271,7 @@ function PostDialog({ post, open, onOpenChange }: { post: CommunityPost; open: b
             value={body}
             onChange={(e) => setBody(e.target.value)}
             rows={3}
-            placeholder="Sua resposta… (a Lume IA modera spam/toxicidade)"
+            placeholder="Sua resposta… (a Zuri IA modera spam/toxicidade)"
             maxLength={4000}
           />
           <div className="flex justify-end">
@@ -414,7 +414,7 @@ function CreatePostDialog({ defaultGroupId }: { defaultGroupId?: string | null }
       }),
     onSuccess: (r) => {
       if (r.moderation.status === "flagged") {
-        toast.warning("Post publicado, mas marcado para revisão pela Lume IA.");
+        toast.warning("Post publicado, mas marcado para revisão pela Zuri IA.");
       } else {
         toast.success("Publicado! +10 XP 🔥");
       }
@@ -465,7 +465,7 @@ function CreatePostDialog({ defaultGroupId }: { defaultGroupId?: string | null }
           <div>
             <Label>Conteúdo</Label>
             <Textarea value={body} onChange={(e) => setBody(e.target.value)} rows={5} maxLength={8000} placeholder="Detalhes (opcional)" />
-            <p className="text-xs text-muted-foreground mt-1">A Lume IA modera spam, toxicidade e ofensas.</p>
+            <p className="text-xs text-muted-foreground mt-1">A Zuri IA modera spam, toxicidade e ofensas.</p>
           </div>
         </div>
         <DialogFooter>

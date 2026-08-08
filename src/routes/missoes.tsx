@@ -28,7 +28,7 @@ export const Route = createFileRoute("/missoes")({
   head: () => ({
     meta: [
       { title: "Missões & Eventos — PROVAZ" },
-      { name: "description", content: "Eventos sazonais, missões personalizadas pela Lume IA e ranking ENEM em tempo real." },
+      { name: "description", content: "Eventos sazonais, missões personalizadas pela Zuri IA e ranking ENEM em tempo real." },
     ],
   }),
   component: MissoesPage,
@@ -65,13 +65,13 @@ function MissoesPage() {
       <main className="max-w-6xl mx-auto px-4 py-6 space-y-6">
         <header className="space-y-2">
           <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
-            <Sparkles className="size-3" /> Lume Missions
+            <Sparkles className="size-3" /> Zuri Missions
           </div>
           <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-orange-400 via-pink-400 to-violet-400 bg-clip-text text-transparent">
             Eventos & Missões
           </h1>
           <p className="text-muted-foreground text-sm max-w-2xl">
-            Entre nos eventos sazonais, complete missões personalizadas pela Lume IA e suba no ranking.
+            Entre nos eventos sazonais, complete missões personalizadas pela Zuri IA e suba no ranking.
           </p>
         </header>
 
@@ -188,7 +188,7 @@ function EventPanel({ slug }: { slug: string }) {
   const regenM = useMutation({
     mutationFn: () => regen({ data: { eventId: eventId! } }),
     onSuccess: () => {
-      toast.info("Pedindo missões novas pra Lume...");
+      toast.info("Pedindo missões novas pra Zuri...");
       qc.invalidateQueries({ queryKey: ["missions", "list", eventId] });
     },
   });
@@ -228,7 +228,7 @@ function EventPanel({ slug }: { slug: string }) {
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Badge variant="outline" className="gap-1"><Sparkles className="size-3" /> Lume IA</Badge>
+              <Badge variant="outline" className="gap-1"><Sparkles className="size-3" /> Zuri IA</Badge>
               <Badge variant="outline" className="gap-1"><Flame className="size-3" /> Tema {event.theme}</Badge>
               <Badge className="gap-1 bg-amber-500/20 text-amber-300 border-amber-500/30 hover:bg-amber-500/20">
                 <Trophy className="size-3" /> Bônus final +{event.reward_xp} XP
@@ -253,7 +253,7 @@ function EventPanel({ slug }: { slug: string }) {
           <div className="flex items-center justify-between">
             <p className="text-sm text-muted-foreground">
               {missionsLoading || missionsFetching
-                ? "Lume está preparando suas missões..."
+                ? "Zuri está preparando suas missões..."
                 : `${completed} de ${myMissions.length} concluídas`}
             </p>
             <Button size="sm" variant="ghost" onClick={() => regenM.mutate()} disabled={regenM.isPending || pending > 0}>
@@ -270,7 +270,7 @@ function EventPanel({ slug }: { slug: string }) {
             </div>
           ) : myMissions.length === 0 ? (
             <div className="border border-dashed rounded-xl p-8 text-center text-sm text-muted-foreground">
-              Nenhuma missão ainda. A Lume vai gerar em instantes.
+              Nenhuma missão ainda. A Zuri vai gerar em instantes.
             </div>
           ) : (
             <div className="grid gap-3">
