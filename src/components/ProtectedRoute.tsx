@@ -52,9 +52,13 @@ export function ProtectedRoute({
   }
 
   if (!user) {
+    // Já estamos na tela de login: não redirecionar (evita loop infinito).
+    if (location.pathname === loginPath) return null;
     const safePath = `${location.pathname}${location.searchStr ?? ""}`;
     const redirect =
-      safePath.startsWith("/") && !safePath.startsWith("//") ? safePath : "/";
+      safePath.startsWith("/") && !safePath.startsWith("//") && !safePath.startsWith(loginPath)
+        ? safePath
+        : "/";
     return <Navigate to={loginPath} search={{ redirect }} replace />;
   }
 
