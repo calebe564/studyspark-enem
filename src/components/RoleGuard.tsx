@@ -35,17 +35,32 @@ export function RoleGuard({
     ? !!user
     : !!user && hasAnyRole(allow);
 
+  // Guarda o pathname de origem (não o atual) para o parâmetro ?redirect=
+  const originRef = useRef(path);
+  const redirectedRef = useRef(false);
+
   useEffect(() => {
     if (loading) return;
+    if (redirectedRef.current) return;
     if (!user) {
+      // Já estamos na tela de login: nada a fazer (evita loop infinito).
+      if (path === loginPath) return;
+      const from = originRef.current;
+      const safe =
+        from.startsWith("/") && !from.startsWith("//") && !from.startsWith(loginPath)
+          ? from
+          : "/";
+      redirectedRef.current = true;
       navigate({
         to: loginPath as never,
-        search: { redirect: path } as never,
+        search: { redirect: safe } as never,
         replace: true,
       });
       return;
     }
     if (!allowed) {
+      if (path === unauthorizedPath) return;
+      redirectedRef.current = true;
       navigate({ to: unauthorizedPath as never, replace: true });
     }
   }, [user, allowed, loading, navigate, path, loginPath, unauthorizedPath]);
