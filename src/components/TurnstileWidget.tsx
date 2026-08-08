@@ -139,7 +139,10 @@ export function TurnstileWidget({ onToken, onStatusChange, theme = "dark" }: Pro
               onToken(token);
             },
             "error-callback": () => {
-              update("error");
+              // O desafio não pôde ser executado (sitekey inválida, rede
+              // bloqueada, domínio não autorizado). Modo degradado em vez de
+              // travar o formulário — o servidor revalida o token quando existe.
+              update("unreachable");
               onToken(null);
             },
             "expired-callback": () => {
