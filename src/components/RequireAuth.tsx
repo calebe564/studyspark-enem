@@ -37,10 +37,15 @@ export function RequireAuth({ children, redirectTo = "/auth", fallback }: Requir
   }
 
   if (!user) {
+    // Já estamos na tela de login: não redirecionar (evita loop infinito).
+    if (location.pathname === redirectTo) return null;
     // Store only the in-app path (no origin) to prevent open redirects on /auth
     const safePath = `${location.pathname}${location.searchStr ?? ""}`;
-    const search = { redirect: safePath.startsWith("/") && !safePath.startsWith("//") ? safePath : "/" } as Record<string, string>;
-    return <Navigate to={redirectTo} search={search} replace />;
+    const clean =
+      safePath.startsWith("/") && !safePath.startsWith("//") && !safePath.startsWith(redirectTo)
+        ? safePath
+        : "/";
+    return <Navigate to={redirectTo} search={{ redirect: clean } as Record<string, string>} replace />;
   }
 
   return <>{children}</>;
