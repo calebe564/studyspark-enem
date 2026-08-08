@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   Flame, Zap, Trophy, Target, PlayCircle, Lock, CheckCircle2,
-  BookOpen, Star, GraduationCap, FileText,
+  BookOpen, Star, Sparkles, GraduationCap, FileText,
   PenLine, Crown, Award, TrendingUp, Hourglass,
 } from "lucide-react";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
@@ -303,6 +303,21 @@ function Dashboard() {
       </section>
       </main>
       <Footer />
+    </div>
+  );
+}
+
+function ComingSoon({ icon: Icon, title, description }: { icon: typeof Flame; title: string; description: string }) {
+  return (
+    <div className="rounded-xl border border-dashed bg-muted/30 p-6 text-center">
+      <div className="w-11 h-11 rounded-full bg-muted flex items-center justify-center mx-auto mb-3">
+        <Icon className="w-5 h-5 text-muted-foreground" aria-hidden="true" />
+      </div>
+      <div className="font-semibold text-sm mb-1 flex items-center justify-center gap-1.5">
+        <Hourglass className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
+        {title}
+      </div>
+      <p className="text-xs text-muted-foreground max-w-sm mx-auto">{description}</p>
     </div>
   );
 }
