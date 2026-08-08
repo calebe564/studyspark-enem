@@ -80,7 +80,7 @@ async function callZuriAI(
     const txt = await resp.text();
     if (resp.status === 429) throw new Error("A Zuri IA está em alta demanda. Tente novamente em alguns segundos.");
     if (resp.status === 402) throw new Error("Créditos de IA esgotados. Avise um admin.");
-    console.error("[cronograma] lume ai error", resp.status, txt.slice(0, 400));
+    console.error("[cronograma] zuri ai error", resp.status, txt.slice(0, 400));
     throw new Error("A Zuri IA não conseguiu responder agora.");
   }
   const json = await resp.json();
