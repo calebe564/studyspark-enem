@@ -139,7 +139,10 @@ export function TurnstileWidget({ onToken, onStatusChange, theme = "dark" }: Pro
               onToken(token);
             },
             "error-callback": () => {
-              update("error");
+              // O desafio não pôde ser executado (sitekey inválida, rede
+              // bloqueada, domínio não autorizado). Modo degradado em vez de
+              // travar o formulário — o servidor revalida o token quando existe.
+              update("unreachable");
               onToken(null);
             },
             "expired-callback": () => {
@@ -149,8 +152,10 @@ export function TurnstileWidget({ onToken, onStatusChange, theme = "dark" }: Pro
           });
           update("ready");
         } catch (e) {
+          // Falha de render = problema de configuração (sitekey inválida etc.).
+          // Cai em modo degradado para não bloquear login/cadastro.
           console.error("Turnstile render error:", e);
-          update("error");
+          update("unreachable");
           onToken(null);
         }
       })
@@ -178,58 +183,69 @@ export function TurnstileWidget({ onToken, onStatusChange, theme = "dark" }: Pro
     if (keyError) refetch();
   }, [onToken, keyError, refetch]);
 
+  // Watchdog: nunca deixar o usuário preso em "loading".
+  useEffect(() => {
+    if (status !== "loading") return;
+    const t = window.setTimeout(() => {
+      setStatus((cur) => {
+        if (cur !== "loading") return cur;
+        onStatusChange?.("unreachable");
+        onToken(null);
+        return "unreachable";
+      });
+    }, SCRIPT_TIMEOUT_MS + 2_000);
+    return () => window.clearTimeout(t);
+  }, [status, retryNonce, onStatusChange, onToken]);
+
   // ---------- Estados visuais ----------
+  // IMPORTANTE: o container do widget é SEMPRE renderizado — senão o efeito
+  // acima nunca encontra o ref e o captcha fica preso em "loading".
 
-  if (status === "loading") {
-    return (
-      <div className="flex items-center gap-2 text-[11px] text-white/50 px-3 py-2.5 rounded-lg bg-white/[0.03] border border-white/10">
-        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-        Carregando verificação anti-bot…
-      </div>
-    );
-  }
+  return (
+    <div>
+      <div ref={containerRef} className={status === "ready" || status === "verified" || status === "error" || status === "expired" ? "" : "hidden"} />
 
-  if (status === "unconfigured") {
-    return (
-      <div className="flex items-start gap-2 text-[11px] text-amber-200 px-3 py-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30">
-        <ShieldOff className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-        <div>
-          <div className="font-semibold">Captcha não configurado</div>
-          <div className="text-amber-200/70 mt-0.5">
-            O acesso continua liberado em modo degradado. Configure as chaves do
-            Turnstile para reativar a proteção.
+      {status === "loading" && (
+        <div className="flex items-center gap-2 text-[11px] text-white/50 px-3 py-2.5 rounded-lg bg-white/[0.03] border border-white/10">
+          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          Carregando verificação anti-bot…
+        </div>
+      )}
+
+      {status === "unconfigured" && (
+        <div className="flex items-start gap-2 text-[11px] text-amber-200 px-3 py-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30">
+          <ShieldOff className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+          <div>
+            <div className="font-semibold">Captcha não configurado</div>
+            <div className="text-amber-200/70 mt-0.5">
+              O acesso continua liberado em modo degradado. Configure as chaves do
+              Turnstile para reativar a proteção.
+            </div>
           </div>
         </div>
-      </div>
-    );
-  }
+      )}
 
-  if (status === "unreachable") {
-    return (
-      <div className="flex items-start gap-2 text-[11px] text-amber-200 px-3 py-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30">
-        <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-        <div className="flex-1">
-          <div className="font-semibold">Captcha indisponível</div>
-          <div className="text-amber-200/70 mt-0.5">
-            Não foi possível carregar o desafio (rede bloqueada ou bloqueador de
-            anúncios ativo). Você pode continuar mesmo assim.
+      {status === "unreachable" && (
+        <div className="flex items-start gap-2 text-[11px] text-amber-200 px-3 py-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30">
+          <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+          <div className="flex-1">
+            <div className="font-semibold">Captcha indisponível</div>
+            <div className="text-amber-200/70 mt-0.5">
+              Não foi possível carregar o desafio (rede bloqueada ou bloqueador de
+              anúncios ativo). Você pode continuar mesmo assim.
+            </div>
+            <button
+              type="button"
+              onClick={retry}
+              className="inline-flex items-center gap-1 mt-1.5 text-amber-100 hover:text-white underline underline-offset-2"
+            >
+              <RefreshCw className="w-3 h-3" /> Tentar novamente
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={retry}
-            className="inline-flex items-center gap-1 mt-1.5 text-amber-100 hover:text-white underline underline-offset-2"
-          >
-            <RefreshCw className="w-3 h-3" /> Tentar novamente
-          </button>
         </div>
-      </div>
-    );
-  }
+      )}
 
-  if (status === "error" || status === "expired") {
-    return (
-      <div>
-        <div ref={containerRef} />
+      {(status === "error" || status === "expired") && (
         <div className="flex items-center justify-between gap-2 text-[11px] text-rose-200 mt-1.5 px-3 py-2 rounded-lg bg-rose-500/10 border border-rose-500/30">
           <span>
             {status === "expired"
@@ -244,14 +260,7 @@ export function TurnstileWidget({ onToken, onStatusChange, theme = "dark" }: Pro
             <RefreshCw className="w-3 h-3" /> Tentar novamente
           </button>
         </div>
-      </div>
-    );
-  }
-
-  // ready / verified — apenas o widget
-  return (
-    <div>
-      <div ref={containerRef} />
+      )}
     </div>
   );
 }

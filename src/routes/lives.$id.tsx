@@ -425,7 +425,7 @@ function AiResults({ lesson }: { lesson: LessonLive }) {
   return (
     <section className="rounded-2xl border border-fuchsia-500/30 bg-gradient-to-br from-fuchsia-500/10 via-indigo-500/5 to-cyan-500/10 p-5 space-y-4">
       <div className="flex items-center gap-2 text-fuchsia-200 text-xs font-bold tracking-widest">
-        <Sparkles className="w-4 h-4" /> RESUMO IA · LUME
+        <Sparkles className="w-4 h-4" /> RESUMO IA · ZURI
       </div>
       {lesson.summary && (
         <div className="prose prose-invert prose-sm max-w-none whitespace-pre-wrap text-white/85">
