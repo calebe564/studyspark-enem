@@ -149,8 +149,10 @@ export function TurnstileWidget({ onToken, onStatusChange, theme = "dark" }: Pro
           });
           update("ready");
         } catch (e) {
+          // Falha de render = problema de configuração (sitekey inválida etc.).
+          // Cai em modo degradado para não bloquear login/cadastro.
           console.error("Turnstile render error:", e);
-          update("error");
+          update("unreachable");
           onToken(null);
         }
       })
