@@ -120,10 +120,13 @@ export const getTeacherAnalytics = createServerFn({ method: "GET" })
       : { data: [] as Array<{ user_id: string; class_id: string; role: string; joined_at: string }> };
     const studentIds = Array.from(new Set((membersRes.data ?? []).map((m) => m.user_id)));
 
-    // XP dos alunos nos últimos 30d (engajamento)
+    // XP dos alunos nos últimos 30d (engajamento).
+    // RLS de xp_events só permite ler o próprio XP, então usamos o cliente privilegiado
+    // restrito aos alunos das turmas deste professor (já validadas por owner_id acima).
     let xp: Array<{ user_id: string; created_at: string; xp: number }> = [];
     if (studentIds.length) {
-      const { data } = await supabase
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data } = await supabaseAdmin
         .from("xp_events")
         .select("user_id,created_at,xp")
         .in("user_id", studentIds)
