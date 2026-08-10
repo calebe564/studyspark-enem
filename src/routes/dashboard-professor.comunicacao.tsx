@@ -329,6 +329,9 @@ function Announcements() {
                 lesson_id: payload.lesson_id ?? null,
                 priority: payload.priority,
               });
+              if (payload.publish && editing.status !== "published") {
+                await statusMut.mutateAsync({ id: editing.id, status: "published" });
+              }
               setEditing(null);
             }}
           />
