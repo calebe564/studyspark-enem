@@ -158,17 +158,24 @@ export const saveGeneratedQuestions = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
-    const rows = data.questions.map((q) => ({
-      teacher_id: userId,
-      subject: data.subject ?? null,
-      type: "multiple_choice",
-      difficulty: q.difficulty,
-      statement: q.statement,
-      explanation: q.explanation ?? null,
-      choices: q.choices as never,
-      tags: q.tags ?? [],
-      status: "draft",
-    }));
+    const KEYS = ["A", "B", "C", "D", "E"];
+    const DIFF: Record<string, string> = { facil: "facil", medio: "media", dificil: "dificil" };
+    const rows = data.questions.map((q) => {
+      const choices = q.choices.map((c, i) => ({ key: KEYS[i] ?? String(i + 1), text: c.text }));
+      const correctIndex = q.choices.findIndex((c) => c.correct);
+      return {
+        teacher_id: userId,
+        subject: data.subject ?? null,
+        type: "multiple_choice",
+        difficulty: DIFF[q.difficulty] ?? "media",
+        statement: q.statement,
+        explanation: q.explanation ?? null,
+        choices: choices as never,
+        correct_answer: correctIndex >= 0 ? (choices[correctIndex]?.key ?? null) : null,
+        tags: q.tags ?? [],
+        status: "draft",
+      };
+    });
     const { data: inserted, error } = await supabase
       .from("teacher_questions")
       .insert(rows)

@@ -36,8 +36,16 @@ export const listMyFiles = createServerFn({ method: "POST" })
     const { data: rows, error } = await q.order("created_at", { ascending: false });
     if (error) throw new Response(error.message, { status: 500 });
 
+    // Contagem de pastas sempre a partir do acervo completo (não do resultado filtrado),
+    // para que a barra lateral continue mostrando todas as pastas.
+    const { data: allRows, error: allError } = await supabase
+      .from("teacher_files")
+      .select("folder")
+      .eq("teacher_id", userId);
+    if (allError) throw new Response(allError.message, { status: 500 });
+
     const folders: Record<string, number> = {};
-    for (const r of rows ?? []) folders[r.folder] = (folders[r.folder] ?? 0) + 1;
+    for (const r of allRows ?? []) folders[r.folder] = (folders[r.folder] ?? 0) + 1;
     return { files: rows ?? [], folders };
   });
 
