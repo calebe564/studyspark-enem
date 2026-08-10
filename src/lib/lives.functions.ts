@@ -78,6 +78,8 @@ const updateSchema = z.object({
       is_public: z.boolean().optional(),
       started_at: z.string().datetime().nullable().optional(),
       ended_at: z.string().datetime().nullable().optional(),
+      meeting_url: z.string().trim().url().max(2048).nullable().optional(),
+      duration_minutes: z.number().int().min(5).max(600).nullable().optional(),
     })
     .refine((v) => Object.keys(v).length > 0, "Nada para atualizar"),
 });
