@@ -390,7 +390,7 @@ function LiveCounter() {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
         </span>
-        <span><strong>2.847 alunos</strong> começaram o teste só hoje · entre agora e descubra seu nível</span>
+        <span><strong>Diagnóstico gratuito</strong> · leva 5 minutos e mostra seu nível na hora</span>
       </div>
     </section>
   );
