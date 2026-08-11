@@ -240,7 +240,7 @@ function Resultado() {
               Desbloqueie seu plano completo agora 🚀
             </h2>
             <p className="text-white/90 mb-6">
-              Acelere de <strong>{plan.currentScore}</strong> para <strong>{plan.targetScore}+</strong> com o método que já aprovou +12.000 alunos.
+              Acelere de <strong>{plan.currentScore}</strong> para <strong>{plan.targetScore}+</strong> com um plano de estudos feito para o seu nível.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-3 mb-6">
@@ -268,8 +268,9 @@ function Resultado() {
                 <Clock className="w-4 h-4" /> Oferta expira em <strong className="font-mono">{countdown}</strong>
               </div>
               <div className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur px-3 py-1.5 rounded-full">
-                <Users className="w-4 h-4" /> Restam <strong>17 vagas</strong> nesta turma
+                <Users className="w-4 h-4" /> 7 dias de acesso completo
               </div>
+
             </div>
 
             {/* CTA */}

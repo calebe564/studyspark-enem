@@ -10,7 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { trackCta, trackFunnelStep, trackSectionView } from "@/lib/analytics";
 import {
-  ChevronRight, Sparkles, Star, Trophy, Flame, Zap, Target, Brain, Clock,
+  ChevronRight, Sparkles, Trophy, Flame, Zap, Target, Brain, Clock,
   AlertCircle, Compass, TrendingDown, CheckCircle2, Rocket, Award, Users, BookOpen, ShieldCheck,
   CalendarClock, X, ArrowRight, TrendingUp,
 } from "lucide-react";
@@ -325,14 +325,9 @@ function Hero() {
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-muted-foreground">
             <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão</div>
             <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora</div>
-            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> +50 mil alunos</div>
+            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Plano sob medida</div>
           </div>
-          <div className="flex items-center justify-center gap-3 pt-1 text-xs sm:text-sm text-muted-foreground">
-            <div className="flex items-center gap-1">
-              {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-warning text-warning" />)}
-              <span className="ml-1 font-medium text-foreground">4.9</span> · +12k avaliações
-            </div>
-          </div>
+
         </AnimatedGroup>
       </div>
     </section>
@@ -395,7 +390,7 @@ function LiveCounter() {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
         </span>
-        <span><strong>2.847 alunos</strong> começaram o teste só hoje · entre agora e descubra seu nível</span>
+        <span><strong>Diagnóstico gratuito</strong> · leva 5 minutos e mostra seu nível na hora</span>
       </div>
     </section>
   );
@@ -570,49 +565,47 @@ function Benefits() {
   );
 }
 
-/* ---------------- SOCIAL PROOF ---------------- */
+/* ---------------- SOCIAL PROOF (sem números/depoimentos ainda) ---------------- */
 function SocialProof() {
-  const t = [
-    { n: "Marina, 18", c: "Em 3 meses subi 180 pontos. O plano personalizado faz toda a diferença. Eu sabia exatamente o que estudar todo dia.", a: "Aprovada em Medicina UFMG", color: 290 },
-    { n: "João, 19", c: "Nunca consegui ter constância antes. As missões diárias me viciaram (no bom sentido). Saiu da minha cabeça que estudar era chato.", a: "Aprovado em Engenharia USP", color: 250 },
-    { n: "Carla, 17", c: "Adoro o ranking, parece game. E o melhor: minha nota só sobe. Tirei 920 na redação no último simulado!", a: "1ª colocada do colégio", color: 320 },
-    { n: "Pedro, 20", c: "Tava perdido depois de tentar o ENEM duas vezes. O teste mostrou exatamente onde eu travava. Esse ano vai ser diferente.", a: "Estudante Pré-vestibular", color: 200 },
+  const pillars = [
+    {
+      t: "Diagnóstico antes do plano",
+      d: "Você responde um teste curto e o plano sai calibrado pelo seu nível atual — não por um modelo genérico.",
+    },
+    {
+      t: "Rotina que cabe no seu dia",
+      d: "Missões diárias curtas, com revisão espaçada, para manter constância mesmo em semana corrida.",
+    },
+    {
+      t: "Foco no que mais pesa",
+      d: "Prioridade para os conteúdos com maior peso na prova e maior distância entre sua nota atual e a meta.",
+    },
+    {
+      t: "Progresso visível",
+      d: "Acompanhe evolução por matéria, simulados e redações no mesmo lugar, sem planilha paralela.",
+    },
   ];
   return (
     <section data-track-section="social_proof" className="bg-gradient-card py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warning/15 text-warning-foreground text-xs font-semibold mb-4">
-            <Star className="w-3 h-3 fill-current" /> +12.000 AVALIAÇÕES 5 ESTRELAS
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
+            <Sparkles className="w-3 h-3" /> COMO A PROVAZ TE AJUDA
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold">Histórias reais de quem <span className="text-gradient">passou</span></h2>
+          <h2 className="text-2xl sm:text-4xl font-bold">Método claro, do diagnóstico à <span className="text-gradient">prova</span></h2>
           <p className="text-muted-foreground mt-3">Não é sorte. É plano.</p>
         </div>
 
-        {/* Stats hero — números primeiro pra impacto imediato */}
-        <div className="grid grid-cols-3 gap-3 sm:gap-6 max-w-4xl mx-auto text-center mb-12">
-          {[
-            { v: "+50k", l: "alunos ativos" },
-            { v: "+180", l: "pontos de média" },
-            { v: "94%", l: "de aprovação" },
-          ].map(s => (
-            <Card key={s.l} className="p-4 sm:p-6 border-2 border-primary/10">
-              <div className="text-3xl sm:text-5xl font-display font-bold text-gradient">{s.v}</div>
-              <div className="text-[11px] sm:text-sm text-muted-foreground mt-1 font-medium">{s.l}</div>
-            </Card>
-          ))}
-        </div>
-
         <div className="grid md:grid-cols-2 gap-5">
-          {t.map((x) => (
-            <Card key={x.n} className="p-6 hover:shadow-glow transition-all">
-              <div className="flex gap-1 mb-3">{[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-warning text-warning" />)}</div>
-              <p className="text-foreground/90 mb-4 italic">"{x.c}"</p>
-              <div className="flex items-center gap-3 pt-3 border-t border-border/50">
-                <div className="w-10 h-10 rounded-full" style={{ background: `oklch(0.65 0.18 ${x.color})` }} />
+          {pillars.map((x) => (
+            <Card key={x.t} className="p-6 hover:shadow-glow transition-all">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-5 h-5 text-primary" />
+                </div>
                 <div>
-                  <div className="font-semibold text-sm">{x.n}</div>
-                  <div className="text-xs text-success font-medium">{x.a}</div>
+                  <div className="font-semibold">{x.t}</div>
+                  <p className="text-sm text-muted-foreground mt-1">{x.d}</p>
                 </div>
               </div>
             </Card>
@@ -621,7 +614,7 @@ function SocialProof() {
 
         <div className="text-center mt-10">
           <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-            <Link to="/diagnostico" data-track-cta="social_proof_primary" data-track-destination="/diagnostico">Quero ser o próximo aprovado <ArrowRight className="w-5 h-5 ml-1" /></Link>
+            <Link to="/diagnostico" data-track-cta="social_proof_primary" data-track-destination="/diagnostico">Começar meu diagnóstico <ArrowRight className="w-5 h-5 ml-1" /></Link>
           </Button>
         </div>
       </div>
@@ -631,6 +624,12 @@ function SocialProof() {
 
 /* ---------------- URGENCY ---------------- */
 function Urgency() {
+  const steps = [
+    { t: "Faça o diagnóstico", d: "Cerca de 5 minutos, sem cadastro para começar." },
+    { t: "Receba seu plano", d: "Sequência de estudos calibrada pelo seu nível e pela sua meta." },
+    { t: "Estude com constância", d: "Missões diárias curtas e revisões no tempo certo." },
+    { t: "Acompanhe a evolução", d: "Simulados, redações e progresso por matéria em um só lugar." },
+  ];
   return (
     <section data-track-section="urgency" className="max-w-5xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <Card className="p-6 md:p-12 border-2 border-primary/30 bg-gradient-card relative overflow-hidden">
@@ -638,27 +637,23 @@ function Urgency() {
         <div className="relative grid md:grid-cols-2 gap-6 md:gap-8 items-center">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warning/15 text-warning-foreground text-xs font-semibold mb-4">
-              <Flame className="w-3 h-3" /> AGORA MESMO
+              <Flame className="w-3 h-3" /> COMECE HOJE
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
-              Mais de <span className="text-gradient">2.847 alunos</span> começaram o teste hoje
+              Todo dia sem plano é <span className="text-gradient">tempo perdido</span>
             </h2>
-            <p className="text-muted-foreground">Cada dia que passa sem um plano é um dia a menos pra preparação. O ENEM não espera. <strong className="text-foreground">Comece agora.</strong></p>
+            <p className="text-muted-foreground">O ENEM não espera. Em poucos minutos você sai daqui sabendo exatamente por onde começar. <strong className="text-foreground">Comece agora.</strong></p>
           </div>
           <div className="space-y-3">
-            {[
-              { n: "Ana C.", a: "começou agora", t: "São Paulo" },
-              { n: "Rafael M.", a: "começou há 1 min", t: "Recife" },
-              { n: "Júlia S.", a: "começou há 2 min", t: "Curitiba" },
-              { n: "Lucas P.", a: "começou há 3 min", t: "Salvador" },
-            ].map((u, i) => (
-              <div key={i} className="flex items-center gap-3 p-3 bg-card rounded-xl border border-border shadow-card animate-[fade-up_0.6s_ease-out]">
-                <div className="w-10 h-10 rounded-full" style={{ background: `oklch(0.65 0.18 ${200 + i * 30})` }} />
-                <div className="flex-1">
-                  <div className="text-sm font-semibold">{u.n} <span className="text-muted-foreground font-normal">— {u.t}</span></div>
-                  <div className="text-xs text-success">{u.a}</div>
+            {steps.map((s, i) => (
+              <div key={s.t} className="flex items-center gap-3 p-3 bg-card rounded-xl border border-border shadow-card">
+                <div className="w-9 h-9 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center shrink-0">
+                  {i + 1}
                 </div>
-                <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
+                <div className="flex-1">
+                  <div className="text-sm font-semibold">{s.t}</div>
+                  <div className="text-xs text-muted-foreground">{s.d}</div>
+                </div>
               </div>
             ))}
           </div>
@@ -668,6 +663,7 @@ function Urgency() {
   );
 }
 
+
 /* ---------------- FINAL CTA ---------------- */
 function FinalCTA() {
   return (
@@ -676,7 +672,7 @@ function FinalCTA() {
         <div className="absolute inset-0 bg-gradient-glow opacity-50" />
         <div className="relative">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold mb-5">
-            <Users className="w-3 h-3" /> JUNTE-SE A +50 MIL ESTUDANTES
+            <Users className="w-3 h-3" /> COMECE EM 5 MINUTOS
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span className="underline decoration-wavy decoration-white/50">5 minutos</span> daqui.</h2>
           <p className="text-white/90 max-w-xl mx-auto mb-8 text-base sm:text-lg">Faça o teste agora. Seu plano fica pronto na hora.</p>

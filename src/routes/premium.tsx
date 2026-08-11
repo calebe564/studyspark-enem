@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   Lock, Check, X, Zap, Crown, AlertTriangle, Flame, Users,
-  TrendingUp, Star, ShieldCheck, Clock, ArrowRight,
+  TrendingUp, ShieldCheck, Clock, ArrowRight,
   Tv, ClipboardList, PenSquare, Sparkles, Brain, Trophy,
   Headphones, Download, Infinity as InfinityIcon,
 } from "lucide-react";
@@ -100,20 +100,21 @@ function Premium() {
           </div>
         </Card>
 
-        {/* Prova social */}
+        {/* O que está incluso */}
         <div className="grid grid-cols-3 gap-3 md:gap-5 my-8">
           {[
-            { icon: Users, value: "12.4k+", label: "alunos premium" },
-            { icon: TrendingUp, value: "+187", label: "pts de média" },
-            { icon: Star, value: "4.9/5", label: "avaliação" },
+            { icon: Users, value: "Tudo liberado", label: "sem limite de uso" },
+            { icon: TrendingUp, value: "Plano guiado", label: "do nível à meta" },
+            { icon: ShieldCheck, value: "Cancele quando quiser", label: "sem fidelidade" },
           ].map((s) => (
             <Card key={s.label} className="p-4 md:p-5 text-center">
               <s.icon className="w-5 h-5 text-primary mx-auto mb-2" />
-              <div className="font-bold text-xl md:text-2xl">{s.value}</div>
+              <div className="font-bold text-sm md:text-base">{s.value}</div>
               <div className="text-xs text-muted-foreground">{s.label}</div>
             </Card>
           ))}
         </div>
+
 
         {/* Antes vs Depois */}
         <div className="grid md:grid-cols-2 gap-5 mb-8">
@@ -281,33 +282,19 @@ function Premium() {
         </div>
 
 
-        {/* Escassez */}
+        {/* Garantia / teste */}
         <Card className="p-5 mb-8 border-warning/30 bg-warning/5">
           <div className="flex items-center gap-3">
             <Flame className="w-6 h-6 text-warning shrink-0" />
             <div className="flex-1">
-              <div className="font-semibold text-sm">Apenas 17 vagas com desconto hoje</div>
+              <div className="font-semibold text-sm">Teste o Premium por 7 dias</div>
               <div className="text-xs text-muted-foreground">
-                Mais de 240 alunos ativaram o Premium nas últimas 24h.
+                Acesso completo durante o período de teste. Cancele quando quiser.
               </div>
             </div>
           </div>
-          <div className="mt-3 h-2 rounded-full bg-muted overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-warning to-destructive" style={{ width: "83%" }} />
-          </div>
         </Card>
 
-        {/* Depoimento */}
-        <Card className="p-6 mb-8">
-          <div className="flex gap-1 mb-3">
-            {[1, 2, 3, 4, 5].map((i) => <Star key={i} className="w-4 h-4 fill-warning text-warning" />)}
-          </div>
-          <p className="text-base md:text-lg italic mb-3">
-            "Fiquei 2 meses no Free achando que dava conta. Quando virei Premium,
-            saí de 580 para 742 pontos. Passei em Medicina."
-          </p>
-          <div className="text-sm text-muted-foreground">— Marina S., aprovada UFRJ 2025</div>
-        </Card>
 
         {/* CTA FINAL */}
         <Card className="p-8 md:p-10 text-center bg-gradient-cta text-white shadow-glow relative overflow-hidden">
