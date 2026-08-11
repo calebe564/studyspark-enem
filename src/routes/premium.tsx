@@ -100,20 +100,21 @@ function Premium() {
           </div>
         </Card>
 
-        {/* Prova social */}
+        {/* O que está incluso */}
         <div className="grid grid-cols-3 gap-3 md:gap-5 my-8">
           {[
-            { icon: Users, value: "12.4k+", label: "alunos premium" },
-            { icon: TrendingUp, value: "+187", label: "pts de média" },
-            { icon: Star, value: "4.9/5", label: "avaliação" },
+            { icon: Users, value: "Tudo liberado", label: "sem limite de uso" },
+            { icon: TrendingUp, value: "Plano guiado", label: "do nível à meta" },
+            { icon: ShieldCheck, value: "Cancele quando quiser", label: "sem fidelidade" },
           ].map((s) => (
             <Card key={s.label} className="p-4 md:p-5 text-center">
               <s.icon className="w-5 h-5 text-primary mx-auto mb-2" />
-              <div className="font-bold text-xl md:text-2xl">{s.value}</div>
+              <div className="font-bold text-sm md:text-base">{s.value}</div>
               <div className="text-xs text-muted-foreground">{s.label}</div>
             </Card>
           ))}
         </div>
+
 
         {/* Antes vs Depois */}
         <div className="grid md:grid-cols-2 gap-5 mb-8">
