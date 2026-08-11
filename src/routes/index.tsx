@@ -672,7 +672,7 @@ function FinalCTA() {
         <div className="absolute inset-0 bg-gradient-glow opacity-50" />
         <div className="relative">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold mb-5">
-            <Users className="w-3 h-3" /> JUNTE-SE A +50 MIL ESTUDANTES
+            <Users className="w-3 h-3" /> COMECE EM 5 MINUTOS
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span className="underline decoration-wavy decoration-white/50">5 minutos</span> daqui.</h2>
           <p className="text-white/90 max-w-xl mx-auto mb-8 text-base sm:text-lg">Faça o teste agora. Seu plano fica pronto na hora.</p>
