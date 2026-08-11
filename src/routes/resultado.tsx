@@ -268,8 +268,9 @@ function Resultado() {
                 <Clock className="w-4 h-4" /> Oferta expira em <strong className="font-mono">{countdown}</strong>
               </div>
               <div className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur px-3 py-1.5 rounded-full">
-                <Users className="w-4 h-4" /> Restam <strong>17 vagas</strong> nesta turma
+                <Users className="w-4 h-4" /> 7 dias de acesso completo
               </div>
+
             </div>
 
             {/* CTA */}
