@@ -240,7 +240,7 @@ function Resultado() {
               Desbloqueie seu plano completo agora 🚀
             </h2>
             <p className="text-white/90 mb-6">
-              Acelere de <strong>{plan.currentScore}</strong> para <strong>{plan.targetScore}+</strong> com o método que já aprovou +12.000 alunos.
+              Acelere de <strong>{plan.currentScore}</strong> para <strong>{plan.targetScore}+</strong> com um plano de estudos feito para o seu nível.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-3 mb-6">
