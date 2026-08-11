@@ -325,14 +325,9 @@ function Hero() {
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-muted-foreground">
             <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão</div>
             <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora</div>
-            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> +50 mil alunos</div>
+            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Plano sob medida</div>
           </div>
-          <div className="flex items-center justify-center gap-3 pt-1 text-xs sm:text-sm text-muted-foreground">
-            <div className="flex items-center gap-1">
-              {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-warning text-warning" />)}
-              <span className="ml-1 font-medium text-foreground">4.9</span> · +12k avaliações
-            </div>
-          </div>
+
         </AnimatedGroup>
       </div>
     </section>
