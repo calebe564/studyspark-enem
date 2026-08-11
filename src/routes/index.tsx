@@ -10,7 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { trackCta, trackFunnelStep, trackSectionView } from "@/lib/analytics";
 import {
-  ChevronRight, Sparkles, Flame, Zap, Target, Brain, Clock,
+  ChevronRight, Sparkles, Trophy, Flame, Zap, Target, Brain, Clock,
   AlertCircle, Compass, TrendingDown, CheckCircle2, Rocket, Award, Users, BookOpen, ShieldCheck,
   CalendarClock, X, ArrowRight, TrendingUp,
 } from "lucide-react";
