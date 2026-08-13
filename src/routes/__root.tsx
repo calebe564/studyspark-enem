@@ -75,7 +75,7 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/provaz-favicon.png" },
       // Preload das fontes críticas do hero (Sora 700 — headline H1 = LCP; Inter 400 — body).
       // fetchpriority="high" prioriza a fonte do LCP no Mobile, reduzindo o tempo até render do texto.
-      { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous", fetchpriority: "high" },
+      { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous", fetchPriority: "high" },
       { rel: "preload", as: "font", type: "font/woff2", href: interLatin400, crossOrigin: "anonymous" },
     ],
   }),
@@ -88,7 +88,7 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('norta-the
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
