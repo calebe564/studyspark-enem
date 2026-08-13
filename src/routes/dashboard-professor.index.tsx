@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart,
@@ -17,7 +17,6 @@ import { TeacherCard } from "@/components/teacher/TeacherCard";
 import { TeacherKpi } from "@/components/teacher/TeacherKpi";
 import { getTeacherDashboard, type TeacherDashboardSnapshot } from "@/lib/teacher-dashboard.functions";
 
-const ONBOARDING_SEEN_KEY = "norta:teacher-onboarding-seen:v1";
 
 export const Route = createFileRoute("/dashboard-professor/")({
   component: TeacherDashboard,
@@ -389,7 +388,7 @@ function TeacherContent() {
           <QuickAction to="/dashboard-professor/turmas" icon={Users} title="Minhas turmas" desc="Códigos e alunos" accent="emerald" />
           <QuickAction to="/dashboard-professor/lives" icon={Radio} title="Lives & Replays" desc="Agenda, gravação e IA" accent="violet" />
           <QuickAction to="/dashboard-professor/boas-vindas" icon={Sparkles} title="Onboarding" desc="Checklist inicial" accent="cyan" />
-          <QuickAction disabled icon={BookOpen} title="Cursos" desc="Em breve" accent="amber" />
+          <QuickAction to="/dashboard-professor/cursos" icon={BookOpen} title="Cursos & aulas" desc="Módulos, aulas e materiais" accent="amber" />
         </div>
       </section>
     </div>
