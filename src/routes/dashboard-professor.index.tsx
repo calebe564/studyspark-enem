@@ -49,19 +49,6 @@ function fmtHours(n: number): string {
 
 function TeacherContent() {
   const { user, primary } = useRoles();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (primary !== "teacher") return;
-    try {
-      if (!localStorage.getItem(ONBOARDING_SEEN_KEY)) {
-        localStorage.setItem(ONBOARDING_SEEN_KEY, "1");
-        navigate({ to: "/dashboard-professor/boas-vindas" });
-      }
-    } catch {
-      /* ignore */
-    }
-  }, [primary, navigate]);
 
   const fetchDash = useServerFn(getTeacherDashboard);
   const { data, isLoading } = useQuery<TeacherDashboardSnapshot>({
