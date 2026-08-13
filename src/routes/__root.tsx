@@ -88,7 +88,7 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('norta-the
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
