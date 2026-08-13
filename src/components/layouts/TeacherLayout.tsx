@@ -227,24 +227,28 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
 
           <div className="flex-1" />
 
-          <button
-            className="hidden md:flex items-center gap-2 px-3 h-8 rounded-lg bg-white/5 border border-white/10 text-xs text-white/60 hover:text-white hover:border-white/20 transition"
-            aria-label="Busca global (em breve)"
+          <div
+            className="hidden md:flex items-center gap-2 px-3 h-8 rounded-lg bg-white/[0.03] border border-dashed border-white/10 text-xs text-white/35 cursor-not-allowed select-none"
+            title="Busca global — em breve"
+            aria-disabled="true"
           >
             <Search className="w-3.5 h-3.5" />
             <span>Buscar…</span>
-            <span className="ml-4 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono">
-              <Command className="w-2.5 h-2.5" />K
+            <span className="ml-3 inline-flex items-center px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[9px] font-bold uppercase tracking-wider">
+              Em breve
             </span>
-          </button>
+            <span className="sr-only">
+              <Command className="w-2.5 h-2.5" />
+            </span>
+          </div>
 
-          <button
-            className="relative p-2 rounded-lg hover:bg-white/5 text-white/60 hover:text-white transition"
-            aria-label="Notificações"
+          <div
+            className="relative p-2 rounded-lg text-white/30 cursor-not-allowed select-none"
+            title="Notificações — em breve"
+            aria-disabled="true"
           >
             <Bell className="w-4 h-4" />
-            <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          </button>
+          </div>
         </header>
 
         <main className="flex-1 overflow-y-auto">{children}</main>
