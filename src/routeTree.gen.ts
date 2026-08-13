@@ -62,6 +62,7 @@ import { Route as AplicarProfessorRouteImport } from './routes/aplicar-professor
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SuperAdminIndexRouteImport } from './routes/super-admin.index'
+import { Route as DashboardProfessorIndexRouteImport } from './routes/dashboard-professor.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
 import { Route as SuperAdminSuporteRouteImport } from './routes/super-admin.suporte'
@@ -401,6 +402,11 @@ const SuperAdminIndexRoute = SuperAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => SuperAdminRoute,
+} as any)
+const DashboardProfessorIndexRoute = DashboardProfessorIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardProfessorRoute,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
@@ -919,6 +925,7 @@ export interface FileRoutesByFullPath {
   '/super-admin/suporte': typeof SuperAdminSuporteRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
+  '/dashboard-professor/': typeof DashboardProfessorIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -951,7 +958,6 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/dashboard-admin': typeof DashboardAdminRoute
   '/dashboard-aluno': typeof DashboardAlunoRoute
-  '/dashboard-professor': typeof DashboardProfessorRouteWithChildren
   '/diagnostico': typeof DiagnosticoRoute
   '/eventos': typeof EventosRoute
   '/foco': typeof FocoRoute
@@ -1046,6 +1052,7 @@ export interface FileRoutesByTo {
   '/super-admin/suporte': typeof SuperAdminSuporteRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin': typeof AdminIndexRoute
+  '/dashboard-professor': typeof DashboardProfessorIndexRoute
   '/super-admin': typeof SuperAdminIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -1176,6 +1183,7 @@ export interface FileRoutesById {
   '/super-admin/suporte': typeof SuperAdminSuporteRoute
   '/turma/$code': typeof TurmaCodeRoute
   '/admin/': typeof AdminIndexRoute
+  '/dashboard-professor/': typeof DashboardProfessorIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -1307,6 +1315,7 @@ export interface FileRouteTypes {
     | '/super-admin/suporte'
     | '/turma/$code'
     | '/admin/'
+    | '/dashboard-professor/'
     | '/super-admin/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -1339,7 +1348,6 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/dashboard-admin'
     | '/dashboard-aluno'
-    | '/dashboard-professor'
     | '/diagnostico'
     | '/eventos'
     | '/foco'
@@ -1434,6 +1442,7 @@ export interface FileRouteTypes {
     | '/super-admin/suporte'
     | '/turma/$code'
     | '/admin'
+    | '/dashboard-professor'
     | '/super-admin'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -1563,6 +1572,7 @@ export interface FileRouteTypes {
     | '/super-admin/suporte'
     | '/turma/$code'
     | '/admin/'
+    | '/dashboard-professor/'
     | '/super-admin/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -2017,6 +2027,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/super-admin/'
       preLoaderRoute: typeof SuperAdminIndexRouteImport
       parentRoute: typeof SuperAdminRoute
+    }
+    '/dashboard-professor/': {
+      id: '/dashboard-professor/'
+      path: '/'
+      fullPath: '/dashboard-professor/'
+      preLoaderRoute: typeof DashboardProfessorIndexRouteImport
+      parentRoute: typeof DashboardProfessorRoute
     }
     '/admin/': {
       id: '/admin/'
@@ -2710,6 +2727,7 @@ interface DashboardProfessorRouteChildren {
   DashboardProfessorRedacoesRoute: typeof DashboardProfessorRedacoesRouteWithChildren
   DashboardProfessorSimuladosRoute: typeof DashboardProfessorSimuladosRouteWithChildren
   DashboardProfessorTurmasRoute: typeof DashboardProfessorTurmasRouteWithChildren
+  DashboardProfessorIndexRoute: typeof DashboardProfessorIndexRoute
   DashboardProfessorAulaLessonIdRoute: typeof DashboardProfessorAulaLessonIdRoute
 }
 
@@ -2735,6 +2753,7 @@ const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
   DashboardProfessorSimuladosRoute:
     DashboardProfessorSimuladosRouteWithChildren,
   DashboardProfessorTurmasRoute: DashboardProfessorTurmasRouteWithChildren,
+  DashboardProfessorIndexRoute: DashboardProfessorIndexRoute,
   DashboardProfessorAulaLessonIdRoute: DashboardProfessorAulaLessonIdRoute,
 }
 
