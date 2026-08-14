@@ -78,7 +78,7 @@ function AuthPage() {
   // O captcha NUNCA bloqueia o formulário: se o desafio não resolveu (rede,
   // bloqueador, domínio não autorizado, script lento), o cadastro/login segue.
   // Quando existe token, ele é revalidado no servidor antes de autenticar.
-  const canSubmit = true;
+
 
 
   // Pré-preenche e-mail/nome vindos do modal de captura de lead.
