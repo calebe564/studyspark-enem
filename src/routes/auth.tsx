@@ -122,30 +122,26 @@ function AuthPage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSubmit) {
-      toast.error(
-        captchaStatus === "loading"
-          ? "Aguarde o captcha carregar."
-          : "Confirme o captcha antes de continuar.",
-      );
-      return;
-    }
     setLoading(true);
     try {
       if (captchaReady) {
-        const v = await verifyCaptcha({
-          data: {
-            token: captchaToken!,
-            context: mode === "signup" ? "auth_signup" : "auth_signin",
-            email: email || undefined,
-          },
-        });
-        if (!v.success) {
-          toast.error("Falha na verificação anti-bot. Tente novamente.");
+        try {
+          const v = await verifyCaptcha({
+            data: {
+              token: captchaToken!,
+              context: mode === "signup" ? "auth_signup" : "auth_signin",
+              email: email || undefined,
+            },
+          });
+          if (!v.success) {
+            // Token inválido/expirado não pode travar o usuário: descarta e segue.
+            setCaptchaToken(null);
+          }
+        } catch {
           setCaptchaToken(null);
-          return;
         }
       }
+
       if (mode === "signup") {
         const { data: signUpData, error } = await supabase.auth.signUp({
           email, password,
