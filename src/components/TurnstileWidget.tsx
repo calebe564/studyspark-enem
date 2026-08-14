@@ -26,7 +26,7 @@ declare global {
 
 const SCRIPT_SRC =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onloadTurnstileCallback&render=explicit";
-const SCRIPT_TIMEOUT_MS = 10_000;
+const SCRIPT_TIMEOUT_MS = 6_000;
 
 let scriptLoadingPromise: Promise<void> | null = null;
 function loadScript(): Promise<void> {
@@ -193,7 +193,7 @@ export function TurnstileWidget({ onToken, onStatusChange, theme = "dark" }: Pro
         onToken(null);
         return "unreachable";
       });
-    }, SCRIPT_TIMEOUT_MS + 2_000);
+    }, SCRIPT_TIMEOUT_MS + 1_500);
     return () => window.clearTimeout(t);
   }, [status, retryNonce, onStatusChange, onToken]);
 
