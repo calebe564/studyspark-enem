@@ -239,7 +239,7 @@ function AuthPage() {
             <div className="pt-1">
               <TurnstileWidget onToken={onCaptchaToken} onStatusChange={onCaptchaStatus} />
             </div>
-            <Button type="submit" disabled={loading || !canSubmit} className="w-full bg-gradient-cta shadow-glow h-11">
+            <Button type="submit" disabled={loading} className="w-full bg-gradient-cta shadow-glow h-11">
               <Sparkles className="w-4 h-4 mr-2" />
               {loading ? "Carregando..." : mode === "signin" ? "Entrar" : "Criar conta grátis"}
             </Button>
