@@ -65,14 +65,24 @@ export function ProtectedRoute({
     return <Navigate to={loginPath} search={{ redirect }} replace />;
   }
 
+  if (rolesError) {
+    // Falha ao carregar papéis: não expulsar o usuário (evita ping-pong).
+    return <>{children}</>;
+  }
+
   if (allow && allow.length > 0 && !hasAnyRole(allow)) {
     const dest = fallbackPath ?? defaultDashboardFor(primary);
     // Evita loop redirecionando para a própria URL
-    if (dest === location.pathname) {
-      return <Navigate to="/unauthorized" replace />;
+    if (dest === location.pathname || location.pathname === "/unauthorized") {
+      return dest === "/unauthorized" || location.pathname === "/unauthorized" ? (
+        <>{children}</>
+      ) : (
+        <Navigate to="/unauthorized" replace />
+      );
     }
     return <Navigate to={dest} replace />;
   }
+
 
   void roles;
   return <>{children}</>;
