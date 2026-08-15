@@ -33,10 +33,13 @@ export function ProtectedRoute({
   loginPath = "/auth",
   fallbackPath,
 }: ProtectedRouteProps) {
-  const { user, roles, primary, hasAnyRole, loading } = useRoles();
+  const { user, roles, primary, hasAnyRole, loading, rolesResolved, rolesError } = useRoles();
   const location = useLocation();
 
-  if (loading) {
+  const pending = loading || (!!user && rolesResolved === false);
+
+  if (pending) {
+
     return (
       <div
         className="min-h-screen flex items-center justify-center"
