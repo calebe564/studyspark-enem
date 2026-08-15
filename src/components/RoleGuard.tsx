@@ -32,7 +32,7 @@ export function RoleGuard({
   const { user, roles, loading, rolesResolved, rolesError, hasAnyRole } = useRoles();
 
   // Enquanto sessão ou papéis não estiverem resolvidos, NÃO decidimos nada.
-  const pending = loading || (!!user && !rolesResolved);
+  const pending = loading || (!!user && rolesResolved === false);
 
   const allowed = !allow || allow.length === 0
     ? !!user
