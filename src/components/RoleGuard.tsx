@@ -29,7 +29,10 @@ export function RoleGuard({
 }: Props) {
   const navigate = useNavigate();
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const { user, roles, loading, hasAnyRole } = useRoles();
+  const { user, roles, loading, rolesResolved, rolesError, hasAnyRole } = useRoles();
+
+  // Enquanto sessão ou papéis não estiverem resolvidos, NÃO decidimos nada.
+  const pending = loading || (!!user && rolesResolved === false);
 
   const allowed = !allow || allow.length === 0
     ? !!user
@@ -40,7 +43,7 @@ export function RoleGuard({
   const redirectedRef = useRef(false);
 
   useEffect(() => {
-    if (loading) return;
+    if (pending) return;
     if (redirectedRef.current) return;
     if (!user) {
       // Já estamos na tela de login: nada a fazer (evita loop infinito).
@@ -58,14 +61,17 @@ export function RoleGuard({
       });
       return;
     }
+    // Erro ao carregar papéis não deve expulsar o usuário (evita ping-pong).
+    if (rolesError) return;
     if (!allowed) {
+      // Nunca redirecionar para a própria rota atual.
       if (path === unauthorizedPath) return;
       redirectedRef.current = true;
       navigate({ to: unauthorizedPath as never, replace: true });
     }
-  }, [user, allowed, loading, navigate, path, loginPath, unauthorizedPath]);
+  }, [user, allowed, pending, rolesError, navigate, path, loginPath, unauthorizedPath]);
 
-  if (loading || !user || !allowed) {
+  if (pending || !user || (!allowed && !rolesError)) {
     return (
       fallback ?? (
         <div className="min-h-screen bg-[#070A14] text-white grid place-items-center">
@@ -77,6 +83,7 @@ export function RoleGuard({
       )
     );
   }
+
 
   // roles é tipado mas não usado diretamente — mantemos disponível via useRoles
   void roles;
