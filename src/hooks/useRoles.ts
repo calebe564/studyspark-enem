@@ -30,6 +30,11 @@ export function useRoles() {
   const hasRole = (role: AppRole) => roles.includes(role);
   const hasAnyRole = (list: AppRole[]) => list.some((r) => roles.includes(r));
 
+  // A sessão/papéis só são considerados "resolvidos" quando:
+  //  - não há usuário (nada a carregar), ou
+  //  - a query terminou (sucesso ou erro).
+  const rolesResolved = !authLoading && (!user || query.isSuccess || query.isError);
+
   return {
     user,
     roles,
@@ -41,6 +46,9 @@ export function useRoles() {
     hasRole,
     hasAnyRole,
     defaultDashboard: defaultDashboardFor(primary),
-    loading: authLoading || query.isLoading,
+    rolesResolved,
+    rolesError: query.isError,
+    loading: authLoading || (!!user && !query.isSuccess && !query.isError),
   };
 }
+
