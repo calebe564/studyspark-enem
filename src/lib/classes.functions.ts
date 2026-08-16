@@ -433,6 +433,86 @@ export const removeMember = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+// -------- Turmas abertas (aluno) --------
+
+// Lista todas as turmas ativas em que o usuário ainda não está matriculado.
+// Turmas são abertas: qualquer aluno pode entrar, sem código e sem limite.
+export const listOpenClasses = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: classes, error } = await supabaseAdmin
+      .from("classes")
+      .select("*")
+      .eq("is_active", true)
+      .order("created_at", { ascending: false });
+    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
+
+    const { data: mine } = await supabaseAdmin
+      .from("class_members")
+      .select("class_id")
+      .eq("user_id", context.userId);
+    const joined = new Set((mine ?? []).map((m) => m.class_id as string));
+
+    const open = (classes ?? []).filter((c) => !joined.has(c.id as string));
+    const ids = open.map((c) => c.id as string);
+
+    const counts = new Map<string, number>();
+    const ownerNames = new Map<string, string | null>();
+    if (ids.length) {
+      const { data: members } = await supabaseAdmin
+        .from("class_members")
+        .select("class_id, role")
+        .in("class_id", ids);
+      members?.forEach((m) => {
+        if (m.role === "student") {
+          counts.set(m.class_id as string, (counts.get(m.class_id as string) ?? 0) + 1);
+        }
+      });
+      const ownerIds = Array.from(new Set(open.map((c) => c.owner_id as string)));
+      const { data: profs } = await supabaseAdmin
+        .from("profiles")
+        .select("id, display_name")
+        .in("id", ownerIds);
+      profs?.forEach((p) => ownerNames.set(p.id as string, (p.display_name as string | null) ?? null));
+    }
+
+    return {
+      classes: open.map((c) => ({
+        ...(c as ClassRow),
+        student_count: counts.get(c.id as string) ?? 0,
+        teacher_name: ownerNames.get(c.owner_id as string) ?? null,
+      })),
+    };
+  });
+
+// Entrada direta por id, sem código de convite e sem limite de alunos.
+export const joinOpenClass = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ class_id: z.string().uuid() }).parse(d))
+  .handler(async ({ data, context }) => {
+    const { data: cls } = await supabaseAdmin
+      .from("classes")
+      .select("id, is_active")
+      .eq("id", data.class_id)
+      .maybeSingle();
+    if (!cls || !cls.is_active) {
+      throw new Response("Turma não encontrada ou inativa.", { status: 404 });
+    }
+    const { error } = await supabaseAdmin
+      .from("class_members")
+      .upsert(
+        {
+          class_id: cls.id,
+          user_id: context.userId,
+          role: "student",
+          joined_via: "link",
+        },
+        { onConflict: "class_id,user_id", ignoreDuplicates: true },
+      );
+    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
+    return { ok: true, class_id: cls.id as string };
+  });
+
 export const leaveClass = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ class_id: z.string().uuid() }).parse(d))
