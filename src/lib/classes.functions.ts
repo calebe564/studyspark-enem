@@ -291,16 +291,8 @@ export const joinClassByInviteCode = createServerFn({ method: "POST" })
     if (!cls || !cls.is_active) {
       throw new Response("Turma não encontrada ou inativa.", { status: 404 });
     }
-    if (cls.max_students) {
-      const { count } = await supabaseAdmin
-        .from("class_members")
-        .select("id", { count: "exact", head: true })
-        .eq("class_id", cls.id as string)
-        .eq("role", "student");
-      if ((count ?? 0) >= (cls.max_students as number)) {
-        throw new Response("Turma cheia.", { status: 409 });
-      }
-    }
+    // Turmas são abertas: sem limite de alunos.
+
     const { data: row, error } = await supabaseAdmin
       .from("class_members")
       .upsert(
