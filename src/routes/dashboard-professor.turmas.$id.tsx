@@ -990,20 +990,12 @@ function SettingsTab({ id }: { id: string }) {
           onChange={(e) => set({ description: e.target.value })}
         />
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <Label>Plano vinculado</Label>
-          <Input value={current.plan_slug} onChange={(e) => set({ plan_slug: e.target.value })} />
-        </div>
-        <div>
-          <Label>Limite de alunos</Label>
-          <Input
-            type="number"
-            min={1}
-            value={current.max_students}
-            onChange={(e) => set({ max_students: e.target.value })}
-          />
-        </div>
+      <div>
+        <Label>Plano vinculado</Label>
+        <Input value={current.plan_slug} onChange={(e) => set({ plan_slug: e.target.value })} />
+        <p className="text-xs text-white/40 mt-1">
+          Turmas são abertas: qualquer aluno pode entrar, sem limite de vagas.
+        </p>
       </div>
       <div className="flex flex-wrap gap-2 pt-2">
         <Button onClick={() => saveM.mutate()} disabled={saveM.isPending || current.name.trim().length < 2}>
