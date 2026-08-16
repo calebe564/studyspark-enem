@@ -947,7 +947,7 @@ function SettingsTab({ id }: { id: string }) {
           subject: current.subject.trim() || null,
           description: current.description.trim() || null,
           plan_slug: current.plan_slug.trim() ? current.plan_slug.trim().toLowerCase() : null,
-          max_students: current.max_students ? Number(current.max_students) : null,
+          max_students: null,
         },
       }),
     onSuccess: () => {
