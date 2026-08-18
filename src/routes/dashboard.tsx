@@ -119,7 +119,7 @@ function Dashboard() {
                 </Badge>
               </div>
               <h1 className="text-2xl md:text-4xl font-display font-bold mb-1">
-                Olá, {user?.user_metadata?.display_name || user?.email?.split("@")[0] || "Estudante"} 👋
+                Olá, {(user?.user_metadata?.display_name || user?.email?.split("@")[0] || "Estudante").trim().split(/\s+/)[0]} 👋
               </h1>
               <p className="opacity-90 mb-4">Nível {plan.level} · meta {plan.targetScore} pts no ENEM</p>
 
