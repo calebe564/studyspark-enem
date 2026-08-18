@@ -131,9 +131,14 @@ export const updateMyTeacherSettings = createServerFn({ method: "POST" })
         social_youtube: data.social_youtube ?? null,
         social_linkedin: data.social_linkedin ?? null,
         preferences: data.preferences,
-        payout: data.payout,
       })
       .eq("user_id", userId);
     if (error) throw error;
+
+    const { error: payoutErr } = await supabase
+      .from("teacher_payout_details")
+      .upsert({ user_id: userId, payout: data.payout }, { onConflict: "user_id" });
+    if (payoutErr) throw payoutErr;
+
     return { ok: true };
   });
