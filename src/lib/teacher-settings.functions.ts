@@ -56,6 +56,14 @@ export const getMyTeacherSettings = createServerFn({ method: "GET" })
       .maybeSingle();
     if (error) throw error;
 
+    // Dados bancários ficam em tabela separada, legível só pelo dono.
+    const { data: payoutRow } = await supabase
+      .from("teacher_payout_details")
+      .select("payout")
+      .eq("user_id", userId)
+      .maybeSingle();
+    const payout = (payoutRow?.payout ?? {}) as TeacherSettings["payout"];
+
     if (!data) {
       // Cria um perfil inicial mínimo se o professor ainda não tiver.
       const base = {
@@ -69,10 +77,11 @@ export const getMyTeacherSettings = createServerFn({ method: "GET" })
         .select("*")
         .single();
       if (createErr) throw createErr;
-      return created as TeacherSettings;
+      return { ...created, payout } as TeacherSettings;
     }
-    return data as TeacherSettings;
+    return { ...data, payout } as TeacherSettings;
   });
+
 
 const settingsSchema = z.object({
   display_name: z.string().trim().min(2).max(120),
