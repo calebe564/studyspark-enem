@@ -3031,6 +3031,27 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_payout_details: {
+        Row: {
+          created_at: string
+          payout: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          payout?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          payout?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       teacher_payouts: {
         Row: {
           amount_cents: number
@@ -3078,7 +3099,6 @@ export type Database = {
           display_name: string
           headline: string | null
           is_featured: boolean
-          payout: Json
           preferences: Json
           ranking_score: number
           rating_count: number
@@ -3102,7 +3122,6 @@ export type Database = {
           display_name: string
           headline?: string | null
           is_featured?: boolean
-          payout?: Json
           preferences?: Json
           ranking_score?: number
           rating_count?: number
@@ -3126,7 +3145,6 @@ export type Database = {
           display_name?: string
           headline?: string | null
           is_featured?: boolean
-          payout?: Json
           preferences?: Json
           ranking_score?: number
           rating_count?: number
