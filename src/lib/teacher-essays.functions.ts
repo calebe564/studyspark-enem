@@ -2,6 +2,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireTeacherRole } from "./teacher-guard.server";
 
 const promptCreateSchema = z.object({
   title: z.string().trim().min(3).max(200),
@@ -91,7 +92,7 @@ export const getPrompt = createServerFn({ method: "GET" })
   });
 
 export const createPrompt = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => promptCreateSchema.parse(d))
   .handler(async ({ data, context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -117,7 +118,7 @@ export const createPrompt = createServerFn({ method: "POST" })
   });
 
 export const updatePrompt = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => promptUpdateSchema.parse(d))
   .handler(async ({ data, context }) => {
     await assertPromptOwner(data.id, context.userId);
@@ -131,7 +132,7 @@ export const updatePrompt = createServerFn({ method: "POST" })
   });
 
 export const deletePrompt = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     await assertPromptOwner(data.id, context.userId);
@@ -178,7 +179,7 @@ async function assertSubmissionForTeacher(submissionId: string, userId: string) 
 }
 
 export const correctSubmission = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => correctSchema.parse(d))
   .handler(async ({ data, context }) => {
     await assertSubmissionForTeacher(data.submission_id, context.userId);

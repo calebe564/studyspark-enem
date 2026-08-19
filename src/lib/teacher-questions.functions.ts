@@ -2,6 +2,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireTeacherRole } from "./teacher-guard.server";
 
 const DIFFICULTIES = ["facil", "media", "dificil"] as const;
 const TYPES = ["multiple_choice", "true_false", "discursive"] as const;
@@ -149,7 +150,7 @@ function toInsertRow(
 }
 
 export const createMyQuestion = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object(baseFields).parse(d))
   .handler(async ({ context, data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -163,7 +164,7 @@ export const createMyQuestion = createServerFn({ method: "POST" })
   });
 
 export const bulkImportMyQuestions = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -186,7 +187,7 @@ export const bulkImportMyQuestions = createServerFn({ method: "POST" })
   });
 
 export const duplicateMyQuestion = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     await assertQuestionOwner(data.id, context.userId);
@@ -214,7 +215,7 @@ export const duplicateMyQuestion = createServerFn({ method: "POST" })
   });
 
 export const updateMyQuestion = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -238,7 +239,7 @@ export const updateMyQuestion = createServerFn({ method: "POST" })
   });
 
 export const setMyQuestionStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({ id: z.string().uuid(), status: z.enum(STATUSES) }).parse(d),
   )
@@ -254,7 +255,7 @@ export const setMyQuestionStatus = createServerFn({ method: "POST" })
   });
 
 export const deleteMyQuestion = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     await assertQuestionOwner(data.id, context.userId);
