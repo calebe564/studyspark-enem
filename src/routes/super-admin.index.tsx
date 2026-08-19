@@ -3,18 +3,46 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useMemo, useState } from "react";
 import {
-  Users, GraduationCap, BookOpen, PlayCircle, DollarSign, FileCheck,
-  Settings, BarChart3, Loader2, AlertTriangle, TrendingUp, Activity,
-  Trash2, Sparkles, ArrowUpRight, Search, Filter, Download,
+  Users,
+  GraduationCap,
+  BookOpen,
+  PlayCircle,
+  DollarSign,
+  FileCheck,
+  Settings,
+  BarChart3,
+  Loader2,
+  AlertTriangle,
+  TrendingUp,
+  Activity,
+  Trash2,
+  Sparkles,
+  ArrowUpRight,
+  Search,
+  Filter,
+  Download,
 } from "lucide-react";
 import {
-  AreaChart, Area, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid,
-  BarChart, Bar, Line, LineChart,
+  AreaChart,
+  Area,
+  ResponsiveContainer,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+  BarChart,
+  Bar,
+  Line,
+  LineChart,
 } from "recharts";
 import { getAdminOverview } from "@/lib/admin-stats.functions";
 import {
-  SaPageHeader, SaKpi, SaCard, SaModuleGrid, SaStatusRow,
-  SaFilterBar, SaTable,
+  SaPageHeader,
+  SaKpi,
+  SaCard,
+  SaModuleGrid,
+  SaFilterBar,
+  SaTable,
 } from "@/components/super-admin/SuperAdminSection";
 
 export const Route = createFileRoute("/super-admin/")({
@@ -29,41 +57,66 @@ function fmtNum(n: number) {
 }
 
 const MODULES = [
-  { title: "Alunos",        description: "Cadastros, papéis e assinaturas.",       to: "/super-admin/alunos",                   icon: <Users className="w-4 h-4" /> },
-  { title: "Professores",   description: "Aprovação e gestão de docentes.",        to: "/super-admin/professores",              icon: <GraduationCap className="w-4 h-4" /> },
-  { title: "Cursos",        description: "Curadoria e publicação do catálogo.",    to: "/super-admin/cursos",                   icon: <BookOpen className="w-4 h-4" /> },
-  { title: "Aulas",         description: "Lives, gravações e on-demand.",          to: "/super-admin/aulas",                    icon: <PlayCircle className="w-4 h-4" /> },
-  { title: "Financeiro",    description: "MRR, planos, pagamentos e Stripe.",      to: "/super-admin/financeiro",               icon: <DollarSign className="w-4 h-4" /> },
-  { title: "Solicitações",  description: "Candidaturas docentes pendentes.",       to: "/super-admin/solicitacoes-professores", icon: <FileCheck className="w-4 h-4" /> },
-  { title: "Exclusões",     description: "Auditoria de remoção de usuários.",      to: "/super-admin/exclusoes-usuarios",       icon: <Trash2 className="w-4 h-4" /> },
-  { title: "Relatórios",    description: "Exportações e métricas globais.",        to: "/super-admin/relatorios",               icon: <BarChart3 className="w-4 h-4" /> },
-  { title: "Configurações", description: "Parâmetros, segurança e IA.",            to: "/super-admin/configuracoes",            icon: <Settings className="w-4 h-4" /> },
+  {
+    title: "Alunos",
+    description: "Cadastros, papéis e assinaturas.",
+    to: "/super-admin/alunos",
+    icon: <Users className="w-4 h-4" />,
+  },
+  {
+    title: "Professores",
+    description: "Aprovação e gestão de docentes.",
+    to: "/super-admin/professores",
+    icon: <GraduationCap className="w-4 h-4" />,
+  },
+  {
+    title: "Cursos",
+    description: "Curadoria e publicação do catálogo.",
+    to: "/super-admin/cursos",
+    icon: <BookOpen className="w-4 h-4" />,
+  },
+  {
+    title: "Aulas",
+    description: "Lives, gravações e on-demand.",
+    to: "/super-admin/aulas",
+    icon: <PlayCircle className="w-4 h-4" />,
+  },
+  {
+    title: "Financeiro",
+    description: "MRR, planos, pagamentos e Stripe.",
+    to: "/super-admin/financeiro",
+    icon: <DollarSign className="w-4 h-4" />,
+  },
+  {
+    title: "Solicitações",
+    description: "Candidaturas docentes pendentes.",
+    to: "/super-admin/solicitacoes-professores",
+    icon: <FileCheck className="w-4 h-4" />,
+  },
+  {
+    title: "Exclusões",
+    description: "Auditoria de remoção de usuários.",
+    to: "/super-admin/exclusoes-usuarios",
+    icon: <Trash2 className="w-4 h-4" />,
+  },
+  {
+    title: "Relatórios",
+    description: "Exportações e métricas globais.",
+    to: "/super-admin/relatorios",
+    icon: <BarChart3 className="w-4 h-4" />,
+  },
+  {
+    title: "Configurações",
+    description: "Parâmetros, segurança e IA.",
+    to: "/super-admin/configuracoes",
+    icon: <Settings className="w-4 h-4" />,
+  },
 ];
 
-/* Mock series para gráficos enquanto a API não retorna histórico */
-function buildSeries(seed: number, days = 30) {
-  const out: { d: string; v: number; n: number }[] = [];
-  let v = 60 + seed * 4;
-  for (let i = days; i >= 0; i--) {
-    v += Math.sin(i / 3 + seed) * 5 + (Math.random() - 0.4) * 6;
-    out.push({
-      d: `D-${i}`,
-      v: Math.max(20, Math.round(v)),
-      n: Math.max(5, Math.round(20 + Math.cos(i / 2) * 8 + Math.random() * 6)),
-    });
-  }
-  return out;
+function fmtPct(n: number) {
+  const sign = n > 0 ? "+" : "";
+  return `${sign}${n.toFixed(1)}%`;
 }
-
-type Activity = { id: string; who: string; action: string; module: string; when: string; status: "ok" | "warn" | "info" };
-const ACTIVITY: Activity[] = [
-  { id: "1", who: "Carla M.",    action: "Aprovou professor",     module: "Pessoas",    when: "há 2 min",  status: "ok" },
-  { id: "2", who: "Sistema",     action: "Sincronizou Stripe",    module: "Financeiro", when: "há 8 min",  status: "info" },
-  { id: "3", who: "Roberto S.",  action: "Editou curso ENEM 360", module: "Catálogo",   when: "há 22 min", status: "info" },
-  { id: "4", who: "Sistema",     action: "Bloqueio por fraude",   module: "Segurança",  when: "há 1 h",    status: "warn" },
-  { id: "5", who: "Ana L.",      action: "Exportou relatório MRR", module: "Relatórios", when: "há 2 h",    status: "info" },
-  { id: "6", who: "Carla M.",    action: "Reembolso processado",  module: "Financeiro", when: "há 3 h",    status: "ok" },
-];
 
 function SuperAdminOverview() {
   const fetchOverview = useServerFn(getAdminOverview);
@@ -76,22 +129,47 @@ function SuperAdminOverview() {
   const [activityFilter, setActivityFilter] = useState("all");
   const [search, setSearch] = useState("");
 
-  const series = useMemo(() => buildSeries(2), []);
-  const seriesUsers = useMemo(() => buildSeries(5), []);
-  const seriesPlans = useMemo(() => [
-    { name: "Free",    v: 4200 },
-    { name: "Premium", v: 1850 },
-    { name: "Pro",     v: 720 },
-    { name: "Equipe",  v: 230 },
-  ], []);
+  const series = useMemo(
+    () => (data?.series.revenueDaily ?? []).map((d) => ({ d: d.day, v: d.count })),
+    [data],
+  );
+  const seriesUsers = useMemo(
+    () => (data?.series.signupsDaily ?? []).map((d) => ({ d: d.day, n: d.count })),
+    [data],
+  );
+  const seriesPlans = useMemo(
+    () => (data?.plans ?? []).map((p) => ({ name: p.plan, v: p.count })),
+    [data],
+  );
+  const recentActivity = useMemo(
+    () =>
+      (data?.recent ?? []).map((r) => ({
+        id: r.id,
+        who: r.display_name || "Novo cadastro",
+        action: "Criou conta na plataforma",
+        module: "Pessoas",
+        when: new Date(r.created_at).toLocaleString("pt-BR", {
+          day: "2-digit",
+          month: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+        status: "info" as "ok" | "warn" | "info",
+      })),
+    [data],
+  );
 
   const filteredActivity = useMemo(() => {
-    return ACTIVITY.filter((a) => {
+    return recentActivity.filter((a) => {
       if (activityFilter !== "all" && a.status !== activityFilter) return false;
-      if (search && !`${a.who} ${a.action} ${a.module}`.toLowerCase().includes(search.toLowerCase())) return false;
+      if (
+        search &&
+        !`${a.who} ${a.action} ${a.module}`.toLowerCase().includes(search.toLowerCase())
+      )
+        return false;
       return true;
     });
-  }, [activityFilter, search]);
+  }, [recentActivity, activityFilter, search]);
 
   return (
     <div className="p-5 sm:p-8 max-w-[1500px] mx-auto">
@@ -100,8 +178,17 @@ function SuperAdminOverview() {
         title="Visão geral da plataforma"
         description="Indicadores consolidados de receita, base de usuários, performance operacional e saúde do sistema. Tudo atualizado em tempo real."
         actions={[
-          { label: "Exportar", to: "/super-admin/relatorios", icon: <Download className="w-3.5 h-3.5" /> },
-          { label: "Configurações", to: "/super-admin/configuracoes", primary: true, icon: <Sparkles className="w-3.5 h-3.5" /> },
+          {
+            label: "Exportar",
+            to: "/super-admin/relatorios",
+            icon: <Download className="w-3.5 h-3.5" />,
+          },
+          {
+            label: "Configurações",
+            to: "/super-admin/configuracoes",
+            primary: true,
+            icon: <Sparkles className="w-3.5 h-3.5" />,
+          },
         ]}
       />
 
@@ -109,7 +196,7 @@ function SuperAdminOverview() {
       <div className="mb-5">
         <SaFilterBar
           filters={[
-            { id: "7d",  label: "7 dias" },
+            { id: "7d", label: "7 dias" },
             { id: "30d", label: "30 dias" },
             { id: "90d", label: "90 dias" },
             { id: "ytd", label: "YTD" },
@@ -151,8 +238,11 @@ function SuperAdminOverview() {
             <SaKpi
               label="MRR estimado"
               value={fmtBRL(data.totals.mrrCents)}
-              delta={{ value: "+12.4%", positive: true }}
-              hint="vs. mês anterior"
+              delta={{
+                value: fmtPct(data.trends.subsGrowthPct),
+                positive: data.trends.subsGrowthPct >= 0,
+              }}
+              hint="vs. período anterior"
               icon={<DollarSign className="w-3.5 h-3.5" />}
               spark={<Spark data={series.slice(-14)} stroke="#38BDF8" />}
               delay={0.05}
@@ -160,16 +250,24 @@ function SuperAdminOverview() {
             <SaKpi
               label="Usuários totais"
               value={fmtNum(data.totals.users)}
-              delta={{ value: "+4.1%", positive: true }}
+              delta={{
+                value: fmtPct(data.trends.usersGrowthPct),
+                positive: data.trends.usersGrowthPct >= 0,
+              }}
               hint="base ativa"
               icon={<Users className="w-3.5 h-3.5" />}
-              spark={<Spark data={seriesUsers.slice(-14)} stroke="#a855f7" />}
-              delay={0.10}
+              spark={
+                <Spark data={seriesUsers.slice(-14).map((s) => ({ v: s.n }))} stroke="#a855f7" />
+              }
+              delay={0.1}
             />
             <SaKpi
               label="Assinaturas ativas"
               value={fmtNum(data.totals.activeSubscriptions)}
-              delta={{ value: "+2.0%", positive: true }}
+              delta={{
+                value: fmtPct(data.trends.retentionPct - 100),
+                positive: data.trends.retentionPct >= 95,
+              }}
               hint="planos pagos"
               icon={<Activity className="w-3.5 h-3.5" />}
               spark={<Spark data={series.slice(-14)} stroke="#2E3EE8" />}
@@ -178,11 +276,16 @@ function SuperAdminOverview() {
             <SaKpi
               label="Novos no período"
               value={fmtNum(data.totals.newUsersInRange)}
-              delta={{ value: "-0.8%", positive: false }}
+              delta={{
+                value: fmtPct(data.trends.subsGrowthPct),
+                positive: data.trends.subsGrowthPct >= 0,
+              }}
               hint="últimos 30 dias"
               icon={<TrendingUp className="w-3.5 h-3.5" />}
-              spark={<Spark data={seriesUsers.slice(-14)} stroke="#f472b6" />}
-              delay={0.20}
+              spark={
+                <Spark data={seriesUsers.slice(-14).map((s) => ({ v: s.n }))} stroke="#f472b6" />
+              }
+              delay={0.2}
             />
           </div>
 
@@ -192,9 +295,7 @@ function SuperAdminOverview() {
               <SaCard
                 title="Receita recorrente"
                 description="MRR consolidado por dia (últimos 30 dias)"
-                actions={
-                  <span className="sa-badge">Em alta</span>
-                }
+                actions={<span className="sa-badge">Em alta</span>}
                 glow
                 delay={0.25}
               >
@@ -203,13 +304,27 @@ function SuperAdminOverview() {
                     <AreaChart data={series} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                       <defs>
                         <linearGradient id="sa-area-1" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%"  stopColor="#a855f7" stopOpacity={0.55} />
+                          <stop offset="0%" stopColor="#a855f7" stopOpacity={0.55} />
                           <stop offset="100%" stopColor="#2E3EE8" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 4" stroke="rgba(148,163,220,0.08)" vertical={false} />
-                      <XAxis dataKey="d" tick={{ fill: "#6f769a", fontSize: 10 }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fill: "#6f769a", fontSize: 10 }} axisLine={false} tickLine={false} width={32} />
+                      <CartesianGrid
+                        strokeDasharray="3 4"
+                        stroke="rgba(148,163,220,0.08)"
+                        vertical={false}
+                      />
+                      <XAxis
+                        dataKey="d"
+                        tick={{ fill: "#6f769a", fontSize: 10 }}
+                        axisLine={false}
+                        tickLine={false}
+                      />
+                      <YAxis
+                        tick={{ fill: "#6f769a", fontSize: 10 }}
+                        axisLine={false}
+                        tickLine={false}
+                        width={32}
+                      />
                       <Tooltip
                         contentStyle={{
                           background: "#0c0f1f",
@@ -219,28 +334,59 @@ function SuperAdminOverview() {
                         }}
                         labelStyle={{ color: "#aab0d0", fontSize: 11 }}
                       />
-                      <Area type="monotone" dataKey="v" stroke="#a855f7" strokeWidth={2} fill="url(#sa-area-1)" />
+                      <Area
+                        type="monotone"
+                        dataKey="v"
+                        stroke="#a855f7"
+                        strokeWidth={2}
+                        fill="url(#sa-area-1)"
+                      />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
               </SaCard>
             </div>
 
-            <SaCard title="Distribuição por plano" description="Assinantes por tier" delay={0.30}>
+            <SaCard title="Distribuição por plano" description="Assinantes por tier" delay={0.3}>
               <div className="h-[260px] -mx-2 -mb-2">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={seriesPlans} layout="vertical" margin={{ top: 5, right: 12, left: 0, bottom: 0 }}>
+                  <BarChart
+                    data={seriesPlans}
+                    layout="vertical"
+                    margin={{ top: 5, right: 12, left: 0, bottom: 0 }}
+                  >
                     <defs>
                       <linearGradient id="sa-bar-1" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%"  stopColor="#2563eb" />
+                        <stop offset="0%" stopColor="#2563eb" />
                         <stop offset="100%" stopColor="#a855f7" />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 4" stroke="rgba(148,163,220,0.08)" horizontal={false} />
-                    <XAxis type="number" tick={{ fill: "#6f769a", fontSize: 10 }} axisLine={false} tickLine={false} />
-                    <YAxis dataKey="name" type="category" tick={{ fill: "#aab0d0", fontSize: 11 }} axisLine={false} tickLine={false} width={62} />
+                    <CartesianGrid
+                      strokeDasharray="3 4"
+                      stroke="rgba(148,163,220,0.08)"
+                      horizontal={false}
+                    />
+                    <XAxis
+                      type="number"
+                      tick={{ fill: "#6f769a", fontSize: 10 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      dataKey="name"
+                      type="category"
+                      tick={{ fill: "#aab0d0", fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                      width={62}
+                    />
                     <Tooltip
-                      contentStyle={{ background: "#0c0f1f", border: "1px solid rgba(148,163,220,0.18)", borderRadius: 10, fontSize: 12 }}
+                      contentStyle={{
+                        background: "#0c0f1f",
+                        border: "1px solid rgba(148,163,220,0.18)",
+                        borderRadius: 10,
+                        fontSize: 12,
+                      }}
                       cursor={{ fill: "rgba(99,102,241,0.06)" }}
                     />
                     <Bar dataKey="v" fill="url(#sa-bar-1)" radius={[0, 6, 6, 0]} />
@@ -259,7 +405,10 @@ function SuperAdminOverview() {
                 padded={false}
                 delay={0.35}
                 actions={
-                  <Link to="/super-admin/relatorios" className="text-[11.5px] font-semibold text-[var(--sa-primary-hover)] flex items-center gap-1 hover:underline">
+                  <Link
+                    to="/super-admin/relatorios"
+                    className="text-[11.5px] font-semibold text-[var(--sa-primary-hover)] flex items-center gap-1 hover:underline"
+                  >
                     Ver tudo <ArrowUpRight className="w-3 h-3" />
                   </Link>
                 }
@@ -267,10 +416,8 @@ function SuperAdminOverview() {
                 <div className="px-5 pt-4 pb-3 flex items-center gap-3 flex-wrap">
                   <SaFilterBar
                     filters={[
-                      { id: "all",  label: "Todos", count: ACTIVITY.length },
-                      { id: "ok",   label: "Sucesso" },
-                      { id: "warn", label: "Atenção" },
-                      { id: "info", label: "Sistema" },
+                      { id: "all", label: "Todos", count: recentActivity.length },
+                      { id: "info", label: "Novos cadastros" },
                     ]}
                     active={activityFilter}
                     onSelect={setActivityFilter}
@@ -294,26 +441,61 @@ function SuperAdminOverview() {
                 <SaTable
                   columns={[
                     {
-                      key: "who", label: "Operador", render: (r) => (
+                      key: "who",
+                      label: "Operador",
+                      render: (r) => (
                         <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-full grid place-items-center text-[10px] font-bold text-white"
-                               style={{ background: "var(--sa-gradient)" }}>
+                          <div
+                            className="w-7 h-7 rounded-full grid place-items-center text-[10px] font-bold text-white"
+                            style={{ background: "var(--sa-gradient)" }}
+                          >
                             {r.who[0]}
                           </div>
                           <span className="font-medium">{r.who}</span>
                         </div>
                       ),
                     },
-                    { key: "action", label: "Ação",   render: (r) => <span className="text-[var(--sa-text)]">{r.action}</span> },
-                    { key: "module", label: "Módulo", render: (r) => <span className="sa-mono text-[12px] text-[var(--sa-text-muted)]">{r.module}</span> },
                     {
-                      key: "status", label: "Status", render: (r) => {
-                        const cls = r.status === "ok" ? "sa-badge-success" : r.status === "warn" ? "sa-badge-warn" : "";
-                        const txt = r.status === "ok" ? "Sucesso" : r.status === "warn" ? "Atenção" : "Sistema";
+                      key: "action",
+                      label: "Ação",
+                      render: (r) => <span className="text-[var(--sa-text)]">{r.action}</span>,
+                    },
+                    {
+                      key: "module",
+                      label: "Módulo",
+                      render: (r) => (
+                        <span className="sa-mono text-[12px] text-[var(--sa-text-muted)]">
+                          {r.module}
+                        </span>
+                      ),
+                    },
+                    {
+                      key: "status",
+                      label: "Tipo",
+                      render: (r) => {
+                        const cls =
+                          r.status === "ok"
+                            ? "sa-badge-success"
+                            : r.status === "warn"
+                              ? "sa-badge-warn"
+                              : "";
+                        const txt =
+                          r.status === "ok"
+                            ? "Sucesso"
+                            : r.status === "warn"
+                              ? "Atenção"
+                              : "Novo cadastro";
                         return <span className={`sa-badge ${cls}`}>{txt}</span>;
                       },
                     },
-                    { key: "when",  label: "Quando", align: "right", render: (r) => <span className="text-[var(--sa-text-soft)] text-[12px]">{r.when}</span> },
+                    {
+                      key: "when",
+                      label: "Quando",
+                      align: "right",
+                      render: (r) => (
+                        <span className="text-[var(--sa-text-soft)] text-[12px]">{r.when}</span>
+                      ),
+                    },
                   ]}
                   rows={filteredActivity}
                   empty="Nenhum evento corresponde ao filtro."
@@ -322,14 +504,15 @@ function SuperAdminOverview() {
             </div>
 
             <div className="space-y-4">
-              <SaCard title="Saúde do sistema" description="Serviços críticos monitorados" padded={false} delay={0.40}>
-                <div>
-                  <SaStatusRow label="API de pagamentos" status="ok" />
-                  <SaStatusRow label="Banco de dados"    status="ok" />
-                  <SaStatusRow label="Autenticação"      status="ok" />
-                  <SaStatusRow label="Storage de mídia"  status="ok" />
-                  <SaStatusRow label="IA Gateway"        status="ok" />
-                  <SaStatusRow label="Webhooks Stripe"   status="ok" />
+              <SaCard
+                title="Saúde do sistema"
+                description="Monitoramento de serviços críticos"
+                padded={false}
+                delay={0.4}
+              >
+                <div className="px-5 py-4 text-[12px] text-[var(--sa-text-soft)]">
+                  Monitoramento automático de serviços (pagamentos, banco de dados, autenticação,
+                  storage) ainda não está integrado. Em breve.
                 </div>
               </SaCard>
 
@@ -337,13 +520,28 @@ function SuperAdminOverview() {
                 <div className="h-[140px] -mx-2 -mb-2">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={seriesUsers} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 4" stroke="rgba(148,163,220,0.08)" vertical={false} />
+                      <CartesianGrid
+                        strokeDasharray="3 4"
+                        stroke="rgba(148,163,220,0.08)"
+                        vertical={false}
+                      />
                       <XAxis dataKey="d" hide />
                       <YAxis hide />
                       <Tooltip
-                        contentStyle={{ background: "#0c0f1f", border: "1px solid rgba(148,163,220,0.18)", borderRadius: 10, fontSize: 12 }}
+                        contentStyle={{
+                          background: "#0c0f1f",
+                          border: "1px solid rgba(148,163,220,0.18)",
+                          borderRadius: 10,
+                          fontSize: 12,
+                        }}
                       />
-                      <Line type="monotone" dataKey="n" stroke="#38BDF8" strokeWidth={2} dot={false} />
+                      <Line
+                        type="monotone"
+                        dataKey="n"
+                        stroke="#38BDF8"
+                        strokeWidth={2}
+                        dot={false}
+                      />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -352,7 +550,11 @@ function SuperAdminOverview() {
           </div>
 
           {/* === Modules === */}
-          <SaCard title="Módulos administrativos" description="Atalhos para todas as áreas operacionais" delay={0.5}>
+          <SaCard
+            title="Módulos administrativos"
+            description="Atalhos para todas as áreas operacionais"
+            delay={0.5}
+          >
             <SaModuleGrid items={MODULES} />
           </SaCard>
         </>
