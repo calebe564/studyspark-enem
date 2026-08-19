@@ -34,9 +34,7 @@ async function assertCourseOwner(courseId: string, userId: string) {
       .from("user_roles")
       .select("role")
       .eq("user_id", userId);
-    const isAdmin = (roles ?? []).some((r) =>
-      ["admin", "super_admin"].includes(r.role as string),
-    );
+    const isAdmin = (roles ?? []).some((r) => ["admin", "super_admin"].includes(r.role as string));
     if (!isAdmin) throw new Response("Sem permissão", { status: 403 });
   }
 }
@@ -114,6 +112,7 @@ export const createMyCourse = createServerFn({ method: "POST" })
       .object({
         title: z.string().trim().min(2).max(160),
         subject: z.string().trim().min(2).max(80),
+        area: z.enum(["matematica", "linguagens", "humanas", "natureza", "redacao"]).optional(),
         level: z.enum(["iniciante", "intermediario", "avancado"]).default("iniciante"),
         description: z.string().trim().max(4000).optional(),
         is_free: z.boolean().default(true),
@@ -142,6 +141,7 @@ export const createMyCourse = createServerFn({ method: "POST" })
         slug,
         title: data.title,
         subject: data.subject,
+        area: data.area ?? null,
         level: data.level,
         description: data.description ?? null,
         is_free: data.is_free,
@@ -164,6 +164,10 @@ export const updateMyCourse = createServerFn({ method: "POST" })
         subtitle: z.string().trim().max(200).optional().nullable(),
         description: z.string().trim().max(8000).optional().nullable(),
         subject: z.string().trim().max(80).optional(),
+        area: z
+          .enum(["matematica", "linguagens", "humanas", "natureza", "redacao"])
+          .optional()
+          .nullable(),
         level: z.enum(["iniciante", "intermediario", "avancado"]).optional(),
       })
       .parse(d),
@@ -275,10 +279,7 @@ export const deleteMyModule = createServerFn({ method: "POST" })
       .maybeSingle();
     if (!mod) throw new Response("Módulo não encontrado", { status: 404 });
     await assertCourseOwner(mod.course_id, context.userId);
-    const { error } = await supabaseAdmin
-      .from("course_modules")
-      .delete()
-      .eq("id", data.id);
+    const { error } = await supabaseAdmin.from("course_modules").delete().eq("id", data.id);
     if (error) throw new Response(error.message, { status: 500 });
     return { ok: true };
   });
@@ -365,10 +366,7 @@ export const deleteMyLesson = createServerFn({ method: "POST" })
       .maybeSingle();
     if (!l) throw new Response("Aula não encontrada", { status: 404 });
     await assertCourseOwner(l.course_id, context.userId);
-    const { error } = await supabaseAdmin
-      .from("course_lessons")
-      .delete()
-      .eq("id", data.id);
+    const { error } = await supabaseAdmin.from("course_lessons").delete().eq("id", data.id);
     if (error) throw new Response(error.message, { status: 500 });
     return { ok: true };
   });
@@ -476,9 +474,21 @@ export const duplicateMyCourse = createServerFn({ method: "POST" })
     if (insErr) throw new Response(insErr.message, { status: 500 });
 
     const [{ data: modules }, { data: lessons }, { data: materials }] = await Promise.all([
-      supabaseAdmin.from("course_modules").select("*").eq("course_id", data.id).order("order_index"),
-      supabaseAdmin.from("course_lessons").select("*").eq("course_id", data.id).order("order_index"),
-      supabaseAdmin.from("course_materials").select("*").eq("course_id", data.id).order("order_index"),
+      supabaseAdmin
+        .from("course_modules")
+        .select("*")
+        .eq("course_id", data.id)
+        .order("order_index"),
+      supabaseAdmin
+        .from("course_lessons")
+        .select("*")
+        .eq("course_id", data.id)
+        .order("order_index"),
+      supabaseAdmin
+        .from("course_materials")
+        .select("*")
+        .eq("course_id", data.id)
+        .order("order_index"),
     ]);
 
     const moduleMap = new Map<string, string>();

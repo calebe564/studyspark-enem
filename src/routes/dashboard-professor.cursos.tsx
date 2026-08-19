@@ -3,7 +3,16 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { BookOpen, Plus, Search, Archive, CheckCircle2, Clock, Trash2, ArrowRight } from "lucide-react";
+import {
+  BookOpen,
+  Plus,
+  Search,
+  Archive,
+  CheckCircle2,
+  Clock,
+  Trash2,
+  ArrowRight,
+} from "lucide-react";
 import { RoleGuard } from "@/components/RoleGuard";
 import { TeacherLayout } from "@/components/layouts/TeacherLayout";
 import { Button } from "@/components/ui/button";
@@ -42,6 +51,7 @@ type Course = {
   id: string;
   title: string;
   subject: string;
+  area: string | null;
   level: string;
   status: string;
   is_free: boolean;
@@ -133,10 +143,28 @@ function EmptyState() {
   );
 }
 
+const AREA_LABEL: Record<string, string> = {
+  matematica: "Matemática",
+  linguagens: "Linguagens",
+  humanas: "Humanas",
+  natureza: "Natureza",
+  redacao: "Redação",
+};
+
 function statusBadge(s: string) {
-  if (s === "published") return { label: "Publicado", cls: "bg-emerald-400/15 text-emerald-300 border-emerald-400/30", icon: CheckCircle2 };
-  if (s === "archived") return { label: "Arquivado", cls: "bg-white/10 text-white/60 border-white/20", icon: Archive };
-  return { label: "Rascunho", cls: "bg-amber-400/15 text-amber-300 border-amber-400/30", icon: Clock };
+  if (s === "published")
+    return {
+      label: "Publicado",
+      cls: "bg-emerald-400/15 text-emerald-300 border-emerald-400/30",
+      icon: CheckCircle2,
+    };
+  if (s === "archived")
+    return { label: "Arquivado", cls: "bg-white/10 text-white/60 border-white/20", icon: Archive };
+  return {
+    label: "Rascunho",
+    cls: "bg-amber-400/15 text-amber-300 border-amber-400/30",
+    icon: Clock,
+  };
 }
 
 function CourseCard({ c }: { c: Course }) {
@@ -166,7 +194,14 @@ function CourseCard({ c }: { c: Course }) {
     <article className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] transition-colors flex flex-col gap-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-xs text-white/40 uppercase tracking-wider">{c.subject}</div>
+          <div className="text-xs text-white/40 uppercase tracking-wider flex items-center gap-1.5">
+            {c.subject}
+            {c.area && (
+              <span className="px-1.5 py-0.5 rounded bg-primary/15 text-primary normal-case tracking-normal text-[10px]">
+                {AREA_LABEL[c.area] ?? c.area}
+              </span>
+            )}
+          </div>
           <h3 className="font-semibold truncate mt-0.5">{c.title}</h3>
         </div>
         <Badge variant="outline" className={`shrink-0 ${badge.cls}`}>
@@ -228,17 +263,24 @@ function CreateCourseDialog() {
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [subject, setSubject] = useState("");
+  const [area, setArea] = useState<
+    "matematica" | "linguagens" | "humanas" | "natureza" | "redacao" | "none"
+  >("none");
   const [level, setLevel] = useState<"iniciante" | "intermediario" | "avancado">("iniciante");
   const create = useServerFn(createMyCourse);
   const qc = useQueryClient();
   const mut = useMutation({
-    mutationFn: () => create({ data: { title, subject, level, is_free: true } }),
+    mutationFn: () =>
+      create({
+        data: { title, subject, area: area === "none" ? undefined : area, level, is_free: true },
+      }),
     onSuccess: () => {
       toast.success("Curso criado");
       qc.invalidateQueries({ queryKey: ["my-courses"] });
       setOpen(false);
       setTitle("");
       setSubject("");
+      setArea("none");
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -257,11 +299,38 @@ function CreateCourseDialog() {
         <div className="space-y-3">
           <div>
             <label className="text-xs text-white/60">Título</label>
-            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Redação nota 1000" />
+            <Input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Redação nota 1000"
+            />
           </div>
           <div>
             <label className="text-xs text-white/60">Matéria</label>
-            <Input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Redação" />
+            <Input
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              placeholder="Redação"
+            />
+          </div>
+          <div>
+            <label className="text-xs text-white/60">Área do ENEM</label>
+            <Select value={area} onValueChange={(v) => setArea(v as typeof area)}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">Não vincular a uma área</SelectItem>
+                <SelectItem value="matematica">Matemática</SelectItem>
+                <SelectItem value="linguagens">Linguagens</SelectItem>
+                <SelectItem value="humanas">Ciências Humanas</SelectItem>
+                <SelectItem value="natureza">Ciências da Natureza</SelectItem>
+                <SelectItem value="redacao">Redação</SelectItem>
+              </SelectContent>
+            </Select>
+            <p className="text-[11px] text-white/40 mt-1">
+              Usado para recomendar esta aula aos alunos com base no teste de nível.
+            </p>
           </div>
           <div>
             <label className="text-xs text-white/60">Nível</label>
