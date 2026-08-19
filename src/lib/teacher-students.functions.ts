@@ -1,5 +1,5 @@
 /**
- * Alunos do professor — agrega membros das turmas do professor com
+ * Alunos do professor - agrega membros das turmas do professor com
  * progresso, plano e atividade. Somente leitura.
  */
 import { createServerFn } from "@tanstack/react-start";

@@ -85,7 +85,7 @@ export function FreeTrialOverlay() {
     return () => { document.body.style.overflow = prev; };
   }, [shouldBlock]);
 
-  // Telemetria de visualização — inclui papel/rota para diagnosticar bloqueios
+  // Telemetria de visualização - inclui papel/rota para diagnosticar bloqueios
   // indevidos rapidamente via `funnel_events` (event=free_trial_expired_blocked).
   useEffect(() => {
     if (!shouldBlock) return;

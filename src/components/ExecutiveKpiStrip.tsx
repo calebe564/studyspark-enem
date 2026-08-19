@@ -77,7 +77,7 @@ export function ExecutiveKpiStrip({ data }: { data: AdminOverview | undefined })
         },
       ];
     }
-    // CMO framing — funil e aquisição
+    // CMO framing - funil e aquisição
     const signups = data.totals.newUsersInRange;
     const subs = data.totals.newSubsInRange;
     const convRate = signups > 0 ? (subs / signups) * 100 : 0;

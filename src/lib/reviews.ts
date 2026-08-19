@@ -3,7 +3,7 @@ import { AREAS, type AreaKey, type StudyPlan } from "@/lib/studyPlan";
 export const REVIEW_KEY = "be:reviews:v1";
 export const REVIEW_NOTIF_KEY = "be:reviews:lastnotif";
 
-// Spaced repetition intervals (days) — 24h, 7d, 30d, then graduated
+// Spaced repetition intervals (days) - 24h, 7d, 30d, then graduated
 export const INTERVALS = [1, 7, 30, 90] as const;
 
 export type ReviewStage = 0 | 1 | 2 | 3 | 4; // 0 = nunca revisado; 4 = dominado
@@ -33,19 +33,19 @@ const TOPIC_BANK: Record<AreaKey, string[]> = {
     "Figuras de linguagem",
     "Coesão e coerência",
     "Funções da linguagem",
-    "Redação — argumentação",
+    "Redação - argumentação",
     "Variação linguística",
   ],
   humanas: [
     "Brasil República",
     "Geopolítica mundial",
     "Filosofia clássica",
-    "Sociologia — movimentos",
+    "Sociologia - movimentos",
     "Atualidades ENEM",
     "Cartografia",
   ],
   natureza: [
-    "Mecânica — cinemática",
+    "Mecânica - cinemática",
     "Eletromagnetismo",
     "Química orgânica",
     "Genética mendeliana",

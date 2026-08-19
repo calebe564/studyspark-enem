@@ -1,5 +1,5 @@
 /**
- * Analytics do professor (PROVAZ) — Etapa 6.
+ * Analytics do professor (PROVAZ) - Etapa 6.
  *
  * Métricas escopadas ao professor autenticado (RLS + filtros explícitos).
  * Usa apenas tabelas existentes: courses, course_lessons, teacher_exams,

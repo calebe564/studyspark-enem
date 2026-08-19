@@ -57,7 +57,7 @@ export function XpLevelCard() {
       toast.success(`⚡ Nível ${level} alcançado!`, {
         description: tierChanged
           ? `Você agora é ${newTier.badge} ${newTier.name}! ${newTier.perk}`
-          : `Continue assim — faltam ${TIERS[TIERS.findIndex(t => t.key === newTier.key) + 1]?.minLevel ? TIERS[TIERS.findIndex(t => t.key === newTier.key) + 1].minLevel - level : 0} níveis para a próxima patente.`,
+          : `Continue assim - faltam ${TIERS[TIERS.findIndex(t => t.key === newTier.key) + 1]?.minLevel ? TIERS[TIERS.findIndex(t => t.key === newTier.key) + 1].minLevel - level : 0} níveis para a próxima patente.`,
         duration: 6000,
       });
 

@@ -30,7 +30,7 @@ function formatPeriodRange(period: Period) {
   const start = new Date();
   start.setDate(end.getDate() - PERIOD_META[period].days);
   const fmt = (d: Date) => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
-  return `${fmt(start)} — ${fmt(end)}`;
+  return `${fmt(start)} - ${fmt(end)}`;
 }
 
 export function generateGuardianReport(student: ReportStudent, period: Period) {
@@ -41,7 +41,7 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   const meta = PERIOD_META[period];
   const range = formatPeriodRange(period);
 
-  // Brand header — PROVAZ identity
+  // Brand header - PROVAZ identity
   doc.setFillColor(15, 23, 42);
   doc.rect(0, 0, W, 90, "F");
   // Accent bar: Royal Blue (PROVAZ)
@@ -233,7 +233,7 @@ export function generateGuardianReport(student: ReportStudent, period: Period) {
   else insights.push(`• Frequência de ${student.frequency}% dentro do esperado.`);
   if (student.performanceTrend >= 0) insights.push(`• Pontuação em alta (+${student.performanceTrend} pts). Manter o ritmo.`);
   else insights.push(`• Queda de ${Math.abs(student.performanceTrend)} pts no último simulado. Revisar pontos fracos.`);
-  if (student.streak >= 7) insights.push(`• Streak de ${student.streak} dias — constância exemplar.`);
+  if (student.streak >= 7) insights.push(`• Streak de ${student.streak} dias - constância exemplar.`);
   if (pct < 60) insights.push(`• Meta de questões em risco (${pct}%). Sugerir blocos de 30 min/dia.`);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);

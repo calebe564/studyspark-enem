@@ -403,8 +403,8 @@ export const reviewTeacherApplication = createServerFn({ method: "POST" })
         if (email) {
           try {
             const subject = isApproved
-              ? "Sua candidatura foi aprovada — PROVAZ"
-              : "Atualização sobre sua candidatura — PROVAZ";
+              ? "Sua candidatura foi aprovada - PROVAZ"
+              : "Atualização sobre sua candidatura - PROVAZ";
             const html = isApproved
               ? `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0F172A">
                   <h1 style="color:#10B981;margin:0 0 12px">Parabéns, ${firstName}! 🎉</h1>
@@ -514,7 +514,7 @@ export const requestApplicationCorrection = createServerFn({ method: "POST" })
           },
           body: JSON.stringify({
             to: email,
-            subject: "Correção solicitada na sua candidatura — PROVAZ",
+            subject: "Correção solicitada na sua candidatura - PROVAZ",
             html,
           }),
         }).catch((e) => console.warn("[teacher-correction] email send failed", e));

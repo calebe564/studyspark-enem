@@ -19,7 +19,7 @@ import { useAuth } from "@/hooks/useAuth";
 export const Route = createFileRoute("/ranking")({
   head: () => ({
     meta: [
-      { title: "Ranking ao vivo — PROVAZ" },
+      { title: "Ranking ao vivo - PROVAZ" },
       { name: "description", content: "Competição gamer premium: rankings global, semanal, mensal e por matéria. Quem estuda mais, sobe mais." },
     ],
   }),
@@ -116,7 +116,7 @@ function RankingPage() {
 
             {/* My rank card */}
             <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-5 min-w-[240px] border border-white/20 shadow-xl">
-              <div className="text-[10px] uppercase tracking-widest opacity-80 mb-1">Sua posição — {meta.label}</div>
+              <div className="text-[10px] uppercase tracking-widest opacity-80 mb-1">Sua posição - {meta.label}</div>
               <div className="flex items-baseline gap-2">
                 <span className="text-6xl font-display font-bold tabular-nums">
                   {me?.rank ? `#${me.rank}` : "—"}
@@ -125,7 +125,7 @@ function RankingPage() {
               </div>
               <div className="text-xs opacity-90 mt-3 flex items-center gap-1.5">
                 <Zap className="w-3.5 h-3.5" />
-                {me?.xp ? `${me.xp.toLocaleString("pt-BR")} XP` : "0 XP — comece agora"}
+                {me?.xp ? `${me.xp.toLocaleString("pt-BR")} XP` : "0 XP - comece agora"}
               </div>
             </div>
           </div>
@@ -191,7 +191,7 @@ function RankingPage() {
           <Card className="p-10 text-center">
             <Trophy className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
             <p className="font-semibold mb-1">Ranking ainda vazio</p>
-            <p className="text-sm text-muted-foreground">Seja o primeiro a aparecer aqui — complete uma missão para entrar.</p>
+            <p className="text-sm text-muted-foreground">Seja o primeiro a aparecer aqui - complete uma missão para entrar.</p>
           </Card>
         ) : (
           <Podium top3={top3} gradient={meta.gradient} suffix={meta.suffix} />

@@ -29,7 +29,7 @@ const yesterdayStr = () => {
 const MOTIVATIONAL = [
   "Você está construindo um hábito vencedor. Não pare hoje.",
   "Quem estuda todo dia, passa. Simples assim.",
-  "Cada dia conta. O ENEM se aproxima — e você também.",
+  "Cada dia conta. O ENEM se aproxima - e você também.",
   "Disciplina supera motivação. E você está sendo disciplinado.",
   "Seu eu do futuro está agradecendo agora.",
   "Pequenos passos diários viram aprovação.",

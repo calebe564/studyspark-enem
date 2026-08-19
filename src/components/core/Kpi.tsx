@@ -14,7 +14,7 @@ export interface KpiProps {
 
 /**
  * KPI unificado. Tipografia tabular, contraste AA, sem gradientes
- * agressivos — pronto para dashboards executivos e módulos do professor.
+ * agressivos - pronto para dashboards executivos e módulos do professor.
  */
 export function Kpi({
   label,

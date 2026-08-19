@@ -113,7 +113,7 @@ function AdminLogin() {
             <span className="bg-gradient-to-r from-fuchsia-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">comanda a aprovação.</span>
           </h1>
           <p className="text-white/50 text-base leading-relaxed mb-10">
-            Console administrativo do PROVAZ. Controle total da plataforma — usuários, financeiro, conteúdo, IA, simulados e comunidade em um único lugar.
+            Console administrativo do PROVAZ. Controle total da plataforma - usuários, financeiro, conteúdo, IA, simulados e comunidade em um único lugar.
           </p>
           <div className="grid grid-cols-2 gap-3">
             {[

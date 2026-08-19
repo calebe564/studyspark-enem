@@ -1,8 +1,8 @@
 /**
- * Onda 2 — Componentes core unificados PROVAZ.
+ * Onda 2 - Componentes core unificados PROVAZ.
  *
  * Primitives baseados nos tokens da Onda 1 (src/styles.css).
- * Adoção incremental — não substituem componentes existentes de forma
+ * Adoção incremental - não substituem componentes existentes de forma
  * automática, apenas oferecem uma base coerente para novos módulos e
  * refatorações posteriores. Não alteram nenhuma funcionalidade.
  */

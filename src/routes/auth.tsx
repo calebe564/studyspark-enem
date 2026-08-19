@@ -40,7 +40,7 @@ export const Route = createFileRoute("/auth")({
   }),
   head: () => ({
     meta: [
-      { title: "Entrar — PROVAZ" },
+      { title: "Entrar - PROVAZ" },
       { name: "description", content: "Entre para salvar seu plano de estudos personalizado." },
     ],
   }),
@@ -173,7 +173,7 @@ function AuthPage() {
 
   const google = async () => {
     // Sempre volta para /auth (rota pública), que hidrata a sessão e então
-    // encaminha para o painel correto — nunca para a landing.
+    // encaminha para o painel correto - nunca para a landing.
     const redirectUri = `${window.location.origin}/auth?redirect=${encodeURIComponent(
       safeRedirect ?? "/dashboard",
     )}`;

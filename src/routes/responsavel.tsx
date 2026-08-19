@@ -125,7 +125,7 @@ function ResponsavelPage() {
             Acompanhe os estudos com clareza
           </h1>
           <p className="mt-2 text-muted-foreground max-w-2xl">
-            Frequência, desempenho, simulados e metas — tudo em um painel simples e confiável, com relatórios automáticos e alertas inteligentes.
+            Frequência, desempenho, simulados e metas - tudo em um painel simples e confiável, com relatórios automáticos e alertas inteligentes.
           </p>
 
           {/* Student switcher */}

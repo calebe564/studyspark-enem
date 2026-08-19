@@ -13,7 +13,7 @@ export interface FieldProps {
 
 /**
  * Wrapper de campo de formulário unificado.
- * Não substitui o `Form` do shadcn — encapsula label + hint + erro
+ * Não substitui o `Form` do shadcn - encapsula label + hint + erro
  * com espaçamento e tipografia consistentes.
  */
 export function Field({

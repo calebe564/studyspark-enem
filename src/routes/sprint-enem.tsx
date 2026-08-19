@@ -11,9 +11,9 @@ import {
 export const Route = createFileRoute("/sprint-enem")({
   head: () => ({
     meta: [
-      { title: "Sprint ENEM — Últimos 30 Dias | PROVAZ" },
+      { title: "Sprint ENEM - Últimos 30 Dias | PROVAZ" },
       { name: "description", content: "Modo intensivo de preparação final para o ENEM: cronograma extremo, revisões prioritárias e simulados frequentes nos últimos 30 dias." },
-      { property: "og:title", content: "Sprint ENEM — Últimos 30 Dias" },
+      { property: "og:title", content: "Sprint ENEM - Últimos 30 Dias" },
       { property: "og:description", content: "Preparação intensiva final para o ENEM em 30 dias." },
     ],
   }),
@@ -37,32 +37,32 @@ const PHASES: Array<{ range: [number, number]; phase: DayPlan["phase"]; color: s
 ];
 
 const FOCI = [
-  "Matemática — Funções e Estatística",
-  "Linguagens — Interpretação e Figuras",
-  "Ciências Humanas — Brasil República",
-  "Ciências da Natureza — Ecologia e Genética",
-  "Redação — Repertório sociocultural",
-  "Matemática — Geometria Plana e Espacial",
-  "Linguagens — Literatura Brasileira",
-  "Humanas — Geopolítica e Globalização",
-  "Natureza — Mecânica e Termodinâmica",
-  "Redação — Tese e Argumentação",
+  "Matemática - Funções e Estatística",
+  "Linguagens - Interpretação e Figuras",
+  "Ciências Humanas - Brasil República",
+  "Ciências da Natureza - Ecologia e Genética",
+  "Redação - Repertório sociocultural",
+  "Matemática - Geometria Plana e Espacial",
+  "Linguagens - Literatura Brasileira",
+  "Humanas - Geopolítica e Globalização",
+  "Natureza - Mecânica e Termodinâmica",
+  "Redação - Tese e Argumentação",
   "Simulado completo dia 1 (LC + CH)",
-  "Correção e revisão de erros — Simulado 1",
+  "Correção e revisão de erros - Simulado 1",
   "Simulado completo dia 2 (CN + MT)",
-  "Correção e revisão de erros — Simulado 2",
+  "Correção e revisão de erros - Simulado 2",
   "Simulado oficial INEP 2023",
   "Correção INEP + redação cronometrada",
   "Simulado oficial INEP 2022",
   "Correção INEP + revisão de fórmulas",
-  "Simulado misto — questões 91 a 180",
+  "Simulado misto - questões 91 a 180",
   "Análise de gabarito + plano fino",
   "Pontos fracos: Matemática (top 5)",
   "Pontos fracos: Ciências da Natureza",
   "Resumos Linguagens + Redação tema atual",
   "Resumos Humanas + atualidades",
-  "Flashcards finais — fórmulas e datas",
-  "Treino de tempo — 90 questões em 4h",
+  "Flashcards finais - fórmulas e datas",
+  "Treino de tempo - 90 questões em 4h",
   "Mapa mental geral + redação modelo",
   "Revisão leve + sono regulado",
   "Checklist do dia da prova + leitura calma",
@@ -191,7 +191,7 @@ function SprintEnemPage() {
             Últimos <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-orange-500 to-amber-400">30 Dias</span> para o ENEM
           </h1>
           <p className="mt-3 text-muted-foreground max-w-2xl">
-            Cronograma extremo, revisões prioritárias e simulados frequentes. Cada minuto conta — execute o plano e vá para a prova confiante.
+            Cronograma extremo, revisões prioritárias e simulados frequentes. Cada minuto conta - execute o plano e vá para a prova confiante.
           </p>
 
           {/* Countdown */}
@@ -272,7 +272,7 @@ function SprintEnemPage() {
                     Plano do dia · {todayPlan.phase}
                   </div>
                   <h2 className="font-display text-2xl font-bold mt-1">
-                    Dia {todayPlan.day} — {todayPlan.focus}
+                    Dia {todayPlan.day} - {todayPlan.focus}
                   </h2>
                 </div>
                 <div className="flex items-center gap-2">
@@ -447,7 +447,7 @@ function SprintEnemPage() {
               <h3 className="font-display text-lg font-bold">Mentalidade Sprint</h3>
             </div>
             <p className="text-sm text-muted-foreground">
-              "Não é o tempo que falta — é o foco. Em 30 dias você consolida, não aprende do zero. Execute o plano, descanse o suficiente e vá inteiro."
+              "Não é o tempo que falta - é o foco. Em 30 dias você consolida, não aprende do zero. Execute o plano, descanse o suficiente e vá inteiro."
             </p>
             <Button asChild size="sm" className="mt-4 w-full bg-gradient-to-r from-rose-600 to-orange-500">
               <Link to="/foco"><Timer className="w-4 h-4 mr-1" /> Entrar em Modo Foco</Link>

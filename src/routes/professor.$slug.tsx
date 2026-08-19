@@ -15,7 +15,7 @@ import { getTeacherBySlug, type Course } from "@/lib/marketplace.functions";
 export const Route = createFileRoute("/professor/$slug")({
   head: () => ({
     meta: [
-      { title: "Professor — PROVAZ" },
+      { title: "Professor - PROVAZ" },
       { name: "description", content: "Perfil público do professor: bio, cursos, avaliações e selos." },
     ],
   }),

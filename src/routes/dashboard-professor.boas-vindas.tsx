@@ -41,7 +41,7 @@ const STEPS: Step[] = [
     id: "profile",
     title: "Complete seu perfil público",
     description:
-      "Adicione foto, bio curta e suas especialidades — é o que os alunos veem antes de entrar na sua turma.",
+      "Adicione foto, bio curta e suas especialidades - é o que os alunos veem antes de entrar na sua turma.",
     icon: UserCog,
     to: "/dashboard-professor",
     cta: "Editar perfil",

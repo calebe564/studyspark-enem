@@ -52,7 +52,7 @@ export const Route = createFileRoute("/simulados")({
       <PremiumGate
         context="Simulados ENEM"
         title="Simulados completos são Premium"
-        description="Faça simulados estilo ENEM com cronômetro real, cálculo TRI e análise detalhada — exclusivo do plano Premium."
+        description="Faça simulados estilo ENEM com cronômetro real, cálculo TRI e análise detalhada - exclusivo do plano Premium."
         source="simulados"
       >
         <SimuladosPage />
@@ -61,7 +61,7 @@ export const Route = createFileRoute("/simulados")({
   ),
   head: () => ({
     meta: [
-      { title: "Simulados ENEM — PROVAZ" },
+      { title: "Simulados ENEM - PROVAZ" },
       { name: "description", content: "Faça simulados estilo ENEM com cronômetro real, cálculo TRI e análise detalhada." },
     ],
   }),
@@ -153,7 +153,7 @@ function SimuladosPage() {
     }
   }
 
-  // Timer — depends on finishExam (declared above)
+  // Timer - depends on finishExam (declared above)
   useEffect(() => {
     if (stage !== "exam" || paused) return;
     timerRef.current = window.setInterval(() => {

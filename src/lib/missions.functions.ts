@@ -1,4 +1,4 @@
-// Zuri Missions — Eventos sazonais + missões personalizadas + ranking.
+// Zuri Missions - Eventos sazonais + missões personalizadas + ranking.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";

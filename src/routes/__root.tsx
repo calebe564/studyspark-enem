@@ -57,15 +57,15 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PROVAZ — Estude com estratégia. Evolua. Passe." },
+      { title: "PROVAZ - Estude com estratégia. Evolua. Passe." },
       { name: "description", content: "PROVAZ: plataforma premium para ENEM, vestibulares e concursos. Plano personalizado por IA, simulados e ranking." },
       { name: "author", content: "PROVAZ" },
-      { property: "og:title", content: "PROVAZ — Estude com estratégia. Evolua. Passe." },
+      { property: "og:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe." },
       { property: "og:description", content: "Plataforma premium para ENEM, vestibulares e concursos. Estratégia, evolução e aprovação." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@PROVAZ" },
-      { name: "twitter:title", content: "PROVAZ — Estude com estratégia. Evolua. Passe." },
+      { name: "twitter:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe." },
       { name: "twitter:description", content: "Plataforma premium para ENEM, vestibulares e concursos." },
     ],
     links: [
@@ -73,7 +73,7 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/png", href: "/provaz-favicon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/provaz-favicon.png" },
-      // Preload das fontes críticas do hero (Sora 700 — headline H1 = LCP; Inter 400 — body).
+      // Preload das fontes críticas do hero (Sora 700 - headline H1 = LCP; Inter 400 - body).
       // fetchpriority="high" prioriza a fonte do LCP no Mobile, reduzindo o tempo até render do texto.
       { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous", fetchPriority: "high" },
       { rel: "preload", as: "font", type: "font/woff2", href: interLatin400, crossOrigin: "anonymous" },
@@ -119,7 +119,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
       
-      {/* Skip links — visíveis ao foco para usuários de teclado/leitor de tela. */}
+      {/* Skip links - visíveis ao foco para usuários de teclado/leitor de tela. */}
       <nav aria-label="Atalhos de acessibilidade" className="sr-only focus-within:not-sr-only">
         <ul className="focus-within:fixed focus-within:top-3 focus-within:left-3 focus-within:right-3 focus-within:z-[100] focus-within:flex focus-within:flex-wrap focus-within:gap-2 sm:focus-within:right-auto">
           <li>

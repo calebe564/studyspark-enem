@@ -13,7 +13,7 @@ export const Route = createFileRoute("/invite/$code")({
   component: InvitePage,
   head: ({ params }) => ({
     meta: [
-      { title: `Você foi convidado — PROVAZ` },
+      { title: `Você foi convidado - PROVAZ` },
       { name: "description", content: `Use o convite ${params.code} e ganhe bônus exclusivos para estudar pro ENEM.` },
       { property: "og:title", content: "Você foi convidado para o PROVAZ" },
       { property: "og:description", content: "Plano de estudos com IA + recompensas exclusivas. Ative seu bônus agora." },

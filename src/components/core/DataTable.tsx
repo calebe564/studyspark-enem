@@ -22,7 +22,7 @@ export interface DataTableProps<T extends { id: string | number }> {
 }
 
 /**
- * DataTable unificada — camada única para tabelas.
+ * DataTable unificada - camada única para tabelas.
  * Tipografia tabular, linhas alternadas discretas, foco acessível.
  */
 export function DataTable<T extends { id: string | number }>({

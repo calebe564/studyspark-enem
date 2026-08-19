@@ -177,7 +177,7 @@ function FinanceiroPage() {
         headStyles: { fillColor: [46, 62, 232], textColor: 255 },
       });
 
-      // Footer — PROVAZ brand line
+      // Footer - PROVAZ brand line
       const pages = doc.getNumberOfPages();
       for (let i = 1; i <= pages; i++) {
         doc.setPage(i);

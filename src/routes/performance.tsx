@@ -52,7 +52,7 @@ export const Route = createFileRoute("/performance")({
   component: PerformancePage,
   head: () => ({
     meta: [
-      { title: "Performance — PROVAZ" },
+      { title: "Performance - PROVAZ" },
       {
         name: "description",
         content: "Acompanhe sua evolução com gráficos detalhados de desempenho.",

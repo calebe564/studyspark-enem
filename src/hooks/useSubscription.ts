@@ -87,7 +87,7 @@ export function useSubscription() {
         )
         .subscribe((status) => {
           if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
-            // Realtime indisponível — usa polling como fallback
+            // Realtime indisponível - usa polling como fallback
             startPolling();
           }
         });

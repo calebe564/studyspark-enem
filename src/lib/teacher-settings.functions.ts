@@ -1,4 +1,4 @@
-// Etapa 14 — Configurações do professor.
+// Etapa 14 - Configurações do professor.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";

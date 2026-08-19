@@ -143,7 +143,7 @@ function CheckoutPage() {
         </div>
 
         <div className="grid lg:grid-cols-[1fr_400px] gap-6">
-          {/* LEFT — payment */}
+          {/* LEFT - payment */}
           <div className="space-y-5 order-2 lg:order-1">
             {/* Billing toggle */}
             <Card className="p-5 border-border/60">
@@ -309,7 +309,7 @@ function CheckoutPage() {
             </p>
           </div>
 
-          {/* RIGHT — order summary */}
+          {/* RIGHT - order summary */}
           <aside className="space-y-4 order-1 lg:order-2 lg:sticky lg:top-6 lg:self-start">
             <Card className="overflow-hidden border-border/60 shadow-xl">
               <div

@@ -105,7 +105,7 @@ export const listPremiumAccessLogs = createServerFn({ method: "POST" })
     if (data.to) query = query.lte("created_at", data.to);
     if (userIdFilter) query = query.in("user_id", userIdFilter);
 
-    // Metadata key/value filters — PostgREST JSONB operators
+    // Metadata key/value filters - PostgREST JSONB operators
     for (const mf of data.metadataFilters ?? []) {
       const path = `metadata->>${mf.key}`;
       if (mf.op === "exists") {

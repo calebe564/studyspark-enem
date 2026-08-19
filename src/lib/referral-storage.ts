@@ -30,7 +30,7 @@ export function clearPendingInvite() {
   try { localStorage.removeItem(KEY); } catch {}
 }
 
-// Hash leve do device — sem fingerprint invasivo.
+// Hash leve do device - sem fingerprint invasivo.
 export function getDeviceHash(): string {
   if (typeof window === "undefined") return "";
   const parts = [

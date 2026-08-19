@@ -6,12 +6,12 @@ import { Separator } from "@/components/ui/separator";
 export const Route = createFileRoute("/termos")({
   head: () => ({
     meta: [
-      { title: "Termos de Uso — PROVAZ" },
+      { title: "Termos de Uso - PROVAZ" },
       {
         name: "description",
         content: "Termos de uso da plataforma PROVAZ. Direção para a Aprovação.",
       },
-      { property: "og:title", content: "Termos de Uso — PROVAZ" },
+      { property: "og:title", content: "Termos de Uso - PROVAZ" },
       { property: "og:description", content: "Termos de uso da plataforma PROVAZ." },
     ],
   }),
@@ -92,8 +92,8 @@ function TermosPage() {
                 5. Propriedade Intelectual
               </h2>
               <p>
-                Todo o conteúdo da plataforma — incluindo textos, vídeos, questões, design,
-                logotipos, código-fonte e marca — é de propriedade da PROVAZ ou de seus
+                Todo o conteúdo da plataforma - incluindo textos, vídeos, questões, design,
+                logotipos, código-fonte e marca - é de propriedade da PROVAZ ou de seus
                 licenciadores, protegido por leis de direitos autorais e propriedade industrial.
               </p>
               <p className="mt-2">

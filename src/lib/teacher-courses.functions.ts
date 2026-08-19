@@ -414,7 +414,7 @@ export const reorderMyItems = createServerFn({ method: "POST" })
   });
 
 // ============================================================
-// DUPLICAÇÃO (curso / módulo / aula) — cópia profunda no banco
+// DUPLICAÇÃO (curso / módulo / aula) - cópia profunda no banco
 // ============================================================
 
 export const duplicateMyCourse = createServerFn({ method: "POST" })

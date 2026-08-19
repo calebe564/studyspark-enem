@@ -1,4 +1,4 @@
-// Módulo financeiro — agrega receita, assinaturas, ticket médio, LTV, cancelamentos.
+// Módulo financeiro - agrega receita, assinaturas, ticket médio, LTV, cancelamentos.
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
@@ -29,7 +29,7 @@ export type FinancialReport = {
     yearCents: number;
     mrrCents: number;
     arpuCents: number;          // ticket médio (MRR / ativos)
-    ltvCents: number;           // ARPU * (1/churn) — aproximado
+    ltvCents: number;           // ARPU * (1/churn) - aproximado
     activeSubs: number;
     canceledSubs30d: number;
     refunds30d: number;
@@ -146,7 +146,7 @@ export const getFinancialReport = createServerFn({ method: "POST" })
     }
     const revenueByPlan = Array.from(planMap.entries()).map(([plan, v]) => ({ plan, v: v / 100 }));
 
-    // Transações recentes — hidrata e-mails via auth admin
+    // Transações recentes - hidrata e-mails via auth admin
     const recent = recentR.data ?? [];
     const transactions: FinancialReport["recentTransactions"] = [];
     if (recent.length) {
@@ -171,7 +171,7 @@ export const getFinancialReport = createServerFn({ method: "POST" })
       }
     }
 
-    // Refunds: não temos tabela própria — usamos canceled como aproximação reembolsável.
+    // Refunds: não temos tabela própria - usamos canceled como aproximação reembolsável.
     const refunds30d = canceledRange30.length;
     const refundedCents30d = canceledRange30.reduce((a, s) => a + priceCents(s.plan), 0);
 

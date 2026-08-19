@@ -223,7 +223,7 @@ export function OfflineQueuePopover() {
                           <span className="text-sm font-medium">{meta.label}</span>
                           <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">
                             {op.op_type === "xp_event" &&
-                              `+${(op.payload.xp as number) ?? 0} XP — ${(op.payload.source as string) ?? ""}`}
+                              `+${(op.payload.xp as number) ?? 0} XP - ${(op.payload.source as string) ?? ""}`}
                             {op.op_type === "task_complete" &&
                               `ID: ${(op.payload.task_id as string) ?? ""}`}
                             {op.op_type === "task_status" &&

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ProvazIcon } from "./Logo";
 
 /**
- * Splash Screen — experiência de abertura mobile-first.
+ * Splash Screen - experiência de abertura mobile-first.
  *
  * Mostra a logo redonda com animação gamificada enquanto o app
  * inicializa. Sai com fade + scale suave para não quebrar o fluxo.
@@ -16,7 +16,7 @@ export function SplashScreen() {
     // animação de entrada comece do estado correto.
     const settleTimer = setTimeout(() => setPhase("settle"), 50);
 
-    // Sai automaticamente após ~2.2s — suficiente para dar impacto
+    // Sai automaticamente após ~2.2s - suficiente para dar impacto
     // visual sem tornar a experiência lenta.
     const exitTimer = setTimeout(() => setPhase("exit"), 2200);
 

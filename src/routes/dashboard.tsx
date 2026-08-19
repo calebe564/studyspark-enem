@@ -40,7 +40,7 @@ function CardSkeleton({ className = "" }: { className?: string }) {
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — PROVAZ" },
+      { title: "Dashboard - PROVAZ" },
       { name: "description", content: "Acompanhe seu progresso, missões diárias e plano de estudos." },
     ],
   }),
@@ -175,7 +175,7 @@ function Dashboard() {
               <DailyMissions />
             </Suspense>
 
-            {/* 2. AULAS — em breve */}
+            {/* 2. AULAS - em breve */}
             <Card className="p-6">
               <SectionHeader icon={GraduationCap} title="Aulas" />
               <ComingSoon
@@ -185,7 +185,7 @@ function Dashboard() {
               />
             </Card>
 
-            {/* 3. SIMULADOS — em breve */}
+            {/* 3. SIMULADOS - em breve */}
             <Card className="p-6">
               <SectionHeader icon={FileText} title="Simulados" />
               <ComingSoon
@@ -195,7 +195,7 @@ function Dashboard() {
               />
             </Card>
 
-            {/* 4. REDAÇÃO — em breve */}
+            {/* 4. REDAÇÃO - em breve */}
             <Card className="p-6">
               <SectionHeader icon={PenLine} title="Redação" />
               <ComingSoon

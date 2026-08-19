@@ -17,7 +17,7 @@ import type { Database } from "@/integrations/supabase/types";
  * CSRF protection:
  * 1. Custom header `X-Requested-With: ensure-admin-seed` é obrigatório.
  *    Browsers só permitem esse header em fetch/XHR (não em <form> ou <img>),
- *    e ele força preflight CORS — bloqueando ataques cross-site simples.
+ *    e ele força preflight CORS - bloqueando ataques cross-site simples.
  * 2. Origin/Referer (quando presente) precisa bater com o host da requisição.
  *    Isso bloqueia chamadas vindas de outros sites.
  */

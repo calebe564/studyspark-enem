@@ -129,7 +129,7 @@ export const beginLoginPasskey = createServerFn({ method: "POST" })
     const options = await generateAuthenticationOptions({
       rpID: getRpId(),
       userVerification: "preferred",
-      // allowCredentials intentionally omitted — rely on discoverable creds.
+      // allowCredentials intentionally omitted - rely on discoverable creds.
     });
 
     await db.from("webauthn_challenges").insert({

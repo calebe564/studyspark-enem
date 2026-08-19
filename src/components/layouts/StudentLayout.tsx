@@ -3,7 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 /**
- * StudentLayout — shell EXCLUSIVO da área do aluno.
+ * StudentLayout - shell EXCLUSIVO da área do aluno.
  *
  * Regra de separação:
  * - Usa Navbar + Footer públicos (tema claro, foco em aprendizado).

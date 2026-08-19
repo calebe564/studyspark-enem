@@ -95,7 +95,7 @@ export function PasskeysManager() {
         <div>
           <h3 className="font-semibold">Login biométrico (Passkeys)</h3>
           <p className="text-sm text-muted-foreground">
-            Entre com Face ID, impressão digital ou Windows Hello — sem senha.
+            Entre com Face ID, impressão digital ou Windows Hello - sem senha.
           </p>
         </div>
       </div>

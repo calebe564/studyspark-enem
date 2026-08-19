@@ -18,7 +18,7 @@ export const Route = createFileRoute("/diagnostico")({
   }),
   head: () => ({
     meta: [
-      { title: "Teste de nível — PROVAZ" },
+      { title: "Teste de nível - PROVAZ" },
       { name: "description", content: "Faça o teste rápido e descubra seu nível atual no ENEM." },
     ],
   }),
@@ -100,7 +100,7 @@ function Diagnostico() {
       const payload: PersistedProgress = { answers, step, savedAt: Date.now() };
       localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(payload));
     } catch {
-      /* quota / disabled storage — ignora */
+      /* quota / disabled storage - ignora */
     }
   }, [answers, step, generating]);
 
@@ -151,7 +151,7 @@ function Diagnostico() {
         recommendedSection = "aulas";
       }
 
-      // Funil: diagnóstico concluído — segmentado pela seção que o aluno
+      // Funil: diagnóstico concluído - segmentado pela seção que o aluno
       // será empurrado em seguida (rastreia conversão até o premium por seção).
       trackFunnelStep("diagnostic_completed", {
         context: recommendedSection,
@@ -208,7 +208,7 @@ function Diagnostico() {
             {resumed && (
               <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm animate-[fade-up_0.4s_ease-out]">
                 <span className="text-muted-foreground">
-                  Retomamos de onde você parou — <strong className="text-foreground">pergunta {step + 1}</strong>.
+                  Retomamos de onde você parou - <strong className="text-foreground">pergunta {step + 1}</strong>.
                 </span>
                 <button
                   type="button"

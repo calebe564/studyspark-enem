@@ -28,7 +28,7 @@ export async function awardXpResilient(
 ): Promise<{ queued: boolean }> {
   if (!isOnline()) {
     await enqueueOfflineAction("xp_event", { ...input });
-    toast.info("XP salvo offline — sincronizo quando voltar a internet.", { duration: 2500 });
+    toast.info("XP salvo offline - sincronizo quando voltar a internet.", { duration: 2500 });
     return { queued: true };
   }
   try {
@@ -37,7 +37,7 @@ export async function awardXpResilient(
   } catch (err) {
     if (isNetworkError(err)) {
       await enqueueOfflineAction("xp_event", { ...input });
-      toast.info("Sem internet — XP salvo e será enviado depois.", { duration: 2500 });
+      toast.info("Sem internet - XP salvo e será enviado depois.", { duration: 2500 });
       return { queued: true };
     }
     throw err;
@@ -53,7 +53,7 @@ export async function completeTaskResilient(
       task_id: taskId,
       completed_at: new Date().toISOString(),
     });
-    toast.info("Tarefa marcada offline — sincronizo depois.", { duration: 2500 });
+    toast.info("Tarefa marcada offline - sincronizo depois.", { duration: 2500 });
     return { queued: true };
   }
   try {
@@ -65,7 +65,7 @@ export async function completeTaskResilient(
         task_id: taskId,
         completed_at: new Date().toISOString(),
       });
-      toast.info("Sem internet — tarefa salva e será enviada depois.", { duration: 2500 });
+      toast.info("Sem internet - tarefa salva e será enviada depois.", { duration: 2500 });
       return { queued: true };
     }
     throw err;

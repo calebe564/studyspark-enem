@@ -1,4 +1,4 @@
-// Catálogo de avatares — emoji + gradiente por categoria.
+// Catálogo de avatares - emoji + gradiente por categoria.
 // Regras de desbloqueio por avatar (nível mínimo, streak, ranking semanal, premium).
 
 export type AvatarCategory = "animais" | "anime" | "jogos" | "tecnologia" | "futurista" | "cyberpunk";
@@ -35,7 +35,7 @@ const A = (
 ): Avatar => ({ id, emoji, name, category, gradient, ring, unlock });
 
 export const AVATARS: Avatar[] = [
-  // Animais — base livre, top com streak/ranking
+  // Animais - base livre, top com streak/ranking
   A("animais-01", "🦁", "Leão Alfa",     "animais", "from-amber-400 via-orange-500 to-red-500",      "ring-amber-400/60"),
   A("animais-02", "🐺", "Lobo Solitário","animais", "from-zinc-400 via-slate-500 to-zinc-700",       "ring-slate-300/60"),
   A("animais-03", "🦊", "Raposa Esperta","animais", "from-orange-400 via-amber-500 to-rose-500",     "ring-orange-300/60"),

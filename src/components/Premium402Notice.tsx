@@ -102,7 +102,7 @@ export function Premium402Notice({
 /**
  * Detecta se um erro lançado por uma server function é um 402 (premium
  * required). Server fns lançam `new Response(..., { status: 402 })`, que
- * o cliente recebe como Error com a mensagem do body — também checamos
+ * o cliente recebe como Error com a mensagem do body - também checamos
  * propriedades `.status`/`.statusCode` por robustez.
  */
 export function isPremium402Error(err: unknown): boolean {

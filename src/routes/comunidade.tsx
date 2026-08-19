@@ -29,7 +29,7 @@ import {
 export const Route = createFileRoute("/comunidade")({
   head: () => ({
     meta: [
-      { title: "Comunidade — PROVAZ" },
+      { title: "Comunidade - PROVAZ" },
       { name: "description", content: "Grupos, fóruns e discussões da comunidade PROVAZ." },
     ],
   }),

@@ -130,7 +130,7 @@ function ExecutiveDashboardPage() {
             <div className="lg:col-span-2">
               <Card
                 title="Crescimento de receita"
-                description="Receita diária consolidada (R$) — últimos 30 dias"
+                description="Receita diária consolidada (R$) - últimos 30 dias"
                 actions={<StatusBadge tone="primary">MRR {fmtBRL(data.revenue.mrrCents)}</StatusBadge>}
               >
                 <div className="h-[280px] -mx-2 -mb-2">

@@ -9,7 +9,7 @@
 // runs thanks to the COOLDOWN_MINUTES dedup window.
 //
 // Public route (`/api/public/*` bypasses auth on the edge), so we still
-// verify the Supabase anon key header — that is the standard pattern for
+// verify the Supabase anon key header - that is the standard pattern for
 // pg_cron-invoked endpoints in this stack.
 
 import { createFileRoute } from "@tanstack/react-router";

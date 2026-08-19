@@ -1,5 +1,5 @@
 // SERVER-ONLY simulado data. Contains the answer key + explanations.
-// Never import from client code — the *.server.ts extension makes the
+// Never import from client code - the *.server.ts extension makes the
 // bundler hard-fail any client-side import.
 import type { SimQuestion } from "./simulado";
 

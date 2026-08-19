@@ -76,7 +76,7 @@ async function claimEvent(
   }
 
   // Falha ao gravar (ex: tabela ausente). Não bloqueia o processamento, mas
-  // logamos para auditoria — Stripe vai retentar se respondermos != 2xx.
+  // logamos para auditoria - Stripe vai retentar se respondermos != 2xx.
   log("error", "failed_to_claim_event", { event_id: event.id, error: error.message });
   throw new Error(`Failed to record webhook event: ${error.message}`);
 }

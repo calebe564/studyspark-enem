@@ -114,7 +114,7 @@ function add(items: AppNotification[], n: Omit<AppNotification, "id" | "createdA
 }
 
 const STREAK_MSGS = [
-  (d: number) => `Você está há ${d} dia${d > 1 ? "s" : ""} sem estudar — não perca sua sequência! 🔥`,
+  (d: number) => `Você está há ${d} dia${d > 1 ? "s" : ""} sem estudar - não perca sua sequência! 🔥`,
   () => "Sua chama está prestes a apagar. Faça uma missão rápida para manter o streak.",
 ];
 const MISSION_MSGS = [
@@ -125,7 +125,7 @@ const WEEKLY_MSGS = [
   () => "Sua meta semanal está em risco. Estude um pouco hoje para não atrasar o plano.",
 ];
 const LEVEL_MSGS = [
-  (xpLeft: number, lvl: number) => `Falta pouco para o nível ${lvl}! Apenas ${xpLeft} XP — você consegue. 🚀`,
+  (xpLeft: number, lvl: number) => `Falta pouco para o nível ${lvl}! Apenas ${xpLeft} XP - você consegue. 🚀`,
 ];
 const REVIEW_MSGS = [
   (n: number) => `${n} revisão${n > 1 ? "ões" : ""} esperando você. Revise antes de esquecer!`,
@@ -182,7 +182,7 @@ export function generateNotifications(plan: StudyPlan | null): AppNotification[]
     }
   }
 
-  // 4. Level up close (within 100 XP) — only if not already notified for this level
+  // 4. Level up close (within 100 XP) - only if not already notified for this level
   if (plan) {
     const inLevel = plan.xp % 500;
     const xpLeft = 500 - inLevel;

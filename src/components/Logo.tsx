@@ -3,7 +3,7 @@ import provazIcon from "@/assets/provaz-icon.png.asset.json";
 import provazLogoFull from "@/assets/provaz-logo-full.png.asset.json";
 
 /**
- * PROVAZ — Marca oficial.
+ * PROVAZ - Marca oficial.
  * Mascote: Zuri (raposa laranja).
  *
  * Versões:
@@ -51,7 +51,7 @@ export function Logo({ className = "", iconSize = 36, imgClassName = "", iconOnl
     <Link
       to="/"
       className={`flex items-center shrink-0 min-w-0 ${className}`}
-      aria-label="PROVAZ — Página inicial"
+      aria-label="PROVAZ - Página inicial"
     >
       <img
         src={src}
@@ -69,7 +69,7 @@ export function Logo({ className = "", iconSize = 36, imgClassName = "", iconOnl
   );
 }
 
-// Aliases de compatibilidade — mantidos para não quebrar imports existentes.
+// Aliases de compatibilidade - mantidos para não quebrar imports existentes.
 export const PROVAZIcon = ProvazIcon;
 export const NortaIcon = ProvazIcon;
 export const BomEstudoIcon = ProvazIcon;

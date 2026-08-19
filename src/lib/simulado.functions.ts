@@ -35,7 +35,7 @@ const GradeInput = z.object({
 
 /**
  * Grades the student's answers and returns the answer key + explanations.
- * Premium-gated — answer keys never reach unauthenticated/free users.
+ * Premium-gated - answer keys never reach unauthenticated/free users.
  */
 export const gradeSimulado = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

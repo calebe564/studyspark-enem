@@ -93,7 +93,7 @@ function Finance() {
           </div>
 
           <TeacherCard glow="none" className="p-4">
-            <div className="text-sm font-medium mb-3">Receita — últimos 30 dias</div>
+            <div className="text-sm font-medium mb-3">Receita - últimos 30 dias</div>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={data?.timeseries ?? []}>

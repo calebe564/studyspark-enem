@@ -1,4 +1,4 @@
-// Central de Suporte — chamados, mensagens e eventos.
+// Central de Suporte - chamados, mensagens e eventos.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";

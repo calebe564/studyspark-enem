@@ -17,7 +17,7 @@ import { RequireAuth } from "@/components/RequireAuth";
 export const Route = createFileRoute("/ia")({
   head: () => ({
     meta: [
-      { title: "Zuri — IA de Estudos · PROVAZ" },
+      { title: "Zuri - IA de Estudos · PROVAZ" },
       { name: "description", content: "Converse com a Zuri, sua IA pessoal de estudos. Ela conhece seu progresso, plano e meta para te ajudar de verdade." },
     ],
   }),
@@ -132,7 +132,7 @@ function IAPage() {
       });
 
       if (!resp.ok) {
-        if (resp.status === 429) toast.error("Muitas requisições — aguarde um momento.");
+        if (resp.status === 429) toast.error("Muitas requisições - aguarde um momento.");
         else toast.error("Erro ao conectar com a IA.");
         setIsLoading(false);
         return;
@@ -195,7 +195,7 @@ function IAPage() {
                 <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Online
               </Badge>
             </div>
-            <p className="text-xs sm:text-sm text-muted-foreground">Sua IA pessoal de estudos — conhece seu progresso e te ajuda de verdade.</p>
+            <p className="text-xs sm:text-sm text-muted-foreground">Sua IA pessoal de estudos - conhece seu progresso e te ajuda de verdade.</p>
           </div>
         </div>
       </div>
@@ -213,7 +213,7 @@ function IAPage() {
                   <div className="flex-1">
                     <p className="font-semibold mb-1">Oi! 👋 Eu sou a Zuri.</p>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      Sua IA pessoal de estudos. Eu conheço seu nome, seu plano, sua meta e seu progresso — então posso explicar questões, sugerir revisões e montar planos sob medida pra você. Comece com uma sugestão abaixo ou me pergunte o que quiser.
+                      Sua IA pessoal de estudos. Eu conheço seu nome, seu plano, sua meta e seu progresso - então posso explicar questões, sugerir revisões e montar planos sob medida pra você. Comece com uma sugestão abaixo ou me pergunte o que quiser.
                     </p>
                   </div>
                 </div>

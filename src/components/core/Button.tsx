@@ -41,7 +41,7 @@ const sizes: Record<Size, string> = {
 
 /**
  * Botão de ação unificado. Não substitui `@/components/ui/button`
- * (shadcn) — é uma camada leve para novos módulos que precisam de
+ * (shadcn) - é uma camada leve para novos módulos que precisam de
  * variantes/tamanhos consistentes com a Onda 1.
  */
 export const ActionButton = forwardRef<HTMLButtonElement, ActionButtonProps>(

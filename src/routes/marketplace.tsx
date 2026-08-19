@@ -18,7 +18,7 @@ import { listCourses, listTopTeachers, type Course } from "@/lib/marketplace.fun
 export const Route = createFileRoute("/marketplace")({
   head: () => ({
     meta: [
-      { title: "Marketplace de Professores — PROVAZ" },
+      { title: "Marketplace de Professores - PROVAZ" },
       { name: "description", content: "Cursos premium de professores especialistas em ENEM. Aprenda com quem mais aprova." },
     ],
   }),
@@ -96,7 +96,7 @@ function MarketplacePage() {
             Aprenda com os professores que mais aprovam no ENEM
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
-            Cursos, mentorias e simulados criados por especialistas. Comissão zero pra você — pague apenas o que vale a pena.
+            Cursos, mentorias e simulados criados por especialistas. Comissão zero pra você - pague apenas o que vale a pena.
           </p>
 
           <div className="mt-8 flex flex-col md:flex-row gap-3 max-w-3xl">

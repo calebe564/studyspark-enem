@@ -31,7 +31,7 @@ type ActiveBlock = {
 };
 
 // Strict IPv4 / IPv6 character allowlist. PostgREST .or() syntax uses
-// parentheses, commas, and dots — accepting only IP-shaped strings prevents
+// parentheses, commas, and dots - accepting only IP-shaped strings prevents
 // header-controlled filter injection that could otherwise corrupt the query
 // and cause the fail-open branch below to silently bypass the block check.
 const IPV4_RE = /^\d{1,3}(\.\d{1,3}){3}$/;
@@ -77,7 +77,7 @@ async function findActiveBlock(args: {
   const { data, error } = await query.limit(5);
   if (error) {
     console.error("[premium-guard] block lookup failed", error);
-    return null; // fail open — don't punish users for an infra glitch
+    return null; // fail open - don't punish users for an infra glitch
   }
   const row = (data ?? []).find((r) => {
     if (r.key_type === "resource") return r.key === safeResource;
@@ -95,7 +95,7 @@ function safeRequestContext() {
       userAgent: getRequestHeader("user-agent") ?? null,
     };
   } catch {
-    // Outside an HTTP request scope (e.g. tests) — skip.
+    // Outside an HTTP request scope (e.g. tests) - skip.
     return { url: null, ip: null, userAgent: null };
   }
 }
@@ -115,7 +115,7 @@ async function logAttempt(params: {
     ...(params.extra ?? {}),
   };
 
-  // Always emit a structured server log line — visible in worker logs even if
+  // Always emit a structured server log line - visible in worker logs even if
   // the DB insert fails (or is rate-limited).
   console.info("[premium-guard]", {
     outcome: params.outcome,

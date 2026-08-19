@@ -6,12 +6,12 @@ import { Separator } from "@/components/ui/separator";
 export const Route = createFileRoute("/privacidade")({
   head: () => ({
     meta: [
-      { title: "Política de Privacidade — PROVAZ" },
+      { title: "Política de Privacidade - PROVAZ" },
       {
         name: "description",
         content: "Política de privacidade da plataforma PROVAZ. Direção para a Aprovação.",
       },
-      { property: "og:title", content: "Política de Privacidade — PROVAZ" },
+      { property: "og:title", content: "Política de Privacidade - PROVAZ" },
       { property: "og:description", content: "Política de privacidade da plataforma PROVAZ." },
     ],
   }),

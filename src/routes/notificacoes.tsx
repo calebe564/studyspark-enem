@@ -16,7 +16,7 @@ import {
 export const Route = createFileRoute("/notificacoes")({
   head: () => ({
     meta: [
-      { title: "Notificações — PROVAZ" },
+      { title: "Notificações - PROVAZ" },
       { name: "description", content: "Configure suas preferências de notificação para estudar no seu ritmo." },
     ],
   }),
@@ -68,7 +68,7 @@ function NotificationsPage() {
             <Bell className="w-3 h-3 mr-1" /> Preferências
           </Badge>
           <h1 className="text-3xl md:text-4xl font-display font-bold mb-2">Notificações inteligentes</h1>
-          <p className="text-muted-foreground">Escolha como queremos te lembrar de estudar — sem ser chato.</p>
+          <p className="text-muted-foreground">Escolha como queremos te lembrar de estudar - sem ser chato.</p>
         </div>
 
         {/* PUSH */}
@@ -81,7 +81,7 @@ function NotificationsPage() {
               <div>
                 <h2 className="font-semibold mb-1">Notificações no navegador</h2>
                 <p className="text-sm text-muted-foreground">
-                  Receba alertas mesmo com a aba fechada. {pushStatus === "denied" && "Você bloqueou no navegador — libere nas configurações do site."}
+                  Receba alertas mesmo com a aba fechada. {pushStatus === "denied" && "Você bloqueou no navegador - libere nas configurações do site."}
                   {pushStatus === "unsupported" && "Não suportado neste dispositivo."}
                 </p>
               </div>

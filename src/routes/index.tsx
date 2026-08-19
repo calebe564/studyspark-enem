@@ -15,7 +15,7 @@ import {
   CalendarClock, X, ArrowRight, TrendingUp,
 } from "lucide-react";
 
-/** Data alvo do ENEM (1º dia) — ajuste conforme o edital oficial. */
+/** Data alvo do ENEM (1º dia) - ajuste conforme o edital oficial. */
 const ENEM_TARGET = new Date("2026-11-08T13:00:00-03:00");
 function daysUntilEnem() {
   const diff = ENEM_TARGET.getTime() - Date.now();
@@ -32,17 +32,17 @@ const StartNowModal = lazy(() =>
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PROVAZ — Estude com estratégia. Evolua. Passe. (ENEM)" },
+      { title: "PROVAZ - Estude com estratégia. Evolua. Passe. (ENEM)" },
       { name: "description", content: "Faça o teste e receba um plano de estudo personalizado baseado no seu nível atual. Pare de estudar no escuro." },
-      { property: "og:title", content: "PROVAZ — Descubra o que falta para você passar no ENEM" },
+      { property: "og:title", content: "PROVAZ - Descubra o que falta para você passar no ENEM" },
       { property: "og:description", content: "Plano de estudo personalizado, gamificado e baseado no seu nível. Comece o teste agora com a Zuri." },
       { property: "og:url", content: "https://studyspark-enem.lovable.app/" },
       { property: "og:image", content: "https://studyspark-enem.lovable.app/provaz-og.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "PROVAZ — Direção para a Aprovação, com a mascote Zuri" },
+      { property: "og:image:alt", content: "PROVAZ - Direção para a Aprovação, com a mascote Zuri" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "PROVAZ — Descubra o que falta para você passar no ENEM" },
+      { name: "twitter:title", content: "PROVAZ - Descubra o que falta para você passar no ENEM" },
       { name: "twitter:description", content: "Plano de estudo personalizado, gamificado e baseado no seu nível." },
       { name: "twitter:image", content: "https://studyspark-enem.lovable.app/provaz-og.jpg" },
     ],
@@ -132,7 +132,7 @@ function Landing() {
 
   return (
     <div className="min-h-screen pb-24 sm:pb-0">
-      {/* Navbar sempre visível — evita flash durante authLoading/subLoading */}
+      {/* Navbar sempre visível - evita flash durante authLoading/subLoading */}
       <Navbar />
       <main id="main-content">
         {/* Placeholder de status do usuário e assinatura no topo */}
@@ -294,7 +294,7 @@ function Hero() {
             Pare de estudar no escuro. <span className="text-gradient">Descubra em 5 minutos</span> o que falta pra você passar no ENEM.
           </h1>
           <p className="text-sm sm:text-lg text-muted-foreground max-w-xl">
-            Um <strong>plano de estudo personalizado</strong>, feito com base no seu nível real — não em achismo. Você vai saber exatamente o que estudar amanhã, depois de amanhã e todo dia até a prova.
+            Um <strong>plano de estudo personalizado</strong>, feito com base no seu nível real - não em achismo. Você vai saber exatamente o que estudar amanhã, depois de amanhã e todo dia até a prova.
           </p>
 
           <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -396,20 +396,20 @@ function LiveCounter() {
   );
 }
 
-/* ---------------- PAIN — Antes vs Depois ---------------- */
+/* ---------------- PAIN - Antes vs Depois ---------------- */
 function Pain() {
   const antes = [
     "Abre o caderno e não sabe por onde começar",
     "Estuda horas e a nota do simulado não sobe",
     "Cronograma genérico que ninguém segue",
     "Ansiedade crescendo a cada semana",
-    "Estuda o que 'acha' que cai — e erra o foco",
+    "Estuda o que 'acha' que cai - e erra o foco",
   ];
   const depois = [
     "Sabe exatamente o que estudar hoje, amanhã e depois",
     "Missões diárias focadas nas suas maiores lacunas",
     "Plano feito pelo seu nível real, ajustado toda semana",
-    "Nota projetada subindo — você vê o progresso",
+    "Nota projetada subindo - você vê o progresso",
     "Foco no que mais cai no ENEM, sem perder tempo",
   ];
   return (
@@ -534,7 +534,7 @@ function Benefits() {
     { icon: BookOpen, t: "Foco no que mais cai", d: "Estudamos os últimos 10 anos do ENEM pra você não perder tempo com o que quase nunca aparece." },
     { icon: Clock, t: "Economize horas por semana", d: "Diga adeus aos cronogramas genéricos. Aproveite cada minuto de estudo no que realmente importa." },
     { icon: Trophy, t: "Gamificação que vicia", d: "XP, níveis, conquistas e ranking. Estudar vira hábito porque vira diversão." },
-    { icon: Zap, t: "Revisão automática", d: "Algoritmo de repetição espaçada revisa o que você esquece — sem você precisar pensar." },
+    { icon: Zap, t: "Revisão automática", d: "Algoritmo de repetição espaçada revisa o que você esquece - sem você precisar pensar." },
     { icon: ShieldCheck, t: "Acompanhamento real", d: "Veja sua nota projetada subir semana após semana. Saiba que está no caminho certo." },
   ];
   return (
@@ -570,7 +570,7 @@ function SocialProof() {
   const pillars = [
     {
       t: "Diagnóstico antes do plano",
-      d: "Você responde um teste curto e o plano sai calibrado pelo seu nível atual — não por um modelo genérico.",
+      d: "Você responde um teste curto e o plano sai calibrado pelo seu nível atual - não por um modelo genérico.",
     },
     {
       t: "Rotina que cabe no seu dia",

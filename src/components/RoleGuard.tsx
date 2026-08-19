@@ -17,7 +17,7 @@ type Props = {
 
 /**
  * Wrapper de cliente que protege uma área conforme o papel do usuário.
- * Importante: o servidor PRECISA validar de novo via ensureAnyRole — esta
+ * Importante: o servidor PRECISA validar de novo via ensureAnyRole - esta
  * camada é apenas para UX (esconder a tela mais cedo).
  */
 export function RoleGuard({
@@ -85,7 +85,7 @@ export function RoleGuard({
   }
 
 
-  // roles é tipado mas não usado diretamente — mantemos disponível via useRoles
+  // roles é tipado mas não usado diretamente - mantemos disponível via useRoles
   void roles;
   return <>{children}</>;
 }

@@ -1,4 +1,4 @@
-// Central de Marketing — cupons, campanhas, landings, leads, mensagens.
+// Central de Marketing - cupons, campanhas, landings, leads, mensagens.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -329,7 +329,7 @@ export const sendCampaignBlast = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await ensureSuperAdmin(context.userId, { resource: `${RES}:send` });
 
-    // Registra mensagens em fila — entrega real fica para integração futura.
+    // Registra mensagens em fila - entrega real fica para integração futura.
     const rows = data.recipients.map((r) => ({
       campaign_id: data.campaign_id,
       channel: data.channel,

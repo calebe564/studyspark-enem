@@ -10,7 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 
 /**
  * Hook para obter os papéis do usuário autenticado.
- * IMPORTANTE: Decisões de segurança DEVEM ser tomadas no backend — este
+ * IMPORTANTE: Decisões de segurança DEVEM ser tomadas no backend - este
  * hook é apenas para UI (esconder/mostrar botões, redirecionar).
  */
 export function useRoles() {

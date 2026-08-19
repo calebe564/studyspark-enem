@@ -1,4 +1,4 @@
-// IA para professores — copiloto PROVAZ.
+// IA para professores - copiloto PROVAZ.
 // Gera questões, planos de aula, resumos e reescritas via Lovable AI Gateway.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";

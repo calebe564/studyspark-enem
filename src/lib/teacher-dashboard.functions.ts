@@ -5,7 +5,7 @@
  * (owner_id / owner das classes). RLS já filtra, mas mantemos os
  * filtros explícitos por segurança e clareza.
  *
- * Nenhuma alteração de schema — usa apenas tabelas existentes:
+ * Nenhuma alteração de schema - usa apenas tabelas existentes:
  *   classes, class_members, lessons_live, community_posts, community_comments,
  *   xp_events, user_progress, subscriptions (via has_role/permissões).
  */
@@ -141,7 +141,7 @@ export const getTeacherDashboard = createServerFn({ method: "GET" })
       pendingComments = count ?? 0;
     }
 
-    // Timeseries — 30 dias
+    // Timeseries - 30 dias
     const bucket = new Map<string, TeacherTimeseriesPoint>();
     for (let i = DAYS - 1; i >= 0; i--) {
       const key = toDateKey(isoDaysAgo(i));

@@ -7,7 +7,7 @@ const SOURCE = z.enum(["mission", "streak", "simulado", "challenge", "study"]);
 
 /**
  * Server-controlled XP amounts. Clients can no longer choose how much XP
- * to award — they only declare the source, and the server looks up the
+ * to award - they only declare the source, and the server looks up the
  * canonical amount. This prevents XP self-inflation via direct server-fn calls.
  */
 const XP_BY_SOURCE: Record<z.infer<typeof SOURCE>, number> = {

@@ -11,7 +11,7 @@ import { useRoles } from "@/hooks/useRoles";
 import { supabase } from "@/integrations/supabase/client";
 
 /**
- * TeacherLayout — shell EXCLUSIVO da área do professor (PROVAZ).
+ * TeacherLayout - shell EXCLUSIVO da área do professor (PROVAZ).
  *
  * Fase 1 premium:
  *  - Sidebar fixa com grupos (Painel · Ensino · Avaliação · Crescimento · Ferramentas).
@@ -229,7 +229,7 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
 
           <div
             className="hidden md:flex items-center gap-2 px-3 h-8 rounded-lg bg-white/[0.03] border border-dashed border-white/10 text-xs text-white/35 cursor-not-allowed select-none"
-            title="Busca global — em breve"
+            title="Busca global - em breve"
             aria-disabled="true"
           >
             <Search className="w-3.5 h-3.5" />
@@ -244,7 +244,7 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
 
           <div
             className="relative p-2 rounded-lg text-white/30 cursor-not-allowed select-none"
-            title="Notificações — em breve"
+            title="Notificações - em breve"
             aria-disabled="true"
           >
             <Bell className="w-4 h-4" />

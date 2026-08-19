@@ -11,13 +11,13 @@ import { DEFAULT_PLAN, type CheckoutPlanKey } from "@/lib/checkout-plans";
 import { track, trackFunnelStep, resolveContext } from "@/lib/analytics";
 
 export interface PremiumLockScreenProps {
-  /** Título principal — ex: "Esta aula é Premium" */
+  /** Título principal - ex: "Esta aula é Premium" */
   title?: string;
   /** Frase de apoio sob o título */
   description?: string;
   /** Ícone temático ao topo (default: Lock) */
   icon?: ReactNode;
-  /** Etiqueta da área bloqueada — ex: "Simulado", "Redação PRO" */
+  /** Etiqueta da área bloqueada - ex: "Simulado", "Redação PRO" */
   context?: string;
   /** Variante visual: completa (página) ou compacta (inline) */
   variant?: "page" | "inline";
@@ -97,7 +97,7 @@ export function PremiumLockScreen({
       <Card
         className="relative w-full max-w-3xl overflow-hidden border-2 border-primary/30 shadow-glow"
         role="region"
-        aria-label="Conteúdo bloqueado — assine o Premium"
+        aria-label="Conteúdo bloqueado - assine o Premium"
       >
         {/* Glow header */}
         <div className="relative bg-gradient-cta text-white px-6 py-8 sm:px-10 sm:py-10 overflow-hidden">

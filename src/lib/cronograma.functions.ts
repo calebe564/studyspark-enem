@@ -1,4 +1,4 @@
-// Zuri IA — Cronograma inteligente.
+// Zuri IA - Cronograma inteligente.
 // Geração + reorganização adaptativa + previsão TRI via Lovable AI Gateway.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
@@ -197,7 +197,7 @@ export const generatePlan = createServerFn({ method: "POST" })
       throw new Error("Não foi possível salvar o plano.");
     }
 
-    // Última diagnose do aluno (se houver) — entra como contexto da IA.
+    // Última diagnose do aluno (se houver) - entra como contexto da IA.
     const { data: diag } = await supabase
       .from("diagnostic_attempts")
       .select("level, current_score, target_score, user_level")

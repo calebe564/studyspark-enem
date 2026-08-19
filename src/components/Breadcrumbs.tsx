@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronRight, Home } from "lucide-react";
 
-// Mapa de rotas das "Ferramentas" agrupadas — espelha o menu do Navbar.
+// Mapa de rotas das "Ferramentas" agrupadas - espelha o menu do Navbar.
 // Mantido aqui de forma independente para evitar acoplamento circular.
 const TOOLS_GROUP_LABEL = "Ferramentas";
 const TOOL_ROUTES: Record<string, string> = {
@@ -70,7 +70,7 @@ function buildTrail(pathname: string): Crumb[] {
     return [{ label: "Início", to: "/" }, { label: STANDALONE_ROUTES[pathname] }];
   }
 
-  // Fallback genérico — segmenta a URL.
+  // Fallback genérico - segmenta a URL.
   const segments = pathname.split("/").filter(Boolean);
   const trail: Crumb[] = [{ label: "Início", to: "/" }];
   segments.forEach((seg, i) => {

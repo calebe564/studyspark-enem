@@ -141,7 +141,7 @@ export function TurnstileWidget({ onToken, onStatusChange, theme = "dark" }: Pro
             "error-callback": () => {
               // O desafio não pôde ser executado (sitekey inválida, rede
               // bloqueada, domínio não autorizado). Modo degradado em vez de
-              // travar o formulário — o servidor revalida o token quando existe.
+              // travar o formulário - o servidor revalida o token quando existe.
               update("unreachable");
               onToken(null);
             },
@@ -198,7 +198,7 @@ export function TurnstileWidget({ onToken, onStatusChange, theme = "dark" }: Pro
   }, [status, retryNonce, onStatusChange, onToken]);
 
   // ---------- Estados visuais ----------
-  // IMPORTANTE: o container do widget é SEMPRE renderizado — senão o efeito
+  // IMPORTANTE: o container do widget é SEMPRE renderizado - senão o efeito
   // acima nunca encontra o ref e o captcha fica preso em "loading".
 
   return (

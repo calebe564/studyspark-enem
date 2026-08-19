@@ -1,5 +1,5 @@
 /**
- * Flush standalone da fila offline — pode ser chamado de qualquer lugar
+ * Flush standalone da fila offline - pode ser chamado de qualquer lugar
  * (hooks, event handlers, modais) sem depender do ciclo de vida do React.
  */
 import { toast } from "sonner";

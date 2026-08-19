@@ -36,7 +36,7 @@ export type AdminOverview = {
   plans: Array<{ plan: string; count: number }>;
 };
 
-// MRR aproximado: somatório simples — usamos R$ 47/mês como preço base
+// MRR aproximado: somatório simples - usamos R$ 47/mês como preço base
 // padrão quando o `plan` não tem mapeamento de preço (mesmo valor exibido
 // no marketing). Ajustar quando integrar tabela de planos.
 const DEFAULT_PRICE_CENTS: Record<string, number> = {

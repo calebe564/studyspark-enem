@@ -26,7 +26,7 @@ import { completeTaskResilient } from "@/lib/offline-actions";
 export const Route = createFileRoute("/cronograma")({
   head: () => ({
     meta: [
-      { title: "Cronograma Inteligente — Zuri IA" },
+      { title: "Cronograma Inteligente - Zuri IA" },
       { name: "description", content: "A Zuri IA monta seu cronograma de estudos personalizado e adapta em tempo real." },
     ],
   }),

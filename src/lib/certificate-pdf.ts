@@ -249,7 +249,7 @@ export async function exportCertificatePdf(cert: CertificatePayload): Promise<vo
 
   // Metadados PDF
   doc.setProperties({
-    title: `Certificado PROVAZ — ${cert.title}`,
+    title: `Certificado PROVAZ - ${cert.title}`,
     subject: `Certificado ${TIER_LABEL[cert.tier]} concedido a ${cert.studentName}`,
     author: "PROVAZ",
     creator: "PROVAZ",

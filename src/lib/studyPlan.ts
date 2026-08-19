@@ -24,7 +24,7 @@ export interface QuizQuestion {
   options: { label: string; weight: number }[]; // correto = 1, errado = 0
 }
 
-// 12 questões objetivas — 3 por área, dificuldade progressiva (fácil → difícil)
+// 12 questões objetivas - 3 por área, dificuldade progressiva (fácil → difícil)
 export const QUIZ: QuizQuestion[] = [
   // ===== LINGUAGENS (mais leve para abrir) =====
   {
@@ -212,21 +212,21 @@ function topicFor(score: number, area: AreaKey) {
 const MISSION_BANK: Record<AreaKey, { title: string; duration: number }[]> = {
   matematica: [
     { title: "Funções do 2º grau", duration: 30 },
-    { title: "Geometria plana — áreas", duration: 25 },
+    { title: "Geometria plana - áreas", duration: 25 },
     { title: "Porcentagem e juros", duration: 20 },
     { title: "Probabilidade básica", duration: 25 },
     { title: "Estatística e gráficos", duration: 20 },
   ],
   linguagens: [
     { title: "Interpretação de texto", duration: 25 },
-    { title: "Redação — estrutura", duration: 35 },
+    { title: "Redação - estrutura", duration: 35 },
     { title: "Figuras de linguagem", duration: 15 },
-    { title: "Literatura — modernismo", duration: 25 },
+    { title: "Literatura - modernismo", duration: 25 },
   ],
   humanas: [
     { title: "Brasil República", duration: 30 },
     { title: "Geopolítica mundial", duration: 25 },
-    { title: "Filosofia — iluminismo", duration: 20 },
+    { title: "Filosofia - iluminismo", duration: 20 },
     { title: "Sociologia clássica", duration: 25 },
   ],
   natureza: [

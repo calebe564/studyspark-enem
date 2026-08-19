@@ -359,7 +359,7 @@ function TeacherContent() {
           </div>
           <ol className="relative border-l border-white/10 ml-2 space-y-4">
             {(data?.activity ?? []).length === 0 && !isLoading && (
-              <li className="text-xs text-white/50 pl-4">Ainda sem atividade — comece agendando uma live.</li>
+              <li className="text-xs text-white/50 pl-4">Ainda sem atividade - comece agendando uma live.</li>
             )}
             {(data?.activity ?? []).map((a) => {
               const dot =
@@ -381,7 +381,7 @@ function TeacherContent() {
         </TeacherCard>
       </section>
 
-      {/* Quick actions — carrega os módulos futuros sem quebrar navegação atual */}
+      {/* Quick actions - carrega os módulos futuros sem quebrar navegação atual */}
       <section>
         <div className="text-[11px] uppercase tracking-wider text-white/40 font-semibold mb-3">Acesso rápido</div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

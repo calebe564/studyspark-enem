@@ -38,9 +38,9 @@ const TYPE_META: Record<MissionType, { label: string; icon: typeof PlayCircle; c
 };
 
 const MISSION_POOL: Omit<Mission, "id" | "done">[] = [
-  { type: "aula", title: "Assistir aula do dia", subtitle: "Matemática — Funções", duration: 18, xp: 80, coins: 15 },
-  { type: "questoes", title: "Resolver 10 questões", subtitle: "ENEM — mistas", duration: 20, xp: 100, coins: 20 },
-  { type: "revisao", title: "Revisar matéria", subtitle: "Linguagens — figuras", duration: 10, xp: 50, coins: 10 },
+  { type: "aula", title: "Assistir aula do dia", subtitle: "Matemática - Funções", duration: 18, xp: 80, coins: 15 },
+  { type: "questoes", title: "Resolver 10 questões", subtitle: "ENEM - mistas", duration: 20, xp: 100, coins: 20 },
+  { type: "revisao", title: "Revisar matéria", subtitle: "Linguagens - figuras", duration: 10, xp: 50, coins: 10 },
   { type: "redacao", title: "Escrever introdução", subtitle: "Tema atual ENEM", duration: 25, xp: 150, coins: 30 },
   { type: "simulado", title: "Simulado relâmpago", subtitle: "15 questões cronometradas", duration: 30, xp: 200, coins: 40 },
 ];

@@ -135,7 +135,7 @@ function Page() {
                     </div>
                   </div>
                   <div>
-                    <Label>Curso (opcional — vazio = todos)</Label>
+                    <Label>Curso (opcional - vazio = todos)</Label>
                     <Select value={couponForm.course_id || "__all__"} onValueChange={(v) => setCouponForm({ ...couponForm, course_id: v === "__all__" ? "" : v })}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent>

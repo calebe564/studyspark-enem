@@ -7,7 +7,7 @@ import { ChevronLeft } from "lucide-react";
 export const Route = createFileRoute("/passkeys")({
   head: () => ({
     meta: [
-      { title: "Passkeys — Login biométrico" },
+      { title: "Passkeys - Login biométrico" },
       { name: "description", content: "Gerencie seus dispositivos de login biométrico (Face ID, impressão digital, Windows Hello)." },
     ],
   }),
@@ -24,7 +24,7 @@ function PasskeysPage() {
         </Link>
         <h1 className="text-2xl font-bold mb-1">Segurança e login</h1>
         <p className="text-sm text-muted-foreground mb-6">
-          Configure passkeys para entrar com biometria — sem precisar digitar senha.
+          Configure passkeys para entrar com biometria - sem precisar digitar senha.
         </p>
         <PasskeysManager />
       </main>

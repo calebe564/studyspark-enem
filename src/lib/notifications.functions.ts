@@ -1,4 +1,4 @@
-// In-app smart notifications — DB persisted with realtime + AI personalization
+// In-app smart notifications - DB persisted with realtime + AI personalization
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -200,7 +200,7 @@ async function aiPersonalize(systemPrompt: string, ctx: Record<string, unknown>,
 }
 
 const FALLBACK_BODIES: Record<string, (ctx: any) => string> = {
-  streak_risk: (c) => `Você está há ${c?.days ?? 1} dia(s) sem estudar — não perca sua sequência!`,
+  streak_risk: (c) => `Você está há ${c?.days ?? 1} dia(s) sem estudar - não perca sua sequência!`,
   mission_pending: (c) => `Faltam ${c?.pending ?? 1} missões hoje. 10 minutinhos resolvem.`,
   weekly_goal: () => "Seu ritmo da semana caiu. Bora retomar hoje pra não atrasar o plano.",
   review_due: (c) => `${c?.due ?? 1} revisões te esperando. Revise antes de esquecer!`,

@@ -27,7 +27,7 @@ import {
 export const Route = createFileRoute("/missoes")({
   head: () => ({
     meta: [
-      { title: "Missões & Eventos — PROVAZ" },
+      { title: "Missões & Eventos - PROVAZ" },
       { name: "description", content: "Eventos sazonais, missões personalizadas pela Zuri IA e ranking ENEM em tempo real." },
     ],
   }),
@@ -97,7 +97,7 @@ function EmptyEvents() {
     <div className="border border-dashed rounded-2xl p-12 text-center space-y-3">
       <Trophy className="size-10 mx-auto text-muted-foreground" />
       <h2 className="text-lg font-semibold">Nenhum evento ativo no momento</h2>
-      <p className="text-sm text-muted-foreground">Volte em breve — novas maratonas chegam toda semana.</p>
+      <p className="text-sm text-muted-foreground">Volte em breve - novas maratonas chegam toda semana.</p>
     </div>
   );
 }

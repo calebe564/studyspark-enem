@@ -1,4 +1,4 @@
-// Página de cadastro de professores — formulário completo, autenticado.
+// Página de cadastro de professores - formulário completo, autenticado.
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -274,7 +274,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
 
   const save = useMutation({
     mutationFn: () => {
-      // Validação client-side adicional — toda leitura é safe contra undefined
+      // Validação client-side adicional - toda leitura é safe contra undefined
       const errors: string[] = [];
       const fullName = (form.full_name ?? "").trim();
       const birth = form.birth_date ?? "";
@@ -412,7 +412,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
       try {
         await recordFile({ data: { kind, path, filename: file.name } });
       } catch {
-        // histórico opcional — não bloqueia o upload
+        // histórico opcional - não bloqueia o upload
       }
       toast.success("Arquivo enviado com sucesso.");
     } catch (e) {
@@ -599,7 +599,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
               disabled={readOnly}
               required
               maxLength={500}
-              placeholder="Ex.: Licenciatura em Matemática — USP"
+              placeholder="Ex.: Licenciatura em Matemática - USP"
               value={form.education}
               onChange={(e) => setForm({ ...form, education: e.target.value })}
               className={inputCls}
@@ -661,7 +661,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
         >
           <div className="grid sm:grid-cols-2 gap-4">
             <FileSlot
-              label="Identidade — frente"
+              label="Identidade - frente"
               accept={IMAGE_ONLY_ACCEPT}
               kind="id_front"
               value={form.id_front_url}
@@ -675,7 +675,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
               hint="Imagem nítida, sem cortes"
             />
             <FileSlot
-              label="Identidade — verso"
+              label="Identidade - verso"
               accept={IMAGE_ONLY_ACCEPT}
               kind="id_back"
               value={form.id_back_url}

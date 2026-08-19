@@ -53,7 +53,7 @@ function MarketingHub() {
           </div>
           <h1 className="text-2xl font-bold text-[var(--sa-text)] mt-1">Central de Marketing</h1>
           <p className="text-[12.5px] text-[var(--sa-text-soft)] max-w-xl mt-1">
-            Cupons, campanhas, landing pages, envios e leads — métricas de receita, abertura, clique e conversão em um só lugar.
+            Cupons, campanhas, landing pages, envios e leads - métricas de receita, abertura, clique e conversão em um só lugar.
           </p>
         </div>
       </header>
@@ -128,7 +128,7 @@ function DashboardTab() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="sa-card p-4 lg:col-span-2">
-          <h3 className="text-[13px] font-semibold text-[var(--sa-text)] mb-3">Leads — últimos 30 dias</h3>
+          <h3 className="text-[13px] font-semibold text-[var(--sa-text)] mb-3">Leads - últimos 30 dias</h3>
           <ResponsiveContainer width="100%" height={240}>
             <AreaChart data={data.series.leadsDaily}>
               <defs>

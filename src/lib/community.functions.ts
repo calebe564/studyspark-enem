@@ -1,4 +1,4 @@
-// Comunidade — Grupos + Fórum (Reddit-like) + Moderação por IA
+// Comunidade - Grupos + Fórum (Reddit-like) + Moderação por IA
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";

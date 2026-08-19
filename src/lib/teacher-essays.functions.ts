@@ -1,4 +1,4 @@
-// Redações do professor — propostas, envios e correção ENEM.
+// Redações do professor - propostas, envios e correção ENEM.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";

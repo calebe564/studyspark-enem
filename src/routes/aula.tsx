@@ -21,9 +21,9 @@ import { Premium402Notice, isPremium402Error } from "@/components/Premium402Noti
 export const Route = createFileRoute("/aula")({
   head: () => ({
     meta: [
-      { title: "Player de Aula — PROVAZ" },
+      { title: "Player de Aula - PROVAZ" },
       { name: "description", content: "Player premium com velocidade, anotações, bookmarks, comentários e materiais." },
-      { property: "og:title", content: "Player de Aula — PROVAZ" },
+      { property: "og:title", content: "Player de Aula - PROVAZ" },
       { property: "og:description", content: "Assista, anote e domine cada aula com o player premium." },
     ],
   }),
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/aula")({
       <PremiumGate
         context="Aulas Premium"
         title="Esta aula é Premium"
-        description="Acesse o player completo com anotações, bookmarks, materiais e velocidade ajustável — exclusivo do plano Premium."
+        description="Acesse o player completo com anotações, bookmarks, materiais e velocidade ajustável - exclusivo do plano Premium."
         source="aulas"
       >
         <AulaPage />
@@ -47,15 +47,15 @@ type Lesson = { id: string; title: string; duration: string; module: string; loc
 const LESSONS: Lesson[] = [
   { id: "l1", title: "Funções: introdução e domínio", duration: "12:40", module: "Matemática · Módulo 3", done: true },
   { id: "l2", title: "Função afim e gráficos", duration: "18:22", module: "Matemática · Módulo 3" },
-  { id: "l3", title: "Função quadrática — vértice e raízes", duration: "21:05", module: "Matemática · Módulo 3" },
+  { id: "l3", title: "Função quadrática - vértice e raízes", duration: "21:05", module: "Matemática · Módulo 3" },
   { id: "l4", title: "Função exponencial aplicada", duration: "16:48", module: "Matemática · Módulo 3", locked: true },
   { id: "l5", title: "Logaritmos no ENEM", duration: "19:30", module: "Matemática · Módulo 3", locked: true },
 ];
 
 const MATERIALS = [
-  { name: "Resumo em PDF — Função Afim", size: "1.2 MB", type: "PDF" },
+  { name: "Resumo em PDF - Função Afim", size: "1.2 MB", type: "PDF" },
   { name: "Lista de exercícios (20 questões ENEM)", size: "640 KB", type: "PDF" },
-  { name: "Mapa mental — Funções", size: "320 KB", type: "PNG" },
+  { name: "Mapa mental - Funções", size: "320 KB", type: "PNG" },
   { name: "Slides da aula", size: "2.8 MB", type: "PDF" },
 ];
 
@@ -204,7 +204,7 @@ function AulaPage() {
   }
   function exportNotes() {
     const text = notes.map(n => `[${fmt(n.t)}] ${n.text}`).join("\n");
-    const blob = new Blob([`Anotações — ${lesson.title}\n\n${text}`], { type: "text/plain" });
+    const blob = new Blob([`Anotações - ${lesson.title}\n\n${text}`], { type: "text/plain" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "anotacoes.txt"; a.click();
   }

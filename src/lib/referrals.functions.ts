@@ -1,4 +1,4 @@
-// Sistema de indicação viral — server functions.
+// Sistema de indicação viral - server functions.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -73,7 +73,7 @@ export const getMyReferralDashboard = createServerFn({ method: "GET" })
       .maybeSingle();
 
     // PII columns (invited_email, ip_address, device_hash, user_agent) are
-    // intentionally excluded — the referrer must never read them. Reads go
+    // intentionally excluded - the referrer must never read them. Reads go
     // through the service-role client because referrers no longer have RLS
     // SELECT access to the referrals table directly.
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

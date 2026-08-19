@@ -11,9 +11,9 @@ import { Badge } from "@/components/ui/badge";
 export const Route = createFileRoute("/recompensas")({
   head: () => ({
     meta: [
-      { title: "Recompensas — PROVAZ" },
+      { title: "Recompensas - PROVAZ" },
       { name: "description", content: "Ganhe moedas, desbloqueie skins, molduras e itens exclusivos estudando." },
-      { property: "og:title", content: "Recompensas — PROVAZ" },
+      { property: "og:title", content: "Recompensas - PROVAZ" },
       { property: "og:description", content: "Sistema gamificado de moedas, XP e itens desbloqueáveis." },
     ],
   }),
@@ -54,7 +54,7 @@ const ITEMS: Item[] = [
   // Skins (avatar)
   { id: "sk1", name: "Avatar Neon",          description: "Iluminação pulsante neon-violeta.", category: "skin", rarity: "rare",     price: 350,  preview: { kind: "avatar", render: { from: "#5B2AE8", to: "#38BDF8", icon: "✦" } } },
   { id: "sk2", name: "Cosmonauta",            description: "Avatar inspirado nas estrelas.",   category: "skin", rarity: "epic",     price: 900,  preview: { kind: "avatar", render: { from: "#0ea5e9", to: "#5B2AE8", icon: "★" } } },
-  { id: "sk3", name: "Fênix Dourada",         description: "Edição lendária — apenas top 1%.", category: "skin", rarity: "legendary",price: 2400, unlockXP: 5000, preview: { kind: "avatar", render: { from: "#f59e0b", to: "#ef4444", icon: "✺" } } },
+  { id: "sk3", name: "Fênix Dourada",         description: "Edição lendária - apenas top 1%.", category: "skin", rarity: "legendary",price: 2400, unlockXP: 5000, preview: { kind: "avatar", render: { from: "#f59e0b", to: "#ef4444", icon: "✺" } } },
   { id: "sk4", name: "Minimal Mono",          description: "Estética monocromática refinada.", category: "skin", rarity: "common",   price: 120,  preview: { kind: "avatar", render: { from: "#52525b", to: "#a1a1aa", icon: "◆" } } },
 
   // Frames
@@ -173,7 +173,7 @@ function RecompensasPage() {
       return;
     }
     if (wallet.coins < item.price) {
-      showToast("Moedas insuficientes — continue estudando!");
+      showToast("Moedas insuficientes - continue estudando!");
       return;
     }
     setWallet(w => ({ ...w, coins: w.coins - item.price, owned: [...w.owned, item.id] }));

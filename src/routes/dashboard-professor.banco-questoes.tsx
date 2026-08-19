@@ -843,7 +843,7 @@ function Page() {
                   rows={3}
                   value={form.explanation}
                   onChange={(e) => setForm((f) => ({ ...f, explanation: e.target.value }))}
-                  placeholder="Opcional — comentário do professor."
+                  placeholder="Opcional - comentário do professor."
                 />
               </div>
 

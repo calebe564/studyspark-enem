@@ -1,5 +1,5 @@
 // Tipos e constantes compartilhadas do sistema de papéis (cliente + servidor).
-// IMPORTANTE: Papéis são autoridade da fonte ÚNICA — sempre consultados via
+// IMPORTANTE: Papéis são autoridade da fonte ÚNICA - sempre consultados via
 // banco (RLS + has_role/has_any_role). Nunca confiar em cache de cliente para
 // decisões de segurança.
 
@@ -60,8 +60,8 @@ export const ROLE_LABELS: Record<AppRole, string> = {
 
 // Nome completo (para tooltips, telas administrativas).
 export const ROLE_FULL_LABELS: Record<AppRole, string> = {
-  super_admin: "CEO — Chief Executive Officer",
-  admin: "CMO — Chief Marketing Officer",
+  super_admin: "CEO - Chief Executive Officer",
+  admin: "CMO - Chief Marketing Officer",
   moderator: "Moderador",
   teacher: "Professor",
   student: "Aluno",

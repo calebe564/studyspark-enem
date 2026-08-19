@@ -137,7 +137,7 @@ function QuestionsTool() {
   return (
     <Card bodyClassName="space-y-4">
       <div className="grid md:grid-cols-2 gap-4">
-        <Field label="Tópico ou tema"><input className={inputCls} value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Ex.: Termoquímica — entalpia de reação" /></Field>
+        <Field label="Tópico ou tema"><input className={inputCls} value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Ex.: Termoquímica - entalpia de reação" /></Field>
         <Field label="Matéria (opcional)"><input className={inputCls} value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Química" /></Field>
         <Field label="Quantidade">
           <input type="number" min={1} max={10} className={inputCls} value={quantity} onChange={(e) => setQuantity(Math.max(1, Math.min(10, Number(e.target.value) || 5)))} />

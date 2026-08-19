@@ -116,7 +116,7 @@ const SEED: Automation[] = [
   },
   {
     id: "a4",
-    name: "Upgrade Premium — 30% OFF",
+    name: "Upgrade Premium - 30% OFF",
     trigger: "upgrade",
     channel: "email",
     segment: "Free engajados (>3 dias)",
@@ -228,7 +228,7 @@ function AutomacoesPage() {
             Automações de <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-fuchsia-500 to-emerald-400">Mensagens</span>
           </h1>
           <p className="mt-3 text-muted-foreground max-w-2xl">
-            Recupere abandonos, lembre revisões, salve streaks, venda Premium e envie motivação — tudo com segmentação fina e mensagens personalizadas.
+            Recupere abandonos, lembre revisões, salve streaks, venda Premium e envie motivação - tudo com segmentação fina e mensagens personalizadas.
           </p>
 
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">

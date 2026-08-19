@@ -28,7 +28,7 @@ import { useAdmin, logAdminAccess } from "@/hooks/useAdmin";
 import { supabase } from "@/integrations/supabase/client";
 
 /**
- * AdminLayout — shell EXCLUSIVO da área administrativa.
+ * AdminLayout - shell EXCLUSIVO da área administrativa.
  *
  * Regra de separação:
  * - Não importa Navbar/Footer do aluno.
@@ -153,7 +153,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-[#070A14] text-white antialiased flex">
-      {/* Overlay mobile — fecha o drawer ao clicar fora */}
+      {/* Overlay mobile - fecha o drawer ao clicar fora */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/60 lg:hidden"

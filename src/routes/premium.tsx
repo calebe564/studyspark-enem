@@ -26,7 +26,7 @@ const trackUpgrade = (source: string) => () =>
 export const Route = createFileRoute("/premium")({
   head: () => ({
     meta: [
-      { title: "Desbloquear Premium — PROVAZ" },
+      { title: "Desbloquear Premium - PROVAZ" },
       { name: "description", content: "Seu plano gratuito chegou ao limite. Desbloqueie tudo agora." },
     ],
   }),
@@ -71,7 +71,7 @@ function Premium() {
               Você já aproveitou tudo que o Free oferece.
             </p>
             <p className="text-base md:text-lg text-foreground/80 max-w-2xl mx-auto mb-8">
-              <strong>Sem acesso completo, sua evolução fica travada</strong> — e cada
+              <strong>Sem acesso completo, sua evolução fica travada</strong> - e cada
               dia parado custa pontos no ENEM.
             </p>
 
@@ -159,7 +159,7 @@ function Premium() {
           </Card>
         </div>
 
-        {/* BENEFÍCIOS PREMIUM — lista detalhada */}
+        {/* BENEFÍCIOS PREMIUM - lista detalhada */}
         <div className="mb-10">
           <div className="text-center mb-6">
             <Badge variant="outline" className="border-primary/40 text-primary mb-3">

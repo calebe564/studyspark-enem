@@ -23,13 +23,13 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Planos — PROVAZ" },
+      { title: "Planos - PROVAZ" },
       {
         name: "description",
         content:
           "Conheça os planos PROVAZ Free, Premium e Elite. Aulas, simulados ilimitados, correções de redação e IA integrada para sua aprovação no ENEM.",
       },
-      { property: "og:title", content: "Planos — PROVAZ" },
+      { property: "og:title", content: "Planos - PROVAZ" },
       {
         property: "og:description",
         content:
@@ -488,7 +488,7 @@ function Pricing() {
               },
               {
                 q: "Como funciona a garantia de 7 dias?",
-                a: "Se em 7 dias você não amar a PROVAZ, devolvemos 100% do valor pago — sem perguntas e sem burocracia.",
+                a: "Se em 7 dias você não amar a PROVAZ, devolvemos 100% do valor pago - sem perguntas e sem burocracia.",
               },
               {
                 q: "Qual a diferença entre Premium e Elite?",
@@ -500,7 +500,7 @@ function Pricing() {
               },
               {
                 q: "O plano anual vale mais a pena?",
-                a: "Sim. No anual você paga o equivalente a cerca de 7 meses e ganha 12 — uma economia de até 38% em relação ao mensal.",
+                a: "Sim. No anual você paga o equivalente a cerca de 7 meses e ganha 12 - uma economia de até 38% em relação ao mensal.",
               },
             ].map((f) => (
               <details

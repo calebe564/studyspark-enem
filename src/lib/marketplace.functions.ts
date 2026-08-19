@@ -1,4 +1,4 @@
-// Marketplace de Professores — Catálogo público + perfil
+// Marketplace de Professores - Catálogo público + perfil
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 

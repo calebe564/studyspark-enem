@@ -10,9 +10,9 @@ import { Badge } from "@/components/ui/badge";
 export const Route = createFileRoute("/busca")({
   head: () => ({
     meta: [
-      { title: "Busca Inteligente — PROVAZ" },
+      { title: "Busca Inteligente - PROVAZ" },
       { name: "description", content: "Encontre aulas, questões, simulados, redações e revisões em segundos." },
-      { property: "og:title", content: "Busca Inteligente — PROVAZ" },
+      { property: "og:title", content: "Busca Inteligente - PROVAZ" },
       { property: "og:description", content: "Busca rápida com filtros, sugestões e histórico." },
     ],
   }),
@@ -42,26 +42,26 @@ const KIND_META: Record<Kind, { label: string; icon: any; color: string; ring: s
 };
 
 const DATA: Item[] = [
-  { id: "a1", kind: "aula", title: "Função quadrática — vértice e raízes", subject: "Matemática", description: "Aula 21 min com Profa. Helena. Análise de gráfico, delta e Bhaskara.", meta: "21:05", to: "/aula", popularity: 92, tags: ["matemática","funções","enem","bhaskara"] },
+  { id: "a1", kind: "aula", title: "Função quadrática - vértice e raízes", subject: "Matemática", description: "Aula 21 min com Profa. Helena. Análise de gráfico, delta e Bhaskara.", meta: "21:05", to: "/aula", popularity: 92, tags: ["matemática","funções","enem","bhaskara"] },
   { id: "a2", kind: "aula", title: "Revolução Industrial: causas e efeitos", subject: "História", description: "Da Inglaterra ao mundo: máquina a vapor, urbanização e questão social.", meta: "18:40", to: "/aula", popularity: 81, tags: ["história","séc xix","economia"] },
-  { id: "a3", kind: "aula", title: "Termodinâmica — 1ª e 2ª Leis", subject: "Física", description: "Energia interna, entropia e ciclos. Aplicações no ENEM.", meta: "24:10", to: "/aula", popularity: 76, tags: ["física","calor","entropia"] },
+  { id: "a3", kind: "aula", title: "Termodinâmica - 1ª e 2ª Leis", subject: "Física", description: "Energia interna, entropia e ciclos. Aplicações no ENEM.", meta: "24:10", to: "/aula", popularity: 76, tags: ["física","calor","entropia"] },
   { id: "a4", kind: "aula", title: "Interpretação de texto: tese e argumento", subject: "Português", description: "Como identificar a tese e mapear os argumentos do autor.", meta: "15:30", to: "/aula", popularity: 88, tags: ["português","interpretação","redação"] },
-  { id: "a5", kind: "aula", title: "Genética — 1ª e 2ª Leis de Mendel", subject: "Biologia", description: "Cruzamentos, probabilidade e quadro de Punnett.", meta: "19:05", to: "/aula", popularity: 71, tags: ["biologia","mendel","genética"] },
+  { id: "a5", kind: "aula", title: "Genética - 1ª e 2ª Leis de Mendel", subject: "Biologia", description: "Cruzamentos, probabilidade e quadro de Punnett.", meta: "19:05", to: "/aula", popularity: 71, tags: ["biologia","mendel","genética"] },
 
-  { id: "q1", kind: "questao", title: "ENEM 2022 — Função afim aplicada", subject: "Matemática", description: "Custo de produção e ponto de equilíbrio. Nível médio.", meta: "Médio", to: "/simulados", popularity: 64, tags: ["matemática","enem","função"] },
-  { id: "q2", kind: "questao", title: "ENEM 2021 — Cinemática vetorial", subject: "Física", description: "Velocidade média e deslocamento. Questão 137 do caderno azul.", meta: "Difícil", to: "/simulados", popularity: 55, tags: ["física","movimento","enem"] },
-  { id: "q3", kind: "questao", title: "ENEM 2023 — Variação linguística", subject: "Português", description: "Identifique o registro informal no trecho do romance.", meta: "Fácil", to: "/simulados", popularity: 73, tags: ["português","linguagem"] },
+  { id: "q1", kind: "questao", title: "ENEM 2022 - Função afim aplicada", subject: "Matemática", description: "Custo de produção e ponto de equilíbrio. Nível médio.", meta: "Médio", to: "/simulados", popularity: 64, tags: ["matemática","enem","função"] },
+  { id: "q2", kind: "questao", title: "ENEM 2021 - Cinemática vetorial", subject: "Física", description: "Velocidade média e deslocamento. Questão 137 do caderno azul.", meta: "Difícil", to: "/simulados", popularity: 55, tags: ["física","movimento","enem"] },
+  { id: "q3", kind: "questao", title: "ENEM 2023 - Variação linguística", subject: "Português", description: "Identifique o registro informal no trecho do romance.", meta: "Fácil", to: "/simulados", popularity: 73, tags: ["português","linguagem"] },
 
-  { id: "s1", kind: "simulado", title: "Simulado ENEM Completo — Dia 1", subject: "Linguagens & Humanas", description: "90 questões + redação. Cronômetro real e cálculo TRI.", meta: "5h 30min", to: "/simulados", popularity: 95, tags: ["enem","simulado","tri"] },
-  { id: "s2", kind: "simulado", title: "Simulado ENEM Completo — Dia 2", subject: "Natureza & Matemática", description: "90 questões com nível ENEM e correção comentada.", meta: "5h", to: "/simulados", popularity: 90, tags: ["enem","matemática","natureza"] },
+  { id: "s1", kind: "simulado", title: "Simulado ENEM Completo - Dia 1", subject: "Linguagens & Humanas", description: "90 questões + redação. Cronômetro real e cálculo TRI.", meta: "5h 30min", to: "/simulados", popularity: 95, tags: ["enem","simulado","tri"] },
+  { id: "s2", kind: "simulado", title: "Simulado ENEM Completo - Dia 2", subject: "Natureza & Matemática", description: "90 questões com nível ENEM e correção comentada.", meta: "5h", to: "/simulados", popularity: 90, tags: ["enem","matemática","natureza"] },
   { id: "s3", kind: "simulado", title: "Mini-simulado de Matemática", subject: "Matemática", description: "20 questões focadas em funções, geometria e estatística.", meta: "1h", to: "/simulados", popularity: 68, tags: ["matemática","rápido"] },
 
-  { id: "r1", kind: "redacao", title: "Modelo nota 1000 — Tema saúde mental", subject: "Redação", description: "Estrutura dissertativa-argumentativa exemplar com proposta de intervenção.", meta: "Nota 1000", to: "/redacao", popularity: 89, tags: ["redação","modelo","mil"] },
-  { id: "r2", kind: "redacao", title: "Banco de repertórios — Filosofia", subject: "Redação", description: "50 citações de Kant, Bauman, Foucault prontas para usar.", meta: "Repertório", to: "/redacao", popularity: 77, tags: ["redação","filosofia","repertório"] },
+  { id: "r1", kind: "redacao", title: "Modelo nota 1000 - Tema saúde mental", subject: "Redação", description: "Estrutura dissertativa-argumentativa exemplar com proposta de intervenção.", meta: "Nota 1000", to: "/redacao", popularity: 89, tags: ["redação","modelo","mil"] },
+  { id: "r2", kind: "redacao", title: "Banco de repertórios - Filosofia", subject: "Redação", description: "50 citações de Kant, Bauman, Foucault prontas para usar.", meta: "Repertório", to: "/redacao", popularity: 77, tags: ["redação","filosofia","repertório"] },
   { id: "r3", kind: "redacao", title: "Correção AI da minha redação", subject: "Redação", description: "Envie sua redação e receba feedback nas 5 competências.", meta: "AI", to: "/redacao", popularity: 84, tags: ["redação","correção","ia"] },
 
-  { id: "rv1", kind: "revisao", title: "Flashcards — Revolução Francesa", subject: "História", description: "Revisão espaçada (SRS) com 32 cards.", meta: "32 cards", to: "/revisoes", popularity: 60, tags: ["história","flashcards","srs"] },
-  { id: "rv2", kind: "revisao", title: "Resumo — Citoplasma e organelas", subject: "Biologia", description: "Mapa mental e tabela comparativa de organelas.", meta: "Mapa mental", to: "/revisoes", popularity: 58, tags: ["biologia","célula","resumo"] },
+  { id: "rv1", kind: "revisao", title: "Flashcards - Revolução Francesa", subject: "História", description: "Revisão espaçada (SRS) com 32 cards.", meta: "32 cards", to: "/revisoes", popularity: 60, tags: ["história","flashcards","srs"] },
+  { id: "rv2", kind: "revisao", title: "Resumo - Citoplasma e organelas", subject: "Biologia", description: "Mapa mental e tabela comparativa de organelas.", meta: "Mapa mental", to: "/revisoes", popularity: 58, tags: ["biologia","célula","resumo"] },
   { id: "rv3", kind: "revisao", title: "Fórmulas essenciais de Matemática", subject: "Matemática", description: "Compilado de fórmulas para revisão rápida no dia da prova.", meta: "PDF", to: "/revisoes", popularity: 86, tags: ["matemática","fórmulas","revisão"] },
 ];
 
@@ -188,7 +188,7 @@ function BuscaPage() {
           <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight">
             O que você quer <span className="text-gradient">aprender hoje?</span>
           </h1>
-          <p className="text-muted-foreground mt-3">Aulas, questões, simulados, redações e revisões — tudo em um lugar.</p>
+          <p className="text-muted-foreground mt-3">Aulas, questões, simulados, redações e revisões - tudo em um lugar.</p>
         </div>
 
         {/* Search input */}

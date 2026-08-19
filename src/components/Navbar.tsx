@@ -294,7 +294,7 @@ export function Navbar() {
     }
   };
 
-  // ESC explícito em qualquer ponto do Popover/Sheet — garante o fechamento
+  // ESC explícito em qualquer ponto do Popover/Sheet - garante o fechamento
   // mesmo se algum filho consumir o evento antes do Radix tratá-lo.
   const handlePopoverKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Escape") {

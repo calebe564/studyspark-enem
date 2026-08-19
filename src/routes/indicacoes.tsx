@@ -29,7 +29,7 @@ export const Route = createFileRoute("/indicacoes")({
   component: IndicacoesPage,
   head: () => ({
     meta: [
-      { title: "Indique e Ganhe — PROVAZ" },
+      { title: "Indique e Ganhe - PROVAZ" },
       { name: "description", content: "Convide amigos, ganhe XP, moedas, badges e desbloqueie Premium gratuitamente." },
     ],
   }),
@@ -177,7 +177,7 @@ function Dashboard() {
               <span className="text-gradient">Ganhe Premium grátis.</span>
             </h1>
             <p className="text-muted-foreground mt-4 max-w-lg">
-              A cada amigo que entrar pelo seu link e completar o cadastro, você ganha XP, moedas e desbloqueia recompensas premium — incluindo dias grátis no plano Premium.
+              A cada amigo que entrar pelo seu link e completar o cadastro, você ganha XP, moedas e desbloqueia recompensas premium - incluindo dias grátis no plano Premium.
             </p>
             <div className="flex flex-wrap gap-2 mt-5">
               <Pill icon={Zap} tint="text-fuchsia-500">+100 XP por amigo</Pill>
@@ -266,7 +266,7 @@ function Dashboard() {
                   <ShareBtn label="Telegram" icon={Share2} color="bg-cyan-500 hover:bg-cyan-600"
                     href={`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(message)}`} />
                   <ShareBtn label="Instagram" icon={Share2} color="bg-pink-500 hover:bg-pink-600"
-                    href="https://www.instagram.com/" onClick={() => { navigator.clipboard.writeText(message); toast.success("Mensagem copiada — cola no story/DM"); }} />
+                    href="https://www.instagram.com/" onClick={() => { navigator.clipboard.writeText(message); toast.success("Mensagem copiada - cola no story/DM"); }} />
                   <ShareBtn label="E-mail" icon={Mail} color="bg-fuchsia-500 hover:bg-fuchsia-600"
                     href={`mailto:${encodeURIComponent(emailInput || "")}?subject=PROVAZ&body=${encodeURIComponent(message)}`} />
                 </div>

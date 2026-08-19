@@ -24,9 +24,9 @@ import {
 export const Route = createFileRoute("/cadastro-professor")({
   head: () => ({
     meta: [
-      { title: "Seja Professor — PROVAZ" },
+      { title: "Seja Professor - PROVAZ" },
       { name: "description", content: "Candidate-se para ser professor na PROVAZ. Compartilhe seu conhecimento e alcance milhares de alunos no ENEM." },
-      { property: "og:title", content: "Seja Professor — PROVAZ" },
+      { property: "og:title", content: "Seja Professor - PROVAZ" },
       { property: "og:description", content: "Candidate-se para ser professor na PROVAZ. Compartilhe seu conhecimento e alcance milhares de alunos no ENEM." },
     ],
   }),
@@ -313,7 +313,7 @@ function FinalCTA({ ctaPath, loading }: { ctaPath: string; loading: boolean }) {
   );
 }
 
-/* Lucide icon que não está no import principal — evita conflito de nome */
+/* Lucide icon que não está no import principal - evita conflito de nome */
 function ClipboardListLucide({ className }: { className?: string }) {
   return (
     <svg

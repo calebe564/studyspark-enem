@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 export const Route = createFileRoute("/resultado")({
   head: () => ({
     meta: [
-      { title: "Seu resultado — PROVAZ" },
+      { title: "Seu resultado - PROVAZ" },
       { name: "description", content: "Veja sua análise completa e desbloqueie o plano de estudos personalizado." },
     ],
   }),
@@ -124,7 +124,7 @@ function Resultado() {
           </Card>
         </div>
 
-        {/* 2. ANÁLISE — onde está errando */}
+        {/* 2. ANÁLISE - onde está errando */}
         <Card className="p-6 md:p-8 mb-6">
           <div className="flex items-center gap-2 mb-4">
             <Brain className="w-5 h-5 text-primary" />
@@ -197,7 +197,7 @@ function Resultado() {
           </div>
         </Card>
 
-        {/* 4. SOLUÇÃO — plano personalizado */}
+        {/* 4. SOLUÇÃO - plano personalizado */}
         <Card className="p-6 md:p-8 mb-6 bg-gradient-card border-2 border-primary/20">
           <div className="flex items-center gap-2 mb-3">
             <Sparkles className="w-5 h-5 text-primary" />
@@ -205,7 +205,7 @@ function Resultado() {
           </div>
           <p className="text-muted-foreground mb-5">
             Já criamos um <strong className="text-foreground">plano de estudo 100% personalizado</strong> com base nas suas respostas.
-            Ele foca exatamente nos pontos onde você mais perde tempo — e onde mais pode ganhar pontos rápido.
+            Ele foca exatamente nos pontos onde você mais perde tempo - e onde mais pode ganhar pontos rápido.
           </p>
 
           <div className="space-y-2 mb-6">
@@ -309,7 +309,7 @@ function Resultado() {
           <h3 className="font-bold text-xl mb-5 text-center">Sua transformação em 4 meses ✨</h3>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="p-5 rounded-2xl border-2 border-destructive/30 bg-destructive/5">
-              <div className="text-xs font-bold text-destructive mb-2">HOJE — SEM PLANO</div>
+              <div className="text-xs font-bold text-destructive mb-2">HOJE - SEM PLANO</div>
               <ul className="space-y-2 text-sm">
                 <li className="flex gap-2"><span>❌</span> Estuda sem saber o que cai</li>
                 <li className="flex gap-2"><span>❌</span> Nota travada em <strong>{plan.currentScore}</strong></li>
@@ -318,7 +318,7 @@ function Resultado() {
               </ul>
             </div>
             <div className="p-5 rounded-2xl border-2 border-success/40 bg-success/5">
-              <div className="text-xs font-bold text-success mb-2">DEPOIS — COM O PLANO COMPLETO</div>
+              <div className="text-xs font-bold text-success mb-2">DEPOIS - COM O PLANO COMPLETO</div>
               <ul className="space-y-2 text-sm">
                 <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" /> Estudo focado no que cai mesmo</li>
                 <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" /> Nota subindo até <strong>{plan.targetScore}+</strong></li>

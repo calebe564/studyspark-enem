@@ -2,7 +2,7 @@
 //
 // Emite eventos para:
 //  - window.dataLayer (compatível com GTM / GA4)
-//  - um CustomEvent ("lovable:analytics") — útil para listeners internos / testes
+//  - um CustomEvent ("lovable:analytics") - útil para listeners internos / testes
 //  - console.info em dev
 //  - tabela `funnel_events` no Supabase (para etapas do funil de conversão)
 //
@@ -167,10 +167,10 @@ export async function trackFunnelStep(
 
   const context = (props.context ?? resolveContext(props.source)) as string;
 
-  // 1) Camada client (síncrona, barata) — sempre imediata
+  // 1) Camada client (síncrona, barata) - sempre imediata
   track("funnel_step", { ...props, context, step });
 
-  // 2) Persistência no Supabase — deferida quando possível
+  // 2) Persistência no Supabase - deferida quando possível
   const persist = async () => {
     try {
       // getSession lê do storage (sem round-trip), ao contrário de getUser()
@@ -207,7 +207,7 @@ export async function trackFunnelStep(
   };
 
   if (IMMEDIATE_STEPS.has(step)) {
-    // Checkout completed/failed: enviar imediatamente — usuário pode navegar.
+    // Checkout completed/failed: enviar imediatamente - usuário pode navegar.
     await persist();
   } else {
     // Demais passos (landing_view, premium_block_viewed, etc.):

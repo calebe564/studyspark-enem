@@ -10,7 +10,7 @@ export const Route = createFileRoute("/marca")({
   component: MarcaPage,
   head: () => ({
     meta: [
-      { title: "Identidade PROVAZ — A marca da aprovação" },
+      { title: "Identidade PROVAZ - A marca da aprovação" },
       { name: "description", content: "Conheça a identidade oficial do PROVAZ: mascote NA, linguagem própria, slogans e o estilo que une a comunidade rumo à aprovação." },
     ],
   }),

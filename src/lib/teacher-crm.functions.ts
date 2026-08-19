@@ -1,5 +1,5 @@
 /**
- * CRM de Alunos do professor — lista rica + perfil completo do aluno.
+ * CRM de Alunos do professor - lista rica + perfil completo do aluno.
  * Todos os dados vêm do banco (turmas do professor).
  */
 import { createServerFn } from "@tanstack/react-start";
@@ -314,7 +314,7 @@ export const getCrmStudent = createServerFn({ method: "POST" })
       courses = cs ?? [];
     }
 
-    // notas de simulados do professor (via exames da turma) — resumo
+    // notas de simulados do professor (via exames da turma) - resumo
     const { data: exams } = await supabase
       .from("teacher_exams")
       .select("id,title,status,class_id,passing_score,created_at")

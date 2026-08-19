@@ -73,7 +73,7 @@ function SupportHub() {
       {overview && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div className="sa-card p-4 lg:col-span-2">
-            <h3 className="text-[13px] font-semibold text-[var(--sa-text)] mb-3">Chamados — últimos 14 dias</h3>
+            <h3 className="text-[13px] font-semibold text-[var(--sa-text)] mb-3">Chamados - últimos 14 dias</h3>
             <ResponsiveContainer width="100%" height={220}>
               <AreaChart data={overview.series.ticketsDaily}>
                 <defs>

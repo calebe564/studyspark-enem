@@ -23,7 +23,7 @@ const settingsQuery = () =>
 export const Route = createFileRoute("/dashboard-professor/configuracoes")({
   head: () => ({
     meta: [
-      { title: "Configurações — PROVAZ Professor" },
+      { title: "Configurações - PROVAZ Professor" },
       { name: "description", content: "Gerencie perfil, notificações e dados de repasse." },
     ],
   }),
@@ -164,7 +164,7 @@ function SettingsContent() {
                 <Input
                   value={form.headline ?? ""}
                   onChange={(v) => update("headline", v || null)}
-                  placeholder="Ex: Professor de Matemática — foco em ENEM"
+                  placeholder="Ex: Professor de Matemática - foco em ENEM"
                 />
               </Field>
               <Field label="Bio" span={2}>

@@ -429,7 +429,7 @@ function EventDialog({
         <div className="space-y-3">
           <div>
             <Label>Título *</Label>
-            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Aula ao vivo — Redação" />
+            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Aula ao vivo - Redação" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>

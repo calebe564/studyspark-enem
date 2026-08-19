@@ -87,7 +87,7 @@ export const deleteNonAdminUsers = createServerFn({ method: "POST" })
     const { data: me } = await supabaseAdmin.auth.admin.getUserById(context.userId);
     const requesterEmail = me?.user?.email ?? null;
 
-    // 2) IDs com role de admin/super_admin — esses NÃO serão excluídos.
+    // 2) IDs com role de admin/super_admin - esses NÃO serão excluídos.
     const { data: adminRoles, error: rolesErr } = await supabaseAdmin
       .from("user_roles")
       .select("user_id, role")

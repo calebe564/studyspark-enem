@@ -1,4 +1,4 @@
-// Dashboard Executivo — métricas consolidadas para o Super Admin.
+// Dashboard Executivo - métricas consolidadas para o Super Admin.
 // Tudo em uma única chamada para minimizar round-trips. Atualizado
 // periodicamente pelo cliente (refetchInterval) + realtime opcional.
 import { createServerFn } from "@tanstack/react-start";

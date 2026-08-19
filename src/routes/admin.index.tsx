@@ -57,7 +57,7 @@ function AdminDashboard() {
           </div>
           <h1 className="font-display text-3xl font-black">Painel administrativo</h1>
           <p className="text-white/40 text-sm mt-1">
-            Dados ao vivo da plataforma — usuários, receita e saúde do produto.
+            Dados ao vivo da plataforma - usuários, receita e saúde do produto.
           </p>
         </div>
         <div className="flex items-center gap-2">

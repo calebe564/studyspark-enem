@@ -54,9 +54,9 @@ function AppearanceSettings() {
 export const Route = createFileRoute("/perfil")({
   head: () => ({
     meta: [
-      { title: "Meu Perfil — PROVAZ" },
+      { title: "Meu Perfil - PROVAZ" },
       { name: "description", content: "Avatar, nível, badges, títulos e molduras. Mostre sua jornada." },
-      { property: "og:title", content: "Meu Perfil — PROVAZ" },
+      { property: "og:title", content: "Meu Perfil - PROVAZ" },
       { property: "og:description", content: "Perfil gamificado de estudante." },
     ],
   }),
@@ -244,7 +244,7 @@ function PerfilPage() {
           </div>
         </div>
 
-        {/* Aparência — Configurações de tema */}
+        {/* Aparência - Configurações de tema */}
         <AppearanceSettings />
 
         {/* Grid */}

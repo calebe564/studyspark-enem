@@ -27,7 +27,7 @@ export const Route = createFileRoute("/redacao")({
       <PremiumGate
         context="Redação PRO"
         title="Correção de redação é Premium"
-        description="Envie sua redação e receba nota por competência com correção detalhada por IA — exclusivo do plano Premium."
+        description="Envie sua redação e receba nota por competência com correção detalhada por IA - exclusivo do plano Premium."
         source="redacao"
       >
         <RedacaoPage />

@@ -8,7 +8,7 @@ import {
 import { z } from "zod";
 
 /**
- * Hub de Marketing (CMO) — stubs de todas as áreas previstas na estrutura
+ * Hub de Marketing (CMO) - stubs de todas as áreas previstas na estrutura
  * executiva. Cada seção possui URL própria (?s=slug) e está protegida pelo
  * AdminLayout via RoleGuard (super_admin/admin = CEO/CMO).
  *
@@ -29,13 +29,13 @@ const SECTIONS: Section[] = [
   { slug: "dashboard",    label: "Dashboard de Marketing", icon: LayoutDashboard, group: "Visão geral", description: "KPIs consolidados: CAC, LTV, ROAS, MRR de campanhas." },
   { slug: "planejamento", label: "Planejamento de conteúdo", icon: FileEdit, group: "Conteúdo", description: "Pautas, temas, aprovações e status editorial." },
   { slug: "calendario",   label: "Calendário editorial", icon: CalendarDays, group: "Conteúdo", description: "Agenda de publicações por canal e responsável." },
-  { slug: "redes-sociais",label: "Redes sociais", icon: Share2, group: "Conteúdo", description: "Instagram, TikTok, YouTube e X — métricas por canal." },
+  { slug: "redes-sociais",label: "Redes sociais", icon: Share2, group: "Conteúdo", description: "Instagram, TikTok, YouTube e X - métricas por canal." },
   { slug: "criativos",    label: "Biblioteca de criativos", icon: ImageIcon, group: "Conteúdo", description: "Peças aprovadas, versões, tags e reuso." },
   { slug: "copywriting",  label: "Copywriting", icon: PenTool, group: "Conteúdo", description: "Templates, headlines testadas e briefings." },
   { slug: "landing-pages",label: "Landing Pages", icon: LayoutTemplate, group: "Aquisição", description: "Páginas de captura, A/B tests e conversão." },
   { slug: "funis",        label: "Funis de vendas", icon: Filter, group: "Aquisição", description: "Etapas, taxa de conversão e drop-off." },
   { slug: "campanhas",    label: "Campanhas", icon: Megaphone, group: "Aquisição", description: "Visão unificada de campanhas ativas." },
-  { slug: "meta-ads",     label: "Meta Ads", icon: Target, group: "Mídia paga", description: "Facebook e Instagram Ads — investimento e retorno." },
+  { slug: "meta-ads",     label: "Meta Ads", icon: Target, group: "Mídia paga", description: "Facebook e Instagram Ads - investimento e retorno." },
   { slug: "google-ads",   label: "Google Ads", icon: Youtube, group: "Mídia paga", description: "Search, Display e YouTube Ads." },
   { slug: "tiktok-ads",   label: "TikTok Ads", icon: Music2, group: "Mídia paga", description: "Campanhas na TikTok Ads Manager." },
   { slug: "seo",          label: "SEO", icon: SearchIcon, group: "Orgânico", description: "Palavras-chave, posições e tráfego orgânico." },
@@ -75,7 +75,7 @@ function MarketingHub() {
     <div className="p-6 space-y-8">
       <header className="space-y-2">
         <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.25em] text-fuchsia-300 font-bold">
-          <Sparkles className="w-3 h-3" /> CMO — CHIEF MARKETING OFFICER
+          <Sparkles className="w-3 h-3" /> CMO - CHIEF MARKETING OFFICER
         </div>
         <h1 className="text-2xl font-bold text-white">Central de Marketing</h1>
         <p className="text-sm text-white/60 max-w-2xl">

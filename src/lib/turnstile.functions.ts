@@ -9,7 +9,7 @@ export const getTurnstileSiteKey = createServerFn({ method: "GET" }).handler(asy
 
 const VerifyInput = z.object({
   token: z.string().min(1).max(2048),
-  // Optional audit context — used to record the attempt for brute-force review.
+  // Optional audit context - used to record the attempt for brute-force review.
   context: z.enum(["admin_login", "auth_signup", "auth_signin", "other"]).optional(),
   email: z.string().email().max(255).optional(),
 });

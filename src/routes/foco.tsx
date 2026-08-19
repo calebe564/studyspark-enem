@@ -23,7 +23,7 @@ export const Route = createFileRoute("/foco")({
   component: FocoPage,
   head: () => ({
     meta: [
-      { title: "Modo Foco — PROVAZ" },
+      { title: "Modo Foco - PROVAZ" },
       { name: "description", content: "Pomodoro, música ambiente e ambiente sem distrações para estudar." },
     ],
   }),
@@ -134,7 +134,7 @@ function FocoPage() {
       setMode(nextMode);
       setSecondsLeft(customMin[nextMode] * 60);
     } else {
-      toast(`Pausa concluída — vamos voltar ao foco?`);
+      toast(`Pausa concluída - vamos voltar ao foco?`);
       setMode("focus");
       setSecondsLeft(customMin.focus * 60);
     }
@@ -244,7 +244,7 @@ function FocoPage() {
   // volume update
   useEffect(() => {
     if (!audioCtxRef.current || !audioNodesRef.current) return;
-    // re-trigger by reapplying gain through context destination — simplest: stop & re-create
+    // re-trigger by reapplying gain through context destination - simplest: stop & re-create
     // To avoid disruption, we just restart on big changes. For smoothness, ignore here.
   }, [volume]);
 
@@ -450,7 +450,7 @@ function FocoPage() {
                   onValueChange={(v) => {
                     setVolume(v[0]);
                     if (audioCtxRef.current) {
-                      // adjust live by recreating gain isn't ideal — reload ambient
+                      // adjust live by recreating gain isn't ideal - reload ambient
                       const a = ambient; setAmbient("off"); setTimeout(() => setAmbient(a), 30);
                     }
                   }}

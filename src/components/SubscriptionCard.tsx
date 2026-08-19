@@ -142,8 +142,8 @@ export function SubscriptionCard() {
 
           <p className="text-sm text-muted-foreground mb-4">
             {isPastDue && "Seu último pagamento falhou. Atualize sua forma de pagamento para manter o acesso."}
-            {isEndingSoon && periodEndLabel && `Cancelamento agendado — você mantém acesso até ${periodEndLabel}.`}
-            {isCanceledWithGrace && periodEndLabel && `Assinatura cancelada — acesso ativo até ${periodEndLabel}.`}
+            {isEndingSoon && periodEndLabel && `Cancelamento agendado - você mantém acesso até ${periodEndLabel}.`}
+            {isCanceledWithGrace && periodEndLabel && `Assinatura cancelada - acesso ativo até ${periodEndLabel}.`}
             {!isEndingSoon && !isCanceledWithGrace && !isPastDue && !isExpired && periodEndLabel &&
               `Próxima cobrança em ${periodEndLabel}.`}
             {isExpired && "Sua assinatura encerrou. Reative para voltar a usar o Premium."}
