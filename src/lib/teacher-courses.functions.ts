@@ -3,6 +3,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireTeacherRole } from "./teacher-guard.server";
 
 const COURSE_STATUSES = ["draft", "published", "archived"] as const;
 
@@ -108,7 +109,7 @@ export const getMyCourseTree = createServerFn({ method: "POST" })
 // ============================================================
 
 export const createMyCourse = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -155,7 +156,7 @@ export const createMyCourse = createServerFn({ method: "POST" })
   });
 
 export const updateMyCourse = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -178,7 +179,7 @@ export const updateMyCourse = createServerFn({ method: "POST" })
   });
 
 export const setMyCourseStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({ id: z.string().uuid(), status: z.enum(COURSE_STATUSES) }).parse(d),
   )
@@ -193,7 +194,7 @@ export const setMyCourseStatus = createServerFn({ method: "POST" })
   });
 
 export const deleteMyCourse = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     await assertCourseOwner(data.id, context.userId);
@@ -208,7 +209,7 @@ export const deleteMyCourse = createServerFn({ method: "POST" })
 // ============================================================
 
 export const createMyModule = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -238,7 +239,7 @@ export const createMyModule = createServerFn({ method: "POST" })
   });
 
 export const updateMyModule = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -264,7 +265,7 @@ export const updateMyModule = createServerFn({ method: "POST" })
   });
 
 export const deleteMyModule = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -288,7 +289,7 @@ export const deleteMyModule = createServerFn({ method: "POST" })
 // ============================================================
 
 export const createMyLesson = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -324,7 +325,7 @@ export const createMyLesson = createServerFn({ method: "POST" })
   });
 
 export const updateMyLesson = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -354,7 +355,7 @@ export const updateMyLesson = createServerFn({ method: "POST" })
   });
 
 export const deleteMyLesson = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -378,7 +379,7 @@ export const deleteMyLesson = createServerFn({ method: "POST" })
 // ============================================================
 
 export const reorderMyItems = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -418,7 +419,7 @@ export const reorderMyItems = createServerFn({ method: "POST" })
 // ============================================================
 
 export const duplicateMyCourse = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     await assertCourseOwner(data.id, context.userId);
@@ -542,7 +543,7 @@ export const duplicateMyCourse = createServerFn({ method: "POST" })
   });
 
 export const duplicateMyModule = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -593,7 +594,7 @@ export const duplicateMyModule = createServerFn({ method: "POST" })
   });
 
 export const duplicateMyLesson = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
