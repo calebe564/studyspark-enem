@@ -134,7 +134,6 @@ import { Route as ComunidadeGSlugRouteImport } from './routes/comunidade.g.$slug
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
 import { Route as AdminAlertasAlertIdRouteImport } from './routes/admin.alertas.$alertId'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
-import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
 
@@ -793,11 +792,6 @@ const Char91DotmcpChar93InvokeToolToolRoute =
     path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
-const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
-  id: '/.lovable/oauth/consent',
-  path: '/.lovable/oauth/consent',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -927,7 +921,6 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/dashboard-professor/': typeof DashboardProfessorIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
@@ -1054,7 +1047,6 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/dashboard-professor': typeof DashboardProfessorIndexRoute
   '/super-admin': typeof SuperAdminIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
@@ -1185,7 +1177,6 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/dashboard-professor/': typeof DashboardProfessorIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
@@ -1317,7 +1308,6 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/dashboard-professor/'
     | '/super-admin/'
-    | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
@@ -1444,7 +1434,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard-professor'
     | '/super-admin'
-    | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
@@ -1574,7 +1563,6 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/dashboard-professor/'
     | '/super-admin/'
-    | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
@@ -1648,7 +1636,6 @@ export interface RootRouteChildren {
   CursoSlugRoute: typeof CursoSlugRoute
   InviteCodeRoute: typeof InviteCodeRoute
   TurmaCodeRoute: typeof TurmaCodeRoute
-  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
   ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
@@ -2532,13 +2519,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.lovable/oauth/consent': {
-      id: '/.lovable/oauth/consent'
-      path: '/.lovable/oauth/consent'
-      fullPath: '/.lovable/oauth/consent'
-      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -2883,7 +2863,6 @@ const rootRouteChildren: RootRouteChildren = {
   CursoSlugRoute: CursoSlugRoute,
   InviteCodeRoute: InviteCodeRoute,
   TurmaCodeRoute: TurmaCodeRoute,
-  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
   ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,
