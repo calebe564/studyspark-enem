@@ -2,6 +2,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireTeacherRole } from "./teacher-guard.server";
 
 const STATUSES = ["draft", "published", "archived"] as const;
 const PRIORITIES = ["low", "normal", "high"] as const;
@@ -75,7 +76,7 @@ export const listTeacherCoursesForAnnouncements = createServerFn({ method: "POST
   });
 
 export const createAnnouncement = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -110,7 +111,7 @@ export const createAnnouncement = createServerFn({ method: "POST" })
   });
 
 export const updateAnnouncement = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -136,7 +137,7 @@ export const updateAnnouncement = createServerFn({ method: "POST" })
   });
 
 export const setAnnouncementStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({ id: z.string().uuid(), status: z.enum(STATUSES) }).parse(d),
   )
@@ -156,7 +157,7 @@ export const setAnnouncementStatus = createServerFn({ method: "POST" })
   });
 
 export const deleteAnnouncement = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     await assertOwner(data.id, context.userId);

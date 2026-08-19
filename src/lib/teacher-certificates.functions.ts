@@ -2,6 +2,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireTeacherRole } from "./teacher-guard.server";
 
 export type CertTemplate = {
   id: string;
@@ -63,7 +64,7 @@ const templateSchema = z.object({
 });
 
 export const upsertCertTemplate = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => templateSchema.parse(d))
   .handler(async ({ context, data }) => {
     const payload = { ...data, teacher_id: context.userId };
@@ -92,7 +93,7 @@ export const upsertCertTemplate = createServerFn({ method: "POST" })
   });
 
 export const deleteCertTemplate = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const { error } = await context.supabase
@@ -119,7 +120,7 @@ export const listIssuedCertificates = createServerFn({ method: "GET" })
   });
 
 export const issueCertificate = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({
       student_id: z.string().uuid().nullable().optional(),
@@ -151,7 +152,7 @@ export const issueCertificate = createServerFn({ method: "POST" })
   });
 
 export const revokeCertificate = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const { error } = await context.supabase
