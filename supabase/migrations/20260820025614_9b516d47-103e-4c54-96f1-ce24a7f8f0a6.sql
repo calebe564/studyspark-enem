@@ -1,0 +1,1 @@
+ALTER TABLE public.courses ADD COLUMN IF NOT EXISTS area text CHECK (area IN ('matematica','linguagens','humanas','natureza','redacao'));

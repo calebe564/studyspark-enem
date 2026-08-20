@@ -726,6 +726,7 @@ export type Database = {
       }
       courses: {
         Row: {
+          area: string | null
           avg_rating: number
           cover_url: string | null
           created_at: string
@@ -756,6 +757,7 @@ export type Database = {
           what_you_learn: string[]
         }
         Insert: {
+          area?: string | null
           avg_rating?: number
           cover_url?: string | null
           created_at?: string
@@ -786,6 +788,7 @@ export type Database = {
           what_you_learn?: string[]
         }
         Update: {
+          area?: string | null
           avg_rating?: number
           cover_url?: string | null
           created_at?: string
