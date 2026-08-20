@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import provazIcon from "@/assets/provaz-icon.png.asset.json";
 import provazLogoFull from "@/assets/provaz-logo-full.png.asset.json";
+import provazLogoDark from "@/assets/provaz-logo-dark.png";
+import { useTheme } from "@/hooks/useTheme";
 
 /**
  * PROVAZ - Marca oficial.
@@ -8,11 +10,13 @@ import provazLogoFull from "@/assets/provaz-logo-full.png.asset.json";
  *
  * Versões:
  * - provaz-icon.png       : ícone/avatar (P + Zuri em crop quadrado)
- * - provaz-logo-full.png  : logo completa oficial (P + Zuri + wordmark)
+ * - provaz-logo-full.png  : logo completa oficial, usada no modo claro (P + Zuri + wordmark)
+ * - provaz-logo-dark.png  : variação da logo para o modo escuro (fundo transparente)
  */
 
 const ICON_URL = provazIcon.url;
 const LOGO_FULL_URL = provazLogoFull.url;
+const LOGO_DARK_URL = provazLogoDark;
 
 type IconProps = {
   size?: number;
@@ -44,9 +48,15 @@ type LogoProps = {
   imgClassName?: string;
 };
 
-export function Logo({ className = "", iconSize = 36, imgClassName = "", iconOnly = false }: LogoProps) {
+export function Logo({
+  className = "",
+  iconSize = 36,
+  imgClassName = "",
+  iconOnly = false,
+}: LogoProps) {
+  const { resolvedTheme } = useTheme();
   const hasHeightClass = /(?:^|\s)!?h-\[?\d/.test(imgClassName);
-  const src = iconOnly ? ICON_URL : LOGO_FULL_URL;
+  const src = iconOnly ? ICON_URL : resolvedTheme === "dark" ? LOGO_DARK_URL : LOGO_FULL_URL;
   return (
     <Link
       to="/"
@@ -54,9 +64,10 @@ export function Logo({ className = "", iconSize = 36, imgClassName = "", iconOnl
       aria-label="PROVAZ - Página inicial"
     >
       <img
+        key={src}
         src={src}
         alt="PROVAZ"
-        className={`animate-logo-pop transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95 ${iconOnly ? "rounded-full" : ""} ${imgClassName}`}
+        className={`animate-logo-pop transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95 ${iconOnly ? "rounded-full" : ""} ${imgClassName}`}
         style={{
           ...(hasHeightClass ? {} : { height: iconSize }),
           width: "auto",
