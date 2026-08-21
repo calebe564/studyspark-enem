@@ -190,7 +190,7 @@ function IAPage() {
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-xl sm:text-2xl font-display font-bold">Zuri</h1>
+              <h1 className="text-xl sm:text-2xl font-display font-bold">Zuri <span className="sr-only">— Sua IA de Estudos do PROVAZ</span></h1>
               <Badge className="bg-success/15 text-success border-success/30 hover:bg-success/20 gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Online
               </Badge>

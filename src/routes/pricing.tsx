@@ -254,7 +254,7 @@ function Pricing() {
                   >
                     <p.icon className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-xl">{p.name}</h3>
+                  <h2 className="font-bold text-xl">{p.name}</h2>
                 </div>
                 <p className="text-sm text-muted-foreground mb-5 min-h-[40px]">
                   {p.tagline}
@@ -533,9 +533,9 @@ function Pricing() {
           <Badge className="bg-gradient-cta text-white mb-4">
             <Flame className="w-3 h-3 mr-1" /> Oferta por tempo limitado
           </Badge>
-          <h3 className="text-2xl md:text-4xl font-display font-bold mb-3">
+          <h2 className="text-2xl md:text-4xl font-display font-bold mb-3">
             Sua aprovação <span className="text-gradient">começa agora</span>
-          </h3>
+          </h2>
           <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
             Mais de 12 mil alunos já estão estudando hoje. Não fique para trás.
           </p>

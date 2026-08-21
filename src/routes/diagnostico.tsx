@@ -184,6 +184,7 @@ function Diagnostico() {
       <Navbar />
       <main id="main-content">
       <section className="max-w-2xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+        <h1 className="sr-only">Teste de Nível ENEM — diagnóstico PROVAZ</h1>
         {generating ? (
           <Card className="p-12 text-center">
             <div className="w-20 h-20 mx-auto rounded-3xl bg-gradient-cta flex items-center justify-center shadow-glow mb-6 animate-[float_2s_ease-in-out_infinite]">
