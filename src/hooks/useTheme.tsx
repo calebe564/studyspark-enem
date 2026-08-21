@@ -20,9 +20,11 @@ function getSystem(): Resolved {
 }
 
 function readStored(): ThemeMode {
-  if (typeof window === "undefined") return "system";
+  if (typeof window === "undefined") return "light";
   const v = window.localStorage.getItem(STORAGE_KEY);
-  return v === "light" || v === "dark" || v === "system" ? v : "system";
+  // Antes da primeira escolha do usuário, o padrão é sempre modo claro —
+  // não seguimos mais a preferência do sistema operacional automaticamente.
+  return v === "light" || v === "dark" ? v : "light";
 }
 
 function applyTheme(resolved: Resolved, animate: boolean) {
@@ -67,10 +69,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const setTheme = useCallback((t: ThemeMode) => setThemeState(t), []);
   const toggle = useCallback(
-    () => setThemeState((prev) => {
-      const current: Resolved = prev === "system" ? getSystem() : prev;
-      return current === "dark" ? "light" : "dark";
-    }),
+    () =>
+      setThemeState((prev) => {
+        const current: Resolved = prev === "system" ? getSystem() : prev;
+        return current === "dark" ? "light" : "dark";
+      }),
     [],
   );
 
