@@ -29,13 +29,13 @@ export const Route = createFileRoute("/pricing")({
         content:
           "Conheça os planos PROVAZ Free, Premium e Elite. Aulas, simulados ilimitados, correções de redação e IA integrada para sua aprovação no ENEM.",
       },
-      { property: "og:title", content: "Planos - PROVAZ" },
-      {
-        property: "og:description",
-        content:
-          "Compare PROVAZ Free, Premium e Elite. Comece grátis ou economize até 38% no plano anual.",
-      },
+      { property: "og:title", content: "Planos e preços PROVAZ — assinatura para o ENEM" },
+      { property: "og:description", content: "Compare os planos PROVAZ: simulados ilimitados, correção de redação e IA de estudos. Comece grátis ou economize no anual." },
+      { property: "og:url", content: "https://provazpro.com/pricing" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://provazpro.com/pricing" }],
   }),
   component: Pricing,
 });

@@ -29,9 +29,15 @@ import {
 export const Route = createFileRoute("/comunidade")({
   head: () => ({
     meta: [
-      { title: "Comunidade - PROVAZ" },
-      { name: "description", content: "Grupos, fóruns e discussões da comunidade PROVAZ." },
+{ title: "Comunidade - PROVAZ" },
+      { name: "description", content: "Participe dos grupos e fóruns de estudo do PROVAZ: tire dúvidas do ENEM, troque materiais e estude junto com outros alunos." },
+      { property: "og:title", content: "Comunidade PROVAZ — grupos e fóruns de estudo do ENEM" },
+      { property: "og:description", content: "Grupos por matéria, dúvidas respondidas e discussões entre estudantes do ENEM." },
+      { property: "og:url", content: "https://provazpro.com/comunidade" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://provazpro.com/comunidade" }],
   }),
   component: () => (
     <RequireAuth>

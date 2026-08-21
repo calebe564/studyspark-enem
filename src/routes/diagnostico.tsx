@@ -18,9 +18,15 @@ export const Route = createFileRoute("/diagnostico")({
   }),
   head: () => ({
     meta: [
-      { title: "Teste de nível - PROVAZ" },
-      { name: "description", content: "Faça o teste rápido e descubra seu nível atual no ENEM." },
+{ title: "Teste de nível ENEM - PROVAZ" },
+      { name: "description", content: "Faça o teste rápido de nível do PROVAZ e descubra onde você está em cada área do ENEM, com um plano de estudos gerado na hora." },
+      { property: "og:title", content: "Teste de nível ENEM — descubra o que falta para passar" },
+      { property: "og:description", content: "Um diagnóstico rápido que revela seu nível por área e gera seu plano de estudos personalizado." },
+      { property: "og:url", content: "https://provazpro.com/diagnostico" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://provazpro.com/diagnostico" }],
   }),
   component: Diagnostico,
 });

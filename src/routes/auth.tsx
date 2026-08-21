@@ -41,7 +41,8 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Entrar - PROVAZ" },
-      { name: "description", content: "Entre para salvar seu plano de estudos personalizado." },
+      { name: "description", content: "Acesse sua conta PROVAZ para retomar o plano de estudos, os simulados e o acompanhamento de evolução no ENEM." },
+      { name: "robots", content: "noindex,nofollow" },
     ],
   }),
   component: AuthPage,

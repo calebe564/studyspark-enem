@@ -27,7 +27,8 @@ export const Route = createFileRoute("/premium")({
   head: () => ({
     meta: [
       { title: "Desbloquear Premium - PROVAZ" },
-      { name: "description", content: "Seu plano gratuito chegou ao limite. Desbloqueie tudo agora." },
+      { name: "description", content: "Desbloqueie simulados ilimitados, correção de redação e a IA de estudos Zuri com a assinatura Premium do PROVAZ." },
+      { name: "robots", content: "noindex,nofollow" },
     ],
   }),
   component: Premium,

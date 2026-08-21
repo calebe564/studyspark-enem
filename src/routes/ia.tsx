@@ -17,9 +17,15 @@ import { RequireAuth } from "@/components/RequireAuth";
 export const Route = createFileRoute("/ia")({
   head: () => ({
     meta: [
-      { title: "Zuri - IA de Estudos · PROVAZ" },
-      { name: "description", content: "Converse com a Zuri, sua IA pessoal de estudos. Ela conhece seu progresso, plano e meta para te ajudar de verdade." },
+{ title: "Zuri - IA de Estudos · PROVAZ" },
+      { name: "description", content: "Converse com a Zuri, a IA de estudos do PROVAZ: ela conhece seu progresso, seu plano e sua meta para orientar cada sessão de estudo." },
+      { property: "og:title", content: "Zuri — a IA de estudos do PROVAZ" },
+      { property: "og:description", content: "Uma IA que acompanha seu plano de estudos do ENEM e responde com base no seu progresso real." },
+      { property: "og:url", content: "https://provazpro.com/ia" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://provazpro.com/ia" }],
   }),
   component: () => (
     <RequireAuth>
