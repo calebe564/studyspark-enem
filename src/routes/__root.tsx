@@ -8,6 +8,15 @@ import { useOfflineSync } from "@/hooks/useOfflineSync";
 import { registerPwa } from "@/lib/pwa-register";
 import { SplashScreen } from "@/components/SplashScreen";
 import { ThemeProvider } from "@/hooks/useTheme";
+import { initErrorLogging } from "@/lib/error-logging";
+import { AppErrorBoundary } from "@/components/AppErrorBoundary";
+
+function ErrorLoggingBoot() {
+  useEffect(() => {
+    initErrorLogging();
+  }, []);
+  return null;
+}
 
 function SmartNotificationsBoot() {
   useSmartNotificationsTrigger();
@@ -58,15 +67,26 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "PROVAZ - Estude com estratégia. Evolua. Passe." },
-      { name: "description", content: "PROVAZ: plataforma premium para ENEM, vestibulares e concursos. Plano personalizado por IA, simulados e ranking." },
+      {
+        name: "description",
+        content:
+          "PROVAZ: plataforma premium para ENEM, vestibulares e concursos. Plano personalizado por IA, simulados e ranking.",
+      },
       { name: "author", content: "PROVAZ" },
       { property: "og:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe." },
-      { property: "og:description", content: "Plataforma premium para ENEM, vestibulares e concursos. Estratégia, evolução e aprovação." },
+      {
+        property: "og:description",
+        content:
+          "Plataforma premium para ENEM, vestibulares e concursos. Estratégia, evolução e aprovação.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@PROVAZ" },
       { name: "twitter:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe." },
-      { name: "twitter:description", content: "Plataforma premium para ENEM, vestibulares e concursos." },
+      {
+        name: "twitter:description",
+        content: "Plataforma premium para ENEM, vestibulares e concursos.",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -75,8 +95,21 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/provaz-favicon.png" },
       // Preload das fontes críticas do hero (Sora 700 - headline H1 = LCP; Inter 400 - body).
       // fetchpriority="high" prioriza a fonte do LCP no Mobile, reduzindo o tempo até render do texto.
-      { rel: "preload", as: "font", type: "font/woff2", href: soraLatin700, crossOrigin: "anonymous", fetchPriority: "high" },
-      { rel: "preload", as: "font", type: "font/woff2", href: interLatin400, crossOrigin: "anonymous" },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: soraLatin700,
+        crossOrigin: "anonymous",
+        fetchPriority: "high",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: interLatin400,
+        crossOrigin: "anonymous",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -118,43 +151,45 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-      
-      {/* Skip links - visíveis ao foco para usuários de teclado/leitor de tela. */}
-      <nav aria-label="Atalhos de acessibilidade" className="sr-only focus-within:not-sr-only">
-        <ul className="focus-within:fixed focus-within:top-3 focus-within:left-3 focus-within:right-3 focus-within:z-[100] focus-within:flex focus-within:flex-wrap focus-within:gap-2 sm:focus-within:right-auto">
-          <li>
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Pular para o conteúdo principal
-            </a>
-          </li>
-          <li>
-            <a
-              href="#site-nav"
-              className="sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Pular para a navegação
-            </a>
-          </li>
-          <li>
-            <a
-              href="#site-footer"
-              className="sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Pular para o rodapé
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <SmartNotificationsBoot />
-      <OfflineSyncBoot />
-      <PwaBoot />
-      <SplashScreen />
-      <Outlet />
-      <FreeTrialOverlay />
-      <Toaster richColors position="top-center" />
+        {/* Skip links - visíveis ao foco para usuários de teclado/leitor de tela. */}
+        <nav aria-label="Atalhos de acessibilidade" className="sr-only focus-within:not-sr-only">
+          <ul className="focus-within:fixed focus-within:top-3 focus-within:left-3 focus-within:right-3 focus-within:z-[100] focus-within:flex focus-within:flex-wrap focus-within:gap-2 sm:focus-within:right-auto">
+            <li>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Pular para o conteúdo principal
+              </a>
+            </li>
+            <li>
+              <a
+                href="#site-nav"
+                className="sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Pular para a navegação
+              </a>
+            </li>
+            <li>
+              <a
+                href="#site-footer"
+                className="sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Pular para o rodapé
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <SmartNotificationsBoot />
+        <OfflineSyncBoot />
+        <PwaBoot />
+        <ErrorLoggingBoot />
+        <SplashScreen />
+        <AppErrorBoundary>
+          <Outlet />
+        </AppErrorBoundary>
+        <FreeTrialOverlay />
+        <Toaster richColors position="top-center" />
       </ThemeProvider>
     </QueryClientProvider>
   );

@@ -22,6 +22,7 @@ import {
   Megaphone,
   Menu,
   X,
+  Bug,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { useAdmin, logAdminAccess } from "@/hooks/useAdmin";
@@ -60,6 +61,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin/seguranca", label: "Segurança", icon: ShieldCheck },
   { to: "/admin/premium-logs", label: "Logs Premium", icon: ShieldCheck },
   { to: "/admin/alertas", label: "Alertas", icon: AlertTriangle },
+  { to: "/admin/erros", label: "Erros", icon: Bug },
   { to: "/admin/configuracoes", label: "Configurações", icon: Settings },
 ];
 

@@ -116,6 +116,7 @@ import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
 import { Route as AdminMarketingRouteImport } from './routes/admin.marketing'
 import { Route as AdminIaRouteImport } from './routes/admin.ia'
 import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
+import { Route as AdminErrosRouteImport } from './routes/admin.erros'
 import { Route as AdminConteudoRouteImport } from './routes/admin.conteudo'
 import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
 import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
@@ -695,6 +696,11 @@ const AdminFinanceiroRoute = AdminFinanceiroRouteImport.update({
   path: '/financeiro',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminErrosRoute = AdminErrosRouteImport.update({
+  id: '/erros',
+  path: '/erros',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminConteudoRoute = AdminConteudoRouteImport.update({
   id: '/conteudo',
   path: '/conteudo',
@@ -880,6 +886,7 @@ export interface FileRoutesByFullPath {
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/conteudo': typeof AdminConteudoRoute
+  '/admin/erros': typeof AdminErrosRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/marketing': typeof AdminMarketingRoute
@@ -1008,6 +1015,7 @@ export interface FileRoutesByTo {
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/conteudo': typeof AdminConteudoRoute
+  '/admin/erros': typeof AdminErrosRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/marketing': typeof AdminMarketingRoute
@@ -1140,6 +1148,7 @@ export interface FileRoutesById {
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/conteudo': typeof AdminConteudoRoute
+  '/admin/erros': typeof AdminErrosRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/marketing': typeof AdminMarketingRoute
@@ -1273,6 +1282,7 @@ export interface FileRouteTypes {
     | '/admin/comunidade'
     | '/admin/configuracoes'
     | '/admin/conteudo'
+    | '/admin/erros'
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/marketing'
@@ -1401,6 +1411,7 @@ export interface FileRouteTypes {
     | '/admin/comunidade'
     | '/admin/configuracoes'
     | '/admin/conteudo'
+    | '/admin/erros'
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/marketing'
@@ -1532,6 +1543,7 @@ export interface FileRouteTypes {
     | '/admin/comunidade'
     | '/admin/configuracoes'
     | '/admin/conteudo'
+    | '/admin/erros'
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/marketing'
@@ -2419,6 +2431,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminFinanceiroRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/erros': {
+      id: '/admin/erros'
+      path: '/erros'
+      fullPath: '/admin/erros'
+      preLoaderRoute: typeof AdminErrosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/conteudo': {
       id: '/admin/conteudo'
       path: '/conteudo'
@@ -2596,6 +2615,7 @@ interface AdminRouteChildren {
   AdminComunidadeRoute: typeof AdminComunidadeRoute
   AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
   AdminConteudoRoute: typeof AdminConteudoRoute
+  AdminErrosRoute: typeof AdminErrosRoute
   AdminFinanceiroRoute: typeof AdminFinanceiroRoute
   AdminIaRoute: typeof AdminIaRoute
   AdminMarketingRoute: typeof AdminMarketingRoute
@@ -2617,6 +2637,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminComunidadeRoute: AdminComunidadeRoute,
   AdminConfiguracoesRoute: AdminConfiguracoesRoute,
   AdminConteudoRoute: AdminConteudoRoute,
+  AdminErrosRoute: AdminErrosRoute,
   AdminFinanceiroRoute: AdminFinanceiroRoute,
   AdminIaRoute: AdminIaRoute,
   AdminMarketingRoute: AdminMarketingRoute,
