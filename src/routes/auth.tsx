@@ -1,13 +1,14 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Sparkles } from "lucide-react";
-import { Logo } from "@/components/Logo";
+import { Sparkles, Target, LineChart, PenLine } from "lucide-react";
+import { Logo, ProvazIcon } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { toast } from "sonner";
@@ -41,7 +42,11 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Entrar - PROVAZ" },
-      { name: "description", content: "Acesse sua conta PROVAZ para retomar o plano de estudos, os simulados e o acompanhamento de evolução no ENEM." },
+      {
+        name: "description",
+        content:
+          "Acesse sua conta PROVAZ para retomar o plano de estudos, os simulados e o acompanhamento de evolução no ENEM.",
+      },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
@@ -60,10 +65,93 @@ function isSafeRedirect(url: string | undefined): url is string {
   }
 }
 
+// Palavras que giram no headline do painel de marca — cada uma nomeia um
+// jeito real de estudar que a plataforma entrega (não é decoração solta).
+const ROTATING_WORDS = ["estratégico", "constante", "leve", "focado", "seu"];
+
+function RotatingWord() {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => {
+      setIndex((i) => (i + 1) % ROTATING_WORDS.length);
+    }, 2200);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <span className="relative inline-flex h-[1.15em] w-[7ch] sm:w-[8ch] align-bottom overflow-hidden">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={ROTATING_WORDS[index]}
+          initial={{ y: 28, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -28, opacity: 0 }}
+          transition={{ type: "spring", stiffness: 300, damping: 28 }}
+          className="absolute left-0 whitespace-nowrap text-accent"
+        >
+          {ROTATING_WORDS[index]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+const HERO_POINTS = [
+  { icon: Target, text: "Plano de estudo a partir do seu diagnóstico" },
+  { icon: LineChart, text: "Evolução por área do ENEM, em tempo real" },
+  { icon: PenLine, text: "Simulados e redação num só lugar" },
+];
+
+function BrandPanel() {
+  return (
+    <div className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-gradient-brand px-10 py-12 text-white">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 -translate-x-1/3 translate-y-1/3 rounded-full bg-black/10 blur-3xl"
+      />
+
+      <Link to="/" className="relative z-10 inline-flex w-fit">
+        <ProvazIcon size={44} />
+      </Link>
+
+      <div className="relative z-10 max-w-md">
+        <h1 className="font-display text-4xl xl:text-[2.75rem] font-bold leading-[1.1] tracking-tight">
+          Estude de um jeito
+          <br />
+          mais <RotatingWord />.
+        </h1>
+        <p className="mt-5 text-white/80 text-[15px] leading-relaxed">
+          A PROVAZ monta seu plano a partir de um diagnóstico real e te mostra exatamente onde focar
+          até o dia da prova.
+        </p>
+
+        <ul className="mt-8 space-y-3.5">
+          {HERO_POINTS.map(({ icon: Icon, text }) => (
+            <li key={text} className="flex items-center gap-3 text-sm text-white/90">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15">
+                <Icon className="h-4 w-4" />
+              </span>
+              {text}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <p className="relative z-10 text-xs text-white/50">
+        PROVAZ · Estude com estratégia. Evolua. Passe.
+      </p>
+    </div>
+  );
+}
+
 function AuthPage() {
   const navigate = useNavigate();
   const { redirect: redirectTo, email: prefEmail, name: prefName } = Route.useSearch();
-  const safeRedirect = typeof window !== "undefined" && isSafeRedirect(redirectTo) ? redirectTo : undefined;
+  const safeRedirect =
+    typeof window !== "undefined" && isSafeRedirect(redirectTo) ? redirectTo : undefined;
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -79,8 +167,6 @@ function AuthPage() {
   // O captcha NUNCA bloqueia o formulário: se o desafio não resolveu (rede,
   // bloqueador, domínio não autorizado, script lento), o cadastro/login segue.
   // Quando existe token, ele é revalidado no servidor antes de autenticar.
-
-
 
   // Pré-preenche e-mail/nome vindos do modal de captura de lead.
   useEffect(() => {
@@ -107,8 +193,6 @@ function AuthPage() {
     };
   }, [navigate, safeRedirect]);
 
-
-
   const tryClaimInvite = async () => {
     const code = getPendingInvite();
     if (!code) return;
@@ -118,7 +202,9 @@ function AuthPage() {
         clearPendingInvite();
         toast.success("Convite ativado! +100 XP creditados ao seu padrinho 🎉");
       }
-    } catch { /* silencioso */ }
+    } catch {
+      /* silencioso */
+    }
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -145,7 +231,8 @@ function AuthPage() {
 
       if (mode === "signup") {
         const { data: signUpData, error } = await supabase.auth.signUp({
-          email, password,
+          email,
+          password,
           options: {
             emailRedirectTo: `${window.location.origin}/auth?redirect=/dashboard`,
             data: { display_name: name || email.split("@")[0] },
@@ -184,121 +271,185 @@ function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <Navbar />
-      <main id="main-content">
-      <section className="max-w-md mx-auto px-4 py-8 sm:py-12">
-        <Card className="p-5 sm:p-8">
-          <div className="flex justify-center mb-4 sm:mb-6">
-            <Logo iconSize={56} imgClassName="!h-14 sm:!h-16" />
-          </div>
-          <h1 className="text-2xl font-bold text-center mb-1">
-            {mode === "signin" ? "Entrar" : "Criar conta"}
-          </h1>
-          <p className="text-sm text-muted-foreground text-center mb-6">
-            Salve seu plano e progresso no seu perfil ✨
-          </p>
+    <div className="min-h-screen grid lg:grid-cols-2">
+      <BrandPanel />
 
-          <Button onClick={google} variant="outline" className="w-full mb-4 h-11">
-            <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-            Continuar com Google
-          </Button>
+      <div className="flex flex-col min-h-screen">
+        {/* Cabeçalho enxuto: sem a navbar de marketing inteira, só o essencial
+            para orientar quem chegou aqui (voltar pra home, trocar tema). */}
+        <header className="flex items-center justify-between px-4 sm:px-6 py-4 lg:hidden">
+          <Logo iconSize={32} />
+          <ThemeToggle />
+        </header>
+        <div className="hidden lg:flex justify-end px-6 py-4">
+          <ThemeToggle />
+        </div>
 
-          {mode === "signin" && (
-            <div className="mb-3">
-              <PasskeySignInButton
-                email={email}
-                onSuccess={async () => {
-                  await tryClaimInvite();
-                  const dest = await resolvePostLoginDestination(safeRedirect);
-                  navigate({ to: dest as never, replace: true });
-                }}
-              />
-            </div>
-          )}
+        <main id="main-content" className="flex-1 flex items-center">
+          <section className="w-full max-w-md mx-auto px-4 py-6 sm:py-10">
+            <Card className="p-5 sm:p-8">
+              <h2 className="text-2xl font-bold text-center mb-1">
+                {mode === "signin" ? "Entrar" : "Criar conta"}
+              </h2>
+              <p className="text-sm text-muted-foreground text-center mb-6">
+                Salve seu plano e progresso no seu perfil ✨
+              </p>
 
-          <div className="relative my-4">
-            <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
-            <span className="relative bg-card px-2 text-xs text-muted-foreground mx-auto block w-fit">ou</span>
-          </div>
+              <Button onClick={google} variant="outline" className="w-full mb-4 h-11">
+                <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
+                  <path
+                    fill="#4285F4"
+                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                  />
+                </svg>
+                Continuar com Google
+              </Button>
 
-          <form onSubmit={submit} className="space-y-3">
-            {mode === "signup" && (
-              <div>
-                <Label htmlFor="name">Nome</Label>
-                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required />
+              {mode === "signin" && (
+                <div className="mb-3">
+                  <PasskeySignInButton
+                    email={email}
+                    onSuccess={async () => {
+                      await tryClaimInvite();
+                      const dest = await resolvePostLoginDestination(safeRedirect);
+                      navigate({ to: dest as never, replace: true });
+                    }}
+                  />
+                </div>
+              )}
+
+              <div className="relative my-4">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t" />
+                </div>
+                <span className="relative bg-card px-2 text-xs text-muted-foreground mx-auto block w-fit">
+                  ou
+                </span>
               </div>
-            )}
-            <div>
-              <Label htmlFor="email">E-mail</Label>
-              <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-            </div>
-            <div>
-              <Label htmlFor="password">Senha</Label>
-              <Input id="password" type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required />
-            </div>
-            <div className="pt-1">
-              <TurnstileWidget onToken={onCaptchaToken} onStatusChange={onCaptchaStatus} />
-            </div>
-            <Button type="submit" disabled={loading} className="w-full bg-gradient-cta shadow-glow h-11">
-              <Sparkles className="w-4 h-4 mr-2" />
-              {loading ? "Carregando..." : mode === "signin" ? "Entrar" : "Criar conta grátis"}
-            </Button>
-          </form>
 
-          <button
-            type="button"
-            onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-            className="text-sm text-center w-full mt-4 text-muted-foreground hover:text-primary"
-          >
-            {mode === "signin" ? "Ainda não tem conta? Criar conta" : "Já tem conta? Entrar"}
-          </button>
+              <form onSubmit={submit} className="space-y-3">
+                {mode === "signup" && (
+                  <div>
+                    <Label htmlFor="name">Nome</Label>
+                    <Input
+                      id="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      required
+                    />
+                  </div>
+                )}
+                <div>
+                  <Label htmlFor="email">E-mail</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="password">Senha</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    minLength={6}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="pt-1">
+                  <TurnstileWidget onToken={onCaptchaToken} onStatusChange={onCaptchaStatus} />
+                </div>
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-gradient-cta shadow-glow h-11"
+                >
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  {loading ? "Carregando..." : mode === "signin" ? "Entrar" : "Criar conta grátis"}
+                </Button>
+              </form>
 
-          {/* CTA Professor */}
-          <div className="mt-5 pt-5 border-t border-border/40">
-            <p className="text-xs text-muted-foreground text-center mb-3">
-              Você é educador e quer fazer parte da nossa equipe?
+              <button
+                type="button"
+                onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+                className="text-sm text-center w-full mt-4 text-muted-foreground hover:text-primary"
+              >
+                {mode === "signin" ? "Ainda não tem conta? Criar conta" : "Já tem conta? Entrar"}
+              </button>
+
+              {/* CTA Professor */}
+              <div className="mt-5 pt-5 border-t border-border/40">
+                <p className="text-xs text-muted-foreground text-center mb-3">
+                  Você é educador e quer fazer parte da nossa equipe?
+                </p>
+                <Button
+                  variant="outline"
+                  className="w-full h-11 border-[#c9a96e]/40 text-[#c9a96e] hover:bg-[#c9a96e]/10 hover:text-[#c9a96e]"
+                  asChild
+                >
+                  <Link to="/cadastro-professor">Seja Professor</Link>
+                </Button>
+              </div>
+
+              {mode === "signin" && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    if (!email) {
+                      toast.error("Digite seu e-mail acima para receber o link.");
+                      return;
+                    }
+                    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                      redirectTo: `${window.location.origin}/reset-password`,
+                    });
+                    if (error) toast.error(error.message);
+                    else toast.success("Enviamos um link de recuperação para seu e-mail.");
+                  }}
+                  className="text-xs text-center w-full mt-4 text-muted-foreground hover:text-primary underline"
+                >
+                  Esqueci minha senha
+                </button>
+              )}
+            </Card>
+            <p className="text-xs text-muted-foreground text-center mt-4">
+              Ao criar uma conta, você concorda com os{" "}
+              <Link to="/termos" className="text-primary underline">
+                Termos de Uso
+              </Link>{" "}
+              e{" "}
+              <Link to="/privacidade" className="text-primary underline">
+                Política de Privacidade
+              </Link>{" "}
+              da PROVAZ.
             </p>
-            <Button variant="outline" className="w-full h-11 border-[#c9a96e]/40 text-[#c9a96e] hover:bg-[#c9a96e]/10 hover:text-[#c9a96e]" asChild>
-              <Link to="/cadastro-professor">
-                Seja Professor
+            <p className="text-xs text-muted-foreground text-center mt-2">
+              Quer só testar?{" "}
+              <Link to="/diagnostico" className="text-primary underline">
+                Fazer diagnóstico sem login
               </Link>
-            </Button>
-          </div>
-
-          {mode === "signin" && (
-            <button
-              type="button"
-              onClick={async () => {
-                if (!email) {
-                  toast.error("Digite seu e-mail acima para receber o link.");
-                  return;
-                }
-                const { error } = await supabase.auth.resetPasswordForEmail(email, {
-                  redirectTo: `${window.location.origin}/reset-password`,
-                });
-                if (error) toast.error(error.message);
-                else toast.success("Enviamos um link de recuperação para seu e-mail.");
-              }}
-              className="text-xs text-center w-full mt-4 text-muted-foreground hover:text-primary underline"
-            >
-              Esqueci minha senha
-            </button>
-          )}
-        </Card>
-        <p className="text-xs text-muted-foreground text-center mt-4">
-          Ao criar uma conta, você concorda com os{" "}
-          <Link to="/termos" className="text-primary underline">Termos de Uso</Link>{" "}
-          e{" "}
-          <Link to="/privacidade" className="text-primary underline">Política de Privacidade</Link>{" "}
-          da PROVAZ.
-        </p>
-        <p className="text-xs text-muted-foreground text-center mt-2">
-          Quer só testar? <Link to="/diagnostico" className="text-primary underline">Fazer diagnóstico sem login</Link>
-        </p>
-      </section>
-      </main>
-      <Footer />
+            </p>
+          </section>
+        </main>
+        <div className="lg:hidden">
+          <Footer />
+        </div>
+      </div>
     </div>
   );
 }
