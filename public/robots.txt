@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /super-admin
+Disallow: /dashboard
+Disallow: /dashboard-aluno
+Disallow: /dashboard-professor
+Disallow: /dashboard-admin
+Disallow: /api/
+
+Sitemap: https://provazpro.com/sitemap.xml

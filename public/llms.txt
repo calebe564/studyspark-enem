@@ -1,0 +1,21 @@
+# PROVAZ
+
+> Plataforma premium de preparação para o ENEM, vestibulares e concursos: teste de nível, plano de estudos personalizado, simulados com cálculo TRI, correção de redação e a IA de estudos Zuri.
+
+PROVAZ ajuda estudantes a saírem do estudo desorganizado para um plano guiado por dados: diagnóstico inicial, cronograma adaptado ao nível do aluno, simulados no formato ENEM e acompanhamento de evolução.
+
+## Pages
+
+- [Início](/): O que é o PROVAZ e como o plano personalizado funciona.
+- [Planos](/pricing): Comparação dos planos e valores de assinatura.
+- [Teste de nível](/diagnostico): Diagnóstico rápido que gera o plano de estudos.
+- [Simulados](/simulados): Simulados estilo ENEM com cronômetro e cálculo TRI.
+- [Zuri — IA de estudos](/ia): Assistente de estudos que conhece o progresso do aluno.
+- [Comunidade](/comunidade): Grupos e fóruns de estudo entre alunos.
+- [Marketplace de professores](/marketplace): Cursos de professores especialistas em ENEM.
+- [Seja professor](/aplicar-professor): Como professores podem publicar cursos na plataforma.
+
+## Optional
+
+- [Termos de Uso](/termos): Condições de uso da plataforma.
+- [Política de Privacidade](/privacidade): Como tratamos os dados dos usuários.

@@ -61,9 +61,15 @@ export const Route = createFileRoute("/simulados")({
   ),
   head: () => ({
     meta: [
-      { title: "Simulados ENEM - PROVAZ" },
-      { name: "description", content: "Faça simulados estilo ENEM com cronômetro real, cálculo TRI e análise detalhada." },
+{ title: "Simulados ENEM - PROVAZ" },
+      { name: "description", content: "Faça simulados no formato ENEM com cronômetro real, cálculo de nota TRI e análise detalhada de acertos por área." },
+      { property: "og:title", content: "Simulados ENEM com nota TRI — PROVAZ" },
+      { property: "og:description", content: "Simulados cronometrados no formato ENEM, com correção automática e estimativa de nota TRI." },
+      { property: "og:url", content: "https://provazpro.com/simulados" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://provazpro.com/simulados" }],
   }),
 });
 

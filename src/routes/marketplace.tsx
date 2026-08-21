@@ -18,9 +18,15 @@ import { listCourses, listTopTeachers, type Course } from "@/lib/marketplace.fun
 export const Route = createFileRoute("/marketplace")({
   head: () => ({
     meta: [
-      { title: "Marketplace de Professores - PROVAZ" },
-      { name: "description", content: "Cursos premium de professores especialistas em ENEM. Aprenda com quem mais aprova." },
+{ title: "Marketplace de Professores - PROVAZ" },
+      { name: "description", content: "Explore cursos de professores especialistas em ENEM no marketplace PROVAZ: videoaulas, materiais e turmas com acompanhamento." },
+      { property: "og:title", content: "Marketplace de professores do ENEM — PROVAZ" },
+      { property: "og:description", content: "Cursos e turmas de professores especialistas em ENEM, dentro da plataforma PROVAZ." },
+      { property: "og:url", content: "https://provazpro.com/marketplace" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://provazpro.com/marketplace" }],
   }),
   component: MarketplacePage,
 });
