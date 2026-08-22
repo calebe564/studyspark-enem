@@ -56,13 +56,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Faça o teste e receba um plano de estudo personalizado baseado no seu nível atual. Pare de estudar no escuro.",
+          "Plataforma premium para ENEM, vestibulares e concursos: diagnóstico, plano personalizado, simulados e redações corrigidas para evoluir e passar.",
       },
-      { property: "og:title", content: "PROVAZ - Descubra o que falta para você passar no ENEM" },
+      { property: "og:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe. (ENEM)" },
       {
         property: "og:description",
         content:
-          "Plano de estudo personalizado, gamificado e baseado no seu nível. Comece o teste agora com a Zuri.",
+          "Plataforma premium para ENEM, vestibulares e concursos: diagnóstico, plano personalizado, simulados e redações corrigidas para evoluir e passar.",
       },
       { property: "og:url", content: "https://provazpro.com/" },
       { property: "og:image", content: "https://provazpro.com/provaz-og.jpg" },
@@ -73,10 +73,11 @@ export const Route = createFileRoute("/")({
         content: "PROVAZ - Direção para a Aprovação, com a mascote Zuri",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "PROVAZ - Descubra o que falta para você passar no ENEM" },
+      { name: "twitter:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe. (ENEM)" },
       {
         name: "twitter:description",
-        content: "Plano de estudo personalizado, gamificado e baseado no seu nível.",
+        content:
+          "Plataforma premium para ENEM, vestibulares e concursos: diagnóstico, plano personalizado, simulados e redações corrigidas para evoluir e passar.",
       },
       { name: "twitter:image", content: "https://provazpro.com/provaz-og.jpg" },
     ],

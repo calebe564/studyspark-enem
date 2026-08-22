@@ -66,31 +66,32 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PROVAZ - Estude com estratégia. Evolua. Passe." },
+      { title: "PROVAZ - Estude com estratégia. Evolua. Passe. (ENEM)" },
       {
         name: "description",
         content:
-          "PROVAZ: plataforma premium para ENEM, vestibulares e concursos. Plano personalizado por IA, simulados e ranking.",
+          "Plataforma premium para ENEM, vestibulares e concursos: diagnóstico, plano personalizado, simulados e redações corrigidas para evoluir e passar.",
       },
       { name: "author", content: "PROVAZ" },
-      { property: "og:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe." },
+      { property: "og:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe. (ENEM)" },
       {
         property: "og:description",
         content:
-          "Plataforma premium para ENEM, vestibulares e concursos. Estratégia, evolução e aprovação.",
+          "Plataforma premium para ENEM, vestibulares e concursos: diagnóstico, plano personalizado, simulados e redações corrigidas para evoluir e passar.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@PROVAZ" },
-      { name: "twitter:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe." },
+      { name: "twitter:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe. (ENEM)" },
       {
         name: "twitter:description",
-        content: "Plataforma premium para ENEM, vestibulares e concursos.",
+        content:
+          "Plataforma premium para ENEM, vestibulares e concursos: diagnóstico, plano personalizado, simulados e redações corrigidas para evoluir e passar.",
       },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/png", href: "/provaz-favicon.png" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/provaz-favicon.png" },
       // Preload das fontes críticas do hero (Sora 700 - headline H1 = LCP; Inter 400 - body).
