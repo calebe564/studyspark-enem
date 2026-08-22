@@ -141,7 +141,7 @@ function BrandPanel() {
       </div>
 
       <p className="relative z-10 text-xs text-white/50">
-        PROVAZ · Estude com estratégia. Evolua. Passe.
+        PROVAZ - Estude com estratégia. Evolua. Passe. (ENEM)
       </p>
     </div>
   );
