@@ -90,7 +90,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/png", href: "/provaz-favicon.png" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/provaz-favicon.png" },
       // Preload das fontes críticas do hero (Sora 700 - headline H1 = LCP; Inter 400 - body).
