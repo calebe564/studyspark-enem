@@ -1,5 +1,6 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { useEffect, useState, lazy, Suspense } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { Footer } from "@/components/Footer";
@@ -8,11 +9,30 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
+import { AREAS } from "@/lib/studyPlan";
 import { trackCta, trackFunnelStep, trackSectionView } from "@/lib/analytics";
 import {
-  ChevronRight, Sparkles, Trophy, Flame, Zap, Target, Brain, Clock,
-  AlertCircle, Compass, TrendingDown, CheckCircle2, Rocket, Award, Users, BookOpen, ShieldCheck,
-  CalendarClock, X, ArrowRight, TrendingUp,
+  ChevronRight,
+  Sparkles,
+  Trophy,
+  Flame,
+  Zap,
+  Target,
+  Brain,
+  Clock,
+  AlertCircle,
+  Compass,
+  TrendingDown,
+  CheckCircle2,
+  Rocket,
+  Award,
+  Users,
+  BookOpen,
+  ShieldCheck,
+  CalendarClock,
+  X,
+  ArrowRight,
+  TrendingUp,
 } from "lucide-react";
 
 /** Data alvo do ENEM (1º dia) - ajuste conforme o edital oficial. */
@@ -23,27 +43,41 @@ function daysUntilEnem() {
 }
 
 const PremiumUpsellModal = lazy(() =>
-  import("@/components/PremiumUpsellModal").then((m) => ({ default: m.PremiumUpsellModal }))
+  import("@/components/PremiumUpsellModal").then((m) => ({ default: m.PremiumUpsellModal })),
 );
 const StartNowModal = lazy(() =>
-  import("@/components/StartNowModal").then((m) => ({ default: m.StartNowModal }))
+  import("@/components/StartNowModal").then((m) => ({ default: m.StartNowModal })),
 );
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "PROVAZ - Estude com estratégia. Evolua. Passe. (ENEM)" },
-      { name: "description", content: "Faça o teste e receba um plano de estudo personalizado baseado no seu nível atual. Pare de estudar no escuro." },
+      {
+        name: "description",
+        content:
+          "Faça o teste e receba um plano de estudo personalizado baseado no seu nível atual. Pare de estudar no escuro.",
+      },
       { property: "og:title", content: "PROVAZ - Descubra o que falta para você passar no ENEM" },
-      { property: "og:description", content: "Plano de estudo personalizado, gamificado e baseado no seu nível. Comece o teste agora com a Zuri." },
+      {
+        property: "og:description",
+        content:
+          "Plano de estudo personalizado, gamificado e baseado no seu nível. Comece o teste agora com a Zuri.",
+      },
       { property: "og:url", content: "https://provazpro.com/" },
       { property: "og:image", content: "https://provazpro.com/provaz-og.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "PROVAZ - Direção para a Aprovação, com a mascote Zuri" },
+      {
+        property: "og:image:alt",
+        content: "PROVAZ - Direção para a Aprovação, com a mascote Zuri",
+      },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "PROVAZ - Descubra o que falta para você passar no ENEM" },
-      { name: "twitter:description", content: "Plano de estudo personalizado, gamificado e baseado no seu nível." },
+      {
+        name: "twitter:description",
+        content: "Plano de estudo personalizado, gamificado e baseado no seu nível.",
+      },
       { name: "twitter:image", content: "https://provazpro.com/provaz-og.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://provazpro.com/" }],
@@ -112,7 +146,6 @@ function Landing() {
       observer.disconnect();
     };
   }, [authLoading, user]);
-
 
   useEffect(() => {
     if (authLoading || subLoading) return;
@@ -213,7 +246,13 @@ function StatusBanner({
             </div>
             {!isActive && (
               <Button size="sm" variant="outline" asChild className="shrink-0">
-                <Link to="/pricing" data-track-cta="status_banner_plans" data-track-destination="/pricing">Ver planos</Link>
+                <Link
+                  to="/pricing"
+                  data-track-cta="status_banner_plans"
+                  data-track-destination="/pricing"
+                >
+                  Ver planos
+                </Link>
               </Button>
             )}
           </>
@@ -251,7 +290,11 @@ function StickyDiagnosticCTA() {
             5 min · rápido
           </div>
         </div>
-        <Button size="lg" className="bg-gradient-cta shadow-glow h-11 sm:h-12 px-4 sm:px-6 text-sm sm:text-base font-semibold shrink-0" asChild>
+        <Button
+          size="lg"
+          className="bg-gradient-cta shadow-glow h-11 sm:h-12 px-4 sm:px-6 text-sm sm:text-base font-semibold shrink-0"
+          asChild
+        >
           <Link to="/diagnostico" data-track-cta="sticky_cta" data-track-destination="/diagnostico">
             Começar <ChevronRight className="w-4 h-4 ml-1" />
           </Link>
@@ -263,6 +306,33 @@ function StickyDiagnosticCTA() {
 
 /* ---------------- HERO ---------------- */
 
+/* Palavra que gira dentro do headline, ciclando pelas 4 áreas reais do ENEM
+   (mesmas usadas no diagnóstico e no plano de estudo) - reforça que o plano
+   é específico por área, não genérico. */
+function RotatingArea() {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setIndex((i) => (i + 1) % AREAS.length), 2000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <span className="relative inline-flex h-[1.1em] w-[7ch] sm:w-[8.5ch] align-bottom overflow-hidden text-left">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={AREAS[index].key}
+          initial={{ y: 24, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -24, opacity: 0 }}
+          transition={{ type: "spring", stiffness: 300, damping: 28 }}
+          className="absolute left-0 whitespace-nowrap text-gradient"
+        >
+          {AREAS[index].name}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
 function Hero() {
   const [days, setDays] = useState<number | null>(null);
   useEffect(() => {
@@ -272,11 +342,16 @@ function Hero() {
   }, []);
 
   return (
-    <section data-track-section="hero" className="relative overflow-hidden min-h-[640px] sm:min-h-[680px] md:min-h-[760px]">
+    <section
+      data-track-section="hero"
+      className="relative overflow-hidden min-h-[640px] sm:min-h-[680px] md:min-h-[760px]"
+    >
       <div className="absolute inset-0 bg-gradient-glow pointer-events-none" aria-hidden="true" />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28 text-center relative">
-
-        <AnimatedGroup preset="blur-slide" className="space-y-5 md:space-y-6 flex flex-col items-center">
+        <AnimatedGroup
+          preset="blur-slide"
+          className="space-y-5 md:space-y-6 flex flex-col items-center"
+        >
           {/* Urgência: contador de dias */}
           <div
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-destructive/10 text-destructive text-xs sm:text-sm font-semibold ring-1 ring-destructive/20"
@@ -286,22 +361,35 @@ function Hero() {
             {days === null ? (
               <span>Faltam poucos dias para o ENEM</span>
             ) : (
-              <span>Faltam <strong className="tabular-nums">{days}</strong> dias para o ENEM</span>
+              <span>
+                Faltam <strong className="tabular-nums">{days}</strong> dias para o ENEM
+              </span>
             )}
           </div>
 
           <h1 className="text-[1.7rem] leading-tight sm:text-5xl lg:text-[3.6rem] font-bold sm:leading-[1.1] text-balance">
-            Pare de estudar no escuro. <span className="text-gradient">Descubra em 5 minutos</span> o que falta pra você passar no ENEM.
+            Pare de estudar no escuro. <span className="text-gradient">Descubra em 5 minutos</span>{" "}
+            o que falta em <RotatingArea /> pra você passar no ENEM.
           </h1>
           <p className="text-sm sm:text-lg text-muted-foreground max-w-xl">
-            Um <strong>plano de estudo personalizado</strong>, feito com base no seu nível real - não em achismo. Você vai saber exatamente o que estudar amanhã, depois de amanhã e todo dia até a prova.
+            Um <strong>plano de estudo personalizado</strong>, feito com base no seu nível real -
+            não em achismo. Você vai saber exatamente o que estudar amanhã, depois de amanhã e todo
+            dia até a prova.
           </p>
 
           <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="relative isolate w-full sm:w-auto">
               <span className="cta-ring" aria-hidden="true" />
-              <Button size="lg" className="cta-pulse w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-12 sm:h-16 px-5 sm:px-10 ring-2 ring-primary/30 ring-offset-2 ring-offset-background" asChild>
-                <Link to="/diagnostico" data-track-cta="hero_primary" data-track-destination="/diagnostico">
+              <Button
+                size="lg"
+                className="cta-pulse w-full sm:w-auto bg-gradient-cta shadow-glow hover:opacity-90 text-base sm:text-lg font-semibold h-12 sm:h-16 px-5 sm:px-10 ring-2 ring-primary/30 ring-offset-2 ring-offset-background"
+                asChild
+              >
+                <Link
+                  to="/diagnostico"
+                  data-track-cta="hero_primary"
+                  data-track-destination="/diagnostico"
+                >
                   <Sparkles className="w-5 h-5 mr-1" />
                   Fazer diagnóstico agora
                   <ChevronRight className="w-5 h-5 ml-1" />
@@ -323,11 +411,16 @@ function Hero() {
             ⏱️ Leva só 5 minutos · sem cadastro pra começar · grátis
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-muted-foreground">
-            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão</div>
-            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora</div>
-            <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-success" /> Plano sob medida</div>
+            <div className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão
+            </div>
+            <div className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora
+            </div>
+            <div className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-success" /> Plano sob medida
+            </div>
           </div>
-
         </AnimatedGroup>
       </div>
     </section>
@@ -354,17 +447,30 @@ function HeroCard() {
           <ProgressBar label="Natureza" value={61} color="oklch(0.60 0.22 270)" />
         </div>
         <div className="mt-5 pt-5 border-t border-border/50 flex items-center justify-between">
-          <div className="flex items-center gap-2"><Flame className="w-5 h-5 text-warning" /> <span className="font-semibold">23 dias</span> de streak</div>
-          <div className="flex items-center gap-2"><Zap className="w-5 h-5 text-primary" /> <span className="font-semibold">2.480 XP</span></div>
+          <div className="flex items-center gap-2">
+            <Flame className="w-5 h-5 text-warning" />{" "}
+            <span className="font-semibold">23 dias</span> de streak
+          </div>
+          <div className="flex items-center gap-2">
+            <Zap className="w-5 h-5 text-primary" /> <span className="font-semibold">2.480 XP</span>
+          </div>
         </div>
       </Card>
       <div className="absolute -top-6 -right-4 bg-card shadow-card rounded-2xl px-4 py-3 flex items-center gap-2 animate-[bounce-soft_2s_ease-in-out_infinite]">
-        <div className="w-9 h-9 rounded-full bg-success/15 flex items-center justify-center"><CheckCircle2 className="w-5 h-5 text-success" /></div>
-        <div><div className="text-xs text-muted-foreground">Conquista</div><div className="font-semibold text-sm">+150 XP</div></div>
+        <div className="w-9 h-9 rounded-full bg-success/15 flex items-center justify-center">
+          <CheckCircle2 className="w-5 h-5 text-success" />
+        </div>
+        <div>
+          <div className="text-xs text-muted-foreground">Conquista</div>
+          <div className="font-semibold text-sm">+150 XP</div>
+        </div>
       </div>
       <div className="absolute -bottom-4 -left-6 bg-card shadow-card rounded-2xl px-4 py-3 flex items-center gap-2">
         <Award className="w-6 h-6 text-warning" />
-        <div><div className="text-xs text-muted-foreground">Top</div><div className="font-semibold text-sm">#142 nacional</div></div>
+        <div>
+          <div className="text-xs text-muted-foreground">Top</div>
+          <div className="font-semibold text-sm">#142 nacional</div>
+        </div>
       </div>
     </div>
   );
@@ -373,9 +479,15 @@ function HeroCard() {
 function ProgressBar({ label, value, color }: { label: string; value: number; color: string }) {
   return (
     <div>
-      <div className="flex justify-between text-sm mb-1.5"><span>{label}</span><span className="font-semibold">{value}%</span></div>
+      <div className="flex justify-between text-sm mb-1.5">
+        <span>{label}</span>
+        <span className="font-semibold">{value}%</span>
+      </div>
       <div className="h-2.5 rounded-full bg-muted overflow-hidden">
-        <div className="h-full rounded-full transition-all" style={{ width: `${value}%`, background: color }} />
+        <div
+          className="h-full rounded-full transition-all"
+          style={{ width: `${value}%`, background: color }}
+        />
       </div>
     </div>
   );
@@ -384,13 +496,18 @@ function ProgressBar({ label, value, color }: { label: string; value: number; co
 /* ---------------- LIVE COUNTER ---------------- */
 function LiveCounter() {
   return (
-    <section data-track-section="live_counter" className="border-y border-border/50 bg-gradient-cta text-white">
+    <section
+      data-track-section="live_counter"
+      className="border-y border-border/50 bg-gradient-cta text-white"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-center gap-3 text-sm md:text-base font-medium text-center">
         <span className="relative flex h-2.5 w-2.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
         </span>
-        <span><strong>Diagnóstico gratuito</strong> · leva 5 minutos e mostra seu nível na hora</span>
+        <span>
+          <strong>Diagnóstico gratuito</strong> · leva 5 minutos e mostra seu nível na hora
+        </span>
       </div>
     </section>
   );
@@ -433,7 +550,9 @@ function Pain() {
               <TrendingDown className="w-5 h-5 text-destructive" />
             </div>
             <div>
-              <div className="text-[11px] uppercase tracking-wider font-bold text-destructive">Antes</div>
+              <div className="text-[11px] uppercase tracking-wider font-bold text-destructive">
+                Antes
+              </div>
               <h3 className="font-bold text-lg">Estudando no escuro</h3>
             </div>
           </div>
@@ -451,14 +570,19 @@ function Pain() {
 
         {/* DEPOIS */}
         <Card className="p-6 md:p-8 border-2 border-primary/30 bg-gradient-card relative overflow-hidden shadow-glow">
-          <div className="absolute inset-0 bg-gradient-glow opacity-40 pointer-events-none" aria-hidden="true" />
+          <div
+            className="absolute inset-0 bg-gradient-glow opacity-40 pointer-events-none"
+            aria-hidden="true"
+          />
           <div className="relative">
             <div className="flex items-center gap-2 mb-5">
               <div className="w-10 h-10 rounded-xl bg-gradient-cta flex items-center justify-center shadow-glow">
                 <TrendingUp className="w-5 h-5 text-white" />
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-wider font-bold text-primary">Depois</div>
+                <div className="text-[11px] uppercase tracking-wider font-bold text-primary">
+                  Depois
+                </div>
                 <h3 className="font-bold text-lg">Com plano da PROVAZ</h3>
               </div>
             </div>
@@ -478,11 +602,17 @@ function Pain() {
 
       <div className="text-center mt-10">
         <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-          <Link to="/diagnostico" data-track-cta="pain_primary" data-track-destination="/diagnostico">
+          <Link
+            to="/diagnostico"
+            data-track-cta="pain_primary"
+            data-track-destination="/diagnostico"
+          >
             Quero sair do escuro agora <ArrowRight className="w-5 h-5 ml-1" />
           </Link>
         </Button>
-        <p className="text-xs text-muted-foreground mt-3">5 minutos · sem cadastro · resultado na hora</p>
+        <p className="text-xs text-muted-foreground mt-3">
+          5 minutos · sem cadastro · resultado na hora
+        </p>
       </div>
     </section>
   );
@@ -491,9 +621,24 @@ function Pain() {
 /* ---------------- SOLUTION ---------------- */
 function Solution() {
   const steps = [
-    { n: "01", icon: Brain, t: "Faça o teste de nível", d: "5 minutos respondendo perguntas inteligentes. Mapeamos exatamente o que você sabe e o que ainda precisa aprender." },
-    { n: "02", icon: Sparkles, t: "Seu plano é montado na hora", d: "Em segundos, montamos uma trilha personalizada com foco no que mais cai no ENEM e nas suas maiores fraquezas." },
-    { n: "03", icon: Rocket, t: "Estude com clareza todo dia", d: "Missões diárias gamificadas, simulados e revisões automáticas. Você só precisa abrir e seguir o caminho." },
+    {
+      n: "01",
+      icon: Brain,
+      t: "Faça o teste de nível",
+      d: "5 minutos respondendo perguntas inteligentes. Mapeamos exatamente o que você sabe e o que ainda precisa aprender.",
+    },
+    {
+      n: "02",
+      icon: Sparkles,
+      t: "Seu plano é montado na hora",
+      d: "Em segundos, montamos uma trilha personalizada com foco no que mais cai no ENEM e nas suas maiores fraquezas.",
+    },
+    {
+      n: "03",
+      icon: Rocket,
+      t: "Estude com clareza todo dia",
+      d: "Missões diárias gamificadas, simulados e revisões automáticas. Você só precisa abrir e seguir o caminho.",
+    },
   ];
   return (
     <section data-track-section="solution" className="bg-gradient-card py-12 md:py-20">
@@ -502,12 +647,19 @@ function Solution() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
             COMO FUNCIONA
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold">Um plano feito <span className="text-gradient">só pra você</span> em 3 passos</h2>
-          <p className="text-muted-foreground mt-3">Chega de tentar adivinhar o que estudar. A gente te mostra o caminho exato.</p>
+          <h2 className="text-2xl sm:text-4xl font-bold">
+            Um plano feito <span className="text-gradient">só pra você</span> em 3 passos
+          </h2>
+          <p className="text-muted-foreground mt-3">
+            Chega de tentar adivinhar o que estudar. A gente te mostra o caminho exato.
+          </p>
         </div>
         <div className="grid md:grid-cols-3 gap-5 mb-12">
           {steps.map((s) => (
-            <Card key={s.n} className="p-7 relative overflow-hidden hover:shadow-glow transition-all">
+            <Card
+              key={s.n}
+              className="p-7 relative overflow-hidden hover:shadow-glow transition-all"
+            >
               <div className="font-display font-bold text-sm text-gradient mb-3">PASSO {s.n}</div>
               <div className="w-14 h-14 rounded-2xl bg-gradient-cta flex items-center justify-center mb-4 shadow-glow">
                 <s.icon className="w-7 h-7 text-white" />
@@ -518,8 +670,18 @@ function Solution() {
           ))}
         </div>
         <div className="text-center">
-          <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-            <Link to="/diagnostico" data-track-cta="solution_primary" data-track-destination="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+          <Button
+            size="lg"
+            className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8"
+            asChild
+          >
+            <Link
+              to="/diagnostico"
+              data-track-cta="solution_primary"
+              data-track-destination="/diagnostico"
+            >
+              Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" />
+            </Link>
           </Button>
         </div>
       </div>
@@ -530,24 +692,56 @@ function Solution() {
 /* ---------------- BENEFITS ---------------- */
 function Benefits() {
   const items = [
-    { icon: Target, t: "Plano 100% personalizado", d: "Seu plano é único. Adaptado ao seu nível, ao seu ritmo e à sua meta de pontuação." },
-    { icon: BookOpen, t: "Foco no que mais cai", d: "Estudamos os últimos 10 anos do ENEM pra você não perder tempo com o que quase nunca aparece." },
-    { icon: Clock, t: "Economize horas por semana", d: "Diga adeus aos cronogramas genéricos. Aproveite cada minuto de estudo no que realmente importa." },
-    { icon: Trophy, t: "Gamificação que vicia", d: "XP, níveis, conquistas e ranking. Estudar vira hábito porque vira diversão." },
-    { icon: Zap, t: "Revisão automática", d: "Algoritmo de repetição espaçada revisa o que você esquece - sem você precisar pensar." },
-    { icon: ShieldCheck, t: "Acompanhamento real", d: "Veja sua nota projetada subir semana após semana. Saiba que está no caminho certo." },
+    {
+      icon: Target,
+      t: "Plano 100% personalizado",
+      d: "Seu plano é único. Adaptado ao seu nível, ao seu ritmo e à sua meta de pontuação.",
+    },
+    {
+      icon: BookOpen,
+      t: "Foco no que mais cai",
+      d: "Estudamos os últimos 10 anos do ENEM pra você não perder tempo com o que quase nunca aparece.",
+    },
+    {
+      icon: Clock,
+      t: "Economize horas por semana",
+      d: "Diga adeus aos cronogramas genéricos. Aproveite cada minuto de estudo no que realmente importa.",
+    },
+    {
+      icon: Trophy,
+      t: "Gamificação que vicia",
+      d: "XP, níveis, conquistas e ranking. Estudar vira hábito porque vira diversão.",
+    },
+    {
+      icon: Zap,
+      t: "Revisão automática",
+      d: "Algoritmo de repetição espaçada revisa o que você esquece - sem você precisar pensar.",
+    },
+    {
+      icon: ShieldCheck,
+      t: "Acompanhamento real",
+      d: "Veja sua nota projetada subir semana após semana. Saiba que está no caminho certo.",
+    },
   ];
   return (
-    <section data-track-section="benefits" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
+    <section
+      data-track-section="benefits"
+      className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20"
+    >
       <div className="text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success/10 text-success text-xs font-semibold mb-4">
           O QUE VOCÊ GANHA
         </div>
-        <h2 className="text-2xl sm:text-4xl font-bold">Tudo pensado pra <span className="text-gradient">você passar</span></h2>
+        <h2 className="text-2xl sm:text-4xl font-bold">
+          Tudo pensado pra <span className="text-gradient">você passar</span>
+        </h2>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {items.map((it) => (
-          <Card key={it.t} className="p-6 hover:shadow-glow hover:-translate-y-1 transition-all border-2 border-transparent hover:border-primary/20">
+          <Card
+            key={it.t}
+            className="p-6 hover:shadow-glow hover:-translate-y-1 transition-all border-2 border-transparent hover:border-primary/20"
+          >
             <div className="w-12 h-12 rounded-xl bg-gradient-cta flex items-center justify-center mb-4 shadow-glow">
               <it.icon className="w-6 h-6 text-white" />
             </div>
@@ -558,7 +752,13 @@ function Benefits() {
       </div>
       <div className="text-center mt-10">
         <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-          <Link to="/diagnostico" data-track-cta="benefits_primary" data-track-destination="/diagnostico">Quero meu plano personalizado <ChevronRight className="w-5 h-5 ml-1" /></Link>
+          <Link
+            to="/diagnostico"
+            data-track-cta="benefits_primary"
+            data-track-destination="/diagnostico"
+          >
+            Quero meu plano personalizado <ChevronRight className="w-5 h-5 ml-1" />
+          </Link>
         </Button>
       </div>
     </section>
@@ -592,7 +792,9 @@ function SocialProof() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
             <Sparkles className="w-3 h-3" /> COMO A PROVAZ TE AJUDA
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold">Método claro, do diagnóstico à <span className="text-gradient">prova</span></h2>
+          <h2 className="text-2xl sm:text-4xl font-bold">
+            Método claro, do diagnóstico à <span className="text-gradient">prova</span>
+          </h2>
           <p className="text-muted-foreground mt-3">Não é sorte. É plano.</p>
         </div>
 
@@ -613,8 +815,18 @@ function SocialProof() {
         </div>
 
         <div className="text-center mt-10">
-          <Button size="lg" className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8" asChild>
-            <Link to="/diagnostico" data-track-cta="social_proof_primary" data-track-destination="/diagnostico">Começar meu diagnóstico <ArrowRight className="w-5 h-5 ml-1" /></Link>
+          <Button
+            size="lg"
+            className="bg-gradient-cta shadow-glow h-12 sm:h-14 px-6 sm:px-8"
+            asChild
+          >
+            <Link
+              to="/diagnostico"
+              data-track-cta="social_proof_primary"
+              data-track-destination="/diagnostico"
+            >
+              Começar meu diagnóstico <ArrowRight className="w-5 h-5 ml-1" />
+            </Link>
           </Button>
         </div>
       </div>
@@ -642,11 +854,17 @@ function Urgency() {
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
               Todo dia sem plano é <span className="text-gradient">tempo perdido</span>
             </h2>
-            <p className="text-muted-foreground">O ENEM não espera. Em poucos minutos você sai daqui sabendo exatamente por onde começar. <strong className="text-foreground">Comece agora.</strong></p>
+            <p className="text-muted-foreground">
+              O ENEM não espera. Em poucos minutos você sai daqui sabendo exatamente por onde
+              começar. <strong className="text-foreground">Comece agora.</strong>
+            </p>
           </div>
           <div className="space-y-3">
             {steps.map((s, i) => (
-              <div key={s.t} className="flex items-center gap-3 p-3 bg-card rounded-xl border border-border shadow-card">
+              <div
+                key={s.t}
+                className="flex items-center gap-3 p-3 bg-card rounded-xl border border-border shadow-card"
+              >
                 <div className="w-9 h-9 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center shrink-0">
                   {i + 1}
                 </div>
@@ -663,22 +881,38 @@ function Urgency() {
   );
 }
 
-
 /* ---------------- FINAL CTA ---------------- */
 function FinalCTA() {
   return (
-    <section data-track-section="final_cta" className="max-w-7xl mx-auto px-4 sm:px-6 pb-12 md:pb-20">
+    <section
+      data-track-section="final_cta"
+      className="max-w-7xl mx-auto px-4 sm:px-6 pb-12 md:pb-20"
+    >
       <div className="bg-gradient-cta rounded-2xl md:rounded-3xl p-6 sm:p-10 md:p-16 text-center text-white shadow-glow relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-glow opacity-50" />
         <div className="relative">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold mb-5">
             <Users className="w-3 h-3" /> COMECE EM 5 MINUTOS
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Seu plano de aprovação está a <span>5 minutos</span> daqui.</h2>
-          <p className="text-white/90 max-w-xl mx-auto mb-8 text-base sm:text-lg">Faça o teste agora. Seu plano fica pronto na hora.</p>
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">
+            Seu plano de aprovação está a <span>5 minutos</span> daqui.
+          </h2>
+          <p className="text-white/90 max-w-xl mx-auto mb-8 text-base sm:text-lg">
+            Faça o teste agora. Seu plano fica pronto na hora.
+          </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
-            <Button size="lg" className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 h-14 sm:h-16 px-6 sm:px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]" asChild>
-              <Link to="/diagnostico" data-track-cta="final_cta_primary" data-track-destination="/diagnostico">Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" /></Link>
+            <Button
+              size="lg"
+              className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 h-14 sm:h-16 px-6 sm:px-10 text-base font-bold animate-[pulse-glow_2.5s_ease-in-out_infinite]"
+              asChild
+            >
+              <Link
+                to="/diagnostico"
+                data-track-cta="final_cta_primary"
+                data-track-destination="/diagnostico"
+              >
+                Fazer teste agora <ChevronRight className="w-5 h-5 ml-1" />
+              </Link>
             </Button>
             <Button
               type="button"
@@ -691,9 +925,15 @@ function FinalCTA() {
             </Button>
           </div>
           <div className="mt-5 text-sm text-white/80 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> 5 minutos</span>
-            <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Sem cartão</span>
-            <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Resultado na hora</span>
+            <span className="flex items-center gap-1">
+              <CheckCircle2 className="w-4 h-4" /> 5 minutos
+            </span>
+            <span className="flex items-center gap-1">
+              <CheckCircle2 className="w-4 h-4" /> Sem cartão
+            </span>
+            <span className="flex items-center gap-1">
+              <CheckCircle2 className="w-4 h-4" /> Resultado na hora
+            </span>
           </div>
         </div>
       </div>
