@@ -36,6 +36,46 @@ export const Route = createFileRoute("/pricing")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://provazpro.com/pricing" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: "PROVAZ",
+          description:
+            "Plataforma de preparação para o ENEM com plano de estudos personalizado, simulados com nota TRI, correção de redação e IA de estudos.",
+          brand: { "@type": "Brand", name: "PROVAZ" },
+          url: "https://provazpro.com/pricing",
+          offers: [
+            {
+              "@type": "Offer",
+              name: "PROVAZ Free",
+              price: "0",
+              priceCurrency: "BRL",
+              availability: "https://schema.org/InStock",
+              url: "https://provazpro.com/pricing",
+            },
+            {
+              "@type": "Offer",
+              name: "PROVAZ Premium",
+              price: "39.90",
+              priceCurrency: "BRL",
+              availability: "https://schema.org/InStock",
+              url: "https://provazpro.com/pricing",
+            },
+            {
+              "@type": "Offer",
+              name: "PROVAZ Elite",
+              price: "59.90",
+              priceCurrency: "BRL",
+              availability: "https://schema.org/InStock",
+              url: "https://provazpro.com/pricing",
+            },
+          ],
+        }),
+      },
+    ],
   }),
   component: Pricing,
 });
