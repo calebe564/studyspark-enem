@@ -111,6 +111,33 @@ export const Route = createRootRoute({
         crossOrigin: "anonymous",
       },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://provazpro.com/#organization",
+              name: "PROVAZ",
+              url: "https://provazpro.com",
+              logo: "https://provazpro.com/provaz-favicon.png",
+              description:
+                "Plataforma premium de preparação para o ENEM, vestibulares e concursos.",
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://provazpro.com/#website",
+              name: "PROVAZ",
+              url: "https://provazpro.com",
+              inLanguage: "pt-BR",
+              publisher: { "@id": "https://provazpro.com/#organization" },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
