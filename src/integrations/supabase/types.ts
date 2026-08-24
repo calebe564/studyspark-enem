@@ -2001,6 +2001,54 @@ export type Database = {
         };
         Relationships: [];
       };
+      school_plans: {
+        Row: {
+          created_at: string;
+          display_order: number;
+          id: string;
+          is_active: boolean;
+          is_custom_quote: boolean;
+          is_featured: boolean;
+          name: string;
+          price_annual_cents: number | null;
+          price_monthly_cents: number | null;
+          slug: string;
+          student_limit: number | null;
+          tagline: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          display_order?: number;
+          id?: string;
+          is_active?: boolean;
+          is_custom_quote?: boolean;
+          is_featured?: boolean;
+          name: string;
+          price_annual_cents?: number | null;
+          price_monthly_cents?: number | null;
+          slug: string;
+          student_limit?: number | null;
+          tagline?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          display_order?: number;
+          id?: string;
+          is_active?: boolean;
+          is_custom_quote?: boolean;
+          is_featured?: boolean;
+          name?: string;
+          price_annual_cents?: number | null;
+          price_monthly_cents?: number | null;
+          slug?: string;
+          student_limit?: number | null;
+          tagline?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       security_audit_logs: {
         Row: {
           action_type: string;
