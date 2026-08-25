@@ -393,18 +393,28 @@ function AuthPage() {
                 {mode === "signin" ? "Ainda não tem conta? Criar conta" : "Já tem conta? Entrar"}
               </button>
 
-              {/* CTA Professor */}
-              <div className="mt-5 pt-5 border-t border-border/40">
-                <p className="text-xs text-muted-foreground text-center mb-3">
-                  Você é educador e quer fazer parte da nossa equipe?
-                </p>
-                <Button
-                  variant="outline"
-                  className="w-full h-11 border-[#c9a96e]/40 text-[#c9a96e] hover:bg-[#c9a96e]/10 hover:text-[#c9a96e]"
-                  asChild
-                >
-                  <Link to="/cadastro-professor">Seja Professor</Link>
-                </Button>
+              {/* CTA Professor + Escola */}
+              <div className="mt-5 pt-5 border-t border-border/40 space-y-3">
+                <div>
+                  <p className="text-xs text-muted-foreground text-center mb-2">
+                    Você é educador e quer fazer parte da nossa equipe?
+                  </p>
+                  <Button
+                    variant="outline"
+                    className="w-full h-11 border-[#c9a96e]/40 text-[#c9a96e] hover:bg-[#c9a96e]/10 hover:text-[#c9a96e]"
+                    asChild
+                  >
+                    <Link to="/cadastro-professor">Seja Professor</Link>
+                  </Button>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground text-center mb-2">
+                    Você representa uma escola?
+                  </p>
+                  <Button variant="outline" className="w-full h-11" asChild>
+                    <Link to="/sou-escola">Sou escola</Link>
+                  </Button>
+                </div>
               </div>
 
               {mode === "signin" && (

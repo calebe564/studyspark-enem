@@ -2049,6 +2049,154 @@ export type Database = {
         };
         Relationships: [];
       };
+      school_requests: {
+        Row: {
+          billing_cycle: string;
+          card_brand: string | null;
+          card_last4: string | null;
+          created_at: string;
+          director_data: Json;
+          id: string;
+          plan_id: string;
+          rejection_reason: string | null;
+          requester_user_id: string;
+          resulting_school_id: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          school_data: Json;
+          status: string;
+          stripe_customer_id: string | null;
+          stripe_payment_method_id: string | null;
+          student_count_declared: number;
+          terms_accepted_at: string | null;
+        };
+        Insert: {
+          billing_cycle?: string;
+          card_brand?: string | null;
+          card_last4?: string | null;
+          created_at?: string;
+          director_data: Json;
+          id?: string;
+          plan_id: string;
+          rejection_reason?: string | null;
+          requester_user_id: string;
+          resulting_school_id?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          school_data: Json;
+          status?: string;
+          stripe_customer_id?: string | null;
+          stripe_payment_method_id?: string | null;
+          student_count_declared: number;
+          terms_accepted_at?: string | null;
+        };
+        Update: {
+          billing_cycle?: string;
+          card_brand?: string | null;
+          card_last4?: string | null;
+          created_at?: string;
+          director_data?: Json;
+          id?: string;
+          plan_id?: string;
+          rejection_reason?: string | null;
+          requester_user_id?: string;
+          resulting_school_id?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          school_data?: Json;
+          status?: string;
+          stripe_customer_id?: string | null;
+          stripe_payment_method_id?: string | null;
+          student_count_declared?: number;
+          terms_accepted_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "school_requests_plan_id_fkey";
+            columns: ["plan_id"];
+            isOneToOne: false;
+            referencedRelation: "school_plans";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      schools: {
+        Row: {
+          address_city: string | null;
+          address_complement: string | null;
+          address_district: string | null;
+          address_number: string | null;
+          address_state: string | null;
+          address_street: string | null;
+          address_zip: string | null;
+          cnpj: string;
+          created_at: string;
+          id: string;
+          institutional_email: string;
+          legal_name: string;
+          phone: string | null;
+          plan_id: string | null;
+          school_code: string;
+          status: string;
+          student_limit: number | null;
+          trade_name: string;
+          updated_at: string;
+          website: string | null;
+        };
+        Insert: {
+          address_city?: string | null;
+          address_complement?: string | null;
+          address_district?: string | null;
+          address_number?: string | null;
+          address_state?: string | null;
+          address_street?: string | null;
+          address_zip?: string | null;
+          cnpj: string;
+          created_at?: string;
+          id?: string;
+          institutional_email: string;
+          legal_name: string;
+          phone?: string | null;
+          plan_id?: string | null;
+          school_code: string;
+          status?: string;
+          student_limit?: number | null;
+          trade_name: string;
+          updated_at?: string;
+          website?: string | null;
+        };
+        Update: {
+          address_city?: string | null;
+          address_complement?: string | null;
+          address_district?: string | null;
+          address_number?: string | null;
+          address_state?: string | null;
+          address_street?: string | null;
+          address_zip?: string | null;
+          cnpj?: string;
+          created_at?: string;
+          id?: string;
+          institutional_email?: string;
+          legal_name?: string;
+          phone?: string | null;
+          plan_id?: string | null;
+          school_code?: string;
+          status?: string;
+          student_limit?: number | null;
+          trade_name?: string;
+          updated_at?: string;
+          website?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "schools_plan_id_fkey";
+            columns: ["plan_id"];
+            isOneToOne: false;
+            referencedRelation: "school_plans";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       security_audit_logs: {
         Row: {
           action_type: string;

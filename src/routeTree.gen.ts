@@ -14,6 +14,7 @@ import { Route as TurmasRouteImport } from './routes/turmas'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as SuperAdminRouteImport } from './routes/super-admin'
 import { Route as SprintEnemRouteImport } from './routes/sprint-enem'
+import { Route as SouEscolaRouteImport } from './routes/sou-escola'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SimuladosRouteImport } from './routes/simulados'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -163,6 +164,11 @@ const SuperAdminRoute = SuperAdminRouteImport.update({
 const SprintEnemRoute = SprintEnemRouteImport.update({
   id: '/sprint-enem',
   path: '/sprint-enem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SouEscolaRoute = SouEscolaRouteImport.update({
+  id: '/sou-escola',
+  path: '/sou-escola',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -872,6 +878,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sou-escola': typeof SouEscolaRoute
   '/sprint-enem': typeof SprintEnemRoute
   '/super-admin': typeof SuperAdminRouteWithChildren
   '/termos': typeof TermosRoute
@@ -1002,6 +1009,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sou-escola': typeof SouEscolaRoute
   '/sprint-enem': typeof SprintEnemRoute
   '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
@@ -1134,6 +1142,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/simulados': typeof SimuladosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sou-escola': typeof SouEscolaRoute
   '/sprint-enem': typeof SprintEnemRoute
   '/super-admin': typeof SuperAdminRouteWithChildren
   '/termos': typeof TermosRoute
@@ -1268,6 +1277,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sitemap.xml'
+    | '/sou-escola'
     | '/sprint-enem'
     | '/super-admin'
     | '/termos'
@@ -1398,6 +1408,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sitemap.xml'
+    | '/sou-escola'
     | '/sprint-enem'
     | '/termos'
     | '/turmas'
@@ -1529,6 +1540,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/simulados'
     | '/sitemap.xml'
+    | '/sou-escola'
     | '/sprint-enem'
     | '/super-admin'
     | '/termos'
@@ -1662,6 +1674,7 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   SimuladosRoute: typeof SimuladosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SouEscolaRoute: typeof SouEscolaRoute
   SprintEnemRoute: typeof SprintEnemRoute
   SuperAdminRoute: typeof SuperAdminRouteWithChildren
   TermosRoute: typeof TermosRoute
@@ -1715,6 +1728,13 @@ declare module '@tanstack/react-router' {
       path: '/sprint-enem'
       fullPath: '/sprint-enem'
       preLoaderRoute: typeof SprintEnemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sou-escola': {
+      id: '/sou-escola'
+      path: '/sou-escola'
+      fullPath: '/sou-escola'
+      preLoaderRoute: typeof SouEscolaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -2913,6 +2933,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   SimuladosRoute: SimuladosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SouEscolaRoute: SouEscolaRoute,
   SprintEnemRoute: SprintEnemRoute,
   SuperAdminRoute: SuperAdminRouteWithChildren,
   TermosRoute: TermosRoute,
