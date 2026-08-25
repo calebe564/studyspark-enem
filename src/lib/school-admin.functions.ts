@@ -1,0 +1,257 @@
+// Painel do admin para o funil de Escolas Parceiras: listar solicitações e
+// aprovar/rejeitar. A aprovação executa em cascata: cria a escola, vincula o
+// diretor (o próprio usuário que enviou a solicitação), gera o código único
+// da escola, cria o contrato (com preço travado no momento da aprovação) e
+// inicia o período de trial de 30 dias — nada é fabricado, tudo sai da
+// solicitação real enviada pelo diretor.
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { ensureAdmin } from "./role-guard.server";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // sem 0/O e 1/I, evita confusão
+
+function randomCode(len: number): string {
+  let out = "";
+  for (let i = 0; i < len; i++) {
+    out += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+  }
+  return out;
+}
+
+async function generateUniqueSchoolCode(): Promise<string> {
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const code = `PROV-${randomCode(6)}`;
+    const { data } = await supabaseAdmin
+      .from("schools")
+      .select("id")
+      .eq("school_code", code)
+      .maybeSingle();
+    if (!data) return code;
+  }
+  throw new Response("Não foi possível gerar um código de escola único.", { status: 500 });
+}
+
+async function generateUniqueContractNumber(): Promise<string> {
+  const year = new Date().getFullYear();
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const num = `CTR-${year}-${randomCode(6)}`;
+    const { data } = await supabaseAdmin
+      .from("school_contracts")
+      .select("id")
+      .eq("contract_number", num)
+      .maybeSingle();
+    if (!data) return num;
+  }
+  throw new Response("Não foi possível gerar um número de contrato único.", { status: 500 });
+}
+
+export type SchoolRequestRow = {
+  id: string;
+  status: string;
+  billing_cycle: string;
+  student_count_declared: number;
+  school_data: Record<string, string>;
+  director_data: Record<string, string>;
+  created_at: string;
+  plan_id: string;
+  plan_name: string | null;
+};
+
+export const listSchoolRequests = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        status: z
+          .enum(["submitted", "under_review", "approved", "rejected", "all"])
+          .default("submitted"),
+      })
+      .parse(d ?? {}),
+  )
+  .handler(async ({ context, data }): Promise<{ requests: SchoolRequestRow[] }> => {
+    await ensureAdmin(context.userId, { resource: "admin:school-requests" });
+
+    let query = supabaseAdmin
+      .from("school_requests")
+      .select(
+        "id, status, billing_cycle, student_count_declared, school_data, director_data, created_at, plan_id, school_plans(name)",
+      )
+      .order("created_at", { ascending: false })
+      .limit(200);
+    if (data.status !== "all") query = query.eq("status", data.status);
+
+    const { data: rows, error } = await query;
+    if (error) throw new Response(error.message, { status: 500 });
+
+    const requests: SchoolRequestRow[] = (rows ?? []).map((r) => ({
+      id: r.id,
+      status: r.status,
+      billing_cycle: r.billing_cycle,
+      student_count_declared: r.student_count_declared,
+      school_data: r.school_data as Record<string, string>,
+      director_data: r.director_data as Record<string, string>,
+      created_at: r.created_at,
+      plan_id: r.plan_id,
+      plan_name: (r.school_plans as { name: string } | null)?.name ?? null,
+    }));
+    return { requests };
+  });
+
+export const approveSchoolRequest = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ requestId: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    await ensureAdmin(context.userId, { resource: "admin:school-requests" });
+
+    const { data: request, error: reqError } = await supabaseAdmin
+      .from("school_requests")
+      .select("*")
+      .eq("id", data.requestId)
+      .maybeSingle();
+    if (reqError || !request) throw new Response("Solicitação não encontrada.", { status: 404 });
+    if (request.status !== "submitted" && request.status !== "under_review") {
+      throw new Response("Esta solicitação já foi analisada.", { status: 409 });
+    }
+
+    const { data: plan, error: planError } = await supabaseAdmin
+      .from("school_plans")
+      .select("id, price_monthly_cents, price_annual_cents, student_limit")
+      .eq("id", request.plan_id)
+      .maybeSingle();
+    if (planError || !plan) throw new Response("Plano não encontrado.", { status: 404 });
+
+    const schoolData = request.school_data as Record<string, string>;
+    const directorData = request.director_data as Record<string, string>;
+
+    // Duplicidade de CNPJ checada de novo (pode ter mudado desde o envio).
+    const { data: existingSchool } = await supabaseAdmin
+      .from("schools")
+      .select("id")
+      .eq("cnpj", schoolData.cnpj)
+      .maybeSingle();
+    if (existingSchool) {
+      throw new Response(
+        "Já existe uma escola com este CNPJ. Rejeite esta solicitação como duplicada.",
+        { status: 409 },
+      );
+    }
+
+    const schoolCode = await generateUniqueSchoolCode();
+
+    const { data: school, error: schoolError } = await supabaseAdmin
+      .from("schools")
+      .insert({
+        school_code: schoolCode,
+        cnpj: schoolData.cnpj,
+        legal_name: schoolData.legalName,
+        trade_name: schoolData.tradeName,
+        institutional_email: schoolData.institutionalEmail,
+        phone: schoolData.phone ?? null,
+        address_zip: schoolData.zip ?? null,
+        address_street: schoolData.street ?? null,
+        address_number: schoolData.number ?? null,
+        address_complement: schoolData.complement ?? null,
+        address_district: schoolData.district ?? null,
+        address_city: schoolData.city ?? null,
+        address_state: schoolData.state ?? null,
+        website: schoolData.website ?? null,
+        plan_id: plan.id,
+        student_limit: plan.student_limit,
+        status: "trial",
+      })
+      .select("id")
+      .single();
+    if (schoolError) throw new Response(schoolError.message, { status: 500 });
+
+    await supabaseAdmin.from("school_directors").insert({
+      school_id: school.id,
+      user_id: request.requester_user_id,
+      full_name: directorData.fullName,
+      cpf: directorData.cpf ?? null,
+      email: directorData.email,
+      phone: directorData.phone ?? null,
+      role_title: directorData.roleTitle ?? null,
+    });
+
+    // Concede a role escolar ao usuário (mesmo padrão usado em outras
+    // concessões de role no projeto) — ignora se já existir.
+    const { error: roleError } = await supabaseAdmin
+      .from("user_roles")
+      .insert({ user_id: request.requester_user_id, role: "school_director" });
+    if (roleError && !/duplicate/i.test(roleError.message)) {
+      throw new Response(roleError.message, { status: 500 });
+    }
+
+    const priceCents =
+      request.billing_cycle === "monthly" ? plan.price_monthly_cents : plan.price_annual_cents;
+    const trialStart = new Date();
+    const trialEnd = new Date(trialStart);
+    trialEnd.setDate(trialEnd.getDate() + 30);
+    const firstBilling = new Date(trialEnd);
+    firstBilling.setDate(firstBilling.getDate() + 1);
+
+    const contractNumber = await generateUniqueContractNumber();
+    await supabaseAdmin.from("school_contracts").insert({
+      contract_number: contractNumber,
+      school_id: school.id,
+      plan_id: plan.id,
+      request_id: request.id,
+      billing_cycle: request.billing_cycle,
+      price_cents_snapshot: priceCents ?? 0,
+      student_limit_snapshot: plan.student_limit ?? request.student_count_declared,
+      status: "trial",
+      trial_start_date: trialStart.toISOString().slice(0, 10),
+      trial_end_date: trialEnd.toISOString().slice(0, 10),
+      first_billing_date: firstBilling.toISOString().slice(0, 10),
+    });
+
+    await supabaseAdmin
+      .from("school_requests")
+      .update({
+        status: "approved",
+        reviewed_by: context.userId,
+        reviewed_at: new Date().toISOString(),
+        resulting_school_id: school.id,
+      })
+      .eq("id", request.id);
+
+    await supabaseAdmin.from("school_audit_logs").insert({
+      school_id: school.id,
+      actor_user_id: context.userId,
+      action: "approved",
+      details: { request_id: request.id, plan_id: plan.id },
+    });
+
+    return { schoolId: school.id, schoolCode };
+  });
+
+export const rejectSchoolRequest = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z.object({ requestId: z.string().uuid(), reason: z.string().trim().min(2).max(500) }).parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await ensureAdmin(context.userId, { resource: "admin:school-requests" });
+
+    const { error } = await supabaseAdmin
+      .from("school_requests")
+      .update({
+        status: "rejected",
+        reviewed_by: context.userId,
+        reviewed_at: new Date().toISOString(),
+        rejection_reason: data.reason,
+      })
+      .eq("id", data.requestId)
+      .in("status", ["submitted", "under_review"]);
+    if (error) throw new Response(error.message, { status: 500 });
+
+    await supabaseAdmin.from("school_audit_logs").insert({
+      actor_user_id: context.userId,
+      action: "rejected",
+      details: { request_id: data.requestId, reason: data.reason },
+    });
+
+    return { ok: true };
+  });

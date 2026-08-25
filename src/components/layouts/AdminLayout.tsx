@@ -23,6 +23,7 @@ import {
   Menu,
   X,
   Bug,
+  Building2,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { useAdmin, logAdminAccess } from "@/hooks/useAdmin";
@@ -48,6 +49,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin/usuarios", label: "Usuários", icon: Users },
   { to: "/admin/cargos", label: "Cargos", icon: ShieldCheck },
   { to: "/admin/professores", label: "Professores", icon: GraduationCap },
+  { to: "/admin/escolas", label: "Escolas", icon: Building2 },
   { to: "/admin/conteudo", label: "Conteúdo", icon: BookOpen },
   { to: "/admin/simulados", label: "Simulados", icon: FileText },
   { to: "/admin/redacoes", label: "Redações", icon: PenLine },

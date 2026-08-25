@@ -2197,6 +2197,204 @@ export type Database = {
           },
         ];
       };
+      school_audit_logs: {
+        Row: {
+          action: string;
+          actor_user_id: string | null;
+          created_at: string;
+          details: Json | null;
+          id: string;
+          school_id: string | null;
+        };
+        Insert: {
+          action: string;
+          actor_user_id?: string | null;
+          created_at?: string;
+          details?: Json | null;
+          id?: string;
+          school_id?: string | null;
+        };
+        Update: {
+          action?: string;
+          actor_user_id?: string | null;
+          created_at?: string;
+          details?: Json | null;
+          id?: string;
+          school_id?: string | null;
+        };
+        Relationships: [];
+      };
+      school_classrooms: {
+        Row: {
+          classroom_code: string;
+          code_active: boolean;
+          created_at: string;
+          grade: string | null;
+          id: string;
+          name: string;
+          school_id: string;
+        };
+        Insert: {
+          classroom_code: string;
+          code_active?: boolean;
+          created_at?: string;
+          grade?: string | null;
+          id?: string;
+          name: string;
+          school_id: string;
+        };
+        Update: {
+          classroom_code?: string;
+          code_active?: boolean;
+          created_at?: string;
+          grade?: string | null;
+          id?: string;
+          name?: string;
+          school_id?: string;
+        };
+        Relationships: [];
+      };
+      school_contracts: {
+        Row: {
+          billing_cycle: string;
+          cancellation_reason: string | null;
+          cancelled_at: string | null;
+          contract_end_date: string | null;
+          contract_number: string;
+          contract_start_date: string;
+          created_at: string;
+          first_billing_date: string | null;
+          id: string;
+          plan_id: string;
+          previous_contract_id: string | null;
+          price_cents_snapshot: number;
+          request_id: string | null;
+          school_id: string;
+          status: string;
+          student_limit_snapshot: number;
+          trial_end_date: string | null;
+          trial_start_date: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          billing_cycle: string;
+          cancellation_reason?: string | null;
+          cancelled_at?: string | null;
+          contract_end_date?: string | null;
+          contract_number: string;
+          contract_start_date?: string;
+          created_at?: string;
+          first_billing_date?: string | null;
+          id?: string;
+          plan_id: string;
+          previous_contract_id?: string | null;
+          price_cents_snapshot: number;
+          request_id?: string | null;
+          school_id: string;
+          status?: string;
+          student_limit_snapshot: number;
+          trial_end_date?: string | null;
+          trial_start_date?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          billing_cycle?: string;
+          cancellation_reason?: string | null;
+          cancelled_at?: string | null;
+          contract_end_date?: string | null;
+          contract_number?: string;
+          contract_start_date?: string;
+          created_at?: string;
+          first_billing_date?: string | null;
+          id?: string;
+          plan_id?: string;
+          previous_contract_id?: string | null;
+          price_cents_snapshot?: number;
+          request_id?: string | null;
+          school_id?: string;
+          status?: string;
+          student_limit_snapshot?: number;
+          trial_end_date?: string | null;
+          trial_start_date?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      school_directors: {
+        Row: {
+          cpf: string | null;
+          created_at: string;
+          email: string;
+          full_name: string;
+          id: string;
+          phone: string | null;
+          role_title: string | null;
+          school_id: string;
+          user_id: string;
+        };
+        Insert: {
+          cpf?: string | null;
+          created_at?: string;
+          email: string;
+          full_name: string;
+          id?: string;
+          phone?: string | null;
+          role_title?: string | null;
+          school_id: string;
+          user_id: string;
+        };
+        Update: {
+          cpf?: string | null;
+          created_at?: string;
+          email?: string;
+          full_name?: string;
+          id?: string;
+          phone?: string | null;
+          role_title?: string | null;
+          school_id?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      school_students: {
+        Row: {
+          classroom_id: string | null;
+          cpf: string | null;
+          created_at: string;
+          email: string;
+          full_name: string;
+          id: string;
+          registration_number: string | null;
+          school_id: string;
+          status: string;
+          user_id: string | null;
+        };
+        Insert: {
+          classroom_id?: string | null;
+          cpf?: string | null;
+          created_at?: string;
+          email: string;
+          full_name: string;
+          id?: string;
+          registration_number?: string | null;
+          school_id: string;
+          status?: string;
+          user_id?: string | null;
+        };
+        Update: {
+          classroom_id?: string | null;
+          cpf?: string | null;
+          created_at?: string;
+          email?: string;
+          full_name?: string;
+          id?: string;
+          registration_number?: string | null;
+          school_id?: string;
+          status?: string;
+          user_id?: string | null;
+        };
+        Relationships: [];
+      };
       security_audit_logs: {
         Row: {
           action_type: string;
@@ -3991,7 +4189,8 @@ export type Database = {
         | "teacher"
         | "financial"
         | "marketing"
-        | "support";
+        | "support"
+        | "school_director";
       class_member_role: "teacher" | "assistant" | "student";
       course_material_kind: "pdf" | "exercise" | "extra" | "slide" | "link";
       lesson_live_status: "scheduled" | "live" | "ended" | "cancelled";
@@ -4132,6 +4331,7 @@ export const Constants = {
         "financial",
         "marketing",
         "support",
+        "school_director",
       ],
       class_member_role: ["teacher", "assistant", "student"],
       course_material_kind: ["pdf", "exercise", "extra", "slide", "link"],
