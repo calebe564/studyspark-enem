@@ -10,6 +10,7 @@ import { SplashScreen } from "@/components/SplashScreen";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { initErrorLogging } from "@/lib/error-logging";
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
+import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 
 function ErrorLoggingBoot() {
   useEffect(() => {
@@ -216,6 +217,7 @@ function RootComponent() {
         <AppErrorBoundary>
           <Outlet />
         </AppErrorBoundary>
+        <CookieConsentBanner />
         <FreeTrialOverlay />
         <Toaster richColors position="top-center" />
       </ThemeProvider>

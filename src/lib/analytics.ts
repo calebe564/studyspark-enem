@@ -10,6 +10,7 @@
 // o CustomEvent ou trocar `track()` aqui.
 
 import { supabase } from "@/integrations/supabase/client";
+import { hasAnalyticsConsent } from "@/lib/cookie-consent";
 
 export type AnalyticsContext = "aulas" | "redacao" | "simulados" | "premium" | "geral";
 
@@ -92,9 +93,9 @@ function getSessionId(): string | null {
     let id = sessionStorage.getItem(SESSION_KEY);
     if (!id) {
       id =
-        (typeof crypto !== "undefined" && "randomUUID" in crypto
+        typeof crypto !== "undefined" && "randomUUID" in crypto
           ? crypto.randomUUID()
-          : `sess_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`);
+          : `sess_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
       sessionStorage.setItem(SESSION_KEY, id);
     }
     return id;
@@ -127,6 +128,8 @@ const IMMEDIATE_STEPS = new Set<FunnelStep>(["checkout_completed", "checkout_fai
 
 export function track(event: AnalyticsEvent, props: BaseProps = {}) {
   if (typeof window === "undefined") return; // SSR no-op
+  // LGPD: sem consentimento explícito de cookies, não coleta nada.
+  if (!hasAnalyticsConsent()) return;
 
   const payload = {
     event,
@@ -164,6 +167,8 @@ export async function trackFunnelStep(
   props: BaseProps & { context?: AnalyticsContext | string } = {},
 ) {
   if (typeof window === "undefined") return;
+  // LGPD: sem consentimento explícito de cookies, não coleta nada.
+  if (!hasAnalyticsConsent()) return;
 
   const context = (props.context ?? resolveContext(props.source)) as string;
 
@@ -174,7 +179,9 @@ export async function trackFunnelStep(
   const persist = async () => {
     try {
       // getSession lê do storage (sem round-trip), ao contrário de getUser()
-      const { data: { session } } = await supabase.auth.getSession();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
       const session_id = getSessionId();
       const from_path =
         (typeof props.from === "string" && props.from) ||
@@ -217,4 +224,3 @@ export async function trackFunnelStep(
     });
   }
 }
-
