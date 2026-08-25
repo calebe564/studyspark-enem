@@ -21,10 +21,13 @@ import { claimReferral } from "@/lib/referrals.functions";
 import { getPendingInvite, clearPendingInvite, getDeviceHash } from "@/lib/referral-storage";
 import { PasskeySignInButton } from "@/components/PasskeySignInButton";
 
-async function resolvePostLoginDestination(fallback?: string): Promise<string> {
+async function resolvePostLoginDestination(
+  fetchRoles: () => Promise<{ primary: import("@/lib/roles").AppRole | null }>,
+  fallback?: string,
+): Promise<string> {
   if (fallback) return fallback;
   try {
-    const res = await getMyRoles();
+    const res = await fetchRoles();
     return defaultDashboardFor(res.primary);
   } catch {
     return "/dashboard";
@@ -160,6 +163,7 @@ function AuthPage() {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [captchaStatus, setCaptchaStatus] = useState<TurnstileStatus>("loading");
   const verifyCaptcha = useServerFn(verifyTurnstileToken);
+  const fetchMyRoles = useServerFn(getMyRoles);
   const claimInvite = useServerFn(claimReferral);
   const onCaptchaToken = useCallback((t: string | null) => setCaptchaToken(t), []);
   const onCaptchaStatus = useCallback((s: TurnstileStatus) => setCaptchaStatus(s), []);
@@ -178,7 +182,7 @@ function AuthPage() {
   useEffect(() => {
     let cancelled = false;
     const go = async () => {
-      const dest = await resolvePostLoginDestination(safeRedirect);
+      const dest = await resolvePostLoginDestination(fetchMyRoles, safeRedirect);
       if (!cancelled) navigate({ to: dest as never, replace: true });
     };
     supabase.auth.getSession().then(({ data }) => {
@@ -191,7 +195,7 @@ function AuthPage() {
       cancelled = true;
       sub.subscription.unsubscribe();
     };
-  }, [navigate, safeRedirect]);
+  }, [navigate, safeRedirect, fetchMyRoles]);
 
   const tryClaimInvite = async () => {
     const code = getPendingInvite();
@@ -249,7 +253,7 @@ function AuthPage() {
         if (error) throw error;
         await tryClaimInvite();
         toast.success("Bem-vindo de volta!");
-        const dest = await resolvePostLoginDestination(safeRedirect);
+        const dest = await resolvePostLoginDestination(fetchMyRoles, safeRedirect);
         navigate({ to: dest as never, replace: true });
       }
     } catch (err) {
@@ -323,7 +327,7 @@ function AuthPage() {
                     email={email}
                     onSuccess={async () => {
                       await tryClaimInvite();
-                      const dest = await resolvePostLoginDestination(safeRedirect);
+                      const dest = await resolvePostLoginDestination(fetchMyRoles, safeRedirect);
                       navigate({ to: dest as never, replace: true });
                     }}
                   />
