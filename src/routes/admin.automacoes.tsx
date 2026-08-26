@@ -3,22 +3,40 @@ import { useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
-  Mail, MessageCircle, Zap, Users, Send, Sparkles, Crown, Flame,
-  RefreshCw, Bell, TrendingUp, Filter, Pencil, Save, Eye, BarChart3
+  Mail,
+  MessageCircle,
+  Zap,
+  Users,
+  Send,
+  Sparkles,
+  Crown,
+  Flame,
+  RefreshCw,
+  Bell,
+  Filter,
+  Pencil,
+  Save,
+  BarChart3,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/automacoes")({
   head: () => ({
     meta: [
       { title: "Automações Email & WhatsApp | PROVAZ" },
-      { name: "description", content: "Automações inteligentes de email e WhatsApp: recuperar abandono, lembrar revisões, avisar streak, vender premium e enviar motivação." },
+      {
+        name: "description",
+        content:
+          "Automações inteligentes de email e WhatsApp: recuperar abandono, lembrar revisões, avisar streak, vender premium e enviar motivação.",
+      },
       { property: "og:title", content: "Automações Email & WhatsApp" },
-      { property: "og:description", content: "Aumente retenção e conversão com mensagens personalizadas e segmentadas." },
+      {
+        property: "og:description",
+        content: "Aumente retenção e conversão com mensagens personalizadas e segmentadas.",
+      },
     ],
   }),
   component: AutomacoesPage,
@@ -27,12 +45,7 @@ export const Route = createFileRoute("/admin/automacoes")({
 const STORAGE = "bomestudo:automations:v1";
 
 type Channel = "email" | "whatsapp" | "both";
-type Trigger =
-  | "abandono"
-  | "revisao"
-  | "streak"
-  | "upgrade"
-  | "motivacao";
+type Trigger = "abandono" | "revisao" | "streak" | "upgrade" | "motivacao";
 
 interface Automation {
   id: string;
@@ -44,19 +57,41 @@ interface Automation {
   subject: string;
   body: string;
   enabled: boolean;
-  sent: number;
-  open: number; // %
-  click: number; // %
-  convert: number; // %
 }
 
-const TRIGGERS: Record<Trigger, { label: string; icon: typeof Mail; color: string; desc: string }> = {
-  abandono: { label: "Recuperar abandono", icon: RefreshCw, color: "from-rose-500 to-orange-500", desc: "Aluno parou de estudar há X dias" },
-  revisao: { label: "Lembrar revisão", icon: Bell, color: "from-sky-500 to-indigo-500", desc: "Card de revisão pendente hoje" },
-  streak: { label: "Aviso de streak", icon: Flame, color: "from-orange-500 to-amber-500", desc: "Streak prestes a quebrar" },
-  upgrade: { label: "Upgrade Premium", icon: Crown, color: "from-amber-500 to-yellow-400", desc: "Aluno engajado sem assinatura" },
-  motivacao: { label: "Motivação semanal", icon: Sparkles, color: "from-fuchsia-500 to-purple-600", desc: "Mensagem positiva e personalizada" },
-};
+const TRIGGERS: Record<Trigger, { label: string; icon: typeof Mail; color: string; desc: string }> =
+  {
+    abandono: {
+      label: "Recuperar abandono",
+      icon: RefreshCw,
+      color: "from-rose-500 to-orange-500",
+      desc: "Aluno parou de estudar há X dias",
+    },
+    revisao: {
+      label: "Lembrar revisão",
+      icon: Bell,
+      color: "from-sky-500 to-indigo-500",
+      desc: "Card de revisão pendente hoje",
+    },
+    streak: {
+      label: "Aviso de streak",
+      icon: Flame,
+      color: "from-orange-500 to-amber-500",
+      desc: "Streak prestes a quebrar",
+    },
+    upgrade: {
+      label: "Upgrade Premium",
+      icon: Crown,
+      color: "from-amber-500 to-yellow-400",
+      desc: "Aluno engajado sem assinatura",
+    },
+    motivacao: {
+      label: "Motivação semanal",
+      icon: Sparkles,
+      color: "from-fuchsia-500 to-purple-600",
+      desc: "Mensagem positiva e personalizada",
+    },
+  };
 
 const SEGMENTS = [
   "Todos os alunos",
@@ -79,10 +114,6 @@ const SEED: Automation[] = [
     subject: "{{nome}}, seu plano de estudos está te esperando",
     body: "Oi {{nome}}! Notamos que você ficou {{dias}} dias longe. Que tal voltar com 1 bloco de 25 minutos? Preparei {{questoes_pendentes}} questões personalizadas para hoje.",
     enabled: true,
-    sent: 1284,
-    open: 62,
-    click: 31,
-    convert: 14,
   },
   {
     id: "a2",
@@ -94,10 +125,6 @@ const SEED: Automation[] = [
     subject: "🔁 {{cards}} cards de revisão hoje",
     body: "{{nome}}, você tem {{cards}} cards prontos para revisão. Faça em 12 minutos e mantenha sua memória afiada 🧠",
     enabled: true,
-    sent: 9842,
-    open: 88,
-    click: 54,
-    convert: 0,
   },
   {
     id: "a3",
@@ -109,10 +136,6 @@ const SEED: Automation[] = [
     subject: "Seu streak de {{streak}} dias vai quebrar!",
     body: "Faltam {{horas}}h para perder seu streak de {{streak}} dias, {{nome}}. Faça 5 questões e mantenha a chama acesa 🔥",
     enabled: true,
-    sent: 5410,
-    open: 91,
-    click: 67,
-    convert: 0,
   },
   {
     id: "a4",
@@ -124,10 +147,6 @@ const SEED: Automation[] = [
     subject: "{{nome}}, você está pronto para o próximo nível",
     body: "Vimos que você está com {{streak}} dias seguidos. Liberamos 30% OFF no Premium por 48h: simulados ilimitados, IA tutor e correções de redação. Garanta o seu.",
     enabled: false,
-    sent: 412,
-    open: 49,
-    click: 22,
-    convert: 8,
   },
   {
     id: "a5",
@@ -139,23 +158,29 @@ const SEED: Automation[] = [
     subject: "Sua semana começa agora ✨",
     body: "Bom dia, {{nome}}! Esta semana sua meta é {{meta_semanal}} questões. Lembre-se: constância vence intensidade. Vamos juntos.",
     enabled: true,
-    sent: 14820,
-    open: 71,
-    click: 28,
-    convert: 0,
   },
 ];
 
 function ChannelBadge({ c }: { c: Channel }) {
   const map = {
     email: { label: "Email", icon: Mail, cls: "bg-sky-500/15 text-sky-400 border-sky-500/30" },
-    whatsapp: { label: "WhatsApp", icon: MessageCircle, cls: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" },
-    both: { label: "Email + WhatsApp", icon: Zap, cls: "bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500/30" },
+    whatsapp: {
+      label: "WhatsApp",
+      icon: MessageCircle,
+      cls: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+    },
+    both: {
+      label: "Email + WhatsApp",
+      icon: Zap,
+      cls: "bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500/30",
+    },
   } as const;
   const m = map[c];
   const Icon = m.icon;
   return (
-    <span className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full border ${m.cls}`}>
+    <span
+      className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full border ${m.cls}`}
+    >
       <Icon className="w-3 h-3" /> {m.label}
     </span>
   );
@@ -178,15 +203,12 @@ function AutomacoesPage() {
 
   const filtered = useMemo(
     () => (filter === "all" ? items : items.filter((i) => i.trigger === filter)),
-    [filter, items]
+    [filter, items],
   );
 
   const totals = useMemo(() => {
     const active = items.filter((i) => i.enabled).length;
-    const sent = items.reduce((a, i) => a + i.sent, 0);
-    const avgOpen = Math.round(items.reduce((a, i) => a + i.open, 0) / items.length);
-    const conv = items.reduce((a, i) => a + i.convert * i.sent, 0) / Math.max(1, items.reduce((a, i) => a + i.sent, 0));
-    return { active, sent, avgOpen, conv: Math.round(conv * 10) / 10 };
+    return { active };
   }, [items]);
 
   const toggle = (id: string) =>
@@ -199,9 +221,6 @@ function AutomacoesPage() {
 
   return (
     <div className="min-h-full text-foreground">
-
-
-
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-border/50">
         <div className="absolute inset-0 bg-gradient-to-br from-sky-500/15 via-fuchsia-500/10 to-background" />
@@ -225,17 +244,28 @@ function AutomacoesPage() {
             </span>
           </div>
           <h1 className="font-display text-4xl sm:text-6xl font-black tracking-tight">
-            Automações de <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-fuchsia-500 to-emerald-400">Mensagens</span>
+            Automações de{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-fuchsia-500 to-emerald-400">
+              Mensagens
+            </span>
           </h1>
           <p className="mt-3 text-muted-foreground max-w-2xl">
-            Recupere abandonos, lembre revisões, salve streaks, venda Premium e envie motivação - tudo com segmentação fina e mensagens personalizadas.
+            Recupere abandonos, lembre revisões, salve streaks, venda Premium e envie motivação -
+            tudo com segmentação fina e mensagens personalizadas.
           </p>
 
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
-            <KPI label="Ativas" value={`${totals.active}/${items.length}`} icon={Zap} accent="from-fuchsia-500 to-purple-600" />
-            <KPI label="Enviadas (30d)" value={totals.sent.toLocaleString("pt-BR")} icon={Send} accent="from-sky-500 to-cyan-400" />
-            <KPI label="Abertura média" value={`${totals.avgOpen}%`} icon={Eye} accent="from-emerald-500 to-teal-400" />
-            <KPI label="Conversão" value={`${totals.conv}%`} icon={TrendingUp} accent="from-amber-500 to-yellow-400" />
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+            <KPI
+              label="Ativas"
+              value={`${totals.active}/${items.length}`}
+              icon={Zap}
+              accent="from-fuchsia-500 to-purple-600"
+            />
+            <div className="rounded-xl border border-border/50 bg-card/50 p-3 flex items-center gap-2 text-xs text-muted-foreground">
+              <Send className="w-4 h-4 shrink-0" />
+              Métricas de envio (abertura, clique, conversão) aparecem aqui quando o motor de
+              disparo estiver ativo.
+            </div>
           </div>
         </div>
       </section>
@@ -248,7 +278,9 @@ function AutomacoesPage() {
             <span className="inline-flex items-center gap-1 text-xs text-muted-foreground mr-1">
               <Filter className="w-3.5 h-3.5" /> Filtrar:
             </span>
-            <Chip active={filter === "all"} onClick={() => setFilter("all")}>Todas</Chip>
+            <Chip active={filter === "all"} onClick={() => setFilter("all")}>
+              Todas
+            </Chip>
             {(Object.keys(TRIGGERS) as Trigger[]).map((t) => (
               <Chip key={t} active={filter === t} onClick={() => setFilter(t)}>
                 {TRIGGERS[t].label}
@@ -270,7 +302,9 @@ function AutomacoesPage() {
                   <div className="p-5">
                     <div className="flex items-start justify-between gap-4 flex-wrap">
                       <div className="flex items-start gap-3 min-w-0">
-                        <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${T.color} flex items-center justify-center shadow-[0_0_25px_-8px_rgba(255,255,255,0.4)] flex-shrink-0`}>
+                        <div
+                          className={`w-11 h-11 rounded-xl bg-gradient-to-br ${T.color} flex items-center justify-center shadow-[0_0_25px_-8px_rgba(255,255,255,0.4)] flex-shrink-0`}
+                        >
                           <Icon className="w-5 h-5 text-white" />
                         </div>
                         <div className="min-w-0">
@@ -286,8 +320,12 @@ function AutomacoesPage() {
 
                       <div className="flex items-center gap-3">
                         <div className="text-right">
-                          <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Status</div>
-                          <div className={`text-xs font-bold ${a.enabled ? "text-emerald-400" : "text-muted-foreground"}`}>
+                          <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                            Status
+                          </div>
+                          <div
+                            className={`text-xs font-bold ${a.enabled ? "text-emerald-400" : "text-muted-foreground"}`}
+                          >
                             {a.enabled ? "Ativa" : "Pausada"}
                           </div>
                         </div>
@@ -295,10 +333,9 @@ function AutomacoesPage() {
                       </div>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-3 gap-2">
-                      <Metric label="Enviadas" value={a.sent.toLocaleString("pt-BR")} />
-                      <Metric label="Abertura" value={`${a.open}%`} bar={a.open} barColor="from-sky-500 to-cyan-400" />
-                      <Metric label="Conversão" value={`${a.convert}%`} bar={a.convert * 5} barColor="from-emerald-500 to-teal-400" />
+                    <div className="mt-4 rounded-lg border border-dashed border-border/60 px-3 py-2 text-xs text-muted-foreground">
+                      Envios ainda não são disparados automaticamente - esta automação fica
+                      configurada e pronta para quando o motor de disparo entrar no ar.
                     </div>
 
                     <div className="mt-4 flex items-center justify-between gap-2 flex-wrap">
@@ -324,26 +361,28 @@ function AutomacoesPage() {
               <h3 className="font-display text-lg font-bold">Segmentos de alunos</h3>
             </div>
             <ul className="space-y-2">
-              {SEGMENTS.map((s, i) => {
-                const counts = [54820, 12480, 8732, 3210, 6418, 1244, 312][i] || 0;
-                return (
-                  <li key={s} className="flex items-center justify-between rounded-lg border border-border/50 p-2.5 text-sm">
-                    <span className="truncate">{s}</span>
-                    <span className="text-xs text-muted-foreground tabular-nums">{counts.toLocaleString("pt-BR")}</span>
-                  </li>
-                );
-              })}
+              {SEGMENTS.map((s) => (
+                <li
+                  key={s}
+                  className="flex items-center justify-between rounded-lg border border-border/50 p-2.5 text-sm"
+                >
+                  <span className="truncate">{s}</span>
+                  <span className="text-[10px] text-muted-foreground">definir critério</span>
+                </li>
+              ))}
             </ul>
+            <p className="text-xs text-muted-foreground mt-3">
+              Quantidade de alunos por segmento aparece aqui quando o critério de cada segmento
+              estiver configurado no backend.
+            </p>
           </div>
 
-          <div className="rounded-2xl border border-border/60 bg-card p-5">
-            <div className="flex items-center gap-2 mb-3">
-              <BarChart3 className="w-5 h-5 text-sky-500" />
-              <h3 className="font-display text-lg font-bold">Performance por canal</h3>
-            </div>
-            <ChannelStat label="WhatsApp" value={87} sub="Abertura · 54k enviadas" color="from-emerald-500 to-teal-400" icon={MessageCircle} />
-            <ChannelStat label="Email" value={64} sub="Abertura · 32k enviadas" color="from-sky-500 to-cyan-400" icon={Mail} />
-            <ChannelStat label="Combinado" value={92} sub="Conversão final" color="from-fuchsia-500 to-purple-600" icon={Zap} />
+          <div className="rounded-2xl border border-dashed border-border/60 bg-card/50 p-5 text-center">
+            <BarChart3 className="w-6 h-6 mx-auto text-muted-foreground/50" />
+            <h3 className="font-display text-sm font-semibold mt-2">Performance por canal</h3>
+            <p className="text-xs text-muted-foreground mt-1">
+              Disponível assim que os disparos reais começarem a rodar.
+            </p>
           </div>
 
           <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-amber-500/10 via-background to-fuchsia-500/10 p-5">
@@ -352,9 +391,14 @@ function AutomacoesPage() {
               <h3 className="font-display text-lg font-bold">IA de personalização</h3>
             </div>
             <p className="text-sm text-muted-foreground">
-              Variáveis automáticas: <code className="text-xs">{`{{nome}} {{streak}} {{cards}} {{meta_semanal}} {{questoes_pendentes}} {{dias}} {{horas}}`}</code>
+              Variáveis automáticas:{" "}
+              <code className="text-xs">{`{{nome}} {{streak}} {{cards}} {{meta_semanal}} {{questoes_pendentes}} {{dias}} {{horas}}`}</code>
             </p>
-            <Button asChild size="sm" className="mt-4 w-full bg-gradient-to-r from-fuchsia-600 to-purple-600">
+            <Button
+              asChild
+              size="sm"
+              className="mt-4 w-full bg-gradient-to-r from-fuchsia-600 to-purple-600"
+            >
               <Link to="/ia">Sugestões da IA</Link>
             </Button>
           </div>
@@ -363,7 +407,10 @@ function AutomacoesPage() {
 
       {/* EDITOR MODAL */}
       {editing && (
-        <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6" onClick={() => setEditing(null)}>
+        <div
+          className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6"
+          onClick={() => setEditing(null)}
+        >
           <div
             className="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-border/60 bg-card shadow-2xl"
             onClick={(e) => e.stopPropagation()}
@@ -396,7 +443,9 @@ function EditorPanel({
             <div className="text-xs uppercase tracking-widest text-muted-foreground">{T.label}</div>
             <h2 className="font-display text-2xl font-bold">Editar automação</h2>
           </div>
-          <Button variant="ghost" size="sm" onClick={onClose}>Fechar</Button>
+          <Button variant="ghost" size="sm" onClick={onClose}>
+            Fechar
+          </Button>
         </div>
 
         <Tabs defaultValue="conteudo">
@@ -408,15 +457,26 @@ function EditorPanel({
 
           <TabsContent value="conteudo" className="space-y-4 mt-4">
             <Field label="Nome">
-              <Input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+              <Input
+                value={draft.name}
+                onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+              />
             </Field>
             <Field label="Assunto / Primeira linha">
-              <Input value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value })} />
+              <Input
+                value={draft.subject}
+                onChange={(e) => setDraft({ ...draft, subject: e.target.value })}
+              />
             </Field>
             <Field label="Mensagem">
-              <Textarea rows={6} value={draft.body} onChange={(e) => setDraft({ ...draft, body: e.target.value })} />
+              <Textarea
+                rows={6}
+                value={draft.body}
+                onChange={(e) => setDraft({ ...draft, body: e.target.value })}
+              />
               <p className="text-xs text-muted-foreground mt-1">
-                Use <code>{`{{nome}}`}</code>, <code>{`{{streak}}`}</code>, <code>{`{{cards}}`}</code>, <code>{`{{dias}}`}</code> para personalizar.
+                Use <code>{`{{nome}}`}</code>, <code>{`{{streak}}`}</code>,{" "}
+                <code>{`{{cards}}`}</code>, <code>{`{{dias}}`}</code> para personalizar.
               </p>
             </Field>
           </TabsContent>
@@ -429,7 +489,9 @@ function EditorPanel({
                     key={c}
                     onClick={() => setDraft({ ...draft, channel: c })}
                     className={`rounded-lg border p-3 text-sm font-medium transition ${
-                      draft.channel === c ? "border-fuchsia-500 bg-fuchsia-500/10" : "border-border/60 hover:bg-muted/40"
+                      draft.channel === c
+                        ? "border-fuchsia-500 bg-fuchsia-500/10"
+                        : "border-border/60 hover:bg-muted/40"
                     }`}
                   >
                     {c === "both" ? "Email + WhatsApp" : c === "email" ? "Email" : "WhatsApp"}
@@ -443,11 +505,16 @@ function EditorPanel({
                 value={draft.segment}
                 onChange={(e) => setDraft({ ...draft, segment: e.target.value })}
               >
-                {SEGMENTS.map((s) => <option key={s}>{s}</option>)}
+                {SEGMENTS.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
               </select>
             </Field>
             <Field label="Quando disparar">
-              <Input value={draft.delay} onChange={(e) => setDraft({ ...draft, delay: e.target.value })} />
+              <Input
+                value={draft.delay}
+                onChange={(e) => setDraft({ ...draft, delay: e.target.value })}
+              />
             </Field>
           </TabsContent>
 
@@ -459,7 +526,12 @@ function EditorPanel({
               </div>
               <div className="p-4 bg-background">
                 <div className="text-sm font-bold mb-1">
-                  {draft.subject.replace("{{nome}}", "Maria").replace("{{streak}}", "12").replace("{{cards}}", "18").replace("{{dias}}", "9").replace("{{horas}}", "3")}
+                  {draft.subject
+                    .replace("{{nome}}", "Maria")
+                    .replace("{{streak}}", "12")
+                    .replace("{{cards}}", "18")
+                    .replace("{{dias}}", "9")
+                    .replace("{{horas}}", "3")}
                 </div>
                 <p className="text-sm text-muted-foreground whitespace-pre-line">
                   {draft.body
@@ -478,19 +550,27 @@ function EditorPanel({
 
         <div className="mt-6 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm">
-            <Switch checked={draft.enabled} onCheckedChange={(v) => setDraft({ ...draft, enabled: v })} />
+            <Switch
+              checked={draft.enabled}
+              onCheckedChange={(v) => setDraft({ ...draft, enabled: v })}
+            />
             <span>{draft.enabled ? "Ativa" : "Pausada"}</span>
           </div>
           <div className="flex gap-2">
-            <Button variant="ghost" onClick={onClose}>Cancelar</Button>
-            <Button onClick={() => onSave(draft)} className="bg-gradient-to-r from-fuchsia-600 to-purple-600">
+            <Button variant="ghost" onClick={onClose}>
+              Cancelar
+            </Button>
+            <Button
+              onClick={() => onSave(draft)}
+              className="bg-gradient-to-r from-fuchsia-600 to-purple-600"
+            >
               <Save className="w-4 h-4 mr-1" /> Salvar
             </Button>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -502,7 +582,15 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function Chip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <button
       onClick={onClick}
@@ -518,44 +606,25 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 function KPI({
-  label, value, icon: Icon, accent,
-}: { label: string; value: string; icon: typeof Mail; accent: string }) {
+  label,
+  value,
+  icon: Icon,
+  accent,
+}: {
+  label: string;
+  value: string;
+  icon: typeof Mail;
+  accent: string;
+}) {
   return (
     <div className="relative rounded-2xl border border-border/60 bg-card/80 backdrop-blur p-4 overflow-hidden">
-      <div className={`absolute -right-6 -top-6 w-24 h-24 rounded-full bg-gradient-to-br ${accent} opacity-25 blur-2xl`} />
+      <div
+        className={`absolute -right-6 -top-6 w-24 h-24 rounded-full bg-gradient-to-br ${accent} opacity-25 blur-2xl`}
+      />
       <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-muted-foreground">
         <Icon className="w-3.5 h-3.5" /> {label}
       </div>
       <div className="font-display text-3xl font-black mt-1.5 tabular-nums">{value}</div>
-    </div>
-  );
-}
-
-function Metric({ label, value, bar, barColor }: { label: string; value: string; bar?: number; barColor?: string }) {
-  return (
-    <div className="rounded-lg border border-border/50 bg-muted/20 p-2.5">
-      <div className="text-[10px] uppercase tracking-widest text-muted-foreground">{label}</div>
-      <div className="font-display text-base font-bold tabular-nums">{value}</div>
-      {bar !== undefined && (
-        <div className="h-1 mt-1.5 rounded-full bg-border/50 overflow-hidden">
-          <div className={`h-full bg-gradient-to-r ${barColor}`} style={{ width: `${Math.min(100, bar)}%` }} />
-        </div>
-      )}
-    </div>
-  );
-}
-
-function ChannelStat({
-  label, value, sub, color, icon: Icon,
-}: { label: string; value: number; sub: string; color: string; icon: typeof Mail }) {
-  return (
-    <div className="mb-3 last:mb-0">
-      <div className="flex items-center justify-between text-sm">
-        <span className="inline-flex items-center gap-1.5"><Icon className="w-4 h-4" /> {label}</span>
-        <span className="font-bold tabular-nums">{value}%</span>
-      </div>
-      <Progress value={value} className="h-1.5 mt-1" />
-      <div className="text-[11px] text-muted-foreground mt-1">{sub}</div>
     </div>
   );
 }
