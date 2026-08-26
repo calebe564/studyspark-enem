@@ -89,7 +89,11 @@ function MetasPage() {
     const total = goals.length;
     const completed = goals.filter((g) => g.current >= g.target).length;
     const avg = total ? Math.round(goals.reduce((a, g) => a + Math.min(100, (g.current / g.target) * 100), 0) / total) : 0;
-    const streak = 7; // mock
+    let streak = 0;
+    try {
+      const raw = localStorage.getItem("bee-streak-v1");
+      if (raw) streak = (JSON.parse(raw) as { count?: number }).count ?? 0;
+    } catch {}
     return { total, completed, avg, streak };
   }, [goals]);
 
