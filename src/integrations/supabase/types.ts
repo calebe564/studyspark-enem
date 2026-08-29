@@ -2318,7 +2318,15 @@ export type Database = {
           trial_start_date?: string | null;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "school_contracts_plan_id_fkey";
+            columns: ["plan_id"];
+            isOneToOne: false;
+            referencedRelation: "school_plans";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       school_directors: {
         Row: {
@@ -2393,7 +2401,15 @@ export type Database = {
           status?: string;
           user_id?: string | null;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "school_students_classroom_id_fkey";
+            columns: ["classroom_id"];
+            isOneToOne: false;
+            referencedRelation: "school_classrooms";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       security_audit_logs: {
         Row: {

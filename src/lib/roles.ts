@@ -7,6 +7,7 @@ export type AppRole =
   | "super_admin"
   | "admin"
   | "moderator"
+  | "school_director"
   | "teacher"
   | "student";
 
@@ -15,6 +16,7 @@ export const ROLE_HIERARCHY: AppRole[] = [
   "super_admin",
   "admin",
   "moderator",
+  "school_director",
   "teacher",
   "student",
 ];
@@ -37,6 +39,8 @@ export function defaultDashboardFor(role: AppRole | null): string {
     case "admin":
     case "moderator":
       return "/admin";
+    case "school_director":
+      return "/escola";
     case "teacher":
       return "/professor";
     case "student":
@@ -54,6 +58,7 @@ export const ROLE_LABELS: Record<AppRole, string> = {
   super_admin: "CEO",
   admin: "CMO",
   moderator: "Moderador",
+  school_director: "Diretor(a) Escolar",
   teacher: "Professor",
   student: "Aluno",
 };
@@ -63,6 +68,7 @@ export const ROLE_FULL_LABELS: Record<AppRole, string> = {
   super_admin: "CEO - Chief Executive Officer",
   admin: "CMO - Chief Marketing Officer",
   moderator: "Moderador",
+  school_director: "Diretor(a) Escolar",
   teacher: "Professor",
   student: "Aluno",
 };
