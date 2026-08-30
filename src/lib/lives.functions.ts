@@ -18,6 +18,8 @@ export type LessonLive = {
   started_at: string | null;
   ended_at: string | null;
   status: LessonStatus;
+  meeting_url: string | null;
+  duration_minutes: number | null;
   recording_path: string | null;
   recording_mime: string | null;
   recording_size: number | null;
@@ -41,6 +43,7 @@ const createSchema = z.object({
   class_id: z.string().uuid().nullable().optional(),
   scheduled_at: z.string().datetime().optional(),
   is_public: z.boolean().optional(),
+  meeting_url: z.string().trim().url().max(2048).optional().nullable(),
 });
 
 export const createLesson = createServerFn({ method: "POST" })
@@ -58,6 +61,7 @@ export const createLesson = createServerFn({ method: "POST" })
         class_id: data.class_id ?? null,
         scheduled_at: data.scheduled_at ?? new Date().toISOString(),
         is_public: data.is_public ?? false,
+        meeting_url: data.meeting_url ?? null,
       })
       .select("*")
       .single();
@@ -214,9 +218,7 @@ export const getRecordingUploadUrl = createServerFn({ method: "POST" })
     if (!lesson || lesson.owner_id !== userId) throw new Error("Sem permissão");
 
     const path = `${data.lesson_id}/${Date.now()}-${data.filename}`;
-    const { data: signed, error } = await supabase.storage
-      .from(BUCKET)
-      .createSignedUploadUrl(path);
+    const { data: signed, error } = await supabase.storage.from(BUCKET).createSignedUploadUrl(path);
     if (error) throw new Error(error.message);
     return { path, token: signed.token, signedUrl: signed.signedUrl };
   });
@@ -389,8 +391,10 @@ export const generateLessonAi = createServerFn({ method: "POST" })
     });
     if (!aiResp.ok) {
       const t = await aiResp.text();
-      if (aiResp.status === 429) throw new Error("Limite de IA atingido. Tente novamente em instantes.");
-      if (aiResp.status === 402) throw new Error("Créditos de IA esgotados. Adicione créditos no workspace.");
+      if (aiResp.status === 429)
+        throw new Error("Limite de IA atingido. Tente novamente em instantes.");
+      if (aiResp.status === 402)
+        throw new Error("Créditos de IA esgotados. Adicione créditos no workspace.");
       throw new Error(`Falha na IA (${aiResp.status}): ${t.slice(0, 200)}`);
     }
     const aiJson = await aiResp.json();

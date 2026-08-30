@@ -15,12 +15,19 @@ import {
   HelpCircle,
   Star,
   Lock,
+  ExternalLink,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
 import {
   getLesson,
   startLive,
@@ -33,10 +40,7 @@ import {
 export const Route = createFileRoute("/lives/$id")({
   component: LessonRoom,
   head: () => ({
-    meta: [
-      { title: "Aula ao vivo · PROVAZ" },
-      { name: "robots", content: "noindex,nofollow" },
-    ],
+    meta: [{ title: "Aula ao vivo · PROVAZ" }, { name: "robots", content: "noindex,nofollow" }],
   }),
 });
 
@@ -67,7 +71,9 @@ function LessonRoom() {
   });
 
   if (isLoading || !data) {
-    return <main className="min-h-screen bg-[#070A14] text-white p-10 text-white/40">Carregando…</main>;
+    return (
+      <main className="min-h-screen bg-[#070A14] text-white p-10 text-white/40">Carregando…</main>
+    );
   }
   if (!user) {
     return (
@@ -75,13 +81,22 @@ function LessonRoom() {
         <div className="max-w-md mx-auto text-center space-y-3">
           <Lock className="w-8 h-8 mx-auto text-fuchsia-400" />
           <div>Você precisa entrar para acessar a aula.</div>
-          <Button asChild><Link to="/auth">Entrar</Link></Button>
+          <Button asChild>
+            <Link to="/auth">Entrar</Link>
+          </Button>
         </div>
       </main>
     );
   }
 
-  return <Room lesson={data.lesson} recordingUrl={data.recording_url} userId={user.id} onRefetch={() => qc.invalidateQueries({ queryKey: ["live", id] })} />;
+  return (
+    <Room
+      lesson={data.lesson}
+      recordingUrl={data.recording_url}
+      userId={user.id}
+      onRefetch={() => qc.invalidateQueries({ queryKey: ["live", id] })}
+    />
+  );
 }
 
 function Room({
@@ -123,12 +138,19 @@ function Room({
       .channel(`lesson-${lesson.id}`)
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "lesson_messages", filter: `lesson_id=eq.${lesson.id}` },
+        {
+          event: "*",
+          schema: "public",
+          table: "lesson_messages",
+          filter: `lesson_id=eq.${lesson.id}`,
+        },
         (payload) => {
           if (payload.eventType === "INSERT") {
             setMessages((m) => [...m, payload.new as Msg]);
           } else if (payload.eventType === "UPDATE") {
-            setMessages((m) => m.map((x) => (x.id === (payload.new as Msg).id ? (payload.new as Msg) : x)));
+            setMessages((m) =>
+              m.map((x) => (x.id === (payload.new as Msg).id ? (payload.new as Msg) : x)),
+            );
           } else if (payload.eventType === "DELETE") {
             setMessages((m) => m.filter((x) => x.id !== (payload.old as Msg).id));
           }
@@ -146,7 +168,10 @@ function Room({
   }, [messages.length]);
 
   const pinned = useMemo(() => messages.filter((m) => m.is_pinned), [messages]);
-  const highlighted = useMemo(() => messages.filter((m) => m.is_highlighted && !m.is_pinned), [messages]);
+  const highlighted = useMemo(
+    () => messages.filter((m) => m.is_highlighted && !m.is_pinned),
+    [messages],
+  );
 
   async function sendMessage(body: string, emoji?: string, kind = "message") {
     const clean = body.trim().slice(0, 500);
@@ -163,7 +188,10 @@ function Room({
   return (
     <main className="min-h-screen bg-[#070A14] text-white">
       <div className="max-w-7xl mx-auto px-4 py-6 space-y-4">
-        <Link to="/lives" className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white">
+        <Link
+          to="/lives"
+          className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white"
+        >
           <ArrowLeft className="w-4 h-4" /> Voltar para lives
         </Link>
 
@@ -173,12 +201,26 @@ function Room({
             <Stage lesson={lesson} recordingUrl={recordingUrl} />
             <Header lesson={lesson} isOwner={isOwner} onRefetch={onRefetch} />
             {pinned.length > 0 && (
-              <PinnedStack title="📌 Avisos fixados" items={pinned} accent="border-amber-500/40 bg-amber-500/10" isOwner={isOwner} onRefetch={onRefetch} />
+              <PinnedStack
+                title="📌 Avisos fixados"
+                items={pinned}
+                accent="border-amber-500/40 bg-amber-500/10"
+                isOwner={isOwner}
+                onRefetch={onRefetch}
+              />
             )}
             {highlighted.length > 0 && (
-              <PinnedStack title="⭐ Perguntas destacadas" items={highlighted} accent="border-fuchsia-500/40 bg-fuchsia-500/10" isOwner={isOwner} onRefetch={onRefetch} />
+              <PinnedStack
+                title="⭐ Perguntas destacadas"
+                items={highlighted}
+                accent="border-fuchsia-500/40 bg-fuchsia-500/10"
+                isOwner={isOwner}
+                onRefetch={onRefetch}
+              />
             )}
-            {(lesson.summary || (lesson.flashcards?.length ?? 0) > 0) && <AiResults lesson={lesson} />}
+            {(lesson.summary || (lesson.flashcards?.length ?? 0) > 0) && (
+              <AiResults lesson={lesson} />
+            )}
           </section>
 
           {/* Chat */}
@@ -189,7 +231,9 @@ function Room({
             </div>
             <div ref={scrollerRef} className="flex-1 overflow-y-auto px-3 py-2 space-y-1.5 text-sm">
               {messages.length === 0 ? (
-                <div className="text-white/30 italic text-xs text-center mt-8">Seja o primeiro a comentar</div>
+                <div className="text-white/30 italic text-xs text-center mt-8">
+                  Seja o primeiro a comentar
+                </div>
               ) : (
                 messages.map((m) => (
                   <ChatLine
@@ -249,14 +293,12 @@ function Room({
                     toast.info("Digite sua pergunta primeiro");
                     return;
                   }
-                  supabase
-                    .from("lesson_messages")
-                    .insert({
-                      lesson_id: lesson.id,
-                      user_id: userId,
-                      kind: "question",
-                      body: `❓ ${q.slice(0, 480)}`,
-                    });
+                  supabase.from("lesson_messages").insert({
+                    lesson_id: lesson.id,
+                    user_id: userId,
+                    kind: "question",
+                    body: `❓ ${q.slice(0, 480)}`,
+                  });
                   setText("");
                 }}
               >
@@ -287,9 +329,26 @@ function Stage({ lesson, recordingUrl }: { lesson: LessonLive; recordingUrl: str
             <Radio className="w-3 h-3 animate-pulse" /> AO VIVO
           </div>
           <div className="font-display text-2xl font-bold">A aula está acontecendo agora</div>
-          <div className="text-white/60 text-sm max-w-md mx-auto">
-            A transmissão de vídeo é compartilhada pelo professor. A gravação ficará disponível como replay ao final.
-          </div>
+          {lesson.meeting_url ? (
+            <>
+              <div className="text-white/60 text-sm max-w-md mx-auto">
+                Clique abaixo para entrar na transmissão ao vivo compartilhada pelo professor.
+              </div>
+              <a
+                href={lesson.meeting_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-semibold text-sm transition-colors"
+              >
+                Entrar na transmissão <ExternalLink className="w-4 h-4" />
+              </a>
+            </>
+          ) : (
+            <div className="text-white/60 text-sm max-w-md mx-auto">
+              A transmissão de vídeo é compartilhada pelo professor. A gravação ficará disponível
+              como replay ao final.
+            </div>
+          )}
         </div>
       </div>
     );
@@ -311,7 +370,15 @@ function Stage({ lesson, recordingUrl }: { lesson: LessonLive; recordingUrl: str
   );
 }
 
-function Header({ lesson, isOwner, onRefetch }: { lesson: LessonLive; isOwner: boolean; onRefetch: () => void }) {
+function Header({
+  lesson,
+  isOwner,
+  onRefetch,
+}: {
+  lesson: LessonLive;
+  isOwner: boolean;
+  onRefetch: () => void;
+}) {
   const qc = useQueryClient();
   const startFn = useServerFn(startLive);
   const endFn = useServerFn(endLive);
@@ -336,7 +403,9 @@ function Header({ lesson, isOwner, onRefetch }: { lesson: LessonLive; isOwner: b
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
         {lesson.subject ? (
-          <div className="text-[11px] tracking-[0.25em] text-fuchsia-300 font-bold">{lesson.subject}</div>
+          <div className="text-[11px] tracking-[0.25em] text-fuchsia-300 font-bold">
+            {lesson.subject}
+          </div>
         ) : null}
         <h1 className="font-display text-2xl font-bold mt-1">{lesson.title}</h1>
         {lesson.description ? (
@@ -346,7 +415,11 @@ function Header({ lesson, isOwner, onRefetch }: { lesson: LessonLive; isOwner: b
       {isOwner && (
         <div className="flex gap-2">
           {lesson.status !== "live" && lesson.status !== "ended" && (
-            <Button size="sm" className="bg-rose-500 hover:bg-rose-400" onClick={() => start.mutate()}>
+            <Button
+              size="sm"
+              className="bg-rose-500 hover:bg-rose-400"
+              onClick={() => start.mutate()}
+            >
               <Radio className="w-4 h-4 mr-1" /> Iniciar live
             </Button>
           )}
@@ -374,7 +447,8 @@ function AiPanel({ lesson, onDone }: { lesson: LessonLive; onDone: () => void })
   const [transcript, setTranscript] = useState("");
   const fn = useServerFn(generateLessonAi);
   const m = useMutation({
-    mutationFn: () => fn({ data: { lesson_id: lesson.id, transcript: transcript.trim() || undefined } }),
+    mutationFn: () =>
+      fn({ data: { lesson_id: lesson.id, transcript: transcript.trim() || undefined } }),
     onSuccess: () => {
       toast.success("Resumo gerado!");
       setOpen(false);
@@ -384,7 +458,12 @@ function AiPanel({ lesson, onDone }: { lesson: LessonLive; onDone: () => void })
   });
   return (
     <>
-      <Button size="sm" variant="outline" className="border-fuchsia-400/40 text-fuchsia-200" onClick={() => setOpen(true)}>
+      <Button
+        size="sm"
+        variant="outline"
+        className="border-fuchsia-400/40 text-fuchsia-200"
+        onClick={() => setOpen(true)}
+      >
         <Sparkles className="w-4 h-4 mr-1" />
         {lesson.ai_processed_at ? "Regerar resumo IA" : "Gerar resumo + flashcards"}
       </Button>
@@ -395,7 +474,8 @@ function AiPanel({ lesson, onDone }: { lesson: LessonLive; onDone: () => void })
           </DialogHeader>
           <div className="space-y-3 text-sm">
             <p className="text-white/70">
-              Se a gravação tem áudio (até ~18MB), a IA transcreve automaticamente. Caso contrário, cole a transcrição abaixo.
+              Se a gravação tem áudio (até ~18MB), a IA transcreve automaticamente. Caso contrário,
+              cole a transcrição abaixo.
             </p>
             <Textarea
               rows={10}
@@ -406,7 +486,9 @@ function AiPanel({ lesson, onDone }: { lesson: LessonLive; onDone: () => void })
             />
           </div>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setOpen(false)}>Cancelar</Button>
+            <Button variant="ghost" onClick={() => setOpen(false)}>
+              Cancelar
+            </Button>
             <Button
               className="bg-fuchsia-500 hover:bg-fuchsia-400 text-black"
               onClick={() => m.mutate()}
@@ -490,18 +572,28 @@ function ChatLine({
   return (
     <div
       className={`group rounded-lg px-2 py-1 ${
-        m.is_pinned ? "bg-amber-500/10 border border-amber-500/30" : m.is_highlighted ? "bg-fuchsia-500/10 border border-fuchsia-500/30" : ""
+        m.is_pinned
+          ? "bg-amber-500/10 border border-amber-500/30"
+          : m.is_highlighted
+            ? "bg-fuchsia-500/10 border border-fuchsia-500/30"
+            : ""
       }`}
     >
       <div className="flex items-start gap-2">
         <div className="flex-1 min-w-0">
           <div className="text-[10px] uppercase tracking-widest text-white/30">
-            {self ? "Você" : m.user_id.slice(0, 8)} · {new Date(m.created_at).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
+            {self ? "Você" : m.user_id.slice(0, 8)} ·{" "}
+            {new Date(m.created_at).toLocaleTimeString("pt-BR", {
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
           </div>
           {m.emoji ? (
             <div className="text-2xl leading-tight">{m.emoji}</div>
           ) : (
-            <div className={`text-sm ${isQuestion ? "font-medium text-cyan-200" : "text-white/85"} break-words`}>
+            <div
+              className={`text-sm ${isQuestion ? "font-medium text-cyan-200" : "text-white/85"} break-words`}
+            >
               {m.body}
             </div>
           )}
@@ -512,7 +604,15 @@ function ChatLine({
   );
 }
 
-function ModerationButtons({ m, onDone, compact }: { m: Msg; onDone: () => void; compact?: boolean }) {
+function ModerationButtons({
+  m,
+  onDone,
+  compact,
+}: {
+  m: Msg;
+  onDone: () => void;
+  compact?: boolean;
+}) {
   const fn = useServerFn(moderateMessage);
   const togglePin = useMutation({
     mutationFn: () => fn({ data: { id: m.id, is_pinned: !m.is_pinned } }),
@@ -525,7 +625,9 @@ function ModerationButtons({ m, onDone, compact }: { m: Msg; onDone: () => void;
     onError: (e: Error) => toast.error(e.message),
   });
   return (
-    <div className={`flex gap-0.5 ${compact ? "" : "opacity-0 group-hover:opacity-100 transition"}`}>
+    <div
+      className={`flex gap-0.5 ${compact ? "" : "opacity-0 group-hover:opacity-100 transition"}`}
+    >
       <button
         className="p-1 text-white/50 hover:text-amber-300"
         onClick={() => togglePin.mutate()}
@@ -538,7 +640,9 @@ function ModerationButtons({ m, onDone, compact }: { m: Msg; onDone: () => void;
         onClick={() => toggleHi.mutate()}
         aria-label="Destacar"
       >
-        <Star className={`w-3.5 h-3.5 ${m.is_highlighted ? "fill-fuchsia-300 text-fuchsia-300" : ""}`} />
+        <Star
+          className={`w-3.5 h-3.5 ${m.is_highlighted ? "fill-fuchsia-300 text-fuchsia-300" : ""}`}
+        />
       </button>
       <button
         className="p-1 text-white/40 hover:text-rose-300"
