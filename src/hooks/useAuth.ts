@@ -9,11 +9,22 @@ export function useAuth() {
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
       setUser(session?.user ?? null);
-    });
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null);
       setLoading(false);
     });
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        setUser(data.session?.user ?? null);
+      })
+      .catch(() => {
+        // Rede instável/falha ao verificar sessão: trata como deslogado em
+        // vez de travar a tela em "carregando" para sempre (bug real
+        // observado no mobile, onde a rede é mais instável).
+        setUser(null);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
     return () => sub.subscription.unsubscribe();
   }, []);
 
