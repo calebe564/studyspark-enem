@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { AREAS } from "@/lib/studyPlan";
+import zuriHeroIcon from "@/assets/zuri-hero-icon.png";
 import { trackCta, trackFunnelStep, trackSectionView } from "@/lib/analytics";
 import {
   ChevronRight,
@@ -345,13 +346,19 @@ function Hero() {
   return (
     <section
       data-track-section="hero"
-      className="relative overflow-hidden min-h-[640px] sm:min-h-[680px] md:min-h-[760px]"
+      className="relative overflow-hidden min-h-[640px] sm:min-h-[680px]"
     >
-      <div className="absolute inset-0 bg-gradient-glow pointer-events-none" aria-hidden="true" />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-20 md:pb-28 text-center relative">
+      {/* Forma decorativa própria (não um blur genérico): um arco de cor
+          atrás da Zuri, alinhado à direita, só visível em telas maiores. */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block absolute -right-24 top-1/2 -translate-y-1/2 w-[640px] h-[640px] rounded-full bg-gradient-brand opacity-[0.12] blur-3xl pointer-events-none"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-16 md:pb-20 relative grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-6 items-center">
         <AnimatedGroup
           preset="blur-slide"
-          className="space-y-5 md:space-y-6 flex flex-col items-center"
+          className="space-y-5 md:space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left"
         >
           {/* Urgência: contador de dias */}
           <div
@@ -368,7 +375,7 @@ function Hero() {
             )}
           </div>
 
-          <h1 className="text-[1.7rem] leading-tight sm:text-5xl lg:text-[3.6rem] font-bold sm:leading-[1.1] text-balance">
+          <h1 className="text-[1.7rem] leading-tight sm:text-5xl lg:text-[3.4rem] font-bold sm:leading-[1.1] text-balance max-w-xl">
             Pare de estudar no escuro. <span className="text-gradient">Descubra em 5 minutos</span>{" "}
             o que falta em <RotatingArea /> pra você passar no ENEM.
           </h1>
@@ -411,7 +418,7 @@ function Hero() {
           <div className="text-xs sm:text-sm text-muted-foreground -mt-2">
             ⏱️ Leva só 5 minutos · sem cadastro pra começar · grátis
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-muted-foreground">
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão
             </div>
@@ -423,6 +430,33 @@ function Hero() {
             </div>
           </div>
         </AnimatedGroup>
+
+        {/* Zuri, a mascote - identidade visual própria da PROVAZ no lugar de
+            formas abstratas genéricas. */}
+        <div className="relative hidden lg:flex justify-center items-center">
+          <img
+            src={zuriHeroIcon}
+            alt="Zuri, a mascote da PROVAZ"
+            className="w-full max-w-md h-auto drop-shadow-2xl animate-logo-pop"
+            width={857}
+            height={900}
+          />
+          {/* Card flutuante com a mesma contagem real de dias do badge acima -
+              nenhum número inventado, só reaproveita o dado já calculado. */}
+          {days !== null && (
+            <div className="absolute bottom-6 -left-2 xl:left-4 rounded-2xl bg-card border shadow-lg px-4 py-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-gradient-cta flex items-center justify-center shrink-0">
+                <CalendarClock className="w-4 h-4 text-white" />
+              </div>
+              <div>
+                <div className="font-display text-lg font-bold leading-none tabular-nums">
+                  {days}
+                </div>
+                <div className="text-[11px] text-muted-foreground">dias até o ENEM</div>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
