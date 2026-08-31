@@ -15,6 +15,16 @@
   src: url("@fontsource/sora/files/sora-latin-700-normal.woff2") format("woff2");
 }
 @font-face {
+  /* Fonte condensada bold para o tratamento de headline da landing (hero,
+     seções de marketing) - carregada só onde usada (.font-marketing),
+     não substitui a Sora do resto do produto. */
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("@fontsource/oswald/files/oswald-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 400;
@@ -78,6 +88,7 @@
 
   --font-display: "Sora", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
+  --font-marketing: "Oswald", "Sora", system-ui, sans-serif;
 
   /* ===== Onda 1.1 — Escala tipográfica unificada ===== */
   --fs-2xs: 0.75rem; /* 12 — micro labels */

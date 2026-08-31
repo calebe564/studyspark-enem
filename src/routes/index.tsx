@@ -43,6 +43,13 @@ function daysUntilEnem() {
   return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
 }
 
+const HERO_FEATURES = [
+  { icon: Target, label: "Diagnóstico preciso" },
+  { icon: TrendingUp, label: "Plano personalizado" },
+  { icon: Brain, label: "Acompanhamento real" },
+  { icon: Rocket, label: "Resultados de verdade" },
+];
+
 const PremiumUpsellModal = lazy(() =>
   import("@/components/PremiumUpsellModal").then((m) => ({ default: m.PremiumUpsellModal })),
 );
@@ -348,11 +355,9 @@ function Hero() {
       data-track-section="hero"
       className="relative overflow-hidden min-h-[640px] sm:min-h-[680px]"
     >
-      {/* Forma decorativa própria (não um blur genérico): um arco de cor
-          atrás da Zuri, alinhado à direita, só visível em telas maiores. */}
       <div
         aria-hidden="true"
-        className="hidden lg:block absolute -right-24 top-1/2 -translate-y-1/2 w-[640px] h-[640px] rounded-full bg-gradient-brand opacity-[0.12] blur-3xl pointer-events-none"
+        className="hidden lg:block absolute -right-24 top-1/2 -translate-y-1/2 w-[640px] h-[640px] rounded-full bg-gradient-brand opacity-[0.16] blur-3xl pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12 md:pt-16 md:pb-20 relative grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-6 items-center">
@@ -360,30 +365,30 @@ function Hero() {
           preset="blur-slide"
           className="space-y-5 md:space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left"
         >
-          {/* Urgência: contador de dias */}
-          <div
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-destructive/10 text-destructive text-xs sm:text-sm font-semibold ring-1 ring-destructive/20"
-            aria-live="polite"
-          >
-            <CalendarClock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            {days === null ? (
-              <span>Faltam poucos dias para o ENEM</span>
-            ) : (
-              <span>
-                Faltam <strong className="tabular-nums">{days}</strong> dias para o ENEM
-              </span>
-            )}
+          <div className="text-xs sm:text-sm font-bold tracking-widest text-primary uppercase">
+            Seu melhor desempenho no ENEM começa agora
           </div>
 
-          <h1 className="text-[1.7rem] leading-tight sm:text-5xl lg:text-[3.4rem] font-bold sm:leading-[1.1] text-balance max-w-xl">
-            Pare de estudar no escuro. <span className="text-gradient">Descubra em 5 minutos</span>{" "}
-            o que falta em <RotatingArea /> pra você passar no ENEM.
+          <h1 className="font-marketing uppercase italic text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight text-balance max-w-xl">
+            O plano certo
+            <br />
+            para sua
+            <br />
+            <span className="text-primary">melhor nota</span>
           </h1>
           <p className="text-sm sm:text-lg text-muted-foreground max-w-xl">
-            Um <strong>plano de estudo personalizado</strong>, feito com base no seu nível real -
-            não em achismo. Você vai saber exatamente o que estudar amanhã, depois de amanhã e todo
-            dia até a prova.
+            Estudo inteligente, foco no que importa e acompanhamento real para você sair na frente e
+            descobrir em 5 minutos o que falta em <RotatingArea /> pra passar no ENEM.
           </p>
+
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-start justify-center lg:justify-start gap-x-6 gap-y-3 text-xs sm:text-sm">
+            {HERO_FEATURES.map(({ icon: Icon, label }) => (
+              <div key={label} className="flex items-center gap-2">
+                <Icon className="w-4 h-4 text-primary shrink-0" />
+                <span className="font-medium text-left">{label}</span>
+              </div>
+            ))}
+          </div>
 
           <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="relative isolate w-full sm:w-auto">
@@ -399,40 +404,34 @@ function Hero() {
                   data-track-destination="/diagnostico"
                 >
                   <Sparkles className="w-5 h-5 mr-1" />
-                  Fazer diagnóstico agora
+                  Fazer diagnóstico gratuito
                   <ChevronRight className="w-5 h-5 ml-1" />
                 </Link>
               </Button>
             </div>
             <Button
-              type="button"
               size="lg"
               variant="outline"
               className="w-full sm:w-auto h-12 sm:h-16 px-5 sm:px-8 text-base sm:text-lg font-semibold border-2"
-              data-open-start-modal="hero_start_now"
+              asChild
             >
-              Começar agora
+              <Link to="/pricing">Ver planos</Link>
             </Button>
           </div>
 
-          <div className="text-xs sm:text-sm text-muted-foreground -mt-2">
-            ⏱️ Leva só 5 minutos · sem cadastro pra começar · grátis
-          </div>
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 pt-1 text-xs sm:text-sm text-muted-foreground">
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-success" /> Sem cartão
+              <ShieldCheck className="w-4 h-4 text-success" /> Sem cadastro
             </div>
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-success" /> Resultado na hora
+              <CheckCircle2 className="w-4 h-4 text-success" /> Grátis para começar
             </div>
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-success" /> Plano sob medida
+              <CheckCircle2 className="w-4 h-4 text-success" /> Cancela quando quiser
             </div>
           </div>
         </AnimatedGroup>
 
-        {/* Zuri, a mascote - identidade visual própria da PROVAZ no lugar de
-            formas abstratas genéricas. */}
         <div className="relative hidden lg:flex justify-center items-center">
           <img
             src={zuriHeroIcon}
@@ -441,8 +440,6 @@ function Hero() {
             width={857}
             height={900}
           />
-          {/* Card flutuante com a mesma contagem real de dias do badge acima -
-              nenhum número inventado, só reaproveita o dado já calculado. */}
           {days !== null && (
             <div className="absolute bottom-6 -left-2 xl:left-4 rounded-2xl bg-card border shadow-lg px-4 py-3 flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-gradient-cta flex items-center justify-center shrink-0">

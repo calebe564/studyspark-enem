@@ -20,11 +20,11 @@ function getSystem(): Resolved {
 }
 
 function readStored(): ThemeMode {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   const v = window.localStorage.getItem(STORAGE_KEY);
-  // Antes da primeira escolha do usuário, o padrão é sempre modo claro —
-  // não seguimos mais a preferência do sistema operacional automaticamente.
-  return v === "light" || v === "dark" ? v : "light";
+  // Padrão do site é modo escuro; o usuário pode trocar pra claro a
+  // qualquer momento e a escolha fica salva.
+  return v === "light" || v === "dark" ? v : "dark";
 }
 
 function applyTheme(resolved: Resolved, animate: boolean) {

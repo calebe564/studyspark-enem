@@ -5,7 +5,7 @@ import { useTheme } from "@/hooks/useTheme";
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, toggle } = useTheme();
-  // Evita hydration mismatch: no SSR o tema resolvido é sempre "light".
+  // Evita hydration mismatch: o ícone só reflete o tema real após montar no cliente.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const isDark = mounted && resolvedTheme === "dark";
