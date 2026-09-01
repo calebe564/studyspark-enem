@@ -74,6 +74,10 @@ export const Route = createRootRoute({
           "Plataforma premium para ENEM, vestibulares e concursos: diagnóstico, plano personalizado, simulados e redações corrigidas para evoluir e passar.",
       },
       { name: "author", content: "PROVAZ" },
+      {
+        name: "google-site-verification",
+        content: "kCHWi2L5YiooQe5_Ri1-tYNeb9XB32D--85uCBA9Aa8",
+      },
       { property: "og:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe. (ENEM)" },
       {
         property: "og:description",
