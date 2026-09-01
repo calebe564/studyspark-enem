@@ -9,406 +9,146 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AplicarProfessorRouteImport } from './routes/aplicar-professor'
-import { Route as AplicarProfessorSucessoRouteImport } from './routes/aplicar-professor-sucesso'
-import { Route as AulaRouteImport } from './routes/aula'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AvataresRouteImport } from './routes/avatares'
-import { Route as BuscaRouteImport } from './routes/busca'
-import { Route as CadastroProfessorRouteImport } from './routes/cadastro-professor'
-import { Route as CertificadosRouteImport } from './routes/certificados'
-import { Route as CheckoutRouteImport } from './routes/checkout'
-import { Route as ComunidadeRouteImport } from './routes/comunidade'
-import { Route as ConquistasRouteImport } from './routes/conquistas'
-import { Route as CronogramaRouteImport } from './routes/cronograma'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as DashboardAdminRouteImport } from './routes/dashboard-admin'
-import { Route as DashboardAlunoRouteImport } from './routes/dashboard-aluno'
-import { Route as DashboardProfessorRouteImport } from './routes/dashboard-professor'
-import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
-import { Route as EscolaRouteImport } from './routes/escola'
-import { Route as EventosRouteImport } from './routes/eventos'
-import { Route as FocoRouteImport } from './routes/foco'
-import { Route as IaRouteImport } from './routes/ia'
-import { Route as IndicacoesRouteImport } from './routes/indicacoes'
-import { Route as LivesRouteImport } from './routes/lives'
-import { Route as MarcaRouteImport } from './routes/marca'
-import { Route as MarketplaceRouteImport } from './routes/marketplace'
-import { Route as McpRouteImport } from './routes/mcp'
-import { Route as MetasRouteImport } from './routes/metas'
-import { Route as MissoesRouteImport } from './routes/missoes'
-import { Route as NotificacoesRouteImport } from './routes/notificacoes'
-import { Route as OnboardingRouteImport } from './routes/onboarding'
-import { Route as PasskeysRouteImport } from './routes/passkeys'
-import { Route as PerfilRouteImport } from './routes/perfil'
-import { Route as PerformanceRouteImport } from './routes/performance'
-import { Route as PremiumRouteImport } from './routes/premium'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as PrivacidadeRouteImport } from './routes/privacidade'
-import { Route as ProfessorRouteImport } from './routes/professor'
-import { Route as RankingRouteImport } from './routes/ranking'
-import { Route as RecompensasRouteImport } from './routes/recompensas'
-import { Route as RedacaoRouteImport } from './routes/redacao'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as ResponsavelRouteImport } from './routes/responsavel'
-import { Route as ResultadoRouteImport } from './routes/resultado'
-import { Route as RevisoesRouteImport } from './routes/revisoes'
-import { Route as RoadmapRouteImport } from './routes/roadmap'
-import { Route as SimuladosRouteImport } from './routes/simulados'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SouEscolaRouteImport } from './routes/sou-escola'
-import { Route as SprintEnemRouteImport } from './routes/sprint-enem'
-import { Route as SuperAdminRouteImport } from './routes/super-admin'
-import { Route as TermosRouteImport } from './routes/termos'
-import { Route as TurmasRouteImport } from './routes/turmas'
 import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
-import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
-import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
-import { Route as AdminAutomacoesRouteImport } from './routes/admin.automacoes'
-import { Route as AdminCargosRouteImport } from './routes/admin.cargos'
-import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
-import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
-import { Route as AdminConteudoRouteImport } from './routes/admin.conteudo'
-import { Route as AdminErrosRouteImport } from './routes/admin.erros'
-import { Route as AdminEscolasRouteImport } from './routes/admin.escolas'
-import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
-import { Route as AdminIaRouteImport } from './routes/admin.ia'
-import { Route as AdminMarketingRouteImport } from './routes/admin.marketing'
-import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
-import { Route as AdminPremiumLogsRouteImport } from './routes/admin.premium-logs'
-import { Route as AdminProfessoresRouteImport } from './routes/admin.professores'
-import { Route as AdminRedacoesRouteImport } from './routes/admin.redacoes'
-import { Route as AdminSegurancaRouteImport } from './routes/admin.seguranca'
-import { Route as AdminSimuladosRouteImport } from './routes/admin.simulados'
-import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
-import { Route as AdminLoginRouteImport } from './routes/admin_.login'
-import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
-import { Route as CursoSlugRouteImport } from './routes/curso.$slug'
-import { Route as DashboardProfessorIndexRouteImport } from './routes/dashboard-professor.index'
-import { Route as DashboardProfessorAlunosRouteImport } from './routes/dashboard-professor.alunos'
-import { Route as DashboardProfessorAnalyticsRouteImport } from './routes/dashboard-professor.analytics'
-import { Route as DashboardProfessorArquivosRouteImport } from './routes/dashboard-professor.arquivos'
-import { Route as DashboardProfessorAvaliacoesRouteImport } from './routes/dashboard-professor.avaliacoes'
-import { Route as DashboardProfessorBancoQuestoesRouteImport } from './routes/dashboard-professor.banco-questoes'
-import { Route as DashboardProfessorBoasVindasRouteImport } from './routes/dashboard-professor.boas-vindas'
-import { Route as DashboardProfessorCalendarioRouteImport } from './routes/dashboard-professor.calendario'
-import { Route as DashboardProfessorCertificadosRouteImport } from './routes/dashboard-professor.certificados'
-import { Route as DashboardProfessorComunicacaoRouteImport } from './routes/dashboard-professor.comunicacao'
-import { Route as DashboardProfessorConfiguracoesRouteImport } from './routes/dashboard-professor.configuracoes'
-import { Route as DashboardProfessorCursosRouteImport } from './routes/dashboard-professor.cursos'
-import { Route as DashboardProfessorEstudioRouteImport } from './routes/dashboard-professor.estudio'
-import { Route as DashboardProfessorFinanceiroRouteImport } from './routes/dashboard-professor.financeiro'
-import { Route as DashboardProfessorIaRouteImport } from './routes/dashboard-professor.ia'
-import { Route as DashboardProfessorLivesRouteImport } from './routes/dashboard-professor.lives'
-import { Route as DashboardProfessorMarketplaceRouteImport } from './routes/dashboard-professor.marketplace'
-import { Route as DashboardProfessorMensagensRouteImport } from './routes/dashboard-professor.mensagens'
-import { Route as DashboardProfessorRedacoesRouteImport } from './routes/dashboard-professor.redacoes'
-import { Route as DashboardProfessorSimuladosRouteImport } from './routes/dashboard-professor.simulados'
-import { Route as DashboardProfessorTurmasRouteImport } from './routes/dashboard-professor.turmas'
-import { Route as EscolaIndexRouteImport } from './routes/escola.index'
-import { Route as EscolaAlunosRouteImport } from './routes/escola.alunos'
-import { Route as EscolaTurmasRouteImport } from './routes/escola.turmas'
-import { Route as InviteCodeRouteImport } from './routes/invite.$code'
-import { Route as LivesIdRouteImport } from './routes/lives.$id'
-import { Route as ProfessorSlugRouteImport } from './routes/professor.$slug'
+import { Route as TurmasRouteImport } from './routes/turmas'
+import { Route as TermosRouteImport } from './routes/termos'
+import { Route as SuperAdminRouteImport } from './routes/super-admin'
+import { Route as SprintEnemRouteImport } from './routes/sprint-enem'
+import { Route as SouEscolaRouteImport } from './routes/sou-escola'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SimuladosRouteImport } from './routes/simulados'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as RevisoesRouteImport } from './routes/revisoes'
+import { Route as ResultadoRouteImport } from './routes/resultado'
+import { Route as ResponsavelRouteImport } from './routes/responsavel'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RedacaoRouteImport } from './routes/redacao'
+import { Route as RecompensasRouteImport } from './routes/recompensas'
+import { Route as RankingRouteImport } from './routes/ranking'
+import { Route as ProfessorRouteImport } from './routes/professor'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PremiumRouteImport } from './routes/premium'
+import { Route as PerformanceRouteImport } from './routes/performance'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as PasskeysRouteImport } from './routes/passkeys'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as NotificacoesRouteImport } from './routes/notificacoes'
+import { Route as MissoesRouteImport } from './routes/missoes'
+import { Route as MetasRouteImport } from './routes/metas'
+import { Route as McpRouteImport } from './routes/mcp'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as MarcaRouteImport } from './routes/marca'
+import { Route as LivesRouteImport } from './routes/lives'
+import { Route as IndicacoesRouteImport } from './routes/indicacoes'
+import { Route as IaRouteImport } from './routes/ia'
+import { Route as FocoRouteImport } from './routes/foco'
+import { Route as EventosRouteImport } from './routes/eventos'
+import { Route as EscolaRouteImport } from './routes/escola'
+import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
+import { Route as DashboardProfessorRouteImport } from './routes/dashboard-professor'
+import { Route as DashboardAlunoRouteImport } from './routes/dashboard-aluno'
+import { Route as DashboardAdminRouteImport } from './routes/dashboard-admin'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as CronogramaRouteImport } from './routes/cronograma'
+import { Route as ConquistasRouteImport } from './routes/conquistas'
+import { Route as ComunidadeRouteImport } from './routes/comunidade'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CertificadosRouteImport } from './routes/certificados'
+import { Route as CadastroProfessorRouteImport } from './routes/cadastro-professor'
+import { Route as BuscaRouteImport } from './routes/busca'
+import { Route as AvataresRouteImport } from './routes/avatares'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AulaRouteImport } from './routes/aula'
+import { Route as AplicarProfessorSucessoRouteImport } from './routes/aplicar-professor-sucesso'
+import { Route as AplicarProfessorRouteImport } from './routes/aplicar-professor'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as SuperAdminIndexRouteImport } from './routes/super-admin.index'
-import { Route as SuperAdminAlunosRouteImport } from './routes/super-admin.alunos'
-import { Route as SuperAdminAulasRouteImport } from './routes/super-admin.aulas'
-import { Route as SuperAdminCargosRouteImport } from './routes/super-admin.cargos'
-import { Route as SuperAdminConfiguracoesRouteImport } from './routes/super-admin.configuracoes'
-import { Route as SuperAdminCursosRouteImport } from './routes/super-admin.cursos'
-import { Route as SuperAdminDashboardExecutivoRouteImport } from './routes/super-admin.dashboard-executivo'
-import { Route as SuperAdminExclusoesUsuariosRouteImport } from './routes/super-admin.exclusoes-usuarios'
-import { Route as SuperAdminFinanceiroRouteImport } from './routes/super-admin.financeiro'
-import { Route as SuperAdminMarketingRouteImport } from './routes/super-admin.marketing'
-import { Route as SuperAdminProfessoresRouteImport } from './routes/super-admin.professores'
-import { Route as SuperAdminRelatoriosRouteImport } from './routes/super-admin.relatorios'
-import { Route as SuperAdminSegurancaRouteImport } from './routes/super-admin.seguranca'
-import { Route as SuperAdminSolicitacoesProfessoresRouteImport } from './routes/super-admin.solicitacoes-professores'
-import { Route as SuperAdminSuporteRouteImport } from './routes/super-admin.suporte'
+import { Route as EscolaIndexRouteImport } from './routes/escola.index'
+import { Route as DashboardProfessorIndexRouteImport } from './routes/dashboard-professor.index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
-import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
-import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
-import { Route as AdminAlertasAlertIdRouteImport } from './routes/admin.alertas.$alertId'
-import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
-import { Route as ComunidadeGSlugRouteImport } from './routes/comunidade.g.$slug'
-import { Route as DashboardProfessorAlunosIdRouteImport } from './routes/dashboard-professor.alunos.$id'
-import { Route as DashboardProfessorAulaLessonIdRouteImport } from './routes/dashboard-professor.aula.$lessonId'
-import { Route as DashboardProfessorCursosIdRouteImport } from './routes/dashboard-professor.cursos.$id'
-import { Route as DashboardProfessorRedacoesIdRouteImport } from './routes/dashboard-professor.redacoes.$id'
-import { Route as DashboardProfessorSimuladosIdRouteImport } from './routes/dashboard-professor.simulados.$id'
+import { Route as SuperAdminSuporteRouteImport } from './routes/super-admin.suporte'
+import { Route as SuperAdminSolicitacoesProfessoresRouteImport } from './routes/super-admin.solicitacoes-professores'
+import { Route as SuperAdminSegurancaRouteImport } from './routes/super-admin.seguranca'
+import { Route as SuperAdminRelatoriosRouteImport } from './routes/super-admin.relatorios'
+import { Route as SuperAdminProfessoresRouteImport } from './routes/super-admin.professores'
+import { Route as SuperAdminMarketingRouteImport } from './routes/super-admin.marketing'
+import { Route as SuperAdminFinanceiroRouteImport } from './routes/super-admin.financeiro'
+import { Route as SuperAdminExclusoesUsuariosRouteImport } from './routes/super-admin.exclusoes-usuarios'
+import { Route as SuperAdminDashboardExecutivoRouteImport } from './routes/super-admin.dashboard-executivo'
+import { Route as SuperAdminCursosRouteImport } from './routes/super-admin.cursos'
+import { Route as SuperAdminConfiguracoesRouteImport } from './routes/super-admin.configuracoes'
+import { Route as SuperAdminCargosRouteImport } from './routes/super-admin.cargos'
+import { Route as SuperAdminAulasRouteImport } from './routes/super-admin.aulas'
+import { Route as SuperAdminAlunosRouteImport } from './routes/super-admin.alunos'
+import { Route as ProfessorSlugRouteImport } from './routes/professor.$slug'
+import { Route as LivesIdRouteImport } from './routes/lives.$id'
+import { Route as InviteCodeRouteImport } from './routes/invite.$code'
+import { Route as EscolaTurmasRouteImport } from './routes/escola.turmas'
+import { Route as EscolaAlunosRouteImport } from './routes/escola.alunos'
+import { Route as DashboardProfessorTurmasRouteImport } from './routes/dashboard-professor.turmas'
+import { Route as DashboardProfessorSimuladosRouteImport } from './routes/dashboard-professor.simulados'
+import { Route as DashboardProfessorRedacoesRouteImport } from './routes/dashboard-professor.redacoes'
+import { Route as DashboardProfessorMensagensRouteImport } from './routes/dashboard-professor.mensagens'
+import { Route as DashboardProfessorMarketplaceRouteImport } from './routes/dashboard-professor.marketplace'
+import { Route as DashboardProfessorLivesRouteImport } from './routes/dashboard-professor.lives'
+import { Route as DashboardProfessorIaRouteImport } from './routes/dashboard-professor.ia'
+import { Route as DashboardProfessorFinanceiroRouteImport } from './routes/dashboard-professor.financeiro'
+import { Route as DashboardProfessorEstudioRouteImport } from './routes/dashboard-professor.estudio'
+import { Route as DashboardProfessorCursosRouteImport } from './routes/dashboard-professor.cursos'
+import { Route as DashboardProfessorConfiguracoesRouteImport } from './routes/dashboard-professor.configuracoes'
+import { Route as DashboardProfessorComunicacaoRouteImport } from './routes/dashboard-professor.comunicacao'
+import { Route as DashboardProfessorCertificadosRouteImport } from './routes/dashboard-professor.certificados'
+import { Route as DashboardProfessorCalendarioRouteImport } from './routes/dashboard-professor.calendario'
+import { Route as DashboardProfessorBoasVindasRouteImport } from './routes/dashboard-professor.boas-vindas'
+import { Route as DashboardProfessorBancoQuestoesRouteImport } from './routes/dashboard-professor.banco-questoes'
+import { Route as DashboardProfessorAvaliacoesRouteImport } from './routes/dashboard-professor.avaliacoes'
+import { Route as DashboardProfessorArquivosRouteImport } from './routes/dashboard-professor.arquivos'
+import { Route as DashboardProfessorAnalyticsRouteImport } from './routes/dashboard-professor.analytics'
+import { Route as DashboardProfessorAlunosRouteImport } from './routes/dashboard-professor.alunos'
+import { Route as CursoSlugRouteImport } from './routes/curso.$slug'
+import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
+import { Route as AdminLoginRouteImport } from './routes/admin_.login'
+import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
+import { Route as AdminSimuladosRouteImport } from './routes/admin.simulados'
+import { Route as AdminSegurancaRouteImport } from './routes/admin.seguranca'
+import { Route as AdminRedacoesRouteImport } from './routes/admin.redacoes'
+import { Route as AdminProfessoresRouteImport } from './routes/admin.professores'
+import { Route as AdminPremiumLogsRouteImport } from './routes/admin.premium-logs'
+import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
+import { Route as AdminMarketingRouteImport } from './routes/admin.marketing'
+import { Route as AdminIaRouteImport } from './routes/admin.ia'
+import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
+import { Route as AdminEscolasRouteImport } from './routes/admin.escolas'
+import { Route as AdminErrosRouteImport } from './routes/admin.erros'
+import { Route as AdminConteudoRouteImport } from './routes/admin.conteudo'
+import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
+import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
+import { Route as AdminCargosRouteImport } from './routes/admin.cargos'
+import { Route as AdminAutomacoesRouteImport } from './routes/admin.automacoes'
+import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
-import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
+import { Route as DashboardProfessorSimuladosIdRouteImport } from './routes/dashboard-professor.simulados.$id'
+import { Route as DashboardProfessorRedacoesIdRouteImport } from './routes/dashboard-professor.redacoes.$id'
+import { Route as DashboardProfessorCursosIdRouteImport } from './routes/dashboard-professor.cursos.$id'
+import { Route as DashboardProfessorAulaLessonIdRouteImport } from './routes/dashboard-professor.aula.$lessonId'
+import { Route as DashboardProfessorAlunosIdRouteImport } from './routes/dashboard-professor.alunos.$id'
+import { Route as ComunidadeGSlugRouteImport } from './routes/comunidade.g.$slug'
+import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
+import { Route as AdminAlertasAlertIdRouteImport } from './routes/admin.alertas.$alertId'
+import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AplicarProfessorRoute = AplicarProfessorRouteImport.update({
-  id: '/aplicar-professor',
-  path: '/aplicar-professor',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AplicarProfessorSucessoRoute = AplicarProfessorSucessoRouteImport.update({
-  id: '/aplicar-professor-sucesso',
-  path: '/aplicar-professor-sucesso',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AulaRoute = AulaRouteImport.update({
-  id: '/aula',
-  path: '/aula',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AvataresRoute = AvataresRouteImport.update({
-  id: '/avatares',
-  path: '/avatares',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BuscaRoute = BuscaRouteImport.update({
-  id: '/busca',
-  path: '/busca',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CadastroProfessorRoute = CadastroProfessorRouteImport.update({
-  id: '/cadastro-professor',
-  path: '/cadastro-professor',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CertificadosRoute = CertificadosRouteImport.update({
-  id: '/certificados',
-  path: '/certificados',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutRoute = CheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ComunidadeRoute = ComunidadeRouteImport.update({
-  id: '/comunidade',
-  path: '/comunidade',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConquistasRoute = ConquistasRouteImport.update({
-  id: '/conquistas',
-  path: '/conquistas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CronogramaRoute = CronogramaRouteImport.update({
-  id: '/cronograma',
-  path: '/cronograma',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardAdminRoute = DashboardAdminRouteImport.update({
-  id: '/dashboard-admin',
-  path: '/dashboard-admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardAlunoRoute = DashboardAlunoRouteImport.update({
-  id: '/dashboard-aluno',
-  path: '/dashboard-aluno',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardProfessorRoute = DashboardProfessorRouteImport.update({
-  id: '/dashboard-professor',
-  path: '/dashboard-professor',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DiagnosticoRoute = DiagnosticoRouteImport.update({
-  id: '/diagnostico',
-  path: '/diagnostico',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EscolaRoute = EscolaRouteImport.update({
-  id: '/escola',
-  path: '/escola',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EventosRoute = EventosRouteImport.update({
-  id: '/eventos',
-  path: '/eventos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FocoRoute = FocoRouteImport.update({
-  id: '/foco',
-  path: '/foco',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IaRoute = IaRouteImport.update({
-  id: '/ia',
-  path: '/ia',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndicacoesRoute = IndicacoesRouteImport.update({
-  id: '/indicacoes',
-  path: '/indicacoes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LivesRoute = LivesRouteImport.update({
-  id: '/lives',
-  path: '/lives',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarcaRoute = MarcaRouteImport.update({
-  id: '/marca',
-  path: '/marca',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarketplaceRoute = MarketplaceRouteImport.update({
-  id: '/marketplace',
-  path: '/marketplace',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MetasRoute = MetasRouteImport.update({
-  id: '/metas',
-  path: '/metas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MissoesRoute = MissoesRouteImport.update({
-  id: '/missoes',
-  path: '/missoes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NotificacoesRoute = NotificacoesRouteImport.update({
-  id: '/notificacoes',
-  path: '/notificacoes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OnboardingRoute = OnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PasskeysRoute = PasskeysRouteImport.update({
-  id: '/passkeys',
-  path: '/passkeys',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PerfilRoute = PerfilRouteImport.update({
-  id: '/perfil',
-  path: '/perfil',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PerformanceRoute = PerformanceRouteImport.update({
-  id: '/performance',
-  path: '/performance',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PremiumRoute = PremiumRouteImport.update({
-  id: '/premium',
-  path: '/premium',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacidadeRoute = PrivacidadeRouteImport.update({
-  id: '/privacidade',
-  path: '/privacidade',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfessorRoute = ProfessorRouteImport.update({
-  id: '/professor',
-  path: '/professor',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RankingRoute = RankingRouteImport.update({
-  id: '/ranking',
-  path: '/ranking',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RecompensasRoute = RecompensasRouteImport.update({
-  id: '/recompensas',
-  path: '/recompensas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RedacaoRoute = RedacaoRouteImport.update({
-  id: '/redacao',
-  path: '/redacao',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResponsavelRoute = ResponsavelRouteImport.update({
-  id: '/responsavel',
-  path: '/responsavel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResultadoRoute = ResultadoRouteImport.update({
-  id: '/resultado',
-  path: '/resultado',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RevisoesRoute = RevisoesRouteImport.update({
-  id: '/revisoes',
-  path: '/revisoes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoadmapRoute = RoadmapRouteImport.update({
-  id: '/roadmap',
-  path: '/roadmap',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SimuladosRoute = SimuladosRouteImport.update({
-  id: '/simulados',
-  path: '/simulados',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SouEscolaRoute = SouEscolaRouteImport.update({
-  id: '/sou-escola',
-  path: '/sou-escola',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SprintEnemRoute = SprintEnemRouteImport.update({
-  id: '/sprint-enem',
-  path: '/sprint-enem',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SuperAdminRoute = SuperAdminRouteImport.update({
-  id: '/super-admin',
-  path: '/super-admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermosRoute = TermosRouteImport.update({
-  id: '/termos',
-  path: '/termos',
+const UnauthorizedRoute = UnauthorizedRouteImport.update({
+  id: '/unauthorized',
+  path: '/unauthorized',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TurmasRoute = TurmasRouteImport.update({
@@ -416,356 +156,299 @@ const TurmasRoute = TurmasRouteImport.update({
   path: '/turmas',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UnauthorizedRoute = UnauthorizedRouteImport.update({
-  id: '/unauthorized',
-  path: '/unauthorized',
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Char91DotmcpChar93ListToolsRoute =
-  Char91DotmcpChar93ListToolsRouteImport.update({
-    id: '/.mcp/list-tools',
-    path: '/.mcp/list-tools',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminRoute,
+const SuperAdminRoute = SuperAdminRouteImport.update({
+  id: '/super-admin',
+  path: '/super-admin',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminAlertasRoute = AdminAlertasRouteImport.update({
-  id: '/alertas',
-  path: '/alertas',
-  getParentRoute: () => AdminRoute,
+const SprintEnemRoute = SprintEnemRouteImport.update({
+  id: '/sprint-enem',
+  path: '/sprint-enem',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => AdminRoute,
+const SouEscolaRoute = SouEscolaRouteImport.update({
+  id: '/sou-escola',
+  path: '/sou-escola',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminAutomacoesRoute = AdminAutomacoesRouteImport.update({
-  id: '/automacoes',
-  path: '/automacoes',
-  getParentRoute: () => AdminRoute,
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AdminCargosRoute = AdminCargosRouteImport.update({
-  id: '/cargos',
-  path: '/cargos',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminComunidadeRoute = AdminComunidadeRouteImport.update({
-  id: '/comunidade',
-  path: '/comunidade',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminConfiguracoesRoute = AdminConfiguracoesRouteImport.update({
-  id: '/configuracoes',
-  path: '/configuracoes',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminConteudoRoute = AdminConteudoRouteImport.update({
-  id: '/conteudo',
-  path: '/conteudo',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminErrosRoute = AdminErrosRouteImport.update({
-  id: '/erros',
-  path: '/erros',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminEscolasRoute = AdminEscolasRouteImport.update({
-  id: '/escolas',
-  path: '/escolas',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminFinanceiroRoute = AdminFinanceiroRouteImport.update({
-  id: '/financeiro',
-  path: '/financeiro',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminIaRoute = AdminIaRouteImport.update({
-  id: '/ia',
-  path: '/ia',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminMarketingRoute = AdminMarketingRouteImport.update({
-  id: '/marketing',
-  path: '/marketing',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminPlanosRoute = AdminPlanosRouteImport.update({
-  id: '/planos',
-  path: '/planos',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminPremiumLogsRoute = AdminPremiumLogsRouteImport.update({
-  id: '/premium-logs',
-  path: '/premium-logs',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminProfessoresRoute = AdminProfessoresRouteImport.update({
-  id: '/professores',
-  path: '/professores',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminRedacoesRoute = AdminRedacoesRouteImport.update({
-  id: '/redacoes',
-  path: '/redacoes',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSegurancaRoute = AdminSegurancaRouteImport.update({
-  id: '/seguranca',
-  path: '/seguranca',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSimuladosRoute = AdminSimuladosRouteImport.update({
+const SimuladosRoute = SimuladosRouteImport.update({
   id: '/simulados',
   path: '/simulados',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminUsuariosRoute = AdminUsuariosRouteImport.update({
-  id: '/usuarios',
-  path: '/usuarios',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/admin_/login',
-  path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
-  id: '/return',
-  path: '/return',
-  getParentRoute: () => CheckoutRoute,
-} as any)
-const CursoSlugRoute = CursoSlugRouteImport.update({
-  id: '/curso/$slug',
-  path: '/curso/$slug',
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardProfessorIndexRoute = DashboardProfessorIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DashboardProfessorRoute,
+const RevisoesRoute = RevisoesRouteImport.update({
+  id: '/revisoes',
+  path: '/revisoes',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardProfessorAlunosRoute =
-  DashboardProfessorAlunosRouteImport.update({
-    id: '/alunos',
-    path: '/alunos',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorAnalyticsRoute =
-  DashboardProfessorAnalyticsRouteImport.update({
-    id: '/analytics',
-    path: '/analytics',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorArquivosRoute =
-  DashboardProfessorArquivosRouteImport.update({
-    id: '/arquivos',
-    path: '/arquivos',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorAvaliacoesRoute =
-  DashboardProfessorAvaliacoesRouteImport.update({
-    id: '/avaliacoes',
-    path: '/avaliacoes',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorBancoQuestoesRoute =
-  DashboardProfessorBancoQuestoesRouteImport.update({
-    id: '/banco-questoes',
-    path: '/banco-questoes',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorBoasVindasRoute =
-  DashboardProfessorBoasVindasRouteImport.update({
-    id: '/boas-vindas',
-    path: '/boas-vindas',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorCalendarioRoute =
-  DashboardProfessorCalendarioRouteImport.update({
-    id: '/calendario',
-    path: '/calendario',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorCertificadosRoute =
-  DashboardProfessorCertificadosRouteImport.update({
-    id: '/certificados',
-    path: '/certificados',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorComunicacaoRoute =
-  DashboardProfessorComunicacaoRouteImport.update({
-    id: '/comunicacao',
-    path: '/comunicacao',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorConfiguracoesRoute =
-  DashboardProfessorConfiguracoesRouteImport.update({
-    id: '/configuracoes',
-    path: '/configuracoes',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorCursosRoute =
-  DashboardProfessorCursosRouteImport.update({
-    id: '/cursos',
-    path: '/cursos',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorEstudioRoute =
-  DashboardProfessorEstudioRouteImport.update({
-    id: '/estudio',
-    path: '/estudio',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorFinanceiroRoute =
-  DashboardProfessorFinanceiroRouteImport.update({
-    id: '/financeiro',
-    path: '/financeiro',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorIaRoute = DashboardProfessorIaRouteImport.update({
-  id: '/ia',
-  path: '/ia',
-  getParentRoute: () => DashboardProfessorRoute,
+const ResultadoRoute = ResultadoRouteImport.update({
+  id: '/resultado',
+  path: '/resultado',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardProfessorLivesRoute = DashboardProfessorLivesRouteImport.update({
+const ResponsavelRoute = ResponsavelRouteImport.update({
+  id: '/responsavel',
+  path: '/responsavel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedacaoRoute = RedacaoRouteImport.update({
+  id: '/redacao',
+  path: '/redacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecompensasRoute = RecompensasRouteImport.update({
+  id: '/recompensas',
+  path: '/recompensas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RankingRoute = RankingRouteImport.update({
+  id: '/ranking',
+  path: '/ranking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfessorRoute = ProfessorRouteImport.update({
+  id: '/professor',
+  path: '/professor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PremiumRoute = PremiumRouteImport.update({
+  id: '/premium',
+  path: '/premium',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerformanceRoute = PerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PasskeysRoute = PasskeysRouteImport.update({
+  id: '/passkeys',
+  path: '/passkeys',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificacoesRoute = NotificacoesRouteImport.update({
+  id: '/notificacoes',
+  path: '/notificacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MissoesRoute = MissoesRouteImport.update({
+  id: '/missoes',
+  path: '/missoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MetasRoute = MetasRouteImport.update({
+  id: '/metas',
+  path: '/metas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarcaRoute = MarcaRouteImport.update({
+  id: '/marca',
+  path: '/marca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LivesRoute = LivesRouteImport.update({
   id: '/lives',
   path: '/lives',
-  getParentRoute: () => DashboardProfessorRoute,
-} as any)
-const DashboardProfessorMarketplaceRoute =
-  DashboardProfessorMarketplaceRouteImport.update({
-    id: '/marketplace',
-    path: '/marketplace',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorMensagensRoute =
-  DashboardProfessorMensagensRouteImport.update({
-    id: '/mensagens',
-    path: '/mensagens',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorRedacoesRoute =
-  DashboardProfessorRedacoesRouteImport.update({
-    id: '/redacoes',
-    path: '/redacoes',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorSimuladosRoute =
-  DashboardProfessorSimuladosRouteImport.update({
-    id: '/simulados',
-    path: '/simulados',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const DashboardProfessorTurmasRoute =
-  DashboardProfessorTurmasRouteImport.update({
-    id: '/turmas',
-    path: '/turmas',
-    getParentRoute: () => DashboardProfessorRoute,
-  } as any)
-const EscolaIndexRoute = EscolaIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => EscolaRoute,
-} as any)
-const EscolaAlunosRoute = EscolaAlunosRouteImport.update({
-  id: '/alunos',
-  path: '/alunos',
-  getParentRoute: () => EscolaRoute,
-} as any)
-const EscolaTurmasRoute = EscolaTurmasRouteImport.update({
-  id: '/turmas',
-  path: '/turmas',
-  getParentRoute: () => EscolaRoute,
-} as any)
-const InviteCodeRoute = InviteCodeRouteImport.update({
-  id: '/invite/$code',
-  path: '/invite/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LivesIdRoute = LivesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => LivesRoute,
+const IndicacoesRoute = IndicacoesRouteImport.update({
+  id: '/indicacoes',
+  path: '/indicacoes',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const ProfessorSlugRoute = ProfessorSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ProfessorRoute,
+const IaRoute = IaRouteImport.update({
+  id: '/ia',
+  path: '/ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FocoRoute = FocoRouteImport.update({
+  id: '/foco',
+  path: '/foco',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventosRoute = EventosRouteImport.update({
+  id: '/eventos',
+  path: '/eventos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EscolaRoute = EscolaRouteImport.update({
+  id: '/escola',
+  path: '/escola',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiagnosticoRoute = DiagnosticoRouteImport.update({
+  id: '/diagnostico',
+  path: '/diagnostico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardProfessorRoute = DashboardProfessorRouteImport.update({
+  id: '/dashboard-professor',
+  path: '/dashboard-professor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardAlunoRoute = DashboardAlunoRouteImport.update({
+  id: '/dashboard-aluno',
+  path: '/dashboard-aluno',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardAdminRoute = DashboardAdminRouteImport.update({
+  id: '/dashboard-admin',
+  path: '/dashboard-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CronogramaRoute = CronogramaRouteImport.update({
+  id: '/cronograma',
+  path: '/cronograma',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConquistasRoute = ConquistasRouteImport.update({
+  id: '/conquistas',
+  path: '/conquistas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComunidadeRoute = ComunidadeRouteImport.update({
+  id: '/comunidade',
+  path: '/comunidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CertificadosRoute = CertificadosRouteImport.update({
+  id: '/certificados',
+  path: '/certificados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CadastroProfessorRoute = CadastroProfessorRouteImport.update({
+  id: '/cadastro-professor',
+  path: '/cadastro-professor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuscaRoute = BuscaRouteImport.update({
+  id: '/busca',
+  path: '/busca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvataresRoute = AvataresRouteImport.update({
+  id: '/avatares',
+  path: '/avatares',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AulaRoute = AulaRouteImport.update({
+  id: '/aula',
+  path: '/aula',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AplicarProfessorSucessoRoute = AplicarProfessorSucessoRouteImport.update({
+  id: '/aplicar-professor-sucesso',
+  path: '/aplicar-professor-sucesso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AplicarProfessorRoute = AplicarProfessorRouteImport.update({
+  id: '/aplicar-professor',
+  path: '/aplicar-professor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SuperAdminIndexRoute = SuperAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => SuperAdminRoute,
 } as any)
-const SuperAdminAlunosRoute = SuperAdminAlunosRouteImport.update({
-  id: '/alunos',
-  path: '/alunos',
-  getParentRoute: () => SuperAdminRoute,
+const EscolaIndexRoute = EscolaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EscolaRoute,
 } as any)
-const SuperAdminAulasRoute = SuperAdminAulasRouteImport.update({
-  id: '/aulas',
-  path: '/aulas',
-  getParentRoute: () => SuperAdminRoute,
+const DashboardProfessorIndexRoute = DashboardProfessorIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardProfessorRoute,
 } as any)
-const SuperAdminCargosRoute = SuperAdminCargosRouteImport.update({
-  id: '/cargos',
-  path: '/cargos',
-  getParentRoute: () => SuperAdminRoute,
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const SuperAdminConfiguracoesRoute = SuperAdminConfiguracoesRouteImport.update({
-  id: '/configuracoes',
-  path: '/configuracoes',
-  getParentRoute: () => SuperAdminRoute,
+const TurmaCodeRoute = TurmaCodeRouteImport.update({
+  id: '/turma/$code',
+  path: '/turma/$code',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const SuperAdminCursosRoute = SuperAdminCursosRouteImport.update({
-  id: '/cursos',
-  path: '/cursos',
-  getParentRoute: () => SuperAdminRoute,
-} as any)
-const SuperAdminDashboardExecutivoRoute =
-  SuperAdminDashboardExecutivoRouteImport.update({
-    id: '/dashboard-executivo',
-    path: '/dashboard-executivo',
-    getParentRoute: () => SuperAdminRoute,
-  } as any)
-const SuperAdminExclusoesUsuariosRoute =
-  SuperAdminExclusoesUsuariosRouteImport.update({
-    id: '/exclusoes-usuarios',
-    path: '/exclusoes-usuarios',
-    getParentRoute: () => SuperAdminRoute,
-  } as any)
-const SuperAdminFinanceiroRoute = SuperAdminFinanceiroRouteImport.update({
-  id: '/financeiro',
-  path: '/financeiro',
-  getParentRoute: () => SuperAdminRoute,
-} as any)
-const SuperAdminMarketingRoute = SuperAdminMarketingRouteImport.update({
-  id: '/marketing',
-  path: '/marketing',
-  getParentRoute: () => SuperAdminRoute,
-} as any)
-const SuperAdminProfessoresRoute = SuperAdminProfessoresRouteImport.update({
-  id: '/professores',
-  path: '/professores',
-  getParentRoute: () => SuperAdminRoute,
-} as any)
-const SuperAdminRelatoriosRoute = SuperAdminRelatoriosRouteImport.update({
-  id: '/relatorios',
-  path: '/relatorios',
-  getParentRoute: () => SuperAdminRoute,
-} as any)
-const SuperAdminSegurancaRoute = SuperAdminSegurancaRouteImport.update({
-  id: '/seguranca',
-  path: '/seguranca',
+const SuperAdminSuporteRoute = SuperAdminSuporteRouteImport.update({
+  id: '/suporte',
+  path: '/suporte',
   getParentRoute: () => SuperAdminRoute,
 } as any)
 const SuperAdminSolicitacoesProfessoresRoute =
@@ -774,71 +457,332 @@ const SuperAdminSolicitacoesProfessoresRoute =
     path: '/solicitacoes-professores',
     getParentRoute: () => SuperAdminRoute,
   } as any)
-const SuperAdminSuporteRoute = SuperAdminSuporteRouteImport.update({
-  id: '/suporte',
-  path: '/suporte',
+const SuperAdminSegurancaRoute = SuperAdminSegurancaRouteImport.update({
+  id: '/seguranca',
+  path: '/seguranca',
   getParentRoute: () => SuperAdminRoute,
 } as any)
-const TurmaCodeRoute = TurmaCodeRouteImport.update({
-  id: '/turma/$code',
-  path: '/turma/$code',
-  getParentRoute: () => rootRouteImport,
+const SuperAdminRelatoriosRoute = SuperAdminRelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => SuperAdminRoute,
 } as any)
-const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
-  id: '/.lovable/oauth/consent',
-  path: '/.lovable/oauth/consent',
-  getParentRoute: () => rootRouteImport,
+const SuperAdminProfessoresRoute = SuperAdminProfessoresRouteImport.update({
+  id: '/professores',
+  path: '/professores',
+  getParentRoute: () => SuperAdminRoute,
 } as any)
-const Char91DotmcpChar93InvokeToolToolRoute =
-  Char91DotmcpChar93InvokeToolToolRouteImport.update({
-    id: '/.mcp/invoke-tool/$tool',
-    path: '/.mcp/invoke-tool/$tool',
-    getParentRoute: () => rootRouteImport,
+const SuperAdminMarketingRoute = SuperAdminMarketingRouteImport.update({
+  id: '/marketing',
+  path: '/marketing',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminFinanceiroRoute = SuperAdminFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminExclusoesUsuariosRoute =
+  SuperAdminExclusoesUsuariosRouteImport.update({
+    id: '/exclusoes-usuarios',
+    path: '/exclusoes-usuarios',
+    getParentRoute: () => SuperAdminRoute,
   } as any)
-const AdminAlertasAlertIdRoute = AdminAlertasAlertIdRouteImport.update({
-  id: '/$alertId',
-  path: '/$alertId',
-  getParentRoute: () => AdminAlertasRoute,
+const SuperAdminDashboardExecutivoRoute =
+  SuperAdminDashboardExecutivoRouteImport.update({
+    id: '/dashboard-executivo',
+    path: '/dashboard-executivo',
+    getParentRoute: () => SuperAdminRoute,
+  } as any)
+const SuperAdminCursosRoute = SuperAdminCursosRouteImport.update({
+  id: '/cursos',
+  path: '/cursos',
+  getParentRoute: () => SuperAdminRoute,
 } as any)
-const ApiAdminEnsureSeedRoute = ApiAdminEnsureSeedRouteImport.update({
-  id: '/api/admin/ensure-seed',
-  path: '/api/admin/ensure-seed',
+const SuperAdminConfiguracoesRoute = SuperAdminConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminCargosRoute = SuperAdminCargosRouteImport.update({
+  id: '/cargos',
+  path: '/cargos',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminAulasRoute = SuperAdminAulasRouteImport.update({
+  id: '/aulas',
+  path: '/aulas',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const SuperAdminAlunosRoute = SuperAdminAlunosRouteImport.update({
+  id: '/alunos',
+  path: '/alunos',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
+const ProfessorSlugRoute = ProfessorSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ProfessorRoute,
+} as any)
+const LivesIdRoute = LivesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => LivesRoute,
+} as any)
+const InviteCodeRoute = InviteCodeRouteImport.update({
+  id: '/invite/$code',
+  path: '/invite/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ComunidadeGSlugRoute = ComunidadeGSlugRouteImport.update({
-  id: '/g/$slug',
-  path: '/g/$slug',
-  getParentRoute: () => ComunidadeRoute,
+const EscolaTurmasRoute = EscolaTurmasRouteImport.update({
+  id: '/turmas',
+  path: '/turmas',
+  getParentRoute: () => EscolaRoute,
 } as any)
-const DashboardProfessorAlunosIdRoute =
-  DashboardProfessorAlunosIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => DashboardProfessorAlunosRoute,
-  } as any)
-const DashboardProfessorAulaLessonIdRoute =
-  DashboardProfessorAulaLessonIdRouteImport.update({
-    id: '/aula/$lessonId',
-    path: '/aula/$lessonId',
+const EscolaAlunosRoute = EscolaAlunosRouteImport.update({
+  id: '/alunos',
+  path: '/alunos',
+  getParentRoute: () => EscolaRoute,
+} as any)
+const DashboardProfessorTurmasRoute =
+  DashboardProfessorTurmasRouteImport.update({
+    id: '/turmas',
+    path: '/turmas',
     getParentRoute: () => DashboardProfessorRoute,
   } as any)
-const DashboardProfessorCursosIdRoute =
-  DashboardProfessorCursosIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => DashboardProfessorCursosRoute,
+const DashboardProfessorSimuladosRoute =
+  DashboardProfessorSimuladosRouteImport.update({
+    id: '/simulados',
+    path: '/simulados',
+    getParentRoute: () => DashboardProfessorRoute,
   } as any)
-const DashboardProfessorRedacoesIdRoute =
-  DashboardProfessorRedacoesIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => DashboardProfessorRedacoesRoute,
+const DashboardProfessorRedacoesRoute =
+  DashboardProfessorRedacoesRouteImport.update({
+    id: '/redacoes',
+    path: '/redacoes',
+    getParentRoute: () => DashboardProfessorRoute,
   } as any)
-const DashboardProfessorSimuladosIdRoute =
-  DashboardProfessorSimuladosIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => DashboardProfessorSimuladosRoute,
+const DashboardProfessorMensagensRoute =
+  DashboardProfessorMensagensRouteImport.update({
+    id: '/mensagens',
+    path: '/mensagens',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorMarketplaceRoute =
+  DashboardProfessorMarketplaceRouteImport.update({
+    id: '/marketplace',
+    path: '/marketplace',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorLivesRoute = DashboardProfessorLivesRouteImport.update({
+  id: '/lives',
+  path: '/lives',
+  getParentRoute: () => DashboardProfessorRoute,
+} as any)
+const DashboardProfessorIaRoute = DashboardProfessorIaRouteImport.update({
+  id: '/ia',
+  path: '/ia',
+  getParentRoute: () => DashboardProfessorRoute,
+} as any)
+const DashboardProfessorFinanceiroRoute =
+  DashboardProfessorFinanceiroRouteImport.update({
+    id: '/financeiro',
+    path: '/financeiro',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorEstudioRoute =
+  DashboardProfessorEstudioRouteImport.update({
+    id: '/estudio',
+    path: '/estudio',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorCursosRoute =
+  DashboardProfessorCursosRouteImport.update({
+    id: '/cursos',
+    path: '/cursos',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorConfiguracoesRoute =
+  DashboardProfessorConfiguracoesRouteImport.update({
+    id: '/configuracoes',
+    path: '/configuracoes',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorComunicacaoRoute =
+  DashboardProfessorComunicacaoRouteImport.update({
+    id: '/comunicacao',
+    path: '/comunicacao',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorCertificadosRoute =
+  DashboardProfessorCertificadosRouteImport.update({
+    id: '/certificados',
+    path: '/certificados',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorCalendarioRoute =
+  DashboardProfessorCalendarioRouteImport.update({
+    id: '/calendario',
+    path: '/calendario',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorBoasVindasRoute =
+  DashboardProfessorBoasVindasRouteImport.update({
+    id: '/boas-vindas',
+    path: '/boas-vindas',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorBancoQuestoesRoute =
+  DashboardProfessorBancoQuestoesRouteImport.update({
+    id: '/banco-questoes',
+    path: '/banco-questoes',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorAvaliacoesRoute =
+  DashboardProfessorAvaliacoesRouteImport.update({
+    id: '/avaliacoes',
+    path: '/avaliacoes',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorArquivosRoute =
+  DashboardProfessorArquivosRouteImport.update({
+    id: '/arquivos',
+    path: '/arquivos',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorAnalyticsRoute =
+  DashboardProfessorAnalyticsRouteImport.update({
+    id: '/analytics',
+    path: '/analytics',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorAlunosRoute =
+  DashboardProfessorAlunosRouteImport.update({
+    id: '/alunos',
+    path: '/alunos',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const CursoSlugRoute = CursoSlugRouteImport.update({
+  id: '/curso/$slug',
+  path: '/curso/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
+  id: '/return',
+  path: '/return',
+  getParentRoute: () => CheckoutRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin_/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUsuariosRoute = AdminUsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSimuladosRoute = AdminSimuladosRouteImport.update({
+  id: '/simulados',
+  path: '/simulados',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSegurancaRoute = AdminSegurancaRouteImport.update({
+  id: '/seguranca',
+  path: '/seguranca',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRedacoesRoute = AdminRedacoesRouteImport.update({
+  id: '/redacoes',
+  path: '/redacoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProfessoresRoute = AdminProfessoresRouteImport.update({
+  id: '/professores',
+  path: '/professores',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPremiumLogsRoute = AdminPremiumLogsRouteImport.update({
+  id: '/premium-logs',
+  path: '/premium-logs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPlanosRoute = AdminPlanosRouteImport.update({
+  id: '/planos',
+  path: '/planos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMarketingRoute = AdminMarketingRouteImport.update({
+  id: '/marketing',
+  path: '/marketing',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminIaRoute = AdminIaRouteImport.update({
+  id: '/ia',
+  path: '/ia',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFinanceiroRoute = AdminFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEscolasRoute = AdminEscolasRouteImport.update({
+  id: '/escolas',
+  path: '/escolas',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminErrosRoute = AdminErrosRouteImport.update({
+  id: '/erros',
+  path: '/erros',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminConteudoRoute = AdminConteudoRouteImport.update({
+  id: '/conteudo',
+  path: '/conteudo',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminConfiguracoesRoute = AdminConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminComunidadeRoute = AdminComunidadeRouteImport.update({
+  id: '/comunidade',
+  path: '/comunidade',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCargosRoute = AdminCargosRouteImport.update({
+  id: '/cargos',
+  path: '/cargos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAutomacoesRoute = AdminAutomacoesRouteImport.update({
+  id: '/automacoes',
+  path: '/automacoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAlertasRoute = AdminAlertasRouteImport.update({
+  id: '/alertas',
+  path: '/alertas',
+  getParentRoute: () => AdminRoute,
+} as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const DashboardProfessorTurmasIdRoute =
   DashboardProfessorTurmasIdRouteImport.update({
@@ -846,16 +790,72 @@ const DashboardProfessorTurmasIdRoute =
     path: '/$id',
     getParentRoute: () => DashboardProfessorTurmasRoute,
   } as any)
-const ApiPublicHooksPremiumAlertsRoute =
-  ApiPublicHooksPremiumAlertsRouteImport.update({
-    id: '/api/public/hooks/premium-alerts',
-    path: '/api/public/hooks/premium-alerts',
+const DashboardProfessorSimuladosIdRoute =
+  DashboardProfessorSimuladosIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => DashboardProfessorSimuladosRoute,
+  } as any)
+const DashboardProfessorRedacoesIdRoute =
+  DashboardProfessorRedacoesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => DashboardProfessorRedacoesRoute,
+  } as any)
+const DashboardProfessorCursosIdRoute =
+  DashboardProfessorCursosIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => DashboardProfessorCursosRoute,
+  } as any)
+const DashboardProfessorAulaLessonIdRoute =
+  DashboardProfessorAulaLessonIdRouteImport.update({
+    id: '/aula/$lessonId',
+    path: '/aula/$lessonId',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
+const DashboardProfessorAlunosIdRoute =
+  DashboardProfessorAlunosIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => DashboardProfessorAlunosRoute,
+  } as any)
+const ComunidadeGSlugRoute = ComunidadeGSlugRouteImport.update({
+  id: '/g/$slug',
+  path: '/g/$slug',
+  getParentRoute: () => ComunidadeRoute,
+} as any)
+const ApiAdminEnsureSeedRoute = ApiAdminEnsureSeedRouteImport.update({
+  id: '/api/admin/ensure-seed',
+  path: '/api/admin/ensure-seed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAlertasAlertIdRoute = AdminAlertasAlertIdRouteImport.update({
+  id: '/$alertId',
+  path: '/$alertId',
+  getParentRoute: () => AdminAlertasRoute,
+} as any)
+const Char91DotmcpChar93InvokeToolToolRoute =
+  Char91DotmcpChar93InvokeToolToolRouteImport.update({
+    id: '/.mcp/invoke-tool/$tool',
+    path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
     path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicHooksPremiumAlertsRoute =
+  ApiPublicHooksPremiumAlertsRouteImport.update({
+    id: '/api/public/hooks/premium-alerts',
+    path: '/api/public/hooks/premium-alerts',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -1754,375 +1754,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aplicar-professor': {
-      id: '/aplicar-professor'
-      path: '/aplicar-professor'
-      fullPath: '/aplicar-professor'
-      preLoaderRoute: typeof AplicarProfessorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aplicar-professor-sucesso': {
-      id: '/aplicar-professor-sucesso'
-      path: '/aplicar-professor-sucesso'
-      fullPath: '/aplicar-professor-sucesso'
-      preLoaderRoute: typeof AplicarProfessorSucessoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aula': {
-      id: '/aula'
-      path: '/aula'
-      fullPath: '/aula'
-      preLoaderRoute: typeof AulaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/avatares': {
-      id: '/avatares'
-      path: '/avatares'
-      fullPath: '/avatares'
-      preLoaderRoute: typeof AvataresRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/busca': {
-      id: '/busca'
-      path: '/busca'
-      fullPath: '/busca'
-      preLoaderRoute: typeof BuscaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cadastro-professor': {
-      id: '/cadastro-professor'
-      path: '/cadastro-professor'
-      fullPath: '/cadastro-professor'
-      preLoaderRoute: typeof CadastroProfessorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/certificados': {
-      id: '/certificados'
-      path: '/certificados'
-      fullPath: '/certificados'
-      preLoaderRoute: typeof CertificadosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout': {
-      id: '/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof CheckoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/comunidade': {
-      id: '/comunidade'
-      path: '/comunidade'
-      fullPath: '/comunidade'
-      preLoaderRoute: typeof ComunidadeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/conquistas': {
-      id: '/conquistas'
-      path: '/conquistas'
-      fullPath: '/conquistas'
-      preLoaderRoute: typeof ConquistasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cronograma': {
-      id: '/cronograma'
-      path: '/cronograma'
-      fullPath: '/cronograma'
-      preLoaderRoute: typeof CronogramaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard-admin': {
-      id: '/dashboard-admin'
-      path: '/dashboard-admin'
-      fullPath: '/dashboard-admin'
-      preLoaderRoute: typeof DashboardAdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard-aluno': {
-      id: '/dashboard-aluno'
-      path: '/dashboard-aluno'
-      fullPath: '/dashboard-aluno'
-      preLoaderRoute: typeof DashboardAlunoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard-professor': {
-      id: '/dashboard-professor'
-      path: '/dashboard-professor'
-      fullPath: '/dashboard-professor'
-      preLoaderRoute: typeof DashboardProfessorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/diagnostico': {
-      id: '/diagnostico'
-      path: '/diagnostico'
-      fullPath: '/diagnostico'
-      preLoaderRoute: typeof DiagnosticoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/escola': {
-      id: '/escola'
-      path: '/escola'
-      fullPath: '/escola'
-      preLoaderRoute: typeof EscolaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/eventos': {
-      id: '/eventos'
-      path: '/eventos'
-      fullPath: '/eventos'
-      preLoaderRoute: typeof EventosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/foco': {
-      id: '/foco'
-      path: '/foco'
-      fullPath: '/foco'
-      preLoaderRoute: typeof FocoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ia': {
-      id: '/ia'
-      path: '/ia'
-      fullPath: '/ia'
-      preLoaderRoute: typeof IaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/indicacoes': {
-      id: '/indicacoes'
-      path: '/indicacoes'
-      fullPath: '/indicacoes'
-      preLoaderRoute: typeof IndicacoesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lives': {
-      id: '/lives'
-      path: '/lives'
-      fullPath: '/lives'
-      preLoaderRoute: typeof LivesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/marca': {
-      id: '/marca'
-      path: '/marca'
-      fullPath: '/marca'
-      preLoaderRoute: typeof MarcaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/marketplace': {
-      id: '/marketplace'
-      path: '/marketplace'
-      fullPath: '/marketplace'
-      preLoaderRoute: typeof MarketplaceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/metas': {
-      id: '/metas'
-      path: '/metas'
-      fullPath: '/metas'
-      preLoaderRoute: typeof MetasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/missoes': {
-      id: '/missoes'
-      path: '/missoes'
-      fullPath: '/missoes'
-      preLoaderRoute: typeof MissoesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/notificacoes': {
-      id: '/notificacoes'
-      path: '/notificacoes'
-      fullPath: '/notificacoes'
-      preLoaderRoute: typeof NotificacoesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/onboarding': {
-      id: '/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof OnboardingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/passkeys': {
-      id: '/passkeys'
-      path: '/passkeys'
-      fullPath: '/passkeys'
-      preLoaderRoute: typeof PasskeysRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/perfil': {
-      id: '/perfil'
-      path: '/perfil'
-      fullPath: '/perfil'
-      preLoaderRoute: typeof PerfilRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/performance': {
-      id: '/performance'
-      path: '/performance'
-      fullPath: '/performance'
-      preLoaderRoute: typeof PerformanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/premium': {
-      id: '/premium'
-      path: '/premium'
-      fullPath: '/premium'
-      preLoaderRoute: typeof PremiumRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacidade': {
-      id: '/privacidade'
-      path: '/privacidade'
-      fullPath: '/privacidade'
-      preLoaderRoute: typeof PrivacidadeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/professor': {
-      id: '/professor'
-      path: '/professor'
-      fullPath: '/professor'
-      preLoaderRoute: typeof ProfessorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ranking': {
-      id: '/ranking'
-      path: '/ranking'
-      fullPath: '/ranking'
-      preLoaderRoute: typeof RankingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/recompensas': {
-      id: '/recompensas'
-      path: '/recompensas'
-      fullPath: '/recompensas'
-      preLoaderRoute: typeof RecompensasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/redacao': {
-      id: '/redacao'
-      path: '/redacao'
-      fullPath: '/redacao'
-      preLoaderRoute: typeof RedacaoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/responsavel': {
-      id: '/responsavel'
-      path: '/responsavel'
-      fullPath: '/responsavel'
-      preLoaderRoute: typeof ResponsavelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/resultado': {
-      id: '/resultado'
-      path: '/resultado'
-      fullPath: '/resultado'
-      preLoaderRoute: typeof ResultadoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/revisoes': {
-      id: '/revisoes'
-      path: '/revisoes'
-      fullPath: '/revisoes'
-      preLoaderRoute: typeof RevisoesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/roadmap': {
-      id: '/roadmap'
-      path: '/roadmap'
-      fullPath: '/roadmap'
-      preLoaderRoute: typeof RoadmapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/simulados': {
-      id: '/simulados'
-      path: '/simulados'
-      fullPath: '/simulados'
-      preLoaderRoute: typeof SimuladosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sou-escola': {
-      id: '/sou-escola'
-      path: '/sou-escola'
-      fullPath: '/sou-escola'
-      preLoaderRoute: typeof SouEscolaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sprint-enem': {
-      id: '/sprint-enem'
-      path: '/sprint-enem'
-      fullPath: '/sprint-enem'
-      preLoaderRoute: typeof SprintEnemRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/super-admin': {
-      id: '/super-admin'
-      path: '/super-admin'
-      fullPath: '/super-admin'
-      preLoaderRoute: typeof SuperAdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/termos': {
-      id: '/termos'
-      path: '/termos'
-      fullPath: '/termos'
-      preLoaderRoute: typeof TermosRouteImport
+    '/unauthorized': {
+      id: '/unauthorized'
+      path: '/unauthorized'
+      fullPath: '/unauthorized'
+      preLoaderRoute: typeof UnauthorizedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/turmas': {
@@ -2132,376 +1768,376 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TurmasRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/unauthorized': {
-      id: '/unauthorized'
-      path: '/unauthorized'
-      fullPath: '/unauthorized'
-      preLoaderRoute: typeof UnauthorizedRouteImport
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.mcp/list-tools': {
-      id: '/.mcp/list-tools'
-      path: '/.mcp/list-tools'
-      fullPath: '/.mcp/list-tools'
-      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+    '/super-admin': {
+      id: '/super-admin'
+      path: '/super-admin'
+      fullPath: '/super-admin'
+      preLoaderRoute: typeof SuperAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+    '/sprint-enem': {
+      id: '/sprint-enem'
+      path: '/sprint-enem'
+      fullPath: '/sprint-enem'
+      preLoaderRoute: typeof SprintEnemRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/': {
-      id: '/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
+    '/sou-escola': {
+      id: '/sou-escola'
+      path: '/sou-escola'
+      fullPath: '/sou-escola'
+      preLoaderRoute: typeof SouEscolaRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/alertas': {
-      id: '/admin/alertas'
-      path: '/alertas'
-      fullPath: '/admin/alertas'
-      preLoaderRoute: typeof AdminAlertasRouteImport
-      parentRoute: typeof AdminRoute
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/admin/analytics': {
-      id: '/admin/analytics'
-      path: '/analytics'
-      fullPath: '/admin/analytics'
-      preLoaderRoute: typeof AdminAnalyticsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/automacoes': {
-      id: '/admin/automacoes'
-      path: '/automacoes'
-      fullPath: '/admin/automacoes'
-      preLoaderRoute: typeof AdminAutomacoesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cargos': {
-      id: '/admin/cargos'
-      path: '/cargos'
-      fullPath: '/admin/cargos'
-      preLoaderRoute: typeof AdminCargosRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/comunidade': {
-      id: '/admin/comunidade'
-      path: '/comunidade'
-      fullPath: '/admin/comunidade'
-      preLoaderRoute: typeof AdminComunidadeRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/configuracoes': {
-      id: '/admin/configuracoes'
-      path: '/configuracoes'
-      fullPath: '/admin/configuracoes'
-      preLoaderRoute: typeof AdminConfiguracoesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/conteudo': {
-      id: '/admin/conteudo'
-      path: '/conteudo'
-      fullPath: '/admin/conteudo'
-      preLoaderRoute: typeof AdminConteudoRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/erros': {
-      id: '/admin/erros'
-      path: '/erros'
-      fullPath: '/admin/erros'
-      preLoaderRoute: typeof AdminErrosRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/escolas': {
-      id: '/admin/escolas'
-      path: '/escolas'
-      fullPath: '/admin/escolas'
-      preLoaderRoute: typeof AdminEscolasRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/financeiro': {
-      id: '/admin/financeiro'
-      path: '/financeiro'
-      fullPath: '/admin/financeiro'
-      preLoaderRoute: typeof AdminFinanceiroRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/ia': {
-      id: '/admin/ia'
-      path: '/ia'
-      fullPath: '/admin/ia'
-      preLoaderRoute: typeof AdminIaRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/marketing': {
-      id: '/admin/marketing'
-      path: '/marketing'
-      fullPath: '/admin/marketing'
-      preLoaderRoute: typeof AdminMarketingRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/planos': {
-      id: '/admin/planos'
-      path: '/planos'
-      fullPath: '/admin/planos'
-      preLoaderRoute: typeof AdminPlanosRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/premium-logs': {
-      id: '/admin/premium-logs'
-      path: '/premium-logs'
-      fullPath: '/admin/premium-logs'
-      preLoaderRoute: typeof AdminPremiumLogsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/professores': {
-      id: '/admin/professores'
-      path: '/professores'
-      fullPath: '/admin/professores'
-      preLoaderRoute: typeof AdminProfessoresRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/redacoes': {
-      id: '/admin/redacoes'
-      path: '/redacoes'
-      fullPath: '/admin/redacoes'
-      preLoaderRoute: typeof AdminRedacoesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/seguranca': {
-      id: '/admin/seguranca'
-      path: '/seguranca'
-      fullPath: '/admin/seguranca'
-      preLoaderRoute: typeof AdminSegurancaRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/simulados': {
-      id: '/admin/simulados'
+    '/simulados': {
+      id: '/simulados'
       path: '/simulados'
-      fullPath: '/admin/simulados'
-      preLoaderRoute: typeof AdminSimuladosRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/usuarios': {
-      id: '/admin/usuarios'
-      path: '/usuarios'
-      fullPath: '/admin/usuarios'
-      preLoaderRoute: typeof AdminUsuariosRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin_/login': {
-      id: '/admin_/login'
-      path: '/admin/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
+      fullPath: '/simulados'
+      preLoaderRoute: typeof SimuladosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/checkout/return': {
-      id: '/checkout/return'
-      path: '/return'
-      fullPath: '/checkout/return'
-      preLoaderRoute: typeof CheckoutReturnRouteImport
-      parentRoute: typeof CheckoutRoute
-    }
-    '/curso/$slug': {
-      id: '/curso/$slug'
-      path: '/curso/$slug'
-      fullPath: '/curso/$slug'
-      preLoaderRoute: typeof CursoSlugRouteImport
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/': {
-      id: '/dashboard-professor/'
-      path: '/'
-      fullPath: '/dashboard-professor/'
-      preLoaderRoute: typeof DashboardProfessorIndexRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/revisoes': {
+      id: '/revisoes'
+      path: '/revisoes'
+      fullPath: '/revisoes'
+      preLoaderRoute: typeof RevisoesRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/alunos': {
-      id: '/dashboard-professor/alunos'
-      path: '/alunos'
-      fullPath: '/dashboard-professor/alunos'
-      preLoaderRoute: typeof DashboardProfessorAlunosRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/resultado': {
+      id: '/resultado'
+      path: '/resultado'
+      fullPath: '/resultado'
+      preLoaderRoute: typeof ResultadoRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/analytics': {
-      id: '/dashboard-professor/analytics'
-      path: '/analytics'
-      fullPath: '/dashboard-professor/analytics'
-      preLoaderRoute: typeof DashboardProfessorAnalyticsRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/responsavel': {
+      id: '/responsavel'
+      path: '/responsavel'
+      fullPath: '/responsavel'
+      preLoaderRoute: typeof ResponsavelRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/arquivos': {
-      id: '/dashboard-professor/arquivos'
-      path: '/arquivos'
-      fullPath: '/dashboard-professor/arquivos'
-      preLoaderRoute: typeof DashboardProfessorArquivosRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/avaliacoes': {
-      id: '/dashboard-professor/avaliacoes'
-      path: '/avaliacoes'
-      fullPath: '/dashboard-professor/avaliacoes'
-      preLoaderRoute: typeof DashboardProfessorAvaliacoesRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/redacao': {
+      id: '/redacao'
+      path: '/redacao'
+      fullPath: '/redacao'
+      preLoaderRoute: typeof RedacaoRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/banco-questoes': {
-      id: '/dashboard-professor/banco-questoes'
-      path: '/banco-questoes'
-      fullPath: '/dashboard-professor/banco-questoes'
-      preLoaderRoute: typeof DashboardProfessorBancoQuestoesRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/recompensas': {
+      id: '/recompensas'
+      path: '/recompensas'
+      fullPath: '/recompensas'
+      preLoaderRoute: typeof RecompensasRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/boas-vindas': {
-      id: '/dashboard-professor/boas-vindas'
-      path: '/boas-vindas'
-      fullPath: '/dashboard-professor/boas-vindas'
-      preLoaderRoute: typeof DashboardProfessorBoasVindasRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/ranking': {
+      id: '/ranking'
+      path: '/ranking'
+      fullPath: '/ranking'
+      preLoaderRoute: typeof RankingRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/calendario': {
-      id: '/dashboard-professor/calendario'
-      path: '/calendario'
-      fullPath: '/dashboard-professor/calendario'
-      preLoaderRoute: typeof DashboardProfessorCalendarioRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/professor': {
+      id: '/professor'
+      path: '/professor'
+      fullPath: '/professor'
+      preLoaderRoute: typeof ProfessorRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/certificados': {
-      id: '/dashboard-professor/certificados'
-      path: '/certificados'
-      fullPath: '/dashboard-professor/certificados'
-      preLoaderRoute: typeof DashboardProfessorCertificadosRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/comunicacao': {
-      id: '/dashboard-professor/comunicacao'
-      path: '/comunicacao'
-      fullPath: '/dashboard-professor/comunicacao'
-      preLoaderRoute: typeof DashboardProfessorComunicacaoRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/configuracoes': {
-      id: '/dashboard-professor/configuracoes'
-      path: '/configuracoes'
-      fullPath: '/dashboard-professor/configuracoes'
-      preLoaderRoute: typeof DashboardProfessorConfiguracoesRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/premium': {
+      id: '/premium'
+      path: '/premium'
+      fullPath: '/premium'
+      preLoaderRoute: typeof PremiumRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/cursos': {
-      id: '/dashboard-professor/cursos'
-      path: '/cursos'
-      fullPath: '/dashboard-professor/cursos'
-      preLoaderRoute: typeof DashboardProfessorCursosRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/performance': {
+      id: '/performance'
+      path: '/performance'
+      fullPath: '/performance'
+      preLoaderRoute: typeof PerformanceRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/estudio': {
-      id: '/dashboard-professor/estudio'
-      path: '/estudio'
-      fullPath: '/dashboard-professor/estudio'
-      preLoaderRoute: typeof DashboardProfessorEstudioRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/financeiro': {
-      id: '/dashboard-professor/financeiro'
-      path: '/financeiro'
-      fullPath: '/dashboard-professor/financeiro'
-      preLoaderRoute: typeof DashboardProfessorFinanceiroRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/passkeys': {
+      id: '/passkeys'
+      path: '/passkeys'
+      fullPath: '/passkeys'
+      preLoaderRoute: typeof PasskeysRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/ia': {
-      id: '/dashboard-professor/ia'
-      path: '/ia'
-      fullPath: '/dashboard-professor/ia'
-      preLoaderRoute: typeof DashboardProfessorIaRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/lives': {
-      id: '/dashboard-professor/lives'
-      path: '/lives'
-      fullPath: '/dashboard-professor/lives'
-      preLoaderRoute: typeof DashboardProfessorLivesRouteImport
-      parentRoute: typeof DashboardProfessorRoute
+    '/notificacoes': {
+      id: '/notificacoes'
+      path: '/notificacoes'
+      fullPath: '/notificacoes'
+      preLoaderRoute: typeof NotificacoesRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard-professor/marketplace': {
-      id: '/dashboard-professor/marketplace'
+    '/missoes': {
+      id: '/missoes'
+      path: '/missoes'
+      fullPath: '/missoes'
+      preLoaderRoute: typeof MissoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/metas': {
+      id: '/metas'
+      path: '/metas'
+      fullPath: '/metas'
+      preLoaderRoute: typeof MetasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
       path: '/marketplace'
-      fullPath: '/dashboard-professor/marketplace'
-      preLoaderRoute: typeof DashboardProfessorMarketplaceRouteImport
-      parentRoute: typeof DashboardProfessorRoute
-    }
-    '/dashboard-professor/mensagens': {
-      id: '/dashboard-professor/mensagens'
-      path: '/mensagens'
-      fullPath: '/dashboard-professor/mensagens'
-      preLoaderRoute: typeof DashboardProfessorMensagensRouteImport
-      parentRoute: typeof DashboardProfessorRoute
-    }
-    '/dashboard-professor/redacoes': {
-      id: '/dashboard-professor/redacoes'
-      path: '/redacoes'
-      fullPath: '/dashboard-professor/redacoes'
-      preLoaderRoute: typeof DashboardProfessorRedacoesRouteImport
-      parentRoute: typeof DashboardProfessorRoute
-    }
-    '/dashboard-professor/simulados': {
-      id: '/dashboard-professor/simulados'
-      path: '/simulados'
-      fullPath: '/dashboard-professor/simulados'
-      preLoaderRoute: typeof DashboardProfessorSimuladosRouteImport
-      parentRoute: typeof DashboardProfessorRoute
-    }
-    '/dashboard-professor/turmas': {
-      id: '/dashboard-professor/turmas'
-      path: '/turmas'
-      fullPath: '/dashboard-professor/turmas'
-      preLoaderRoute: typeof DashboardProfessorTurmasRouteImport
-      parentRoute: typeof DashboardProfessorRoute
-    }
-    '/escola/': {
-      id: '/escola/'
-      path: '/'
-      fullPath: '/escola/'
-      preLoaderRoute: typeof EscolaIndexRouteImport
-      parentRoute: typeof EscolaRoute
-    }
-    '/escola/alunos': {
-      id: '/escola/alunos'
-      path: '/alunos'
-      fullPath: '/escola/alunos'
-      preLoaderRoute: typeof EscolaAlunosRouteImport
-      parentRoute: typeof EscolaRoute
-    }
-    '/escola/turmas': {
-      id: '/escola/turmas'
-      path: '/turmas'
-      fullPath: '/escola/turmas'
-      preLoaderRoute: typeof EscolaTurmasRouteImport
-      parentRoute: typeof EscolaRoute
-    }
-    '/invite/$code': {
-      id: '/invite/$code'
-      path: '/invite/$code'
-      fullPath: '/invite/$code'
-      preLoaderRoute: typeof InviteCodeRouteImport
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lives/$id': {
-      id: '/lives/$id'
-      path: '/$id'
-      fullPath: '/lives/$id'
-      preLoaderRoute: typeof LivesIdRouteImport
-      parentRoute: typeof LivesRoute
+    '/marca': {
+      id: '/marca'
+      path: '/marca'
+      fullPath: '/marca'
+      preLoaderRoute: typeof MarcaRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/professor/$slug': {
-      id: '/professor/$slug'
-      path: '/$slug'
-      fullPath: '/professor/$slug'
-      preLoaderRoute: typeof ProfessorSlugRouteImport
-      parentRoute: typeof ProfessorRoute
+    '/lives': {
+      id: '/lives'
+      path: '/lives'
+      fullPath: '/lives'
+      preLoaderRoute: typeof LivesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/indicacoes': {
+      id: '/indicacoes'
+      path: '/indicacoes'
+      fullPath: '/indicacoes'
+      preLoaderRoute: typeof IndicacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ia': {
+      id: '/ia'
+      path: '/ia'
+      fullPath: '/ia'
+      preLoaderRoute: typeof IaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/foco': {
+      id: '/foco'
+      path: '/foco'
+      fullPath: '/foco'
+      preLoaderRoute: typeof FocoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eventos': {
+      id: '/eventos'
+      path: '/eventos'
+      fullPath: '/eventos'
+      preLoaderRoute: typeof EventosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/escola': {
+      id: '/escola'
+      path: '/escola'
+      fullPath: '/escola'
+      preLoaderRoute: typeof EscolaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diagnostico': {
+      id: '/diagnostico'
+      path: '/diagnostico'
+      fullPath: '/diagnostico'
+      preLoaderRoute: typeof DiagnosticoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard-professor': {
+      id: '/dashboard-professor'
+      path: '/dashboard-professor'
+      fullPath: '/dashboard-professor'
+      preLoaderRoute: typeof DashboardProfessorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard-aluno': {
+      id: '/dashboard-aluno'
+      path: '/dashboard-aluno'
+      fullPath: '/dashboard-aluno'
+      preLoaderRoute: typeof DashboardAlunoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard-admin': {
+      id: '/dashboard-admin'
+      path: '/dashboard-admin'
+      fullPath: '/dashboard-admin'
+      preLoaderRoute: typeof DashboardAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cronograma': {
+      id: '/cronograma'
+      path: '/cronograma'
+      fullPath: '/cronograma'
+      preLoaderRoute: typeof CronogramaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conquistas': {
+      id: '/conquistas'
+      path: '/conquistas'
+      fullPath: '/conquistas'
+      preLoaderRoute: typeof ConquistasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comunidade': {
+      id: '/comunidade'
+      path: '/comunidade'
+      fullPath: '/comunidade'
+      preLoaderRoute: typeof ComunidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/certificados': {
+      id: '/certificados'
+      path: '/certificados'
+      fullPath: '/certificados'
+      preLoaderRoute: typeof CertificadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cadastro-professor': {
+      id: '/cadastro-professor'
+      path: '/cadastro-professor'
+      fullPath: '/cadastro-professor'
+      preLoaderRoute: typeof CadastroProfessorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/busca': {
+      id: '/busca'
+      path: '/busca'
+      fullPath: '/busca'
+      preLoaderRoute: typeof BuscaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/avatares': {
+      id: '/avatares'
+      path: '/avatares'
+      fullPath: '/avatares'
+      preLoaderRoute: typeof AvataresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aula': {
+      id: '/aula'
+      path: '/aula'
+      fullPath: '/aula'
+      preLoaderRoute: typeof AulaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aplicar-professor-sucesso': {
+      id: '/aplicar-professor-sucesso'
+      path: '/aplicar-professor-sucesso'
+      fullPath: '/aplicar-professor-sucesso'
+      preLoaderRoute: typeof AplicarProfessorSucessoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aplicar-professor': {
+      id: '/aplicar-professor'
+      path: '/aplicar-professor'
+      fullPath: '/aplicar-professor'
+      preLoaderRoute: typeof AplicarProfessorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/super-admin/': {
       id: '/super-admin/'
@@ -2510,88 +2146,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuperAdminIndexRouteImport
       parentRoute: typeof SuperAdminRoute
     }
-    '/super-admin/alunos': {
-      id: '/super-admin/alunos'
-      path: '/alunos'
-      fullPath: '/super-admin/alunos'
-      preLoaderRoute: typeof SuperAdminAlunosRouteImport
-      parentRoute: typeof SuperAdminRoute
+    '/escola/': {
+      id: '/escola/'
+      path: '/'
+      fullPath: '/escola/'
+      preLoaderRoute: typeof EscolaIndexRouteImport
+      parentRoute: typeof EscolaRoute
     }
-    '/super-admin/aulas': {
-      id: '/super-admin/aulas'
-      path: '/aulas'
-      fullPath: '/super-admin/aulas'
-      preLoaderRoute: typeof SuperAdminAulasRouteImport
-      parentRoute: typeof SuperAdminRoute
+    '/dashboard-professor/': {
+      id: '/dashboard-professor/'
+      path: '/'
+      fullPath: '/dashboard-professor/'
+      preLoaderRoute: typeof DashboardProfessorIndexRouteImport
+      parentRoute: typeof DashboardProfessorRoute
     }
-    '/super-admin/cargos': {
-      id: '/super-admin/cargos'
-      path: '/cargos'
-      fullPath: '/super-admin/cargos'
-      preLoaderRoute: typeof SuperAdminCargosRouteImport
-      parentRoute: typeof SuperAdminRoute
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/super-admin/configuracoes': {
-      id: '/super-admin/configuracoes'
-      path: '/configuracoes'
-      fullPath: '/super-admin/configuracoes'
-      preLoaderRoute: typeof SuperAdminConfiguracoesRouteImport
-      parentRoute: typeof SuperAdminRoute
+    '/turma/$code': {
+      id: '/turma/$code'
+      path: '/turma/$code'
+      fullPath: '/turma/$code'
+      preLoaderRoute: typeof TurmaCodeRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/super-admin/cursos': {
-      id: '/super-admin/cursos'
-      path: '/cursos'
-      fullPath: '/super-admin/cursos'
-      preLoaderRoute: typeof SuperAdminCursosRouteImport
-      parentRoute: typeof SuperAdminRoute
-    }
-    '/super-admin/dashboard-executivo': {
-      id: '/super-admin/dashboard-executivo'
-      path: '/dashboard-executivo'
-      fullPath: '/super-admin/dashboard-executivo'
-      preLoaderRoute: typeof SuperAdminDashboardExecutivoRouteImport
-      parentRoute: typeof SuperAdminRoute
-    }
-    '/super-admin/exclusoes-usuarios': {
-      id: '/super-admin/exclusoes-usuarios'
-      path: '/exclusoes-usuarios'
-      fullPath: '/super-admin/exclusoes-usuarios'
-      preLoaderRoute: typeof SuperAdminExclusoesUsuariosRouteImport
-      parentRoute: typeof SuperAdminRoute
-    }
-    '/super-admin/financeiro': {
-      id: '/super-admin/financeiro'
-      path: '/financeiro'
-      fullPath: '/super-admin/financeiro'
-      preLoaderRoute: typeof SuperAdminFinanceiroRouteImport
-      parentRoute: typeof SuperAdminRoute
-    }
-    '/super-admin/marketing': {
-      id: '/super-admin/marketing'
-      path: '/marketing'
-      fullPath: '/super-admin/marketing'
-      preLoaderRoute: typeof SuperAdminMarketingRouteImport
-      parentRoute: typeof SuperAdminRoute
-    }
-    '/super-admin/professores': {
-      id: '/super-admin/professores'
-      path: '/professores'
-      fullPath: '/super-admin/professores'
-      preLoaderRoute: typeof SuperAdminProfessoresRouteImport
-      parentRoute: typeof SuperAdminRoute
-    }
-    '/super-admin/relatorios': {
-      id: '/super-admin/relatorios'
-      path: '/relatorios'
-      fullPath: '/super-admin/relatorios'
-      preLoaderRoute: typeof SuperAdminRelatoriosRouteImport
-      parentRoute: typeof SuperAdminRoute
-    }
-    '/super-admin/seguranca': {
-      id: '/super-admin/seguranca'
-      path: '/seguranca'
-      fullPath: '/super-admin/seguranca'
-      preLoaderRoute: typeof SuperAdminSegurancaRouteImport
+    '/super-admin/suporte': {
+      id: '/super-admin/suporte'
+      path: '/suporte'
+      fullPath: '/super-admin/suporte'
+      preLoaderRoute: typeof SuperAdminSuporteRouteImport
       parentRoute: typeof SuperAdminRoute
     }
     '/super-admin/solicitacoes-professores': {
@@ -2601,32 +2188,487 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuperAdminSolicitacoesProfessoresRouteImport
       parentRoute: typeof SuperAdminRoute
     }
-    '/super-admin/suporte': {
-      id: '/super-admin/suporte'
-      path: '/suporte'
-      fullPath: '/super-admin/suporte'
-      preLoaderRoute: typeof SuperAdminSuporteRouteImport
+    '/super-admin/seguranca': {
+      id: '/super-admin/seguranca'
+      path: '/seguranca'
+      fullPath: '/super-admin/seguranca'
+      preLoaderRoute: typeof SuperAdminSegurancaRouteImport
       parentRoute: typeof SuperAdminRoute
     }
-    '/turma/$code': {
-      id: '/turma/$code'
-      path: '/turma/$code'
-      fullPath: '/turma/$code'
-      preLoaderRoute: typeof TurmaCodeRouteImport
+    '/super-admin/relatorios': {
+      id: '/super-admin/relatorios'
+      path: '/relatorios'
+      fullPath: '/super-admin/relatorios'
+      preLoaderRoute: typeof SuperAdminRelatoriosRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/professores': {
+      id: '/super-admin/professores'
+      path: '/professores'
+      fullPath: '/super-admin/professores'
+      preLoaderRoute: typeof SuperAdminProfessoresRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/marketing': {
+      id: '/super-admin/marketing'
+      path: '/marketing'
+      fullPath: '/super-admin/marketing'
+      preLoaderRoute: typeof SuperAdminMarketingRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/financeiro': {
+      id: '/super-admin/financeiro'
+      path: '/financeiro'
+      fullPath: '/super-admin/financeiro'
+      preLoaderRoute: typeof SuperAdminFinanceiroRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/exclusoes-usuarios': {
+      id: '/super-admin/exclusoes-usuarios'
+      path: '/exclusoes-usuarios'
+      fullPath: '/super-admin/exclusoes-usuarios'
+      preLoaderRoute: typeof SuperAdminExclusoesUsuariosRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/dashboard-executivo': {
+      id: '/super-admin/dashboard-executivo'
+      path: '/dashboard-executivo'
+      fullPath: '/super-admin/dashboard-executivo'
+      preLoaderRoute: typeof SuperAdminDashboardExecutivoRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/cursos': {
+      id: '/super-admin/cursos'
+      path: '/cursos'
+      fullPath: '/super-admin/cursos'
+      preLoaderRoute: typeof SuperAdminCursosRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/configuracoes': {
+      id: '/super-admin/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/super-admin/configuracoes'
+      preLoaderRoute: typeof SuperAdminConfiguracoesRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/cargos': {
+      id: '/super-admin/cargos'
+      path: '/cargos'
+      fullPath: '/super-admin/cargos'
+      preLoaderRoute: typeof SuperAdminCargosRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/aulas': {
+      id: '/super-admin/aulas'
+      path: '/aulas'
+      fullPath: '/super-admin/aulas'
+      preLoaderRoute: typeof SuperAdminAulasRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/super-admin/alunos': {
+      id: '/super-admin/alunos'
+      path: '/alunos'
+      fullPath: '/super-admin/alunos'
+      preLoaderRoute: typeof SuperAdminAlunosRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
+    '/professor/$slug': {
+      id: '/professor/$slug'
+      path: '/$slug'
+      fullPath: '/professor/$slug'
+      preLoaderRoute: typeof ProfessorSlugRouteImport
+      parentRoute: typeof ProfessorRoute
+    }
+    '/lives/$id': {
+      id: '/lives/$id'
+      path: '/$id'
+      fullPath: '/lives/$id'
+      preLoaderRoute: typeof LivesIdRouteImport
+      parentRoute: typeof LivesRoute
+    }
+    '/invite/$code': {
+      id: '/invite/$code'
+      path: '/invite/$code'
+      fullPath: '/invite/$code'
+      preLoaderRoute: typeof InviteCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.lovable/oauth/consent': {
-      id: '/.lovable/oauth/consent'
-      path: '/.lovable/oauth/consent'
-      fullPath: '/.lovable/oauth/consent'
-      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+    '/escola/turmas': {
+      id: '/escola/turmas'
+      path: '/turmas'
+      fullPath: '/escola/turmas'
+      preLoaderRoute: typeof EscolaTurmasRouteImport
+      parentRoute: typeof EscolaRoute
+    }
+    '/escola/alunos': {
+      id: '/escola/alunos'
+      path: '/alunos'
+      fullPath: '/escola/alunos'
+      preLoaderRoute: typeof EscolaAlunosRouteImport
+      parentRoute: typeof EscolaRoute
+    }
+    '/dashboard-professor/turmas': {
+      id: '/dashboard-professor/turmas'
+      path: '/turmas'
+      fullPath: '/dashboard-professor/turmas'
+      preLoaderRoute: typeof DashboardProfessorTurmasRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/simulados': {
+      id: '/dashboard-professor/simulados'
+      path: '/simulados'
+      fullPath: '/dashboard-professor/simulados'
+      preLoaderRoute: typeof DashboardProfessorSimuladosRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/redacoes': {
+      id: '/dashboard-professor/redacoes'
+      path: '/redacoes'
+      fullPath: '/dashboard-professor/redacoes'
+      preLoaderRoute: typeof DashboardProfessorRedacoesRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/mensagens': {
+      id: '/dashboard-professor/mensagens'
+      path: '/mensagens'
+      fullPath: '/dashboard-professor/mensagens'
+      preLoaderRoute: typeof DashboardProfessorMensagensRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/marketplace': {
+      id: '/dashboard-professor/marketplace'
+      path: '/marketplace'
+      fullPath: '/dashboard-professor/marketplace'
+      preLoaderRoute: typeof DashboardProfessorMarketplaceRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/lives': {
+      id: '/dashboard-professor/lives'
+      path: '/lives'
+      fullPath: '/dashboard-professor/lives'
+      preLoaderRoute: typeof DashboardProfessorLivesRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/ia': {
+      id: '/dashboard-professor/ia'
+      path: '/ia'
+      fullPath: '/dashboard-professor/ia'
+      preLoaderRoute: typeof DashboardProfessorIaRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/financeiro': {
+      id: '/dashboard-professor/financeiro'
+      path: '/financeiro'
+      fullPath: '/dashboard-professor/financeiro'
+      preLoaderRoute: typeof DashboardProfessorFinanceiroRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/estudio': {
+      id: '/dashboard-professor/estudio'
+      path: '/estudio'
+      fullPath: '/dashboard-professor/estudio'
+      preLoaderRoute: typeof DashboardProfessorEstudioRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/cursos': {
+      id: '/dashboard-professor/cursos'
+      path: '/cursos'
+      fullPath: '/dashboard-professor/cursos'
+      preLoaderRoute: typeof DashboardProfessorCursosRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/configuracoes': {
+      id: '/dashboard-professor/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/dashboard-professor/configuracoes'
+      preLoaderRoute: typeof DashboardProfessorConfiguracoesRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/comunicacao': {
+      id: '/dashboard-professor/comunicacao'
+      path: '/comunicacao'
+      fullPath: '/dashboard-professor/comunicacao'
+      preLoaderRoute: typeof DashboardProfessorComunicacaoRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/certificados': {
+      id: '/dashboard-professor/certificados'
+      path: '/certificados'
+      fullPath: '/dashboard-professor/certificados'
+      preLoaderRoute: typeof DashboardProfessorCertificadosRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/calendario': {
+      id: '/dashboard-professor/calendario'
+      path: '/calendario'
+      fullPath: '/dashboard-professor/calendario'
+      preLoaderRoute: typeof DashboardProfessorCalendarioRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/boas-vindas': {
+      id: '/dashboard-professor/boas-vindas'
+      path: '/boas-vindas'
+      fullPath: '/dashboard-professor/boas-vindas'
+      preLoaderRoute: typeof DashboardProfessorBoasVindasRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/banco-questoes': {
+      id: '/dashboard-professor/banco-questoes'
+      path: '/banco-questoes'
+      fullPath: '/dashboard-professor/banco-questoes'
+      preLoaderRoute: typeof DashboardProfessorBancoQuestoesRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/avaliacoes': {
+      id: '/dashboard-professor/avaliacoes'
+      path: '/avaliacoes'
+      fullPath: '/dashboard-professor/avaliacoes'
+      preLoaderRoute: typeof DashboardProfessorAvaliacoesRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/arquivos': {
+      id: '/dashboard-professor/arquivos'
+      path: '/arquivos'
+      fullPath: '/dashboard-professor/arquivos'
+      preLoaderRoute: typeof DashboardProfessorArquivosRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/analytics': {
+      id: '/dashboard-professor/analytics'
+      path: '/analytics'
+      fullPath: '/dashboard-professor/analytics'
+      preLoaderRoute: typeof DashboardProfessorAnalyticsRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/alunos': {
+      id: '/dashboard-professor/alunos'
+      path: '/alunos'
+      fullPath: '/dashboard-professor/alunos'
+      preLoaderRoute: typeof DashboardProfessorAlunosRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/curso/$slug': {
+      id: '/curso/$slug'
+      path: '/curso/$slug'
+      fullPath: '/curso/$slug'
+      preLoaderRoute: typeof CursoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.mcp/invoke-tool/$tool': {
-      id: '/.mcp/invoke-tool/$tool'
-      path: '/.mcp/invoke-tool/$tool'
-      fullPath: '/.mcp/invoke-tool/$tool'
-      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+    '/checkout/return': {
+      id: '/checkout/return'
+      path: '/return'
+      fullPath: '/checkout/return'
+      preLoaderRoute: typeof CheckoutReturnRouteImport
+      parentRoute: typeof CheckoutRoute
+    }
+    '/admin_/login': {
+      id: '/admin_/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/usuarios': {
+      id: '/admin/usuarios'
+      path: '/usuarios'
+      fullPath: '/admin/usuarios'
+      preLoaderRoute: typeof AdminUsuariosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/simulados': {
+      id: '/admin/simulados'
+      path: '/simulados'
+      fullPath: '/admin/simulados'
+      preLoaderRoute: typeof AdminSimuladosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/seguranca': {
+      id: '/admin/seguranca'
+      path: '/seguranca'
+      fullPath: '/admin/seguranca'
+      preLoaderRoute: typeof AdminSegurancaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/redacoes': {
+      id: '/admin/redacoes'
+      path: '/redacoes'
+      fullPath: '/admin/redacoes'
+      preLoaderRoute: typeof AdminRedacoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/professores': {
+      id: '/admin/professores'
+      path: '/professores'
+      fullPath: '/admin/professores'
+      preLoaderRoute: typeof AdminProfessoresRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/premium-logs': {
+      id: '/admin/premium-logs'
+      path: '/premium-logs'
+      fullPath: '/admin/premium-logs'
+      preLoaderRoute: typeof AdminPremiumLogsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/planos': {
+      id: '/admin/planos'
+      path: '/planos'
+      fullPath: '/admin/planos'
+      preLoaderRoute: typeof AdminPlanosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/marketing': {
+      id: '/admin/marketing'
+      path: '/marketing'
+      fullPath: '/admin/marketing'
+      preLoaderRoute: typeof AdminMarketingRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/ia': {
+      id: '/admin/ia'
+      path: '/ia'
+      fullPath: '/admin/ia'
+      preLoaderRoute: typeof AdminIaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/financeiro': {
+      id: '/admin/financeiro'
+      path: '/financeiro'
+      fullPath: '/admin/financeiro'
+      preLoaderRoute: typeof AdminFinanceiroRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/escolas': {
+      id: '/admin/escolas'
+      path: '/escolas'
+      fullPath: '/admin/escolas'
+      preLoaderRoute: typeof AdminEscolasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/erros': {
+      id: '/admin/erros'
+      path: '/erros'
+      fullPath: '/admin/erros'
+      preLoaderRoute: typeof AdminErrosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/conteudo': {
+      id: '/admin/conteudo'
+      path: '/conteudo'
+      fullPath: '/admin/conteudo'
+      preLoaderRoute: typeof AdminConteudoRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/configuracoes': {
+      id: '/admin/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/admin/configuracoes'
+      preLoaderRoute: typeof AdminConfiguracoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/comunidade': {
+      id: '/admin/comunidade'
+      path: '/comunidade'
+      fullPath: '/admin/comunidade'
+      preLoaderRoute: typeof AdminComunidadeRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/cargos': {
+      id: '/admin/cargos'
+      path: '/cargos'
+      fullPath: '/admin/cargos'
+      preLoaderRoute: typeof AdminCargosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/automacoes': {
+      id: '/admin/automacoes'
+      path: '/automacoes'
+      fullPath: '/admin/automacoes'
+      preLoaderRoute: typeof AdminAutomacoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/analytics': {
+      id: '/admin/analytics'
+      path: '/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/alertas': {
+      id: '/admin/alertas'
+      path: '/alertas'
+      fullPath: '/admin/alertas'
+      preLoaderRoute: typeof AdminAlertasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/list-tools': {
+      id: '/.mcp/list-tools'
+      path: '/.mcp/list-tools'
+      fullPath: '/.mcp/list-tools'
+      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard-professor/turmas/$id': {
+      id: '/dashboard-professor/turmas/$id'
+      path: '/$id'
+      fullPath: '/dashboard-professor/turmas/$id'
+      preLoaderRoute: typeof DashboardProfessorTurmasIdRouteImport
+      parentRoute: typeof DashboardProfessorTurmasRoute
+    }
+    '/dashboard-professor/simulados/$id': {
+      id: '/dashboard-professor/simulados/$id'
+      path: '/$id'
+      fullPath: '/dashboard-professor/simulados/$id'
+      preLoaderRoute: typeof DashboardProfessorSimuladosIdRouteImport
+      parentRoute: typeof DashboardProfessorSimuladosRoute
+    }
+    '/dashboard-professor/redacoes/$id': {
+      id: '/dashboard-professor/redacoes/$id'
+      path: '/$id'
+      fullPath: '/dashboard-professor/redacoes/$id'
+      preLoaderRoute: typeof DashboardProfessorRedacoesIdRouteImport
+      parentRoute: typeof DashboardProfessorRedacoesRoute
+    }
+    '/dashboard-professor/cursos/$id': {
+      id: '/dashboard-professor/cursos/$id'
+      path: '/$id'
+      fullPath: '/dashboard-professor/cursos/$id'
+      preLoaderRoute: typeof DashboardProfessorCursosIdRouteImport
+      parentRoute: typeof DashboardProfessorCursosRoute
+    }
+    '/dashboard-professor/aula/$lessonId': {
+      id: '/dashboard-professor/aula/$lessonId'
+      path: '/aula/$lessonId'
+      fullPath: '/dashboard-professor/aula/$lessonId'
+      preLoaderRoute: typeof DashboardProfessorAulaLessonIdRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/alunos/$id': {
+      id: '/dashboard-professor/alunos/$id'
+      path: '/$id'
+      fullPath: '/dashboard-professor/alunos/$id'
+      preLoaderRoute: typeof DashboardProfessorAlunosIdRouteImport
+      parentRoute: typeof DashboardProfessorAlunosRoute
+    }
+    '/comunidade/g/$slug': {
+      id: '/comunidade/g/$slug'
+      path: '/g/$slug'
+      fullPath: '/comunidade/g/$slug'
+      preLoaderRoute: typeof ComunidadeGSlugRouteImport
+      parentRoute: typeof ComunidadeRoute
+    }
+    '/api/admin/ensure-seed': {
+      id: '/api/admin/ensure-seed'
+      path: '/api/admin/ensure-seed'
+      fullPath: '/api/admin/ensure-seed'
+      preLoaderRoute: typeof ApiAdminEnsureSeedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/alertas/$alertId': {
@@ -2636,67 +2678,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAlertasAlertIdRouteImport
       parentRoute: typeof AdminAlertasRoute
     }
-    '/api/admin/ensure-seed': {
-      id: '/api/admin/ensure-seed'
-      path: '/api/admin/ensure-seed'
-      fullPath: '/api/admin/ensure-seed'
-      preLoaderRoute: typeof ApiAdminEnsureSeedRouteImport
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/comunidade/g/$slug': {
-      id: '/comunidade/g/$slug'
-      path: '/g/$slug'
-      fullPath: '/comunidade/g/$slug'
-      preLoaderRoute: typeof ComunidadeGSlugRouteImport
-      parentRoute: typeof ComunidadeRoute
-    }
-    '/dashboard-professor/alunos/$id': {
-      id: '/dashboard-professor/alunos/$id'
-      path: '/$id'
-      fullPath: '/dashboard-professor/alunos/$id'
-      preLoaderRoute: typeof DashboardProfessorAlunosIdRouteImport
-      parentRoute: typeof DashboardProfessorAlunosRoute
-    }
-    '/dashboard-professor/aula/$lessonId': {
-      id: '/dashboard-professor/aula/$lessonId'
-      path: '/aula/$lessonId'
-      fullPath: '/dashboard-professor/aula/$lessonId'
-      preLoaderRoute: typeof DashboardProfessorAulaLessonIdRouteImport
-      parentRoute: typeof DashboardProfessorRoute
-    }
-    '/dashboard-professor/cursos/$id': {
-      id: '/dashboard-professor/cursos/$id'
-      path: '/$id'
-      fullPath: '/dashboard-professor/cursos/$id'
-      preLoaderRoute: typeof DashboardProfessorCursosIdRouteImport
-      parentRoute: typeof DashboardProfessorCursosRoute
-    }
-    '/dashboard-professor/redacoes/$id': {
-      id: '/dashboard-professor/redacoes/$id'
-      path: '/$id'
-      fullPath: '/dashboard-professor/redacoes/$id'
-      preLoaderRoute: typeof DashboardProfessorRedacoesIdRouteImport
-      parentRoute: typeof DashboardProfessorRedacoesRoute
-    }
-    '/dashboard-professor/simulados/$id': {
-      id: '/dashboard-professor/simulados/$id'
-      path: '/$id'
-      fullPath: '/dashboard-professor/simulados/$id'
-      preLoaderRoute: typeof DashboardProfessorSimuladosIdRouteImport
-      parentRoute: typeof DashboardProfessorSimuladosRoute
-    }
-    '/dashboard-professor/turmas/$id': {
-      id: '/dashboard-professor/turmas/$id'
-      path: '/$id'
-      fullPath: '/dashboard-professor/turmas/$id'
-      preLoaderRoute: typeof DashboardProfessorTurmasIdRouteImport
-      parentRoute: typeof DashboardProfessorTurmasRoute
-    }
-    '/api/public/hooks/premium-alerts': {
-      id: '/api/public/hooks/premium-alerts'
-      path: '/api/public/hooks/premium-alerts'
-      fullPath: '/api/public/hooks/premium-alerts'
-      preLoaderRoute: typeof ApiPublicHooksPremiumAlertsRouteImport
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/payments/webhook': {
@@ -2704,6 +2697,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/payments/webhook'
       fullPath: '/api/public/payments/webhook'
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hooks/premium-alerts': {
+      id: '/api/public/hooks/premium-alerts'
+      path: '/api/public/hooks/premium-alerts'
+      fullPath: '/api/public/hooks/premium-alerts'
+      preLoaderRoute: typeof ApiPublicHooksPremiumAlertsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
