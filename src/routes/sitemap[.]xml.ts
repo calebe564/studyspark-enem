@@ -25,11 +25,19 @@ const entries: SitemapEntry[] = [
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
+        let base = BASE_URL;
+        try {
+          const origin = new URL(request.url).origin;
+          if (origin.startsWith("https://")) base = origin;
+        } catch {
+          base = BASE_URL;
+        }
+
         const urls = entries.map((e) =>
           [
             `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
+            `    <loc>${base}${e.path}</loc>`,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,
