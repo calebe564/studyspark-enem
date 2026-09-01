@@ -78,6 +78,10 @@ export const Route = createRootRoute({
         name: "google-site-verification",
         content: "kCHWi2L5YiooQe5_Ri1-tYNeb9XB32D--85uCBA9Aa8",
       },
+      {
+        name: "google-site-verification",
+        content: "1w-CxbyIIxc9gU4Rmo1TvMGvcvFEIo9czhsBbJkssuo",
+      },
       { property: "og:title", content: "PROVAZ - Estude com estratégia. Evolua. Passe. (ENEM)" },
       {
         property: "og:description",
