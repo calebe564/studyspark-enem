@@ -38,18 +38,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
 import { useRoles } from "@/hooks/useRoles";
 import { NotificationBell } from "@/components/NotificationBell";
@@ -79,12 +69,12 @@ const primaryItems: MoreItem[] = [
 
 // Badge palette unificada (gamificada)
 const BADGE = {
-  new: "from-primary to-fuchsia-500 text-white",         // novidade
-  pro: "from-amber-500 to-orange-500 text-white",        // premium / XP
-  hot: "from-rose-600 to-orange-500 text-white",         // urgência / live
-  zen: "from-indigo-500 to-purple-600 text-white",       // foco / mente
-  star: "from-amber-400 to-yellow-500 text-black",       // conquista
-  auto: "from-sky-500 to-fuchsia-500 text-white",        // automação
+  new: "from-primary to-fuchsia-500 text-white", // novidade
+  pro: "from-amber-500 to-orange-500 text-white", // premium / XP
+  hot: "from-rose-600 to-orange-500 text-white", // urgência / live
+  zen: "from-indigo-500 to-purple-600 text-white", // foco / mente
+  star: "from-amber-400 to-yellow-500 text-black", // conquista
+  auto: "from-sky-500 to-fuchsia-500 text-white", // automação
 } as const;
 
 type ToolCategory = {
@@ -100,7 +90,12 @@ const toolCategories: ToolCategory[] = [
     items: [
       { to: "/performance", label: "Performance", icon: TrendingUp },
       { to: "/foco", label: "Foco", icon: Brain, badge: { text: "ZEN", className: BADGE.zen } },
-      { to: "/sprint-enem", label: "Sprint", icon: Rocket, badge: { text: "30D", className: BADGE.hot } },
+      {
+        to: "/sprint-enem",
+        label: "Sprint",
+        icon: Rocket,
+        badge: { text: "30D", className: BADGE.hot },
+      },
       { to: "/revisoes", label: "Revisões", icon: RotateCcw },
       { to: "/diagnostico", label: "Diagnóstico", icon: Stethoscope },
     ],
@@ -110,7 +105,12 @@ const toolCategories: ToolCategory[] = [
     label: "PRÁTICA",
     items: [
       { to: "/ia", label: "IA", icon: Sparkles, badge: { text: "NEW", className: BADGE.new } },
-      { to: "/redacao", label: "Redação", icon: PenSquare, badge: { text: "PRO", className: BADGE.pro } },
+      {
+        to: "/redacao",
+        label: "Redação",
+        icon: PenSquare,
+        badge: { text: "PRO", className: BADGE.pro },
+      },
       { to: "/simulados", label: "Simulados", icon: ClipboardList },
     ],
   },
@@ -120,7 +120,12 @@ const toolCategories: ToolCategory[] = [
     items: [
       { to: "/ranking", label: "Ranking", icon: Trophy },
       { to: "/conquistas", label: "Conquistas", icon: Award },
-      { to: "/certificados", label: "Certificados", icon: BadgeCheck, badge: { text: "★", className: BADGE.star } },
+      {
+        to: "/certificados",
+        label: "Certificados",
+        icon: BadgeCheck,
+        badge: { text: "★", className: BADGE.star },
+      },
       { to: "/metas", label: "Metas", icon: Target },
       { to: "/roadmap", label: "Roadmap", icon: Map },
     ],
@@ -129,10 +134,20 @@ const toolCategories: ToolCategory[] = [
     key: "extras",
     label: "EXTRAS",
     items: [
-      { to: "/marketplace", label: "Marketplace", icon: ShoppingBag, badge: { text: "NEW", className: BADGE.new } },
-      { to: "/recompensas", label: "Loja", icon: Store, badge: { text: "XP", className: BADGE.pro } },
+      {
+        to: "/marketplace",
+        label: "Marketplace",
+        icon: ShoppingBag,
+        badge: { text: "NEW", className: BADGE.new },
+      },
+      {
+        to: "/recompensas",
+        label: "Loja",
+        icon: Store,
+        badge: { text: "XP", className: BADGE.pro },
+      },
       { to: "/comunidade", label: "Comunidade", icon: Users },
-      
+
       { to: "/marca", label: "Marca", icon: Palette, badge: { text: "NA", className: BADGE.new } },
     ],
   },
@@ -144,7 +159,10 @@ function highlightMatch(text: string, query: string) {
   const term = query.trim();
   if (!term) return text;
   const norm = (s: string) =>
-    s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    s
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
   const haystack = norm(text);
   const needle = norm(term);
   const idx = haystack.indexOf(needle);
@@ -156,9 +174,7 @@ function highlightMatch(text: string, query: string) {
   return (
     <>
       {before}
-      <mark className="bg-primary/25 text-primary font-semibold rounded px-0.5">
-        {match}
-      </mark>
+      <mark className="bg-primary/25 text-primary font-semibold rounded px-0.5">{match}</mark>
       {after}
     </>
   );
@@ -173,9 +189,7 @@ function ToolGridItem({
   onClick: () => void;
   query?: string;
 }) {
-  const ariaLabel = item.badge
-    ? `${item.label} (${item.badge.text})`
-    : item.label;
+  const ariaLabel = item.badge ? `${item.label} (${item.badge.text})` : item.label;
   return (
     <Link
       to={item.to}
@@ -220,16 +234,16 @@ function handleToolGridKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
   const keys = ["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Home", "End"];
   if (!keys.includes(e.key)) return;
   const container = e.currentTarget;
-  const items = Array.from(
-    container.querySelectorAll<HTMLAnchorElement>("[data-tool-item]")
-  );
+  const items = Array.from(container.querySelectorAll<HTMLAnchorElement>("[data-tool-item]"));
   if (items.length === 0) return;
   const active = document.activeElement as HTMLElement | null;
   const idx = active ? items.indexOf(active as HTMLAnchorElement) : -1;
   e.preventDefault();
   let next = idx;
-  if (e.key === "ArrowDown" || e.key === "ArrowRight") next = idx < 0 ? 0 : (idx + 1) % items.length;
-  else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = idx <= 0 ? items.length - 1 : idx - 1;
+  if (e.key === "ArrowDown" || e.key === "ArrowRight")
+    next = idx < 0 ? 0 : (idx + 1) % items.length;
+  else if (e.key === "ArrowUp" || e.key === "ArrowLeft")
+    next = idx <= 0 ? items.length - 1 : idx - 1;
   else if (e.key === "Home") next = 0;
   else if (e.key === "End") next = items.length - 1;
   items[next]?.focus();
@@ -314,7 +328,10 @@ export function Navbar() {
   const close = () => setMobileSheetOpen(false);
 
   const norm = (s: string) =>
-    s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    s
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
 
   const filterCats = (q: string) => {
     const term = norm(q.trim());
@@ -326,7 +343,7 @@ export function Navbar() {
           (i) =>
             norm(i.label).includes(term) ||
             norm(i.to).includes(term) ||
-            (i.badge ? norm(i.badge.text).includes(term) : false)
+            (i.badge ? norm(i.badge.text).includes(term) : false),
         ),
       }))
       .filter((c) => c.items.length > 0);
@@ -345,8 +362,15 @@ export function Navbar() {
   };
 
   return (
-    <header role="banner" className="sticky top-0 z-50 backdrop-blur-lg bg-background/70 border-b border-border/50">
-      <nav id="site-nav" aria-label="Navegação principal" className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 md:gap-4">
+    <header
+      role="banner"
+      className="sticky top-0 z-50 backdrop-blur-lg bg-background/70 border-b border-border/50"
+    >
+      <nav
+        id="site-nav"
+        aria-label="Navegação principal"
+        className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 md:gap-4"
+      >
         <div className="flex items-center gap-2 shrink-0 min-w-0">
           {user && isOnTool && (
             <button
@@ -364,12 +388,37 @@ export function Navbar() {
         {/* Desktop primary nav */}
         {user && (
           <div className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium shrink-0">
-            <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
-            <Link to="/aula" className="hover:text-primary transition-colors">Aula</Link>
-            <Link to="/eventos" className="hover:text-primary transition-colors flex items-center gap-1">
-              Eventos
-              <span className="text-[9px] font-bold bg-rose-500 text-white px-1.5 py-0.5 rounded-full">LIVE</span>
+            <Link to="/dashboard" className="hover:text-primary transition-colors">
+              Dashboard
             </Link>
+            <Link to="/aula" className="hover:text-primary transition-colors">
+              Aula
+            </Link>
+            <Link
+              to="/eventos"
+              className="hover:text-primary transition-colors flex items-center gap-1"
+            >
+              Eventos
+              <span className="text-[9px] font-bold bg-rose-500 text-white px-1.5 py-0.5 rounded-full">
+                LIVE
+              </span>
+            </Link>
+          </div>
+        )}
+        {!user && (
+          <div className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium shrink-0">
+            <a href="/#recursos" className="hover:text-primary transition-colors">
+              Recursos
+            </a>
+            <Link to="/pricing" className="hover:text-primary transition-colors">
+              Planos
+            </Link>
+            <a href="/#como-funciona" className="hover:text-primary transition-colors">
+              Como funciona
+            </a>
+            <a href="/#depoimentos" className="hover:text-primary transition-colors">
+              Depoimentos
+            </a>
           </div>
         )}
 
@@ -408,7 +457,10 @@ export function Navbar() {
                 className="w-[420px] p-3 max-h-[70vh] overflow-y-auto"
               >
                 <div className="px-2 pb-2 mb-2 border-b border-border/50">
-                  <div id="tools-popover-title" className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground">
+                  <div
+                    id="tools-popover-title"
+                    className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground"
+                  >
                     FERRAMENTAS
                   </div>
                   <div className="text-xs text-muted-foreground/70 mt-0.5">
@@ -416,7 +468,10 @@ export function Navbar() {
                   </div>
                 </div>
                 <div className="relative mb-3 px-1">
-                  <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                  <Search
+                    aria-hidden="true"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground"
+                  />
                   <input
                     ref={toolsSearchRef}
                     type="text"
@@ -436,9 +491,7 @@ export function Navbar() {
                     className="mb-3 rounded-lg border border-border/50 bg-muted/30 overflow-hidden"
                   >
                     {desktopCats.flatMap((c) => c.items).slice(0, 5).length === 0 ? (
-                      <div className="text-xs text-muted-foreground px-3 py-2">
-                        Sem sugestões
-                      </div>
+                      <div className="text-xs text-muted-foreground px-3 py-2">Sem sugestões</div>
                     ) : (
                       desktopCats
                         .flatMap((c) => c.items)
@@ -455,9 +508,14 @@ export function Navbar() {
                             className="flex items-center gap-2 px-3 py-2 text-xs hover:bg-muted focus-visible:bg-muted focus-visible:outline-none transition-colors"
                           >
                             <item.icon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                            <span className="flex-1 truncate">{highlightMatch(item.label, toolQuery)}</span>
+                            <span className="flex-1 truncate">
+                              {highlightMatch(item.label, toolQuery)}
+                            </span>
                             {item.badge && (
-                              <span aria-hidden="true" className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}>
+                              <span
+                                aria-hidden="true"
+                                className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}
+                              >
                                 {item.badge.text}
                               </span>
                             )}
@@ -474,7 +532,11 @@ export function Navbar() {
                   role="presentation"
                 >
                   {desktopCats.length === 0 ? (
-                    <div role="status" aria-live="polite" className="text-center text-xs text-muted-foreground py-6">
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className="text-center text-xs text-muted-foreground py-6"
+                    >
                       Nenhuma ferramenta encontrada para "{toolQuery}"
                     </div>
                   ) : (
@@ -514,7 +576,10 @@ export function Navbar() {
               <div className="hidden md:block">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all shadow-glow" aria-label="Conta">
+                    <button
+                      className="rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all shadow-glow"
+                      aria-label="Conta"
+                    >
                       <Avatar className="h-9 w-9">
                         <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email ?? ""} />
                         <AvatarFallback className="bg-gradient-cta text-white text-sm font-semibold">
@@ -527,22 +592,32 @@ export function Navbar() {
                     <DropdownMenuLabel className="truncate">
                       {user.email}
                       {isSuperAdmin && (
-                        <span className="ml-2 text-[9px] font-bold uppercase tracking-wider text-[#c9a96e]">Super</span>
+                        <span className="ml-2 text-[9px] font-bold uppercase tracking-wider text-[#c9a96e]">
+                          Super
+                        </span>
                       )}
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
-                      <Link to="/perfil" className="cursor-pointer"><User className="w-4 h-4 mr-2" /> Meu Perfil</Link>
+                      <Link to="/perfil" className="cursor-pointer">
+                        <User className="w-4 h-4 mr-2" /> Meu Perfil
+                      </Link>
                     </DropdownMenuItem>
                     {isAdmin && (
                       <DropdownMenuItem asChild>
-                        <Link to="/admin" className="cursor-pointer text-[#c9a96e] focus:text-[#c9a96e]">
+                        <Link
+                          to="/admin"
+                          className="cursor-pointer text-[#c9a96e] focus:text-[#c9a96e]"
+                        >
                           <ShieldCheck className="w-4 h-4 mr-2" /> Painel Admin
                         </Link>
                       </DropdownMenuItem>
                     )}
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={() => signOut()} className="cursor-pointer text-destructive focus:text-destructive">
+                    <DropdownMenuItem
+                      onClick={() => signOut()}
+                      className="cursor-pointer text-destructive focus:text-destructive"
+                    >
                       <LogOut className="w-4 h-4 mr-2" /> Sair
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -604,7 +679,10 @@ export function Navbar() {
                   </SheetHeader>
 
                   <div className="flex-1 overflow-y-auto p-3">
-                    <div id="mobile-primary-title" className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
+                    <div
+                      id="mobile-primary-title"
+                      className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2"
+                    >
                       PRINCIPAL
                     </div>
                     <div
@@ -618,11 +696,17 @@ export function Navbar() {
                       ))}
                     </div>
 
-                    <div id="mobile-tools-title" className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
+                    <div
+                      id="mobile-tools-title"
+                      className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2"
+                    >
                       FERRAMENTAS
                     </div>
                     <div className="relative mb-3 px-1">
-                      <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                      <Search
+                        aria-hidden="true"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground"
+                      />
                       <input
                         type="text"
                         value={mobileToolQuery}
@@ -658,10 +742,18 @@ export function Navbar() {
                                 }}
                                 className="flex items-center gap-2 px-3 py-2 text-xs hover:bg-muted focus-visible:bg-muted focus-visible:outline-none transition-colors"
                               >
-                                <item.icon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                                <span className="flex-1 truncate">{highlightMatch(item.label, mobileToolQuery)}</span>
+                                <item.icon
+                                  className="w-3.5 h-3.5 text-primary"
+                                  aria-hidden="true"
+                                />
+                                <span className="flex-1 truncate">
+                                  {highlightMatch(item.label, mobileToolQuery)}
+                                </span>
                                 {item.badge && (
-                                  <span aria-hidden="true" className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}>
+                                  <span
+                                    aria-hidden="true"
+                                    className={`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full ${item.badge.className}`}
+                                  >
                                     {item.badge.text}
                                   </span>
                                 )}
@@ -678,7 +770,11 @@ export function Navbar() {
                       className="space-y-3"
                     >
                       {mobileCats.length === 0 ? (
-                        <div role="status" aria-live="polite" className="text-center text-xs text-muted-foreground py-6">
+                        <div
+                          role="status"
+                          aria-live="polite"
+                          className="text-center text-xs text-muted-foreground py-6"
+                        >
                           Nada encontrado para "{mobileToolQuery}"
                         </div>
                       ) : (
@@ -710,7 +806,10 @@ export function Navbar() {
                     <Button
                       variant="outline"
                       className="w-full"
-                      onClick={() => { signOut(); close(); }}
+                      onClick={() => {
+                        signOut();
+                        close();
+                      }}
                     >
                       <LogOut className="w-4 h-4 mr-2" /> Sair
                     </Button>
@@ -720,7 +819,11 @@ export function Navbar() {
             </>
           ) : (
             <>
-              <Button size="sm" className="bg-gradient-cta shadow-glow hover:opacity-90 shrink-0" asChild>
+              <Button
+                size="sm"
+                className="bg-gradient-cta shadow-glow hover:opacity-90 shrink-0"
+                asChild
+              >
                 <Link to="/auth">Login</Link>
               </Button>
             </>

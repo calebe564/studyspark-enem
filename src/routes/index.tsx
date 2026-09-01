@@ -607,7 +607,11 @@ function Solution() {
     },
   ];
   return (
-    <section data-track-section="solution" className="bg-gradient-card py-12 md:py-20">
+    <section
+      id="como-funciona"
+      data-track-section="solution"
+      className="bg-gradient-card py-12 md:py-20 scroll-mt-20"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
@@ -691,16 +695,20 @@ function Benefits() {
   ];
   return (
     <section
+      id="recursos"
       data-track-section="benefits"
-      className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20"
+      className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20 scroll-mt-20"
     >
       <div className="text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success/10 text-success text-xs font-semibold mb-4">
           O QUE VOCÊ GANHA
         </div>
-        <h2 className="text-2xl sm:text-4xl font-bold">
-          Tudo pensado pra <span className="text-gradient">você passar</span>
+        <h2 className="font-marketing uppercase italic text-3xl sm:text-4xl leading-tight">
+          Feito para quem <span className="text-primary">quer mais</span>
         </h2>
+        <p className="text-muted-foreground mt-3">
+          Tudo pensado pra você passar - sem enrolação, sem achismo.
+        </p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {items.map((it) => (
@@ -752,7 +760,11 @@ function SocialProof() {
     },
   ];
   return (
-    <section data-track-section="social_proof" className="bg-gradient-card py-12 md:py-20">
+    <section
+      id="depoimentos"
+      data-track-section="social_proof"
+      className="bg-gradient-card py-12 md:py-20 scroll-mt-20"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
