@@ -2,20 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-// Server-controlled XP amounts per source. Clients cannot choose XP values;
-// they only declare which kind of activity occurred. This prevents XP
-// self-inflation via crafted offline-sync payloads.
-const XP_BY_SOURCE = {
-  mission: 100,
-  streak: 50,
-  simulado: 150,
-  challenge: 120,
-  study: 30,
-  cronograma: 40,
-  offline: 20,
-} as const;
-type AllowedXpSource = keyof typeof XP_BY_SOURCE;
-const ALLOWED_XP_SOURCES = Object.keys(XP_BY_SOURCE) as readonly AllowedXpSource[];
+// Os valores de XP e as travas anti-fraude vivem em `xp-award.server.ts`
+// (referência única por evento + teto diário por fonte).
+
 
 const OpSchema = z.object({
   client_op_id: z.string().uuid(),
