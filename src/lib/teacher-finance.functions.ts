@@ -117,7 +117,7 @@ export const getTeacherFinance = createServerFn({ method: "GET" })
   });
 
 export const requestPayout = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: { amount_cents: number; method?: string; notes?: string }) =>
     z
       .object({
@@ -128,8 +128,34 @@ export const requestPayout = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ context, data }) => {
-    const { error } = await context.supabase.from("teacher_payouts").insert({
-      teacher_id: context.userId,
+    const { supabase, userId } = context;
+
+    // Recalcula o saldo disponível no servidor: nunca confiar no valor
+    // enviado pelo cliente. Saldo = receita líquida paga - saques pagos
+    // - saques pendentes/em processamento.
+    const [{ data: sales, error: sErr }, { data: payouts, error: pErr }] = await Promise.all([
+      supabase.from("teacher_sales").select("net_cents,status").eq("teacher_id", userId),
+      supabase.from("teacher_payouts").select("amount_cents,status").eq("teacher_id", userId),
+    ]);
+    if (sErr) throw sErr;
+    if (pErr) throw pErr;
+
+    const totalRevenueCents = (sales ?? [])
+      .filter((s) => s.status === "paid")
+      .reduce((sum, s) => sum + ((s.net_cents as number) ?? 0), 0);
+    const rows = (payouts ?? []) as { amount_cents: number; status: string }[];
+    const paidOutCents = rows.filter((p) => p.status === "paid").reduce((s, p) => s + p.amount_cents, 0);
+    const pendingPayoutCents = rows
+      .filter((p) => p.status === "requested" || p.status === "processing")
+      .reduce((s, p) => s + p.amount_cents, 0);
+    const availableCents = Math.max(0, totalRevenueCents - paidOutCents - pendingPayoutCents);
+
+    if (data.amount_cents > availableCents) {
+      throw new Response("Valor solicitado maior que o saldo disponível.", { status: 400 });
+    }
+
+    const { error } = await supabase.from("teacher_payouts").insert({
+      teacher_id: userId,
       amount_cents: data.amount_cents,
       method: data.method ?? "pix",
       notes: data.notes ?? null,
@@ -137,3 +163,4 @@ export const requestPayout = createServerFn({ method: "POST" })
     if (error) throw error;
     return { ok: true };
   });
+
