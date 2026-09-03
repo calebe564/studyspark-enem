@@ -1,0 +1,181 @@
+import { useState, type ReactNode } from "react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import {
+  Home,
+  BookOpen,
+  FileText,
+  PenLine,
+  ListChecks,
+  LineChart,
+  Users,
+  Radio,
+  Menu,
+  X,
+  LogOut,
+  Bell,
+  Flame,
+} from "lucide-react";
+import { Logo } from "@/components/Logo";
+import { useAuth } from "@/hooks/useAuth";
+import { useStudyPlan } from "@/hooks/useStudyPlan";
+import { useSubscription } from "@/hooks/useSubscription";
+import { supabase } from "@/integrations/supabase/client";
+
+/**
+ * StudentLayout - shell com menu lateral para a área do aluno, no estilo
+ * pedido pelo usuário (referência de dashboard com sidebar). Usado hoje
+ * apenas em /dashboard; as demais páginas do aluno continuam com a Navbar
+ * horizontal - nada foi removido, só a tela inicial ganhou esse formato.
+ */
+
+type NavItem = { to: string; label: string; icon: typeof Home; exact?: boolean };
+
+const NAV: NavItem[] = [
+  { to: "/dashboard", label: "Início", icon: Home, exact: true },
+  { to: "/revisoes", label: "Trilhas de Estudo", icon: BookOpen },
+  { to: "/simulados", label: "Simulados", icon: FileText },
+  { to: "/redacao", label: "Redações", icon: PenLine },
+  { to: "/missoes", label: "Missões", icon: ListChecks },
+  { to: "/performance", label: "Desempenho", icon: LineChart },
+  { to: "/comunidade", label: "Comunidade", icon: Users },
+  { to: "/lives", label: "Aulas ao vivo", icon: Radio },
+];
+
+export function StudentSidebarLayout({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  const { plan } = useStudyPlan();
+  const { isPremium } = useSubscription();
+  const navigate = useNavigate();
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const displayName = (
+    user?.user_metadata?.display_name ||
+    user?.email?.split("@")[0] ||
+    "Estudante"
+  )
+    .trim()
+    .split(/\s+/)[0];
+
+  const sidebarContent = (
+    <>
+      <div className="px-5 py-5 border-b flex items-center justify-between gap-2.5">
+        <Logo iconSize={34} />
+        <button
+          onClick={() => setSidebarOpen(false)}
+          className="lg:hidden text-muted-foreground hover:text-foreground p-1.5 rounded-md hover:bg-muted"
+          aria-label="Fechar menu"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5">
+        {NAV.map((item) => {
+          const active = item.exact ? path === item.to : path.startsWith(item.to);
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.to}
+              to={item.to as never}
+              onClick={() => setSidebarOpen(false)}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
+                active
+                  ? "bg-primary/10 text-primary font-semibold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
+              }`}
+            >
+              <Icon className="w-4 h-4 shrink-0" />
+              <span className="truncate">{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      {!isPremium && (
+        <div className="mx-3 mb-3 rounded-xl bg-gradient-cta text-white p-4">
+          <p className="font-semibold text-sm">Plano Premium</p>
+          <p className="text-xs opacity-90 mt-1">Aproveite todos os recursos exclusivos.</p>
+          <Link
+            to="/pricing"
+            className="mt-3 inline-flex items-center justify-center w-full rounded-lg bg-white/15 hover:bg-white/25 transition-colors text-sm font-medium py-2"
+          >
+            Ver planos
+          </Link>
+        </div>
+      )}
+
+      <div className="p-3 border-t">
+        <button
+          onClick={async () => {
+            await supabase.auth.signOut();
+            navigate({ to: "/auth" });
+          }}
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-muted"
+        >
+          <LogOut className="w-4 h-4" /> Sair
+        </button>
+      </div>
+    </>
+  );
+
+  return (
+    <div className="min-h-screen bg-muted/20 flex">
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        className={`w-72 max-w-[85vw] shrink-0 border-r bg-card flex flex-col
+          fixed inset-y-0 left-0 z-50 transition-transform duration-200 ease-out
+          lg:static lg:z-auto lg:w-64 lg:translate-x-0
+          ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
+      >
+        {sidebarContent}
+      </aside>
+
+      <div className="flex-1 min-w-0 flex flex-col">
+        <header className="h-16 border-b bg-card/80 backdrop-blur px-3 sm:px-6 flex items-center justify-between gap-3">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="lg:hidden text-muted-foreground hover:text-foreground p-1.5 rounded-md hover:bg-muted shrink-0"
+            aria-label="Abrir menu"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+          <div />
+          <div className="flex items-center gap-3 sm:gap-5">
+            {plan && (
+              <div className="hidden sm:flex items-center gap-1.5 text-sm font-medium">
+                <Flame className="w-4 h-4 text-orange-500" />
+                {plan.streak} dia{plan.streak === 1 ? "" : "s"} de sequência
+              </div>
+            )}
+            <button
+              className="relative text-muted-foreground hover:text-foreground p-1.5 rounded-md hover:bg-muted"
+              aria-label="Notificações"
+            >
+              <Bell className="w-5 h-5" />
+            </button>
+            <Link to="/perfil" className="flex items-center gap-2">
+              <div className="w-9 h-9 rounded-full bg-gradient-cta flex items-center justify-center text-white text-sm font-semibold shrink-0">
+                {displayName[0]?.toUpperCase()}
+              </div>
+              <div className="hidden sm:block text-left leading-tight">
+                <div className="text-sm font-semibold">{displayName}</div>
+                <div className="text-xs text-muted-foreground">
+                  {isPremium ? "Aluno Premium" : "Plano Free"}
+                </div>
+              </div>
+            </Link>
+          </div>
+        </header>
+        <main className="flex-1 overflow-y-auto">{children}</main>
+      </div>
+    </div>
+  );
+}
