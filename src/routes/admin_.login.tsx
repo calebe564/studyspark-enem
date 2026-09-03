@@ -170,7 +170,7 @@ function AdminLogin() {
               {locked && (
                 <div className="flex items-center gap-2 text-xs px-3 py-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-200">
                   <KeyRound className="w-3.5 h-3.5" />
-                  Conta temporariamente bloqueada. Tente novamente em {Math.floor(remaining / 60)}m {remaining % 60}s.
+                  Muitas tentativas de acesso. Aguarde alguns minutos antes de tentar novamente.
                 </div>
               )}
 
