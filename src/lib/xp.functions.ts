@@ -5,42 +5,38 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 const AREA = z.enum(["matematica", "linguagens", "humanas", "natureza"]);
 const SOURCE = z.enum(["mission", "streak", "simulado", "challenge", "study"]);
 
-/**
- * Server-controlled XP amounts. Clients can no longer choose how much XP
- * to award - they only declare the source, and the server looks up the
- * canonical amount. This prevents XP self-inflation via direct server-fn calls.
- */
-const XP_BY_SOURCE: Record<z.infer<typeof SOURCE>, number> = {
-  mission: 100,
-  streak: 50,
-  simulado: 150,
-  challenge: 120,
-  study: 30,
-};
-
 const AwardInput = z.object({
   source: SOURCE,
   area: AREA.optional(),
+  /** Identificador do evento real concluído (missão do dia, tentativa, etc.). */
+  ref: z.string().trim().max(120).optional(),
   metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
+/**
+ * XP é sempre calculado no servidor e amarrado a uma referência única,
+ * com teto diário por fonte — impede inflar ranking chamando a função
+ * diretamente em loop.
+ */
 export const awardXp = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => AwardInput.parse(input))
   .handler(async ({ data, context }) => {
-    const { userId } = context;
-    const xp = XP_BY_SOURCE[data.source];
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("xp_events").insert({
-      user_id: userId,
+    const { awardXpChecked } = await import("./xp-award.server");
+    const result = await awardXpChecked({
+      userId: context.userId,
       source: data.source,
       area: data.area ?? null,
-      xp,
-      metadata: (data.metadata ?? {}) as never,
+      ref: data.ref ?? null,
+      metadata: data.metadata,
     });
-    if (error) throw new Error(error.message);
-    return { ok: true, xp };
+    if (!result.ok) {
+      if (result.reason === "error") throw new Error("Não foi possível registrar o XP.");
+      return { ok: false as const, xp: 0, reason: result.reason };
+    }
+    return { ok: true as const, xp: result.xp };
   });
+
 
 export const getMyProgress = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])

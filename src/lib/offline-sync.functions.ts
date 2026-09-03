@@ -2,20 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-// Server-controlled XP amounts per source. Clients cannot choose XP values;
-// they only declare which kind of activity occurred. This prevents XP
-// self-inflation via crafted offline-sync payloads.
-const XP_BY_SOURCE = {
-  mission: 100,
-  streak: 50,
-  simulado: 150,
-  challenge: 120,
-  study: 30,
-  cronograma: 40,
-  offline: 20,
-} as const;
-type AllowedXpSource = keyof typeof XP_BY_SOURCE;
-const ALLOWED_XP_SOURCES = Object.keys(XP_BY_SOURCE) as readonly AllowedXpSource[];
+// Os valores de XP e as travas anti-fraude vivem em `xp-award.server.ts`
+// (referência única por evento + teto diário por fonte).
+
 
 const OpSchema = z.object({
   client_op_id: z.string().uuid(),
@@ -70,24 +59,29 @@ export const syncOfflineQueue = createServerFn({ method: "POST" })
         // 2. Aplica o efeito real conforme o tipo.
         switch (op.op_type) {
           case "xp_event": {
-            const payload = op.payload as { source?: string; area?: string; metadata?: unknown };
+            const payload = op.payload as { source?: string; area?: string; ref?: string; metadata?: unknown };
             const rawSource = String(payload.source ?? "offline");
-            if (!(ALLOWED_XP_SOURCES as readonly string[]).includes(rawSource)) {
+            const { XP_SOURCES, awardXpChecked } = await import("./xp-award.server");
+            if (!(XP_SOURCES as readonly string[]).includes(rawSource)) {
               results.push({ client_op_id: op.client_op_id, ok: false, reason: "invalid_source" });
               continue;
             }
-            const source = rawSource as AllowedXpSource;
-            const xp = XP_BY_SOURCE[source];
-            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-            await supabaseAdmin.from("xp_events").insert({
-              user_id: userId,
-              xp,
-              source,
+            // Mesma trava do caminho online: referência única + teto diário,
+            // então reenviar a fila com novos client_op_id não gera XP extra.
+            const awarded = await awardXpChecked({
+              userId,
+              source: rawSource as (typeof XP_SOURCES)[number],
               area: payload.area ? String(payload.area) : null,
-              metadata: (payload.metadata as never) ?? {},
+              ref: payload.ref ? String(payload.ref) : null,
+              metadata: (payload.metadata as Record<string, unknown>) ?? {},
             });
+            if (!awarded.ok) {
+              results.push({ client_op_id: op.client_op_id, ok: false, reason: awarded.reason });
+              continue;
+            }
             break;
           }
+
           case "task_complete": {
             const payload = op.payload as { task_id?: string; completed_at?: string };
             if (!payload.task_id) break;

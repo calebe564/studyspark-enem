@@ -18,6 +18,8 @@ function isNetworkError(err: unknown): boolean {
 interface AwardXpInput {
   source: string;
   xp: number;
+  /** Referência do evento real concluído (dedupe no servidor). */
+  ref?: string;
   area?: string | null;
   metadata?: Record<string, unknown>;
 }
