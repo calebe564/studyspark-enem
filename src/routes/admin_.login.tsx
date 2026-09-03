@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
-import { logAdminAccess } from "@/hooks/useAdmin";
+import { adminPasswordLogin } from "@/lib/admin-login.functions";
 import { ShieldCheck, Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle, KeyRound, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/admin_/login")({
@@ -14,44 +15,20 @@ export const Route = createFileRoute("/admin_/login")({
   }),
 });
 
-const LOCK_KEY = "bomestudo:admin:lockout";
-const MAX_ATTEMPTS = 5;
-const LOCK_MS = 5 * 60 * 1000; // 5 min
-
-interface Lockout { attempts: number; until?: number }
-
-function getLockout(): Lockout {
-  try {
-    const raw = localStorage.getItem(LOCK_KEY);
-    return raw ? JSON.parse(raw) : { attempts: 0 };
-  } catch { return { attempts: 0 }; }
-}
-function setLockout(l: Lockout) { localStorage.setItem(LOCK_KEY, JSON.stringify(l)); }
-
 function AdminLogin() {
   const navigate = useNavigate();
+  const login = useServerFn(adminPasswordLogin);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPwd, setShowPwd] = useState(false);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [mode, setMode] = useState<"login" | "reset">("login");
-  const [lock, setLock] = useState<Lockout>({ attempts: 0 });
-  const [now, setNow] = useState(Date.now());
-
-  useEffect(() => { setLock(getLockout()); }, []);
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
-
-  const locked = !!lock.until && lock.until > now;
-  const remaining = locked ? Math.ceil((lock.until! - now) / 1000) : 0;
+  const [locked, setLocked] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErr(null);
-    if (locked) return;
 
     setLoading(true);
 
@@ -65,33 +42,29 @@ function AdminLogin() {
       return;
     }
 
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    setLoading(false);
-
-    if (error || !data.user) {
-      const next = { attempts: lock.attempts + 1, until: lock.attempts + 1 >= MAX_ATTEMPTS ? Date.now() + LOCK_MS : undefined };
-      setLockout(next); setLock(next);
-      await logAdminAccess("admin_login_failed", "fail", { email, attempt: next.attempts });
-      setErr(error?.message ?? "Credenciais inválidas.");
-      return;
+    // A verificação de senha, o registro da tentativa e o bloqueio por
+    // força bruta acontecem no servidor (por e-mail e por IP).
+    try {
+      const result = await login({ data: { email, password } });
+      if (!result.ok) {
+        setLocked(!!result.locked);
+        setErr(result.error);
+        return;
+      }
+      setLocked(false);
+      const { error: sessErr } = await supabase.auth.setSession({
+        access_token: result.access_token,
+        refresh_token: result.refresh_token,
+      });
+      if (sessErr) { setErr(sessErr.message); return; }
+      navigate({ to: "/admin" });
+    } catch {
+      setErr("Não foi possível concluir o login. Tente novamente.");
+    } finally {
+      setLoading(false);
     }
-
-    // Verifica papel admin
-    const { data: roleRow } = await supabase
-      .from("user_roles").select("role")
-      .eq("user_id", data.user.id).eq("role", "admin").maybeSingle();
-
-    if (!roleRow) {
-      await supabase.auth.signOut();
-      await logAdminAccess("admin_login_denied", "fail", { email });
-      setErr("Esta conta não possui permissão administrativa.");
-      return;
-    }
-
-    setLockout({ attempts: 0 });
-    await logAdminAccess("admin_login_success", "success", { email });
-    navigate({ to: "/admin" });
   }
+
 
   return (
     <div className="min-h-screen bg-[#05060D] text-white relative overflow-hidden flex">
