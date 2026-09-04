@@ -138,7 +138,8 @@ export const listSchoolStudents = createServerFn({ method: "GET" })
       .limit(500);
     if (error) throw new Response(error.message, { status: 500 });
 
-    const students: SchoolStudentRow[] = (data ?? []).map((s) => ({
+    const students: SchoolStudentRow[] = // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (data ?? []).map((s: any) => ({
       id: s.id,
       fullName: s.full_name,
       email: s.email,
@@ -185,7 +186,8 @@ export const listSchoolClassrooms = createServerFn({ method: "GET" })
       countByClassroom.set(s.classroom_id, (countByClassroom.get(s.classroom_id) ?? 0) + 1);
     }
 
-    const result: SchoolClassroomRow[] = (classrooms ?? []).map((c) => ({
+    const result: SchoolClassroomRow[] = // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (classrooms ?? []).map((c: any) => ({
       id: c.id,
       name: c.name,
       grade: c.grade,
