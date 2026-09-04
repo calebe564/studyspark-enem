@@ -6,12 +6,11 @@ import { useTheme } from "@/hooks/useTheme";
 
 /**
  * PROVAZ - Marca oficial.
- * Mascote: Zuri (raposa laranja).
  *
  * Versões:
- * - provaz-icon.png       : ícone/avatar (P + Zuri em crop quadrado)
- * - provaz-logo-full.png  : logo completa oficial, usada no modo claro (P + Zuri + wordmark)
- * - provaz-logo-dark.png  : variação da logo para o modo escuro (fundo transparente)
+ * - provaz-icon.png       : ícone/avatar (tique roxo + triângulo laranja, quadrado)
+ * - provaz-logo-full.png  : logo completa oficial, usada no modo claro (ícone + wordmark PROVAZ PRO)
+ * - provaz-logo-dark.png  : variação da logo para o modo escuro (wordmark branco, fundo transparente)
  */
 
 const ICON_URL = provazIcon.url;
