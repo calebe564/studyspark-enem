@@ -710,18 +710,17 @@ function Benefits() {
           Tudo pensado pra você passar - sem enrolação, sem achismo.
         </p>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="max-w-3xl mx-auto divide-y divide-border">
         {items.map((it) => (
-          <Card
-            key={it.t}
-            className="p-6 hover:shadow-glow hover:-translate-y-1 transition-all border-2 border-transparent hover:border-primary/20"
-          >
-            <div className="w-12 h-12 rounded-xl bg-gradient-cta flex items-center justify-center mb-4 shadow-glow">
-              <it.icon className="w-6 h-6 text-white" />
+          <div key={it.t} className="flex items-start gap-4 py-6">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <it.icon className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-lg mb-1.5">{it.t}</h3>
-            <p className="text-sm text-muted-foreground">{it.d}</p>
-          </Card>
+            <div>
+              <h3 className="font-semibold text-base">{it.t}</h3>
+              <p className="text-sm text-muted-foreground mt-1">{it.d}</p>
+            </div>
+          </div>
         ))}
       </div>
       <div className="text-center mt-10">
