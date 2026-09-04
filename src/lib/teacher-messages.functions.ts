@@ -4,6 +4,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireTeacherRole } from "./teacher-guard.server";
+import { assertCanMessagePeer, assertThreadParticipant } from "./teacher-messages.server";
 
 export type ThreadPeerKind = "student" | "admin" | "support";
 
@@ -142,6 +144,7 @@ export const sendThreadMessage = createServerFn({ method: "POST" })
   )
   .handler(async ({ context, data }) => {
     const { supabase, userId } = context;
+    await assertThreadParticipant(supabase, data.threadId, userId);
     const { error } = await supabase.from("teacher_thread_messages").insert({
       thread_id: data.threadId,
       sender_id: userId,
