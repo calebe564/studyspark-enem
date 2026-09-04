@@ -10,9 +10,10 @@ import { toast } from "sonner";
 type Props = {
   email?: string;
   onSuccess?: () => void;
+  iconOnly?: boolean;
 };
 
-export function PasskeySignInButton({ email, onSuccess }: Props) {
+export function PasskeySignInButton({ email, onSuccess, iconOnly }: Props) {
   const [loading, setLoading] = useState(false);
   const begin = useServerFn(beginLoginPasskey);
   const finish = useServerFn(finishLoginPasskey);
@@ -43,6 +44,22 @@ export function PasskeySignInButton({ email, onSuccess }: Props) {
       setLoading(false);
     }
   };
+
+  if (iconOnly) {
+    return (
+      <Button
+        type="button"
+        variant="outline"
+        onClick={handle}
+        disabled={loading}
+        aria-label="Entrar com biometria / Passkey"
+        title="Entrar com biometria / Passkey"
+        className="w-full h-12 rounded-full"
+      >
+        <Fingerprint className="w-5 h-5" />
+      </Button>
+    );
+  }
 
   return (
     <Button
