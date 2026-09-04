@@ -72,6 +72,14 @@ function Students() {
 
   return (
     <div className="p-4 md:p-6 space-y-5">
+      <Link
+        to="/"
+        className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-emerald-300 transition-colors w-fit"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Voltar para a landing page
+      </Link>
+
       <header className="space-y-1">
         <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-emerald-300">
           <Users className="w-4 h-4" /> Ensino · CRM de Alunos
