@@ -382,7 +382,8 @@ function Hero() {
           </h1>
           <p className="text-sm sm:text-lg text-muted-foreground max-w-xl">
             Estudo inteligente, foco no que importa e acompanhamento real para você sair na frente e
-            descobrir em 5 minutos o que falta em <RotatingArea /> pra passar no ENEM.
+            descobrir em 5 minutos o que falta em <RotatingArea />
+            <span className="inline-block pl-1 pt-0.5">pra passar no ENEM.</span>
           </p>
 
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-start justify-center lg:justify-start gap-x-6 gap-y-3 text-xs sm:text-sm">
