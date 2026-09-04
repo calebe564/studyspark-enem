@@ -189,8 +189,8 @@
 .console-shell .text-white {
   color: var(--con-ink);
 }
-.console-shell [class*="bg-gradient-"],
-.console-shell [class*="bg-gradient-"] *,
+.console-shell [class*="bg-gradient-"]:not([class*="/1"]):not([class*="/2"]):not([class*="/5"]):not([class*="-100"]):not([class*="-50"]),
+.console-shell [class*="bg-gradient-"]:not([class*="/1"]):not([class*="/2"]):not([class*="/5"]):not([class*="-100"]):not([class*="-50"]) *,
 .console-shell [class*="bg-emerald-5"],
 .console-shell [class*="bg-emerald-6"],
 .console-shell [class*="bg-fuchsia-5"],
@@ -204,8 +204,8 @@
 .console-shell [class*="bg-primary"] {
   --con-ink: #ffffff;
 }
-.console-shell [class*="bg-gradient-"].text-white,
-.console-shell [class*="bg-gradient-"] .text-white,
+.console-shell [class*="bg-gradient-"]:not([class*="/1"]):not([class*="/2"]):not([class*="/5"]):not([class*="-100"]):not([class*="-50"]).text-white,
+.console-shell [class*="bg-gradient-"]:not([class*="/1"]):not([class*="/2"]):not([class*="/5"]):not([class*="-100"]):not([class*="-50"]) .text-white,
 .console-shell [class*="bg-primary"].text-white,
 .console-shell [class*="bg-primary"] .text-white {
   color: #ffffff;

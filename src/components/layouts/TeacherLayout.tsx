@@ -209,7 +209,7 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
         <header className="console-topbar h-16 sticky top-0 z-30 px-4 sm:px-6 flex items-center gap-3">
           <button
             onClick={() => setMobileOpen(true)}
-            className="md:hidden console-icon-btn"
+            className="md:!hidden console-icon-btn"
             aria-label="Abrir menu"
           >
             <Menu className="w-5 h-5" />

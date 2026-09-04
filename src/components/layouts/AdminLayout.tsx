@@ -98,7 +98,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
         </div>
         <button
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden console-icon-btn !w-8 !h-8"
+          className="lg:!hidden console-icon-btn !w-8 !h-8"
           aria-label="Fechar menu"
         >
           <X className="w-4 h-4" />
@@ -177,7 +177,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
         <header className="console-topbar sticky top-0 z-30 h-16 px-3 sm:px-6 flex items-center gap-2 sm:gap-4">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="lg:hidden console-icon-btn shrink-0"
+            className="lg:!hidden console-icon-btn shrink-0"
             aria-label="Abrir menu"
           >
             <Menu className="w-5 h-5" />
