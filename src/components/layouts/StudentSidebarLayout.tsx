@@ -63,7 +63,7 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
         <Logo iconSize={34} />
         <button
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden console-icon-btn !w-8 !h-8"
+          className="lg:!hidden console-icon-btn !w-8 !h-8"
           aria-label="Fechar menu"
         >
           <X className="w-4 h-4" />
@@ -139,7 +139,7 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
         <header className="console-topbar sticky top-0 z-30 h-16 px-3 sm:px-6 flex items-center justify-between gap-3">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="lg:hidden console-icon-btn shrink-0"
+            className="lg:!hidden console-icon-btn shrink-0"
             aria-label="Abrir menu"
           >
             <Menu className="w-5 h-5" />
