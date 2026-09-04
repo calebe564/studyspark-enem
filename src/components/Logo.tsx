@@ -54,8 +54,13 @@ export function Logo({
   iconOnly = false,
 }: LogoProps) {
   const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   const hasHeightClass = /(?:^|\s)!?h-\[?\d/.test(imgClassName);
-  const src = iconOnly ? ICON_URL : resolvedTheme === "dark" ? LOGO_DARK_URL : LOGO_FULL_URL;
+  const src = iconOnly ? ICON_URL : isDark ? LOGO_DARK_URL : LOGO_FULL_URL;
+  // A logo dark tem wordmark mais "compacto" (menos espaço em branco interno)
+  // e proporção mais alongada. Reduzimos a altura para que a área visual
+  // fique equivalente à versão clara.
+  const effectiveHeight = isDark && !iconOnly ? Math.round(iconSize * 0.66) : iconSize;
   return (
     <Link
       to="/"
@@ -68,7 +73,7 @@ export function Logo({
         alt="PROVAZ"
         className={`animate-logo-pop transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95 ${iconOnly ? "rounded-full" : ""} ${imgClassName}`}
         style={{
-          ...(hasHeightClass ? {} : { height: iconSize }),
+          ...(hasHeightClass ? {} : { height: effectiveHeight }),
           width: "auto",
           objectFit: "contain",
           display: "block",
