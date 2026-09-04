@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.guard_essay_submission_columns() FROM PUBLIC, anon, authenticated;
