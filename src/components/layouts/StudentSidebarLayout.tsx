@@ -59,11 +59,11 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
 
   const sidebarContent = (
     <>
-      <div className="px-5 py-5 border-b flex items-center justify-between gap-2.5">
+      <div className="px-5 py-5 border-b border-[var(--con-line)] flex items-center justify-between gap-2.5">
         <Logo iconSize={34} />
         <button
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden text-muted-foreground hover:text-foreground p-1.5 rounded-md hover:bg-muted"
+          className="lg:hidden console-icon-btn !w-8 !h-8"
           aria-label="Fechar menu"
         >
           <X className="w-4 h-4" />
@@ -79,11 +79,8 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
               key={item.to}
               to={item.to as never}
               onClick={() => setSidebarOpen(false)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
-                active
-                  ? "bg-primary/10 text-primary font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
-              }`}
+              className="console-nav-item"
+              data-active={active}
             >
               <Icon className="w-4 h-4 shrink-0" />
               <span className="truncate">{item.label}</span>
@@ -105,13 +102,13 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <div className="p-3 border-t">
+      <div className="p-3 border-t border-[var(--con-line)]">
         <button
           onClick={async () => {
             await supabase.auth.signOut();
             navigate({ to: "/auth" });
           }}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-muted"
+          className="console-nav-item w-full"
         >
           <LogOut className="w-4 h-4" /> Sair
         </button>
@@ -120,7 +117,7 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-muted/20 flex">
+    <div className="console-shell min-h-screen flex">
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/40 lg:hidden"
@@ -130,7 +127,7 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
       )}
 
       <aside
-        className={`w-72 max-w-[85vw] shrink-0 border-r bg-card flex flex-col
+        className={`console-sidebar w-72 max-w-[85vw] shrink-0 flex flex-col
           fixed inset-y-0 left-0 z-50 transition-transform duration-200 ease-out
           lg:static lg:z-auto lg:w-64 lg:translate-x-0
           ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
@@ -139,10 +136,10 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-16 border-b bg-card/80 backdrop-blur px-3 sm:px-6 flex items-center justify-between gap-3">
+        <header className="console-topbar sticky top-0 z-30 h-16 px-3 sm:px-6 flex items-center justify-between gap-3">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="lg:hidden text-muted-foreground hover:text-foreground p-1.5 rounded-md hover:bg-muted shrink-0"
+            className="lg:hidden console-icon-btn shrink-0"
             aria-label="Abrir menu"
           >
             <Menu className="w-5 h-5" />
@@ -150,13 +147,13 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
           <div />
           <div className="flex items-center gap-3 sm:gap-5">
             {plan && (
-              <div className="hidden sm:flex items-center gap-1.5 text-sm font-medium">
+              <div className="console-pill hidden sm:flex">
                 <Flame className="w-4 h-4 text-orange-500" />
                 {plan.streak} dia{plan.streak === 1 ? "" : "s"} de sequência
               </div>
             )}
             <button
-              className="relative text-muted-foreground hover:text-foreground p-1.5 rounded-md hover:bg-muted"
+              className="relative console-icon-btn"
               aria-label="Notificações"
             >
               <Bell className="w-5 h-5" />
@@ -167,7 +164,7 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
               </div>
               <div className="hidden sm:block text-left leading-tight">
                 <div className="text-sm font-semibold">{displayName}</div>
-                <div className="text-xs text-muted-foreground">
+                <div className="text-xs text-[var(--con-ink-3)]">
                   {isPremium ? "Aluno Premium" : "Plano Free"}
                 </div>
               </div>

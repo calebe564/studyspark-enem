@@ -41,7 +41,7 @@ export function SchoolLayout({ children }: { children: ReactNode }) {
 
   if (loading || !user) {
     return (
-      <div className="min-h-screen bg-background grid place-items-center">
+      <div className="console-shell min-h-screen grid place-items-center">
         <div className="flex items-center gap-3 text-sm text-muted-foreground">
           <div className="w-4 h-4 rounded-full border-2 border-muted-foreground/30 border-t-primary animate-spin" />
           Carregando painel escolar…
@@ -55,11 +55,11 @@ export function SchoolLayout({ children }: { children: ReactNode }) {
 
   const sidebarContent = (
     <>
-      <div className="px-5 py-5 border-b flex items-center justify-between gap-2.5">
+      <div className="px-5 py-5 border-b border-[var(--con-line)] flex items-center justify-between gap-2.5">
         <Logo iconSize={36} />
         <button
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden text-muted-foreground hover:text-foreground p-1.5 rounded-md hover:bg-muted"
+          className="lg:hidden console-icon-btn !w-8 !h-8"
           aria-label="Fechar menu"
         >
           <X className="w-4 h-4" />
@@ -75,11 +75,8 @@ export function SchoolLayout({ children }: { children: ReactNode }) {
               key={item.to}
               to={item.to as never}
               onClick={() => setSidebarOpen(false)}
-              className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
-                active
-                  ? "bg-primary/10 text-primary font-medium"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
-              }`}
+              className="console-nav-item"
+              data-active={active}
             >
               <Icon className="w-4 h-4 shrink-0" />
               <span className="truncate">{item.label}</span>
@@ -89,13 +86,13 @@ export function SchoolLayout({ children }: { children: ReactNode }) {
         })}
       </nav>
 
-      <div className="p-3 border-t">
+      <div className="p-3 border-t border-[var(--con-line)]">
         <button
           onClick={async () => {
             await supabase.auth.signOut();
             navigate({ to: "/auth" });
           }}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-muted"
+          className="console-nav-item w-full"
         >
           <LogOut className="w-4 h-4" /> Sair
         </button>
@@ -104,7 +101,7 @@ export function SchoolLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-background flex">
+    <div className="console-shell min-h-screen flex">
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/40 lg:hidden"
@@ -114,7 +111,7 @@ export function SchoolLayout({ children }: { children: ReactNode }) {
       )}
 
       <aside
-        className={`w-72 max-w-[85vw] shrink-0 border-r bg-card flex flex-col
+        className={`console-sidebar w-72 max-w-[85vw] shrink-0 flex flex-col
           fixed inset-y-0 left-0 z-50 transition-transform duration-200 ease-out
           lg:static lg:z-auto lg:w-64 lg:translate-x-0
           ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
@@ -123,15 +120,15 @@ export function SchoolLayout({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-14 border-b bg-card/80 backdrop-blur px-3 sm:px-6 flex items-center gap-3">
+        <header className="console-topbar sticky top-0 z-30 h-16 px-3 sm:px-6 flex items-center gap-3">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="lg:hidden text-muted-foreground hover:text-foreground p-1.5 rounded-md hover:bg-muted shrink-0"
+            className="lg:hidden console-icon-btn shrink-0"
             aria-label="Abrir menu"
           >
             <Menu className="w-5 h-5" />
           </button>
-          <span className="text-sm font-medium">{currentLabel}</span>
+          <span className="text-sm font-semibold text-[var(--con-ink)]">{currentLabel}</span>
         </header>
         <main className="flex-1 overflow-y-auto overflow-x-hidden">{children}</main>
       </div>
