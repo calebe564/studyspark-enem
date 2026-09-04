@@ -255,7 +255,7 @@ export function TurnstileWidget({ onToken, onStatusChange, theme = "dark" }: Pro
           <button
             type="button"
             onClick={retry}
-            className="inline-flex items-center gap-1 hover:text-white underline underline-offset-2"
+            className="inline-flex items-center gap-1 hover:text-rose-900 dark:hover:text-white underline underline-offset-2"
           >
             <RefreshCw className="w-3 h-3" /> Tentar novamente
           </button>
