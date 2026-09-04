@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Users, Search, Flame, Clock, FileText, ChevronRight } from "lucide-react";
+import { Users, Search, Flame, Clock, FileText, ChevronRight, ArrowLeft } from "lucide-react";
 import { RoleGuard } from "@/components/RoleGuard";
 import { TeacherLayout } from "@/components/layouts/TeacherLayout";
 import { TeacherCard } from "@/components/teacher/TeacherCard";
