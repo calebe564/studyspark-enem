@@ -325,7 +325,7 @@ function RotatingArea() {
     return () => clearInterval(id);
   }, []);
   return (
-    <span className="relative inline-flex h-[1.1em] w-[7ch] sm:w-[8.5ch] align-bottom overflow-hidden text-left">
+    <span className="inline-grid align-bottom overflow-hidden text-left">
       <AnimatePresence mode="wait">
         <motion.span
           key={AREAS[index].key}
@@ -333,11 +333,15 @@ function RotatingArea() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -24, opacity: 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 28 }}
-          className="absolute left-0 whitespace-nowrap text-gradient"
+          className="col-start-1 row-start-1 whitespace-nowrap text-gradient"
         >
           {AREAS[index].name}
         </motion.span>
       </AnimatePresence>
+      {/* reserva a largura do nome mais longo pra não cortar nem empurrar o texto */}
+      <span aria-hidden="true" className="col-start-1 row-start-1 invisible whitespace-nowrap">
+        Ciências da Natureza
+      </span>
     </span>
   );
 }
