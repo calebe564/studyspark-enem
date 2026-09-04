@@ -90,7 +90,8 @@ export const listSchoolRequests = createServerFn({ method: "POST" })
     const { data: rows, error } = await query;
     if (error) throw new Response(error.message, { status: 500 });
 
-    const requests: SchoolRequestRow[] = (rows ?? []).map((r) => ({
+    const requests: SchoolRequestRow[] = // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (rows ?? []).map((r: any) => ({
       id: r.id,
       status: r.status,
       billing_cycle: r.billing_cycle,
