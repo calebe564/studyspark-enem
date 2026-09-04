@@ -3,6 +3,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+
+// Tabelas criadas por migração e ainda ausentes nos tipos gerados do banco.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const db = supabaseAdmin as any;
 import { ensureAdmin } from "./role-guard.server";
 
 export type AppErrorLogRow = {
@@ -21,12 +25,12 @@ export const listAppErrorLogs = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     await ensureAdmin(context.userId, { resource: "admin:error-logs" });
 
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await db
       .from("app_error_logs")
       .select("id, message, stack, source, url, user_agent, user_id, created_at")
       .order("created_at", { ascending: false })
       .limit(200);
     if (error) throw new Response(error.message, { status: 500 });
 
-    return { logs: (data ?? []) as AppErrorLogRow[] };
+    return { logs: (data ?? []) as unknown as AppErrorLogRow[] };
   });

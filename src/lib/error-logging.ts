@@ -4,6 +4,10 @@
 // Best-effort: uma falha aqui nunca deve gerar novo erro nem travar a UI.
 import { supabase } from "@/integrations/supabase/client";
 
+// Tabela de log criada por migração e ainda ausente nos tipos gerados do banco.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const db = supabase as any;
+
 let initialized = false;
 const seen = new Set<string>();
 const MAX_PER_SESSION = 20; // evita inundar o banco se um erro entrar em loop
@@ -20,7 +24,7 @@ async function report(entry: { message: string; stack?: string | null; source: s
 
     const { data } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
 
-    await supabase.from("app_error_logs").insert({
+    await db.from("app_error_logs").insert({
       message: entry.message.slice(0, 2000),
       stack: entry.stack ? entry.stack.slice(0, 8000) : null,
       source: entry.source,

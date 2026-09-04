@@ -10,6 +10,11 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { ensureAdmin } from "./role-guard.server";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
+// Tabelas de Escolas Parceiras criadas por migração e ainda ausentes nos tipos
+// gerados do banco (regeneração pendente).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const db = supabaseAdmin as any;
+
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // sem 0/O e 1/I, evita confusão
 
 function randomCode(len: number): string {
@@ -23,7 +28,7 @@ function randomCode(len: number): string {
 async function generateUniqueSchoolCode(): Promise<string> {
   for (let attempt = 0; attempt < 20; attempt++) {
     const code = `PROV-${randomCode(6)}`;
-    const { data } = await supabaseAdmin
+    const { data } = await db
       .from("schools")
       .select("id")
       .eq("school_code", code)
@@ -37,7 +42,7 @@ async function generateUniqueContractNumber(): Promise<string> {
   const year = new Date().getFullYear();
   for (let attempt = 0; attempt < 20; attempt++) {
     const num = `CTR-${year}-${randomCode(6)}`;
-    const { data } = await supabaseAdmin
+    const { data } = await db
       .from("school_contracts")
       .select("id")
       .eq("contract_number", num)
@@ -73,7 +78,7 @@ export const listSchoolRequests = createServerFn({ method: "POST" })
   .handler(async ({ context, data }): Promise<{ requests: SchoolRequestRow[] }> => {
     await ensureAdmin(context.userId, { resource: "admin:school-requests" });
 
-    let query = supabaseAdmin
+    let query = db
       .from("school_requests")
       .select(
         "id, status, billing_cycle, student_count_declared, school_data, director_data, created_at, plan_id, school_plans(name)",
@@ -85,7 +90,8 @@ export const listSchoolRequests = createServerFn({ method: "POST" })
     const { data: rows, error } = await query;
     if (error) throw new Response(error.message, { status: 500 });
 
-    const requests: SchoolRequestRow[] = (rows ?? []).map((r) => ({
+    const requests: SchoolRequestRow[] = // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (rows ?? []).map((r: any) => ({
       id: r.id,
       status: r.status,
       billing_cycle: r.billing_cycle,
@@ -105,7 +111,7 @@ export const approveSchoolRequest = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await ensureAdmin(context.userId, { resource: "admin:school-requests" });
 
-    const { data: request, error: reqError } = await supabaseAdmin
+    const { data: request, error: reqError } = await db
       .from("school_requests")
       .select("*")
       .eq("id", data.requestId)
@@ -115,7 +121,7 @@ export const approveSchoolRequest = createServerFn({ method: "POST" })
       throw new Response("Esta solicitação já foi analisada.", { status: 409 });
     }
 
-    const { data: plan, error: planError } = await supabaseAdmin
+    const { data: plan, error: planError } = await db
       .from("school_plans")
       .select("id, price_monthly_cents, price_annual_cents, student_limit")
       .eq("id", request.plan_id)
@@ -126,7 +132,7 @@ export const approveSchoolRequest = createServerFn({ method: "POST" })
     const directorData = request.director_data as Record<string, string>;
 
     // Duplicidade de CNPJ checada de novo (pode ter mudado desde o envio).
-    const { data: existingSchool } = await supabaseAdmin
+    const { data: existingSchool } = await db
       .from("schools")
       .select("id")
       .eq("cnpj", schoolData.cnpj)
@@ -140,7 +146,7 @@ export const approveSchoolRequest = createServerFn({ method: "POST" })
 
     const schoolCode = await generateUniqueSchoolCode();
 
-    const { data: school, error: schoolError } = await supabaseAdmin
+    const { data: school, error: schoolError } = await db
       .from("schools")
       .insert({
         school_code: schoolCode,
@@ -165,7 +171,7 @@ export const approveSchoolRequest = createServerFn({ method: "POST" })
       .single();
     if (schoolError) throw new Response(schoolError.message, { status: 500 });
 
-    await supabaseAdmin.from("school_directors").insert({
+    await db.from("school_directors").insert({
       school_id: school.id,
       user_id: request.requester_user_id,
       full_name: directorData.fullName,
@@ -177,7 +183,7 @@ export const approveSchoolRequest = createServerFn({ method: "POST" })
 
     // Concede a role escolar ao usuário (mesmo padrão usado em outras
     // concessões de role no projeto) — ignora se já existir.
-    const { error: roleError } = await supabaseAdmin
+    const { error: roleError } = await db
       .from("user_roles")
       .insert({ user_id: request.requester_user_id, role: "school_director" });
     if (roleError && !/duplicate/i.test(roleError.message)) {
@@ -193,7 +199,7 @@ export const approveSchoolRequest = createServerFn({ method: "POST" })
     firstBilling.setDate(firstBilling.getDate() + 1);
 
     const contractNumber = await generateUniqueContractNumber();
-    await supabaseAdmin.from("school_contracts").insert({
+    await db.from("school_contracts").insert({
       contract_number: contractNumber,
       school_id: school.id,
       plan_id: plan.id,
@@ -207,7 +213,7 @@ export const approveSchoolRequest = createServerFn({ method: "POST" })
       first_billing_date: firstBilling.toISOString().slice(0, 10),
     });
 
-    await supabaseAdmin
+    await db
       .from("school_requests")
       .update({
         status: "approved",
@@ -217,7 +223,7 @@ export const approveSchoolRequest = createServerFn({ method: "POST" })
       })
       .eq("id", request.id);
 
-    await supabaseAdmin.from("school_audit_logs").insert({
+    await db.from("school_audit_logs").insert({
       school_id: school.id,
       actor_user_id: context.userId,
       action: "approved",
@@ -235,7 +241,7 @@ export const rejectSchoolRequest = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await ensureAdmin(context.userId, { resource: "admin:school-requests" });
 
-    const { error } = await supabaseAdmin
+    const { error } = await db
       .from("school_requests")
       .update({
         status: "rejected",
@@ -247,7 +253,7 @@ export const rejectSchoolRequest = createServerFn({ method: "POST" })
       .in("status", ["submitted", "under_review"]);
     if (error) throw new Response(error.message, { status: 500 });
 
-    await supabaseAdmin.from("school_audit_logs").insert({
+    await db.from("school_audit_logs").insert({
       actor_user_id: context.userId,
       action: "rejected",
       details: { request_id: data.requestId, reason: data.reason },
