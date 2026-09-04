@@ -6,7 +6,10 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 async function getMySchoolId(userId: string): Promise<string> {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+  // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const supabaseAdmin = supabaseAdminTyped as any;
   const { data, error } = await supabaseAdmin
     .from("school_directors")
     .select("school_id")
@@ -44,7 +47,10 @@ export type SchoolDashboardData = {
 export const getSchoolDashboard = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<SchoolDashboardData> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+    // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabaseAdmin = supabaseAdminTyped as any;
     const schoolId = await getMySchoolId(context.userId);
 
     const { data: school, error: schoolError } = await supabaseAdmin
@@ -118,7 +124,10 @@ export type SchoolStudentRow = {
 export const listSchoolStudents = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<{ students: SchoolStudentRow[] }> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+    // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabaseAdmin = supabaseAdminTyped as any;
     const schoolId = await getMySchoolId(context.userId);
 
     const { data, error } = await supabaseAdmin
@@ -152,7 +161,10 @@ export type SchoolClassroomRow = {
 export const listSchoolClassrooms = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<{ classrooms: SchoolClassroomRow[] }> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+    // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabaseAdmin = supabaseAdminTyped as any;
     const schoolId = await getMySchoolId(context.userId);
 
     const { data: classrooms, error } = await supabaseAdmin

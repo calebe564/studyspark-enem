@@ -18,7 +18,10 @@ export type SchoolPlan = {
 
 export const listSchoolPlans = createServerFn({ method: "GET" }).handler(
   async (): Promise<{ plans: SchoolPlan[] }> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+    // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabaseAdmin = supabaseAdminTyped as any;
     const { data, error } = await supabaseAdmin
       .from("school_plans")
       .select(
@@ -46,7 +49,10 @@ export const recommendSchoolPlan = createServerFn({ method: "POST" })
     return { studentCount };
   })
   .handler(async ({ data }): Promise<{ plan: SchoolPlan | null }> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+    // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabaseAdmin = supabaseAdminTyped as any;
     const { data: plans, error } = await supabaseAdmin
       .from("school_plans")
       .select(

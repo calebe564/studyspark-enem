@@ -58,7 +58,10 @@ export const checkSchoolCnpjAvailable = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ cnpj: z.string() }).parse(d))
   .handler(async ({ data }): Promise<{ available: boolean }> => {
     if (!isValidCNPJ(data.cnpj)) return { available: false };
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+    // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabaseAdmin = supabaseAdminTyped as any;
     const digits = onlyDigits(data.cnpj);
     const { data: existing } = await supabaseAdmin
       .from("schools")
@@ -83,7 +86,10 @@ export const submitSchoolRequest = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ context, data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+    // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabaseAdmin = supabaseAdminTyped as any;
 
     // Confere duplicidade de CNPJ de novo no servidor (nunca confia só na
     // checagem anterior feita no passo do formulário).
