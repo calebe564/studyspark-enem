@@ -272,3 +272,38 @@
 .console-shell tbody {
   border-color: var(--con-line);
 }
+
+/* Gráficos (Recharts) legados com eixos brancos */
+.console-shell .recharts-cartesian-axis-tick text,
+.console-shell .recharts-legend-item-text,
+.console-shell .recharts-label,
+.console-shell .recharts-text {
+  fill: var(--con-ink-3) !important;
+}
+.console-shell .recharts-cartesian-grid line,
+.console-shell .recharts-cartesian-axis-line,
+.console-shell .recharts-cartesian-axis-tick-line {
+  stroke: var(--con-line) !important;
+}
+.console-shell .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--con-surface) !important;
+  border: 1px solid var(--con-line) !important;
+  border-radius: 12px !important;
+  color: var(--con-ink) !important;
+}
+.console-shell .recharts-polar-grid line,
+.console-shell .recharts-polar-angle-axis-tick-line {
+  stroke: var(--con-line) !important;
+}
+
+/* Tons pastel de texto (feitos para fundo escuro) ganham contraste no claro */
+html:not(.dark) .console-shell [class*="text-emerald-3"],
+html:not(.dark) .console-shell [class*="text-emerald-2"] { color: #047857; }
+html:not(.dark) .console-shell [class*="text-cyan-3"] { color: #0e7490; }
+html:not(.dark) .console-shell [class*="text-violet-3"],
+html:not(.dark) .console-shell [class*="text-fuchsia-3"] { color: #6d28d9; }
+html:not(.dark) .console-shell [class*="text-amber-3"],
+html:not(.dark) .console-shell [class*="text-amber-2"] { color: #b45309; }
+html:not(.dark) .console-shell [class*="text-rose-3"] { color: #be123c; }
+html:not(.dark) .console-shell [class*="text-sky-3"],
+html:not(.dark) .console-shell [class*="text-blue-3"] { color: #1d4ed8; }
