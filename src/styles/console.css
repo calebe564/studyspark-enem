@@ -307,3 +307,8 @@ html:not(.dark) .console-shell [class*="text-amber-2"] { color: #b45309; }
 html:not(.dark) .console-shell [class*="text-rose-3"] { color: #be123c; }
 html:not(.dark) .console-shell [class*="text-sky-3"],
 html:not(.dark) .console-shell [class*="text-blue-3"] { color: #1d4ed8; }
+
+/* Títulos com gradiente recortado ficam legíveis no tema claro */
+html:not(.dark) .console-shell [class*="bg-clip-text"] {
+  background-image: linear-gradient(var(--con-ink), var(--con-ink)) !important;
+}
