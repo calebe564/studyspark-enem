@@ -37,7 +37,7 @@ export function TeacherCard({
       whileHover={interactive ? { y: -2 } : undefined}
       transition={{ duration: 0.18, ease: "easeOut" }}
       className={[
-        "relative rounded-xl border border-white/5 bg-white/[0.03] backdrop-blur-sm transition-colors",
+        "console-card relative transition-colors",
         interactive ? "cursor-pointer" : "",
         glow !== "none" ? glowMap[glow] : "",
         className,

@@ -1,0 +1,274 @@
+/* =========================================================================
+   PROVAZ Console — linguagem visual única para TODOS os painéis
+   (aluno, professor, diretor de escola, administração).
+
+   Referência: dashboards SaaS claros e arejados (estilo Cake Equity):
+   canvas cinza-claro, sidebar branca com item ativo em lilás, topbar branca
+   com "pills", cards brancos de cantos 16px, sombra baixa e divisores finos.
+
+   Também inclui uma CAMADA DE COMPATIBILIDADE: as páginas internas antigas
+   foram escritas com classes escuras fixas (text-white/60, bg-white/[0.03],
+   border-white/5 …). Dentro de `.console-shell` essas classes são remapeadas
+   para a paleta clara, para que nenhuma página fique ilegível.
+   ========================================================================= */
+
+.console-shell {
+  --con-canvas: #f7f7fb;
+  --con-surface: #ffffff;
+  --con-surface-2: #f2f3f9;
+  --con-ink: #14142b;
+  --con-ink-2: #4b4d68;
+  --con-ink-3: #8b8da5;
+  --con-line: #e8e9f2;
+  --con-line-strong: #dcdde9;
+  --con-accent: #5b4bf5;
+  --con-accent-soft: #eeecff;
+  --con-lime: #c8f24b;
+  --con-shadow: 0 1px 2px rgba(20, 20, 43, 0.04), 0 8px 24px -16px rgba(20, 20, 43, 0.18);
+  --con-radius: 16px;
+
+  background: var(--con-canvas);
+  color: var(--con-ink);
+}
+
+.dark .console-shell {
+  --con-canvas: #0b0c14;
+  --con-surface: #14161f;
+  --con-surface-2: #1b1d29;
+  --con-ink: #f4f5fb;
+  --con-ink-2: #b9bccd;
+  --con-ink-3: #82859a;
+  --con-line: #262939;
+  --con-line-strong: #313548;
+  --con-accent: #9d92ff;
+  --con-accent-soft: #232045;
+  --con-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Estrutura ---------- */
+.console-sidebar {
+  background: var(--con-surface);
+  border-right: 1px solid var(--con-line);
+  color: var(--con-ink);
+}
+
+.console-topbar {
+  background: color-mix(in oklab, var(--con-surface) 88%, transparent);
+  border-bottom: 1px solid var(--con-line);
+  backdrop-filter: blur(10px);
+  color: var(--con-ink);
+}
+
+.console-brand {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--con-ink);
+}
+
+.console-group-label {
+  color: var(--con-ink-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.console-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--con-ink-2);
+  border-left: 3px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.console-nav-item:hover {
+  background: var(--con-surface-2);
+  color: var(--con-ink);
+}
+.console-nav-item[data-active="true"] {
+  background: var(--con-accent-soft);
+  color: var(--con-accent);
+  font-weight: 600;
+  border-left-color: var(--con-accent);
+}
+.console-nav-item[data-active="true"] svg {
+  color: var(--con-accent);
+}
+
+.console-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--con-line-strong);
+  background: var(--con-surface);
+  color: var(--con-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.console-pill:hover {
+  color: var(--con-ink);
+  border-color: var(--con-accent);
+}
+
+.console-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--con-line-strong);
+  background: var(--con-surface);
+  color: var(--con-ink-2);
+}
+.console-icon-btn:hover {
+  color: var(--con-ink);
+  background: var(--con-surface-2);
+}
+
+.console-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--con-accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- Superfícies de conteúdo ---------- */
+.console-card {
+  background: var(--con-surface);
+  border: 1px solid var(--con-line);
+  border-radius: var(--con-radius);
+  box-shadow: var(--con-shadow);
+  color: var(--con-ink);
+}
+
+.console-kpi-rail {
+  background: var(--con-surface);
+  border: 1px solid var(--con-line);
+  border-radius: var(--con-radius);
+  box-shadow: var(--con-shadow);
+  overflow: hidden;
+}
+.console-kpi-rail > * + * {
+  border-top: 1px solid var(--con-line);
+}
+
+/* =========================================================================
+   Camada de compatibilidade — páginas legadas com classes escuras fixas
+   ========================================================================= */
+.console-shell :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--con-ink);
+}
+
+/* Textos brancos translúcidos → tinta escura em graus equivalentes */
+.console-shell [class*="text-white/9"],
+.console-shell [class*="text-white/8"] {
+  color: var(--con-ink);
+}
+.console-shell [class*="text-white/7"],
+.console-shell [class*="text-white/6"],
+.console-shell [class*="text-white/5"] {
+  color: var(--con-ink-2);
+}
+.console-shell [class*="text-white/4"],
+.console-shell [class*="text-white/3"],
+.console-shell [class*="text-white/2"],
+.console-shell [class*="text-white/1"] {
+  color: var(--con-ink-3);
+}
+
+/* text-white sólido: escurece, exceto sobre superfícies coloridas */
+.console-shell .text-white {
+  color: var(--con-ink);
+}
+.console-shell [class*="bg-gradient-"],
+.console-shell [class*="bg-gradient-"] *,
+.console-shell [class*="bg-emerald-5"],
+.console-shell [class*="bg-emerald-6"],
+.console-shell [class*="bg-fuchsia-5"],
+.console-shell [class*="bg-fuchsia-6"],
+.console-shell [class*="bg-violet-5"],
+.console-shell [class*="bg-violet-6"],
+.console-shell [class*="bg-indigo-5"],
+.console-shell [class*="bg-indigo-6"],
+.console-shell [class*="bg-rose-5"],
+.console-shell [class*="bg-rose-6"],
+.console-shell [class*="bg-primary"] {
+  --con-ink: #ffffff;
+}
+.console-shell [class*="bg-gradient-"].text-white,
+.console-shell [class*="bg-gradient-"] .text-white,
+.console-shell [class*="bg-primary"].text-white,
+.console-shell [class*="bg-primary"] .text-white {
+  color: #ffffff;
+}
+
+/* Superfícies escuras translúcidas → superfícies claras */
+.console-shell [class*="bg-white/[0.0"],
+.console-shell [class*="bg-white/5"],
+.console-shell [class*="bg-white/10"] {
+  background-color: var(--con-surface-2);
+}
+.console-shell [class*="bg-black/2"],
+.console-shell [class*="bg-black/3"],
+.console-shell [class*="bg-black/4"] {
+  background-color: var(--con-surface-2);
+}
+.console-shell [class*="bg-[#0"],
+.console-shell [class*="bg-[#1"] {
+  background-color: var(--con-surface);
+}
+
+/* Bordas brancas translúcidas → linha clara */
+.console-shell [class*="border-white/"] {
+  border-color: var(--con-line);
+}
+.console-shell [class*="divide-white/"] > * {
+  border-color: var(--con-line);
+}
+
+/* Inputs legados escuros */
+.console-shell input,
+.console-shell textarea,
+.console-shell select {
+  color: var(--con-ink);
+}
+.console-shell input::placeholder,
+.console-shell textarea::placeholder {
+  color: var(--con-ink-3);
+}
+
+/* Cartões legados (super admin / seções) dentro do console */
+.console-shell .sa-card,
+.console-shell .sa-card-gradient,
+.console-shell .sa-panel {
+  background: var(--con-surface) !important;
+  border: 1px solid var(--con-line) !important;
+  border-radius: var(--con-radius) !important;
+  box-shadow: var(--con-shadow) !important;
+  color: var(--con-ink);
+}
+.console-shell .sa-card-gradient::before {
+  display: none;
+}
+
+/* Tabelas legadas */
+.console-shell table th {
+  color: var(--con-ink-3);
+}
+.console-shell table td {
+  color: var(--con-ink-2);
+}
+.console-shell tr,
+.console-shell thead,
+.console-shell tbody {
+  border-color: var(--con-line);
+}

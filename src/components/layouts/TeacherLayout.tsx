@@ -97,18 +97,18 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
 
   const SidebarBody = (
     <>
-      <div className="px-5 py-5 border-b border-white/5 flex items-center gap-3">
+      <div className="px-5 py-5 border-b border-[var(--con-line)] flex items-center gap-3">
         <PROVAZIcon size={44} imgClassName="!w-11 !h-11" />
         <div className="min-w-0">
-          <div className="text-[10px] tracking-[0.25em] text-white/40 font-bold">PROVAZ</div>
-          <div className="font-display font-bold text-sm">Área do Professor</div>
+          <div className="text-[10px] tracking-[0.25em] text-[var(--con-ink-3)] font-bold">PROVAZ</div>
+          <div className="console-brand font-display text-sm">Área do Professor</div>
         </div>
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5 scrollbar-none">
         {NAV_GROUPS.map((group) => (
           <div key={group.title}>
-            <div className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">
+            <div className="console-group-label px-3 mb-1.5">
               {group.title}
             </div>
             <div className="space-y-0.5">
@@ -120,20 +120,17 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
                     key={item.to}
                     to={item.to as never}
                     onClick={() => setMobileOpen(false)}
-                    className={`group flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all ${
-                      active
-                        ? "bg-white/[0.06] text-white border border-emerald-400/20 shadow-[inset_0_0_0_1px_rgba(52,211,153,0.05)]"
-                        : "text-white/55 hover:text-white hover:bg-white/[0.03] border border-transparent"
-                    }`}
+                    className="console-nav-item"
+                    data-active={active}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${active ? "text-emerald-300" : ""}`} />
-                    <span className="font-medium truncate">{item.label}</span>
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span className="truncate">{item.label}</span>
                     {item.soon && (
-                      <span className="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded bg-white/5 text-white/40 border border-white/10">
+                      <span className="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded bg-[var(--con-surface-2)] text-[var(--con-ink-3)] border border-[var(--con-line)]">
                         SOON
                       </span>
                     )}
-                    {active && !item.soon && <ChevronRight className="w-3.5 h-3.5 ml-auto text-white/40" />}
+                    {active && !item.soon && <ChevronRight className="w-3.5 h-3.5 ml-auto opacity-60" />}
                   </Link>
                 );
               })}
@@ -142,14 +139,14 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
         ))}
       </nav>
 
-      <div className="p-3 border-t border-white/5">
-        <div className="flex items-center gap-3 p-2.5 rounded-lg bg-white/[0.03] border border-white/5">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 grid place-items-center text-[11px] font-bold text-black">
+      <div className="p-3 border-t border-[var(--con-line)]">
+        <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--con-surface-2)] border border-[var(--con-line)]">
+          <div className="console-avatar w-8 h-8 text-[11px]">
             {user?.email?.[0]?.toUpperCase() ?? "P"}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-xs font-medium truncate">{user?.email ?? "Professor"}</div>
-            <div className="text-[10px] text-emerald-400 flex items-center gap-1">
+            <div className="text-xs font-semibold truncate text-[var(--con-ink)]">{user?.email ?? "Professor"}</div>
+            <div className="text-[10px] text-emerald-600 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               {primary ?? "teacher"} · ativo
             </div>
@@ -159,7 +156,7 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
               await supabase.auth.signOut();
               navigate({ to: "/auth" });
             }}
-            className="text-white/50 hover:text-white p-1.5 rounded-md hover:bg-white/5"
+            className="console-icon-btn !w-8 !h-8"
             aria-label="Sair"
           >
             <LogOut className="w-4 h-4" />
@@ -170,9 +167,9 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#070A14] text-white antialiased flex">
+    <div className="console-shell min-h-screen antialiased flex">
       {/* Sidebar desktop */}
-      <aside className="hidden md:flex w-64 shrink-0 border-r border-white/5 bg-gradient-to-b from-[#06120F] to-[#070A14] flex-col sticky top-0 h-screen">
+      <aside className="console-sidebar hidden md:flex w-64 shrink-0 flex-col sticky top-0 h-screen">
         {SidebarBody}
       </aside>
 
@@ -184,7 +181,7 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="md:hidden fixed inset-0 bg-black/70 z-40"
+              className="md:hidden fixed inset-0 bg-black/40 z-40"
               onClick={() => setMobileOpen(false)}
             />
             <motion.aside
@@ -192,11 +189,11 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ type: "spring", stiffness: 300, damping: 32 }}
-              className="md:hidden fixed left-0 top-0 bottom-0 w-72 z-50 border-r border-white/5 bg-[#06120F] flex flex-col"
+              className="console-sidebar md:hidden fixed left-0 top-0 bottom-0 w-72 z-50 flex flex-col"
             >
               <button
                 onClick={() => setMobileOpen(false)}
-                className="absolute top-3 right-3 p-1.5 rounded-md hover:bg-white/5 z-10"
+                className="absolute top-3 right-3 console-icon-btn !w-8 !h-8 z-10"
                 aria-label="Fechar"
               >
                 <X className="w-4 h-4" />
@@ -209,32 +206,32 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
 
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Topbar */}
-        <header className="h-14 sticky top-0 z-30 border-b border-white/5 bg-[#0B1410]/85 backdrop-blur px-4 sm:px-6 flex items-center gap-3">
+        <header className="console-topbar h-16 sticky top-0 z-30 px-4 sm:px-6 flex items-center gap-3">
           <button
             onClick={() => setMobileOpen(true)}
-            className="md:hidden p-2 -ml-2 rounded-md hover:bg-white/5"
+            className="md:hidden console-icon-btn"
             aria-label="Abrir menu"
           >
             <Menu className="w-5 h-5" />
           </button>
 
-          <div className="hidden sm:flex items-center gap-2 text-xs text-white/40 min-w-0">
+          <div className="hidden sm:flex items-center gap-2 text-xs text-[var(--con-ink-3)] min-w-0">
             <BookOpen className="w-3.5 h-3.5 shrink-0" />
             <span>Professor</span>
             <ChevronRight className="w-3 h-3" />
-            <span className="text-white/80 font-medium truncate">{activeItem?.label ?? "Painel"}</span>
+            <span className="text-[var(--con-ink)] font-semibold text-sm truncate">{activeItem?.label ?? "Painel"}</span>
           </div>
 
           <div className="flex-1" />
 
           <div
-            className="hidden md:flex items-center gap-2 px-3 h-8 rounded-lg bg-white/[0.03] border border-dashed border-white/10 text-xs text-white/35 cursor-not-allowed select-none"
+            className="console-pill hidden md:flex border-dashed cursor-not-allowed select-none"
             title="Busca global - em breve"
             aria-disabled="true"
           >
             <Search className="w-3.5 h-3.5" />
             <span>Buscar…</span>
-            <span className="ml-3 inline-flex items-center px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[9px] font-bold uppercase tracking-wider">
+            <span className="ml-3 inline-flex items-center px-1.5 py-0.5 rounded bg-[var(--con-surface-2)] border border-[var(--con-line)] text-[9px] font-bold uppercase tracking-wider">
               Em breve
             </span>
             <span className="sr-only">
@@ -243,7 +240,7 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
           </div>
 
           <div
-            className="relative p-2 rounded-lg text-white/30 cursor-not-allowed select-none"
+            className="relative console-icon-btn cursor-not-allowed select-none"
             title="Notificações - em breve"
             aria-disabled="true"
           >
