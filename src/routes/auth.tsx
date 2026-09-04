@@ -344,9 +344,9 @@ function AuthPage() {
                 </span>
               </div>
 
-              <form onSubmit={submit} className="space-y-3">
+              <form onSubmit={submit} className="space-y-4">
                 {mode === "signup" && (
-                  <div>
+                  <div className="space-y-2">
                     <Label htmlFor="name">Nome</Label>
                     <Input
                       id="name"
@@ -356,26 +356,64 @@ function AuthPage() {
                     />
                   </div>
                 )}
-                <div>
+                <div className="space-y-2">
                   <Label htmlFor="email">E-mail</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
+                  <div className="relative">
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="voce@gmail.com"
+                      className="pl-9"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                    />
+                    <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  </div>
                 </div>
-                <div>
-                  <Label htmlFor="password">Senha</Label>
-                  <Input
-                    id="password"
-                    type="password"
-                    minLength={6}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                  />
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="password">Senha</Label>
+                    {mode === "signin" && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!email) {
+                            toast.error("Digite seu e-mail acima para receber o link.");
+                            return;
+                          }
+                          const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                            redirectTo: `${window.location.origin}/reset-password`,
+                          });
+                          if (error) toast.error(error.message);
+                          else toast.success("Enviamos um link de recuperação para seu e-mail.");
+                        }}
+                        className="text-xs font-medium text-primary hover:underline"
+                      >
+                        Esqueceu a senha?
+                      </button>
+                    )}
+                  </div>
+                  <div className="relative">
+                    <Input
+                      id="password"
+                      type={showPassword ? "text" : "password"}
+                      minLength={6}
+                      className="pl-9 pr-10"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                    />
+                    <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((s) => !s)}
+                      aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
                 </div>
                 <div className="pt-1">
                   <TurnstileWidget onToken={onCaptchaToken} onStatusChange={onCaptchaStatus} />
@@ -421,26 +459,6 @@ function AuthPage() {
                   </Button>
                 </div>
               </div>
-
-              {mode === "signin" && (
-                <button
-                  type="button"
-                  onClick={async () => {
-                    if (!email) {
-                      toast.error("Digite seu e-mail acima para receber o link.");
-                      return;
-                    }
-                    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-                      redirectTo: `${window.location.origin}/reset-password`,
-                    });
-                    if (error) toast.error(error.message);
-                    else toast.success("Enviamos um link de recuperação para seu e-mail.");
-                  }}
-                  className="text-xs text-center w-full mt-4 text-muted-foreground hover:text-primary underline"
-                >
-                  Esqueci minha senha
-                </button>
-              )}
             </Card>
             <p className="text-xs text-muted-foreground text-center mt-4">
               Ao criar uma conta, você concorda com os{" "}
