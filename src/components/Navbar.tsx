@@ -382,7 +382,10 @@ export function Navbar() {
               <ArrowLeft className="w-5 h-5" />
             </button>
           )}
-          <Logo variant="dark" imgClassName="h-9 sm:h-11" />
+          <Logo
+            variant="dark"
+            imgClassName="h-9 sm:h-11 dark:!h-6 sm:dark:!h-7"
+          />
         </div>
 
         {/* Desktop primary nav */}
