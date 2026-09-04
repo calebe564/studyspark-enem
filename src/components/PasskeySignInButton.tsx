@@ -10,9 +10,10 @@ import { toast } from "sonner";
 type Props = {
   email?: string;
   onSuccess?: () => void;
+  iconOnly?: boolean;
 };
 
-export function PasskeySignInButton({ email, onSuccess }: Props) {
+export function PasskeySignInButton({ email, onSuccess, iconOnly }: Props) {
   const [loading, setLoading] = useState(false);
   const begin = useServerFn(beginLoginPasskey);
   const finish = useServerFn(finishLoginPasskey);

@@ -1,13 +1,12 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Footer } from "@/components/Footer";
-import { Sparkles, Target, LineChart, PenLine, Mail, Lock, Eye, EyeOff } from "lucide-react";
-import { Logo, ProvazIcon } from "@/components/Logo";
+import { Eye, EyeOff } from "lucide-react";
+import { Logo } from "@/components/Logo";
+import authIllustration from "@/assets/auth-illustration.png";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
