@@ -2,11 +2,11 @@
 // Impede que qualquer conta autenticada abra conversa com um usuário
 // arbitrário: o destinatário precisa ser membro de uma turma do professor
 // (ou um administrador/suporte da plataforma).
-import type { SupabaseClient } from "@supabase/supabase-js";
 
 const STAFF_ROLES = ["admin", "super_admin", "ceo", "cmo", "support"];
 
-type Client = SupabaseClient<never, never, never>;
+// Client tipado do middleware de auth (RLS como o usuário).
+type Client = { from: (table: string) => any };
 
 export async function assertCanMessagePeer(
   supabase: Client,
@@ -53,11 +53,11 @@ export async function assertThreadParticipant(
   threadId: string,
   userId: string,
 ): Promise<void> {
-  const { data, error } = await supabase
+  const { data, error } = (await supabase
     .from("teacher_threads")
     .select("teacher_id,peer_id")
     .eq("id", threadId)
-    .maybeSingle();
+    .maybeSingle()) as { data: { teacher_id: string; peer_id: string } | null; error: unknown };
   if (error) throw error;
   if (!data || (data.teacher_id !== userId && data.peer_id !== userId)) {
     throw new Response("Você não participa desta conversa.", { status: 403 });
