@@ -566,8 +566,8 @@ export function Navbar() {
             </Popover>
           )}
 
-          {/* Theme toggle */}
-          <ThemeToggle className="hidden sm:inline-flex" />
+          {/* Theme toggle — visível em desktop e mobile */}
+          <ThemeToggle />
 
           {/* Mobile: avatar/profile triggers full Sheet with everything */}
           {user ? (
