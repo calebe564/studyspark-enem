@@ -45,6 +45,22 @@ export function PasskeySignInButton({ email, onSuccess, iconOnly }: Props) {
     }
   };
 
+  if (iconOnly) {
+    return (
+      <Button
+        type="button"
+        variant="outline"
+        onClick={handle}
+        disabled={loading}
+        aria-label="Entrar com biometria / Passkey"
+        title="Entrar com biometria / Passkey"
+        className="w-full h-12 rounded-full"
+      >
+        <Fingerprint className="w-5 h-5" />
+      </Button>
+    );
+  }
+
   return (
     <Button
       type="button"
