@@ -67,84 +67,19 @@ function isSafeRedirect(url: string | undefined): url is string {
   }
 }
 
-// Palavras que giram no headline do painel de marca — cada uma nomeia um
-// jeito real de estudar que a plataforma entrega (não é decoração solta).
-const ROTATING_WORDS = ["estratégico", "constante", "leve", "focado", "seu"];
-
-function RotatingWord() {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => {
-      setIndex((i) => (i + 1) % ROTATING_WORDS.length);
-    }, 2200);
-    return () => clearInterval(id);
-  }, []);
+// Painel esquerdo: ilustração isométrica do Zuri, no estilo da referência
+// (Brilliant) — página clara, arte centralizada, sem texto de marketing.
+function IllustrationPanel() {
   return (
-    <span className="relative inline-flex h-[1.15em] w-[7ch] sm:w-[8ch] align-bottom overflow-hidden">
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={ROTATING_WORDS[index]}
-          initial={{ y: 28, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -28, opacity: 0 }}
-          transition={{ type: "spring", stiffness: 300, damping: 28 }}
-          className="absolute left-0 whitespace-nowrap text-accent"
-        >
-          {ROTATING_WORDS[index]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
-
-const HERO_POINTS = [
-  { icon: Target, text: "Plano de estudo a partir do seu diagnóstico" },
-  { icon: LineChart, text: "Evolução por área do ENEM, em tempo real" },
-  { icon: PenLine, text: "Simulados e redação num só lugar" },
-];
-
-function BrandPanel() {
-  return (
-    <div className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-gradient-brand px-10 py-12 text-white">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl"
+    <div className="relative hidden lg:flex items-center justify-center px-10">
+      <img
+        src={authIllustration}
+        alt="Zuri, mascote da PROVAZ, sentado sobre uma plataforma flutuante"
+        width={1024}
+        height={1024}
+        className="w-full max-w-md xl:max-w-lg h-auto select-none"
+        draggable={false}
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 -translate-x-1/3 translate-y-1/3 rounded-full bg-black/10 blur-3xl"
-      />
-
-      <Link to="/" className="relative z-10 inline-flex w-fit">
-        <ProvazIcon size={44} />
-      </Link>
-
-      <div className="relative z-10 max-w-md">
-        <h1 className="font-display text-4xl xl:text-[2.75rem] font-bold leading-[1.1] tracking-tight">
-          Estude de um jeito
-          <br />
-          mais <RotatingWord />.
-        </h1>
-        <p className="mt-5 text-white/80 text-[15px] leading-relaxed">
-          A PROVAZ monta seu plano a partir de um diagnóstico real e te mostra exatamente onde focar
-          até o dia da prova.
-        </p>
-
-        <ul className="mt-8 space-y-3.5">
-          {HERO_POINTS.map(({ icon: Icon, text }) => (
-            <li key={text} className="flex items-center gap-3 text-sm text-white/90">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15">
-                <Icon className="h-4 w-4" />
-              </span>
-              {text}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <p className="relative z-10 text-xs text-white/50">
-        PROVAZ - Estude com estratégia. Evolua. Passe. (ENEM)
-      </p>
     </div>
   );
 }
