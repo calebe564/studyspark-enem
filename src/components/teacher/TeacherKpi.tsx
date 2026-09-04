@@ -34,7 +34,7 @@ export function TeacherKpi({
   const DeltaIcon = delta === undefined ? Minus : delta > 0 ? TrendingUp : delta < 0 ? TrendingDown : Minus;
   const deltaColor =
     delta === undefined || delta === 0
-      ? "text-white/40"
+      ? "text-[var(--con-ink-3)]"
       : delta > 0
         ? "text-emerald-300"
         : "text-rose-300";
@@ -55,10 +55,10 @@ export function TeacherKpi({
       </div>
       <div className="mt-3">
         <div className="text-2xl md:text-3xl font-display font-bold tracking-tight">{value}</div>
-        <div className="text-[11px] uppercase tracking-wider text-white/40 font-semibold mt-1">
+        <div className="text-[11px] uppercase tracking-wider text-[var(--con-ink-3)] font-semibold mt-1">
           {label}
         </div>
-        {hint && <div className="text-xs text-white/50 mt-1.5">{hint}</div>}
+        {hint && <div className="text-xs text-[var(--con-ink-2)] mt-1.5">{hint}</div>}
       </div>
     </TeacherCard>
   );

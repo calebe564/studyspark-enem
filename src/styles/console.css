@@ -245,3 +245,30 @@
 .console-shell textarea::placeholder {
   color: var(--con-ink-3);
 }
+
+/* Cartões legados (super admin / seções) dentro do console */
+.console-shell .sa-card,
+.console-shell .sa-card-gradient,
+.console-shell .sa-panel {
+  background: var(--con-surface) !important;
+  border: 1px solid var(--con-line) !important;
+  border-radius: var(--con-radius) !important;
+  box-shadow: var(--con-shadow) !important;
+  color: var(--con-ink);
+}
+.console-shell .sa-card-gradient::before {
+  display: none;
+}
+
+/* Tabelas legadas */
+.console-shell table th {
+  color: var(--con-ink-3);
+}
+.console-shell table td {
+  color: var(--con-ink-2);
+}
+.console-shell tr,
+.console-shell thead,
+.console-shell tbody {
+  border-color: var(--con-line);
+}
