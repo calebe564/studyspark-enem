@@ -5,6 +5,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireTeacherRole } from "./teacher-guard.server";
+import { assertCanMessagePeer } from "./teacher-messages.server";
 
 export type CrmStudentRow = {
   id: string;
@@ -399,10 +401,11 @@ export const getCrmStudent = createServerFn({ method: "POST" })
 const MsgInput = z.object({ studentId: z.string().uuid(), body: z.string().trim().min(1).max(4000) });
 
 export const sendCrmMessage = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => MsgInput.parse(d))
   .handler(async ({ context, data }) => {
     const { supabase, userId } = context;
+    await assertCanMessagePeer(supabase, userId, data.studentId);
 
     const { data: existing } = await supabase
       .from("teacher_threads")

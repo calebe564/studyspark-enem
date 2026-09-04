@@ -4,6 +4,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireTeacherRole } from "./teacher-guard.server";
+import { assertCanMessagePeer, assertThreadParticipant } from "./teacher-messages.server";
 
 export type ThreadPeerKind = "student" | "admin" | "support";
 
@@ -91,7 +93,7 @@ export const getThreadMessages = createServerFn({ method: "POST" })
   });
 
 export const startThread = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: { peerId: string; peerKind?: ThreadPeerKind; subject?: string }) =>
     z
       .object({
@@ -103,7 +105,7 @@ export const startThread = createServerFn({ method: "POST" })
   )
   .handler(async ({ context, data }) => {
     const { supabase, userId } = context;
-    if (data.peerId === userId) throw new Error("Não é possível conversar consigo mesmo.");
+    await assertCanMessagePeer(supabase, userId, data.peerId);
 
     const { data: existing } = await supabase
       .from("teacher_threads")
@@ -127,6 +129,7 @@ export const startThread = createServerFn({ method: "POST" })
     return { id: created.id as string };
   });
 
+
 export const sendThreadMessage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { threadId: string; body: string; attachment_url?: string; attachment_name?: string }) =>
@@ -141,6 +144,7 @@ export const sendThreadMessage = createServerFn({ method: "POST" })
   )
   .handler(async ({ context, data }) => {
     const { supabase, userId } = context;
+    await assertThreadParticipant(supabase, data.threadId, userId);
     const { error } = await supabase.from("teacher_thread_messages").insert({
       thread_id: data.threadId,
       sender_id: userId,

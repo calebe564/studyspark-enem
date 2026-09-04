@@ -325,7 +325,10 @@ function RotatingArea() {
     return () => clearInterval(id);
   }, []);
   return (
-    <span className="relative inline-flex h-[1.1em] w-[7ch] sm:w-[8.5ch] align-bottom overflow-hidden text-left">
+    <motion.span
+      layout
+      className="inline-block align-bottom overflow-hidden text-left"
+    >
       <AnimatePresence mode="wait">
         <motion.span
           key={AREAS[index].key}
@@ -333,12 +336,12 @@ function RotatingArea() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -24, opacity: 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 28 }}
-          className="absolute left-0 whitespace-nowrap text-gradient"
+          className="block whitespace-nowrap text-gradient"
         >
           {AREAS[index].name}
         </motion.span>
       </AnimatePresence>
-    </span>
+    </motion.span>
   );
 }
 
@@ -378,7 +381,8 @@ function Hero() {
           </h1>
           <p className="text-sm sm:text-lg text-muted-foreground max-w-xl">
             Estudo inteligente, foco no que importa e acompanhamento real para você sair na frente e
-            descobrir em 5 minutos o que falta em <RotatingArea /> pra passar no ENEM.
+            descobrir em 5 minutos o que falta em <RotatingArea />
+            <span className="inline-block pl-1 pt-0.5">pra passar no ENEM.</span>
           </p>
 
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-start justify-center lg:justify-start gap-x-6 gap-y-3 text-xs sm:text-sm">
