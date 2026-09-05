@@ -299,7 +299,6 @@ export function FreeTrialOverlay() {
               )}
 
               <Button
-                asChild
                 variant="ghost"
                 size="sm"
                 className="mt-1 text-muted-foreground hover:text-foreground"
@@ -307,12 +306,13 @@ export function FreeTrialOverlay() {
                   try {
                     track("free_trial_back_to_landing", { from: location.pathname });
                   } catch { /* noop */ }
+                  // Navegação imperativa com recarga total: garante saída do
+                  // estado bloqueado mesmo se o overlay interceptar o clique.
+                  window.location.href = "/";
                 }}
               >
-                <Link to="/">
-                  <ArrowLeft className="w-4 h-4 mr-1.5" />
-                  Voltar para a landing page
-                </Link>
+                <ArrowLeft className="w-4 h-4 mr-1.5" />
+                Voltar para a landing page
               </Button>
             </div>
           </div>
