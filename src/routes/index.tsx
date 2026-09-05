@@ -80,6 +80,9 @@ export const Route = createFileRoute("/")({
 function Landing() {
   const { user, loading: authLoading } = useAuth();
   const { isActive, loading: subLoading } = useSubscription();
+  const stayOnLanding = useRouterState({
+    select: (s) => "home" in ((s.location.search as Record<string, unknown>) ?? {}),
+  });
   const [showUpsell, setShowUpsell] = useState(false);
   const [showStart, setShowStart] = useState(false);
   const [startSource, setStartSource] = useState<string>("landing_start_now");
