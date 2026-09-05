@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import {
   Lock, Crown, Flame, AlertTriangle, Check, X, Sparkles,
-  TrendingUp, ShieldCheck, Zap, ArrowRight,
+  TrendingUp, ShieldCheck, Zap, ArrowRight, ArrowLeft,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useRoles } from "@/hooks/useRoles";
@@ -297,6 +297,23 @@ export function FreeTrialOverlay() {
                   Trial expirado há {Math.max(0, days - FREE_TRIAL_DAYS)} dia(s)
                 </p>
               )}
+
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="mt-1 text-muted-foreground hover:text-foreground"
+                onClick={() => {
+                  try {
+                    track("free_trial_back_to_landing", { from: location.pathname });
+                  } catch { /* noop */ }
+                }}
+              >
+                <Link to="/">
+                  <ArrowLeft className="w-4 h-4 mr-1.5" />
+                  Voltar para a landing page
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
