@@ -1,55 +1,61 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Cookie } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   getCookieConsent,
   setCookieConsent,
-  onCookieConsentChange,
-  type ConsentStatus,
 } from "@/lib/cookie-consent";
 
 export function CookieConsentBanner() {
-  const [status, setStatus] = useState<ConsentStatus | null | "loading">("loading");
+  // Começa oculto para evitar flash/mismatch de hidratação; decide após montar.
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setStatus(getCookieConsent());
-    return onCookieConsentChange((s) => setStatus(s));
+    setVisible(getCookieConsent() === null);
   }, []);
 
-  if (status === "loading" || status === "accepted" || status === "rejected") return null;
+  if (!visible) return null;
+
+  const handle = (choice: "accepted" | "rejected") => {
+    setCookieConsent(choice);
+    setVisible(false);
+  };
 
   return (
     <div
       role="dialog"
-      aria-label="Aviso de cookies"
-      className="fixed inset-x-0 bottom-0 z-[100] p-3 sm:p-4"
+      aria-live="polite"
+      aria-label="Consentimento de cookies"
+      className="fixed inset-x-0 bottom-0 z-[90] p-3 sm:p-4"
     >
-      <div className="max-w-3xl mx-auto rounded-2xl border bg-card shadow-lg p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-2xl sm:flex-row sm:items-center sm:gap-4">
         <div className="flex items-start gap-3 flex-1">
-          <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <Cookie className="w-4 h-4" />
-          </div>
+          <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
           <p className="text-sm text-muted-foreground">
-            Usamos cookies para melhorar sua experiência e entender como você usa a PROVAZ. Só
-            coletamos esses dados depois que você aceita. Veja nossa{" "}
-            <Link to="/privacidade" className="underline text-foreground">
+            Usamos cookies essenciais para a plataforma funcionar e, com sua
+            permissão, cookies de análise para melhorar sua experiência.
+            Só coletamos dados após você aceitar. Saiba mais na nossa{" "}
+            <Link to="/privacidade" className="underline underline-offset-2 text-foreground">
               Política de Privacidade
             </Link>
             .
           </p>
         </div>
-        <div className="flex gap-2 shrink-0">
-          <Button variant="outline" size="sm" onClick={() => setCookieConsent("rejected")}>
-            Rejeitar
-          </Button>
-          <Button
-            size="sm"
-            onClick={() => setCookieConsent("accepted")}
-            className="bg-gradient-cta"
+        <div className="flex shrink-0 gap-2">
+          <button
+            type="button"
+            onClick={() => handle("rejected")}
+            className="rounded-xl border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
           >
-            Aceitar
-          </Button>
+            Recusar
+          </button>
+          <button
+            type="button"
+            onClick={() => handle("accepted")}
+            className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Aceitar cookies
+          </button>
         </div>
       </div>
     </div>

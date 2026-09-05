@@ -1,51 +1,49 @@
-// Consentimento de cookies (LGPD). Enquanto o usuário não decidir, nenhum
-// dado de analytics/rastreamento é coletado — nem no dataLayer (GTM/GA4)
-// nem persistido no Supabase (funnel_events). Cookies estritamente
-// necessários (sessão de login, tema claro/escuro) nunca dependem disso.
-const STORAGE_KEY = "provaz:cookie-consent:v1";
-const EVENT_NAME = "provaz:cookie-consent-changed";
+// Gerenciamento de consentimento de cookies (LGPD).
+// Nenhum rastreamento não essencial deve rodar antes de hasCookieConsent() === true.
 
-export type ConsentStatus = "accepted" | "rejected";
+export type CookieConsentChoice = "accepted" | "rejected";
 
-export function getCookieConsent(): ConsentStatus | null {
+export const COOKIE_CONSENT_KEY = "provaz_cookie_consent";
+export const COOKIE_CONSENT_EVENT = "provaz:cookie-consent";
+
+export function getCookieConsent(): CookieConsentChoice | null {
   if (typeof window === "undefined") return null;
   try {
-    const v = window.localStorage.getItem(STORAGE_KEY);
-    return v === "accepted" || v === "rejected" ? v : null;
+    const value = window.localStorage.getItem(COOKIE_CONSENT_KEY);
+    return value === "accepted" || value === "rejected" ? value : null;
   } catch {
     return null;
   }
 }
 
-export function setCookieConsent(status: ConsentStatus) {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, status);
-    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: status }));
-  } catch {
-    // ignore
-  }
-}
-
-/** Remove a escolha salva, fazendo o banner aparecer de novo (ex: link "Gerenciar cookies"). */
-export function resetCookieConsent() {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.removeItem(STORAGE_KEY);
-    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: null }));
-  } catch {
-    // ignore
-  }
-}
-
-/** Só true depois que o usuário aceitou explicitamente. */
-export function hasAnalyticsConsent(): boolean {
+/** Retorna true somente se o usuário aceitou explicitamente os cookies. */
+export function hasCookieConsent(): boolean {
   return getCookieConsent() === "accepted";
 }
 
-export function onCookieConsentChange(cb: (status: ConsentStatus | null) => void): () => void {
+export function setCookieConsent(choice: CookieConsentChoice): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(COOKIE_CONSENT_KEY, choice);
+    window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT, { detail: choice }));
+  } catch {
+    // localStorage indisponível — o consentimento não será persistido.
+  }
+}
+
+/**
+ * Registra um callback que só executa quando há consentimento (imediatamente
+ * se já aceito, ou assim que o usuário aceitar). Retorna função de cleanup.
+ */
+export function onCookieConsentGranted(callback: () => void): () => void {
   if (typeof window === "undefined") return () => {};
-  const handler = (e: Event) => cb((e as CustomEvent<ConsentStatus | null>).detail);
-  window.addEventListener(EVENT_NAME, handler);
-  return () => window.removeEventListener(EVENT_NAME, handler);
+  if (hasCookieConsent()) {
+    callback();
+    return () => {};
+  }
+  const handler = (event: Event) => {
+    if ((event as CustomEvent).detail === "accepted") callback();
+  };
+  window.addEventListener(COOKIE_CONSENT_EVENT, handler);
+  return () => window.removeEventListener(COOKIE_CONSENT_EVENT, handler);
 }
