@@ -308,7 +308,7 @@ export function FreeTrialOverlay() {
                   } catch { /* noop */ }
                   // Navegação imperativa com recarga total: garante saída do
                   // estado bloqueado mesmo se o overlay interceptar o clique.
-                  window.location.href = "/";
+                  window.location.href = "/?home=1";
                 }}
               >
                 <ArrowLeft className="w-4 h-4 mr-1.5" />
