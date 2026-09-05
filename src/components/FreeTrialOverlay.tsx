@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import {
   Lock, Crown, Flame, AlertTriangle, Check, X, Sparkles,
-  TrendingUp, ShieldCheck, Zap, ArrowRight,
+  TrendingUp, ShieldCheck, Zap, ArrowRight, ArrowLeft,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useRoles } from "@/hooks/useRoles";
