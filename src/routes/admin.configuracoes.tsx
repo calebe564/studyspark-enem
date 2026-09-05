@@ -9,6 +9,7 @@ import {
 } from "@/lib/premium-alert-settings.functions";
 import { Settings, Save, RefreshCw, AlertTriangle, ShieldOff } from "lucide-react";
 import { toast } from "sonner";
+import { AccountDangerZone } from "@/components/AccountDangerZone";
 
 export const Route = createFileRoute("/admin/configuracoes")({
   component: SettingsPage,
@@ -206,6 +207,8 @@ function SettingsPage() {
               </button>
             </div>
           </footer>
+
+          <AccountDangerZone />
         </div>
       )}
     </div>

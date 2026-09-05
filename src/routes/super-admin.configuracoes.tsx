@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Settings, Sparkles, ShieldCheck, Bell } from "lucide-react";
 import { SuperAdminSection, SuperAdminCardGrid } from "@/components/super-admin/SuperAdminSection";
+import { AccountDangerZone } from "@/components/AccountDangerZone";
 
 export const Route = createFileRoute("/super-admin/configuracoes")({
   component: () => (
@@ -18,6 +19,9 @@ export const Route = createFileRoute("/super-admin/configuracoes")({
           { title: "Alertas & notificações", description: "Regras de envio e canais ativos.", to: "/admin/alertas", icon: <Bell className="w-5 h-5" /> },
         ]}
       />
+      <div className="mt-6">
+        <AccountDangerZone />
+      </div>
     </SuperAdminSection>
   ),
 });
