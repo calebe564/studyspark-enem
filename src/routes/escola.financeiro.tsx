@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { CreditCard } from "lucide-react";
 import { getSchoolDashboard } from "@/lib/school-dashboard.functions";
+import { AccountDangerZone } from "@/components/AccountDangerZone";
 
 export const Route = createFileRoute("/escola/financeiro")({
   head: () => ({
@@ -98,6 +99,8 @@ function EscolaFinanceiro() {
           />
         </div>
       )}
+
+      <AccountDangerZone />
     </div>
   );
 }
