@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +13,7 @@ type LessonEntry = {
   description: string | null;
   durationSeconds: number;
   courseId: string;
+  courseSlug: string | null;
   courseTitle: string;
   area: string | null;
   coverUrl: string | null;
@@ -26,8 +28,8 @@ function formatDuration(seconds: number) {
 }
 
 function LessonRow({ lesson, highlight }: { lesson: LessonEntry; highlight?: boolean }) {
-  return (
-    <div className="flex items-center gap-3 p-3 rounded-xl border bg-card/60 hover:border-primary/40 transition-all">
+  const content = (
+    <>
       <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
         <PlayCircle className="w-5 h-5" />
       </div>
@@ -45,7 +47,26 @@ function LessonRow({ lesson, highlight }: { lesson: LessonEntry; highlight?: boo
           <Clock className="w-3 h-3" /> {formatDuration(lesson.durationSeconds)}
         </span>
       </div>
-    </div>
+    </>
+  );
+
+  const base = "flex items-center gap-3 p-3 rounded-xl border bg-card/60 transition-all";
+
+  // Sem curso publicado com endereço próprio não há para onde levar o aluno:
+  // nesse caso a linha não finge ser clicável.
+  if (!lesson.courseSlug) {
+    return <div className={base}>{content}</div>;
+  }
+
+  return (
+    <Link
+      to="/curso/$slug"
+      params={{ slug: lesson.courseSlug }}
+      hash={`aula-${lesson.id}`}
+      className={`${base} hover:border-primary/40 cursor-pointer`}
+    >
+      {content}
+    </Link>
   );
 }
 

@@ -239,6 +239,14 @@ function SouEscolaPage() {
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
   };
 
+  // Aceita "www.escola.com.br" e completa o endereço, em vez de recusar o
+  // formulário inteiro no envio final.
+  const normalizeWebsite = (raw: string): string | undefined => {
+    const value = raw.trim();
+    if (!value) return undefined;
+    return /^https?:\/\//i.test(value) ? value : `https://${value}`;
+  };
+
   const handleSubmit = async () => {
     if (!selectedPlan || !termsAccepted) return;
     setSubmitting(true);
@@ -261,7 +269,7 @@ function SouEscolaPage() {
             district: school.district,
             city: school.city,
             state: school.state,
-            website: school.website || undefined,
+            website: normalizeWebsite(school.website),
           },
           directorData: {
             fullName: director.fullName,
