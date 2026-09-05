@@ -455,7 +455,7 @@ function Inner({ accountEmail }: { accountEmail: string }) {
             CADASTRO
           </div>
           <h1 className="text-2xl sm:text-3xl font-display font-bold">
-            Seja Professor na NA
+            Seja Professor na PROVAZ
           </h1>
           <p className="text-sm text-white/60 mt-1">
             Preencha o formulário completo. Nossa equipe revisa em até 5 dias úteis.
