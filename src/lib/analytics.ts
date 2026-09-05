@@ -20,6 +20,7 @@ export type AnalyticsEvent =
   | "checkout_completed"
   | "free_trial_expired_blocked"
   | "free_trial_upgrade_clicked"
+  | "free_trial_back_to_landing"
   // Conversão / Landing
   | "cta_click"
   | "section_view"
