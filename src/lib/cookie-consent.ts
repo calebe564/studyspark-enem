@@ -47,3 +47,20 @@ export function onCookieConsentGranted(callback: () => void): () => void {
   window.addEventListener(COOKIE_CONSENT_EVENT, handler);
   return () => window.removeEventListener(COOKIE_CONSENT_EVENT, handler);
 }
+
+/** Alias semântico: consentimento para análise = cookies aceitos. */
+export function hasAnalyticsConsent(): boolean {
+  return hasCookieConsent();
+}
+
+/** Limpa a escolha salva, fazendo o banner reaparecer (link no rodapé). */
+export function resetCookieConsent(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(COOKIE_CONSENT_KEY);
+    window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT, { detail: null }));
+    window.location.reload();
+  } catch {
+    // ignore
+  }
+}
