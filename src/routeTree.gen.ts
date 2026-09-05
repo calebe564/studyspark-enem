@@ -113,6 +113,7 @@ import { Route as DashboardProfessorTurmasRouteImport } from './routes/dashboard
 import { Route as EscolaIndexRouteImport } from './routes/escola.index'
 import { Route as EscolaAlunosRouteImport } from './routes/escola.alunos'
 import { Route as EscolaFinanceiroRouteImport } from './routes/escola.financeiro'
+import { Route as EscolaRelatoriosRouteImport } from './routes/escola.relatorios'
 import { Route as EscolaTurmasRouteImport } from './routes/escola.turmas'
 import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 import { Route as LivesIdRouteImport } from './routes/lives.$id'
@@ -687,6 +688,11 @@ const EscolaFinanceiroRoute = EscolaFinanceiroRouteImport.update({
   path: '/financeiro',
   getParentRoute: () => EscolaRoute,
 } as any)
+const EscolaRelatoriosRoute = EscolaRelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => EscolaRoute,
+} as any)
 const EscolaTurmasRoute = EscolaTurmasRouteImport.update({
   id: '/turmas',
   path: '/turmas',
@@ -967,6 +973,7 @@ export interface FileRoutesByFullPath {
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/escola/alunos': typeof EscolaAlunosRoute
   '/escola/financeiro': typeof EscolaFinanceiroRoute
+  '/escola/relatorios': typeof EscolaRelatoriosRoute
   '/escola/turmas': typeof EscolaTurmasRoute
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
@@ -1102,6 +1109,7 @@ export interface FileRoutesByTo {
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/escola/alunos': typeof EscolaAlunosRoute
   '/escola/financeiro': typeof EscolaFinanceiroRoute
+  '/escola/relatorios': typeof EscolaRelatoriosRoute
   '/escola/turmas': typeof EscolaTurmasRoute
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
@@ -1242,6 +1250,7 @@ export interface FileRoutesById {
   '/dashboard-professor/turmas': typeof DashboardProfessorTurmasRouteWithChildren
   '/escola/alunos': typeof EscolaAlunosRoute
   '/escola/financeiro': typeof EscolaFinanceiroRoute
+  '/escola/relatorios': typeof EscolaRelatoriosRoute
   '/escola/turmas': typeof EscolaTurmasRoute
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
@@ -1383,6 +1392,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/turmas'
     | '/escola/alunos'
     | '/escola/financeiro'
+    | '/escola/relatorios'
     | '/escola/turmas'
     | '/invite/$code'
     | '/lives/$id'
@@ -1518,6 +1528,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/turmas'
     | '/escola/alunos'
     | '/escola/financeiro'
+    | '/escola/relatorios'
     | '/escola/turmas'
     | '/invite/$code'
     | '/lives/$id'
@@ -1657,6 +1668,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/turmas'
     | '/escola/alunos'
     | '/escola/financeiro'
+    | '/escola/relatorios'
     | '/escola/turmas'
     | '/invite/$code'
     | '/lives/$id'
@@ -2494,6 +2506,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EscolaFinanceiroRouteImport
       parentRoute: typeof EscolaRoute
     }
+    '/escola/relatorios': {
+      id: '/escola/relatorios'
+      path: '/relatorios'
+      fullPath: '/escola/relatorios'
+      preLoaderRoute: typeof EscolaRelatoriosRouteImport
+      parentRoute: typeof EscolaRoute
+    }
     '/escola/turmas': {
       id: '/escola/turmas'
       path: '/turmas'
@@ -2939,6 +2958,7 @@ const DashboardProfessorRouteWithChildren =
 interface EscolaRouteChildren {
   EscolaAlunosRoute: typeof EscolaAlunosRoute
   EscolaFinanceiroRoute: typeof EscolaFinanceiroRoute
+  EscolaRelatoriosRoute: typeof EscolaRelatoriosRoute
   EscolaTurmasRoute: typeof EscolaTurmasRoute
   EscolaIndexRoute: typeof EscolaIndexRoute
 }
@@ -2946,6 +2966,7 @@ interface EscolaRouteChildren {
 const EscolaRouteChildren: EscolaRouteChildren = {
   EscolaAlunosRoute: EscolaAlunosRoute,
   EscolaFinanceiroRoute: EscolaFinanceiroRoute,
+  EscolaRelatoriosRoute: EscolaRelatoriosRoute,
   EscolaTurmasRoute: EscolaTurmasRoute,
   EscolaIndexRoute: EscolaIndexRoute,
 }
