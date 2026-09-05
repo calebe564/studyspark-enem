@@ -823,8 +823,9 @@ export function Navbar() {
           ) : (
             <>
               <Button
+                variant="ghost"
                 size="sm"
-                className="bg-gradient-cta shadow-glow hover:opacity-90 shrink-0"
+                className="text-foreground hover:bg-transparent hover:text-foreground/80 shrink-0"
                 asChild
               >
                 <Link to="/auth">Login</Link>
