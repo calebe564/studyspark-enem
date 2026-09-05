@@ -23,7 +23,7 @@ export const XP_BY_SOURCE: Record<XpSource, number> = {
 
 /** Máximo de eventos aceitos por dia, por fonte. */
 const DAILY_LIMIT: Record<XpSource, number> = {
-  mission: 6,
+  mission: 12,
   streak: 1,
   simulado: 8,
   challenge: 3,

@@ -1926,6 +1926,475 @@ export type Database = {
         }
         Relationships: []
       }
+      school_audit_logs: {
+        Row: {
+          action: string
+          actor_user_id: string | null
+          created_at: string
+          details: Json | null
+          id: string
+          school_id: string | null
+        }
+        Insert: {
+          action: string
+          actor_user_id?: string | null
+          created_at?: string
+          details?: Json | null
+          id?: string
+          school_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_user_id?: string | null
+          created_at?: string
+          details?: Json | null
+          id?: string
+          school_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_audit_logs_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      school_classrooms: {
+        Row: {
+          classroom_code: string
+          code_active: boolean
+          created_at: string
+          grade: string | null
+          id: string
+          name: string
+          school_id: string
+        }
+        Insert: {
+          classroom_code: string
+          code_active?: boolean
+          created_at?: string
+          grade?: string | null
+          id?: string
+          name: string
+          school_id: string
+        }
+        Update: {
+          classroom_code?: string
+          code_active?: boolean
+          created_at?: string
+          grade?: string | null
+          id?: string
+          name?: string
+          school_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_classrooms_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      school_contracts: {
+        Row: {
+          billing_cycle: string
+          cancellation_reason: string | null
+          cancelled_at: string | null
+          contract_end_date: string | null
+          contract_number: string
+          contract_start_date: string
+          created_at: string
+          first_billing_date: string | null
+          id: string
+          plan_id: string
+          previous_contract_id: string | null
+          price_cents_snapshot: number
+          request_id: string | null
+          school_id: string
+          status: Database["public"]["Enums"]["school_contract_status"]
+          student_limit_snapshot: number
+          trial_end_date: string | null
+          trial_start_date: string | null
+          updated_at: string
+        }
+        Insert: {
+          billing_cycle: string
+          cancellation_reason?: string | null
+          cancelled_at?: string | null
+          contract_end_date?: string | null
+          contract_number: string
+          contract_start_date?: string
+          created_at?: string
+          first_billing_date?: string | null
+          id?: string
+          plan_id: string
+          previous_contract_id?: string | null
+          price_cents_snapshot: number
+          request_id?: string | null
+          school_id: string
+          status?: Database["public"]["Enums"]["school_contract_status"]
+          student_limit_snapshot: number
+          trial_end_date?: string | null
+          trial_start_date?: string | null
+          updated_at?: string
+        }
+        Update: {
+          billing_cycle?: string
+          cancellation_reason?: string | null
+          cancelled_at?: string | null
+          contract_end_date?: string | null
+          contract_number?: string
+          contract_start_date?: string
+          created_at?: string
+          first_billing_date?: string | null
+          id?: string
+          plan_id?: string
+          previous_contract_id?: string | null
+          price_cents_snapshot?: number
+          request_id?: string | null
+          school_id?: string
+          status?: Database["public"]["Enums"]["school_contract_status"]
+          student_limit_snapshot?: number
+          trial_end_date?: string | null
+          trial_start_date?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_contracts_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "school_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_contracts_previous_contract_id_fkey"
+            columns: ["previous_contract_id"]
+            isOneToOne: false
+            referencedRelation: "school_contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_contracts_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "school_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_contracts_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      school_directors: {
+        Row: {
+          cpf: string | null
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          phone: string | null
+          role_title: string | null
+          school_id: string
+          user_id: string
+        }
+        Insert: {
+          cpf?: string | null
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          phone?: string | null
+          role_title?: string | null
+          school_id: string
+          user_id: string
+        }
+        Update: {
+          cpf?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          phone?: string | null
+          role_title?: string | null
+          school_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_directors_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      school_plans: {
+        Row: {
+          created_at: string
+          display_order: number
+          id: string
+          is_active: boolean
+          is_custom_quote: boolean
+          is_featured: boolean
+          name: string
+          price_annual_cents: number | null
+          price_monthly_cents: number | null
+          slug: string
+          student_limit: number | null
+          tagline: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_active?: boolean
+          is_custom_quote?: boolean
+          is_featured?: boolean
+          name: string
+          price_annual_cents?: number | null
+          price_monthly_cents?: number | null
+          slug: string
+          student_limit?: number | null
+          tagline?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_active?: boolean
+          is_custom_quote?: boolean
+          is_featured?: boolean
+          name?: string
+          price_annual_cents?: number | null
+          price_monthly_cents?: number | null
+          slug?: string
+          student_limit?: number | null
+          tagline?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      school_requests: {
+        Row: {
+          billing_cycle: string
+          card_brand: string | null
+          card_last4: string | null
+          created_at: string
+          director_data: Json
+          id: string
+          plan_id: string
+          rejection_reason: string | null
+          requester_user_id: string
+          resulting_school_id: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          school_data: Json
+          status: string
+          stripe_customer_id: string | null
+          stripe_payment_method_id: string | null
+          student_count_declared: number
+          terms_accepted_at: string | null
+        }
+        Insert: {
+          billing_cycle?: string
+          card_brand?: string | null
+          card_last4?: string | null
+          created_at?: string
+          director_data: Json
+          id?: string
+          plan_id: string
+          rejection_reason?: string | null
+          requester_user_id: string
+          resulting_school_id?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          school_data: Json
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_payment_method_id?: string | null
+          student_count_declared: number
+          terms_accepted_at?: string | null
+        }
+        Update: {
+          billing_cycle?: string
+          card_brand?: string | null
+          card_last4?: string | null
+          created_at?: string
+          director_data?: Json
+          id?: string
+          plan_id?: string
+          rejection_reason?: string | null
+          requester_user_id?: string
+          resulting_school_id?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          school_data?: Json
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_payment_method_id?: string | null
+          student_count_declared?: number
+          terms_accepted_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_requests_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "school_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_requests_resulting_school_id_fkey"
+            columns: ["resulting_school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      school_students: {
+        Row: {
+          classroom_id: string | null
+          cpf: string | null
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          registration_number: string | null
+          school_id: string
+          status: string
+          user_id: string | null
+        }
+        Insert: {
+          classroom_id?: string | null
+          cpf?: string | null
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          registration_number?: string | null
+          school_id: string
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          classroom_id?: string | null
+          cpf?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          registration_number?: string | null
+          school_id?: string
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_students_classroom_id_fkey"
+            columns: ["classroom_id"]
+            isOneToOne: false
+            referencedRelation: "school_classrooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_students_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      schools: {
+        Row: {
+          address_city: string | null
+          address_complement: string | null
+          address_district: string | null
+          address_number: string | null
+          address_state: string | null
+          address_street: string | null
+          address_zip: string | null
+          cnpj: string
+          created_at: string
+          id: string
+          institutional_email: string
+          legal_name: string
+          phone: string | null
+          plan_id: string | null
+          school_code: string
+          status: Database["public"]["Enums"]["school_status"]
+          student_limit: number | null
+          trade_name: string
+          updated_at: string
+          website: string | null
+        }
+        Insert: {
+          address_city?: string | null
+          address_complement?: string | null
+          address_district?: string | null
+          address_number?: string | null
+          address_state?: string | null
+          address_street?: string | null
+          address_zip?: string | null
+          cnpj: string
+          created_at?: string
+          id?: string
+          institutional_email: string
+          legal_name: string
+          phone?: string | null
+          plan_id?: string | null
+          school_code: string
+          status?: Database["public"]["Enums"]["school_status"]
+          student_limit?: number | null
+          trade_name: string
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          address_city?: string | null
+          address_complement?: string | null
+          address_district?: string | null
+          address_number?: string | null
+          address_state?: string | null
+          address_street?: string | null
+          address_zip?: string | null
+          cnpj?: string
+          created_at?: string
+          id?: string
+          institutional_email?: string
+          legal_name?: string
+          phone?: string | null
+          plan_id?: string | null
+          school_code?: string
+          status?: Database["public"]["Enums"]["school_status"]
+          student_limit?: number | null
+          trade_name?: string
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "schools_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "school_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       season_events: {
         Row: {
           accent_color: string
@@ -3692,6 +4161,7 @@ export type Database = {
       convert_referral: { Args: { _invited_user: string }; Returns: Json }
       ensure_referral_code: { Args: { _user_id: string }; Returns: string }
       generate_class_invite_code: { Args: never; Returns: string }
+      get_my_school_ids: { Args: { _user_id: string }; Returns: string[] }
       get_primary_role: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"]
@@ -3772,6 +4242,27 @@ export type Database = {
       class_member_role: "teacher" | "assistant" | "student"
       course_material_kind: "pdf" | "exercise" | "extra" | "slide" | "link"
       lesson_live_status: "scheduled" | "live" | "ended" | "cancelled"
+      school_contract_status:
+        | "draft"
+        | "awaiting_signature"
+        | "trial"
+        | "active"
+        | "overdue"
+        | "suspended"
+        | "cancelled"
+        | "expired"
+        | "renewed"
+      school_status:
+        | "pending"
+        | "under_review"
+        | "approved"
+        | "rejected"
+        | "trial"
+        | "active"
+        | "overdue"
+        | "suspended"
+        | "cancelled"
+        | "expired"
       subscription_status:
         | "active"
         | "inactive"
@@ -3924,6 +4415,29 @@ export const Constants = {
       class_member_role: ["teacher", "assistant", "student"],
       course_material_kind: ["pdf", "exercise", "extra", "slide", "link"],
       lesson_live_status: ["scheduled", "live", "ended", "cancelled"],
+      school_contract_status: [
+        "draft",
+        "awaiting_signature",
+        "trial",
+        "active",
+        "overdue",
+        "suspended",
+        "cancelled",
+        "expired",
+        "renewed",
+      ],
+      school_status: [
+        "pending",
+        "under_review",
+        "approved",
+        "rejected",
+        "trial",
+        "active",
+        "overdue",
+        "suspended",
+        "cancelled",
+        "expired",
+      ],
       subscription_status: [
         "active",
         "inactive",

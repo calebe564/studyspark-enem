@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
@@ -80,6 +80,9 @@ export const Route = createFileRoute("/")({
 function Landing() {
   const { user, loading: authLoading } = useAuth();
   const { isActive, loading: subLoading } = useSubscription();
+  const stayOnLanding = useRouterState({
+    select: (s) => "home" in ((s.location.search as Record<string, unknown>) ?? {}),
+  });
   const [showUpsell, setShowUpsell] = useState(false);
   const [showStart, setShowStart] = useState(false);
   const [startSource, setStartSource] = useState<string>("landing_start_now");
@@ -143,7 +146,9 @@ function Landing() {
     setShowUpsell(false);
   }, [user, authLoading, subLoading, isActive]);
 
-  if (!authLoading && user) {
+  // `?home=1` permite que um usuário logado (inclusive com trial expirada)
+  // veja a landing sem ser jogado de volta para o dashboard bloqueado.
+  if (!authLoading && user && !stayOnLanding) {
     return <Navigate to="/dashboard" replace />;
   }
 

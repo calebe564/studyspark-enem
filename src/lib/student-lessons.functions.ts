@@ -31,7 +31,7 @@ export const getStudentLessonFeed = createServerFn({ method: "POST" })
     // Só cursos publicados e com pelo menos uma aula publicada entram no feed.
     const { data: courses, error: coursesError } = await supabaseAdmin
       .from("courses")
-      .select("id, title, area, level, cover_url")
+      .select("id, title, slug, area, level, cover_url")
       .eq("status", "published");
     if (coursesError) throw new Response(coursesError.message, { status: 500 });
 
@@ -57,6 +57,7 @@ export const getStudentLessonFeed = createServerFn({ method: "POST" })
       description: string | null;
       durationSeconds: number;
       courseId: string;
+      courseSlug: string | null;
       courseTitle: string;
       area: string | null;
       coverUrl: string | null;
@@ -72,6 +73,7 @@ export const getStudentLessonFeed = createServerFn({ method: "POST" })
         description: lesson.description,
         durationSeconds: lesson.duration_seconds,
         courseId: lesson.course_id,
+        courseSlug: (course as { slug?: string } | undefined)?.slug ?? null,
         courseTitle: course?.title ?? "",
         area: course?.area ?? null,
         coverUrl: course?.cover_url ?? null,

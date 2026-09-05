@@ -48,13 +48,38 @@ function KpiCard({
 function EscolaDashboard() {
   const fetchDashboard = useServerFn(getSchoolDashboard);
   const [copied, setCopied] = useState(false);
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["school-dashboard"],
     queryFn: () => fetchDashboard({ data: undefined }),
+    retry: false,
   });
 
-  if (isLoading || !data) {
+  if (isLoading) {
     return <div className="p-6 text-sm text-muted-foreground">Carregando…</div>;
+  }
+
+  if (isError || !data) {
+    return (
+      <div className="p-6 max-w-lg mx-auto text-center space-y-3">
+        <h1 className="text-lg font-semibold">Não foi possível abrir o painel da escola</h1>
+        <p className="text-sm text-muted-foreground">
+          {error instanceof Error
+            ? error.message
+            : "Sua conta pode ainda não estar vinculada a uma escola. Fale com o suporte se o problema continuar."}
+        </p>
+        <div className="flex items-center justify-center gap-2 pt-1">
+          <button
+            onClick={() => void refetch()}
+            className="text-sm px-4 py-2 rounded-lg border hover:border-primary/40"
+          >
+            Tentar de novo
+          </button>
+          <Link to="/" className="text-sm px-4 py-2 rounded-lg border hover:border-primary/40">
+            Ir para a página inicial
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   const { school, contract, totals } = data;

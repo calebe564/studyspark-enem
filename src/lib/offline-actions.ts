@@ -27,20 +27,27 @@ interface AwardXpInput {
 export async function awardXpResilient(
   serverCall: (input: { data: AwardXpInput }) => Promise<unknown>,
   input: AwardXpInput,
-): Promise<{ queued: boolean }> {
+): Promise<{ queued: boolean; saved: boolean; reason?: string }> {
   if (!isOnline()) {
     await enqueueOfflineAction("xp_event", { ...input });
     toast.info("XP salvo offline - sincronizo quando voltar a internet.", { duration: 2500 });
-    return { queued: true };
+    return { queued: true, saved: true };
   }
   try {
-    await serverCall({ data: input });
-    return { queued: false };
+    // O servidor pode recusar (evento já premiado ou teto diário atingido).
+    // Devolvemos esse resultado para a UI não exibir XP que não foi salvo.
+    const res = (await serverCall({ data: input })) as
+      | { ok?: boolean; reason?: string }
+      | undefined;
+    if (res && res.ok === false) {
+      return { queued: false, saved: false, reason: res.reason };
+    }
+    return { queued: false, saved: true };
   } catch (err) {
     if (isNetworkError(err)) {
       await enqueueOfflineAction("xp_event", { ...input });
       toast.info("Sem internet - XP salvo e será enviado depois.", { duration: 2500 });
-      return { queued: true };
+      return { queued: true, saved: true };
     }
     throw err;
   }
