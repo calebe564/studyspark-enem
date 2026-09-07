@@ -100,27 +100,59 @@ export function DailyMissions() {
         missions: prev.missions.map((x) => (x.id === m.id ? { ...x, done: true } : x)),
       }));
       setCoins((c) => c + m.coins);
-      addXp(m.xp);
-      void awardXpResilient(award, { source: "mission", xp: m.xp, ref: m.id }).catch(() => undefined);
       setCoinPulse(true);
       setTimeout(() => setCoinPulse(false), 1000);
-      toast.success(`Missão concluída! 🎯`, {
-        description: `+${m.xp} XP e +${m.coins} moedas adicionados.`,
-        duration: 3500,
-      });
+      // Só creditamos XP na tela depois que o servidor confirma — evita
+      // mostrar XP que não foi salvo (evento repetido ou teto diário).
+      void awardXpResilient(award, { source: "mission", xp: m.xp, ref: m.id })
+        .then((res) => {
+          if (res.saved) {
+            addXp(m.xp);
+            toast.success(`Missão concluída! 🎯`, {
+              description: `+${m.xp} XP e +${m.coins} moedas adicionados.`,
+              duration: 3500,
+            });
+          } else {
+            toast.info("Missão concluída! 🎯", {
+              description:
+                res.reason === "daily_limit"
+                  ? `Você atingiu o limite de XP de missões por hoje — ganhou +${m.coins} moedas.`
+                  : `Esta missão já tinha XP registrado hoje — ganhou +${m.coins} moedas.`,
+              duration: 4000,
+            });
+          }
+        })
+        .catch(() => {
+          addXp(m.xp);
+          toast.success(`Missão concluída! 🎯`, {
+            description: `+${m.xp} XP e +${m.coins} moedas adicionados.`,
+            duration: 3500,
+          });
+        });
       setCompleting(null);
 
       // Bonus on completing all
       const willBeDone = data.missions.filter((x) => x.done || x.id === m.id).length;
       if (willBeDone === total) {
         setTimeout(() => {
-          addXp(300);
-          void awardXpResilient(award, { source: "streak", xp: 300, ref: `all-missions-${data.day}` }).catch(() => undefined);
           setCoins((c) => c + 50);
-          toast.success("🏆 Todas as missões do dia concluídas!", {
-            description: "Bônus diário: +300 XP e +50 moedas.",
-            duration: 5000,
-          });
+          void awardXpResilient(award, { source: "streak", xp: 300, ref: `all-missions-${data.day}` })
+            .then((res) => {
+              if (res.saved) addXp(300);
+              toast.success("🏆 Todas as missões do dia concluídas!", {
+                description: res.saved
+                  ? "Bônus diário: +300 XP e +50 moedas."
+                  : "Bônus diário: +50 moedas (o XP de bônus de hoje já foi creditado).",
+                duration: 5000,
+              });
+            })
+            .catch(() => {
+              addXp(300);
+              toast.success("🏆 Todas as missões do dia concluídas!", {
+                description: "Bônus diário: +300 XP e +50 moedas.",
+                duration: 5000,
+              });
+            });
         }, 600);
       }
     }, 400);

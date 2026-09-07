@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useTheme, type ThemeMode } from "@/hooks/useTheme";
 import { Sun, Moon, Monitor } from "lucide-react";
+import { AccountDangerZone } from "@/components/AccountDangerZone";
 
 function AppearanceSettings() {
   const { theme, setTheme } = useTheme();
@@ -410,6 +411,10 @@ function PerfilPage() {
               </div>
             </div>
           </aside>
+        </div>
+
+        <div className="mt-8">
+          <AccountDangerZone />
         </div>
       </div>
 

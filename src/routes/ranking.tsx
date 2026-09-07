@@ -19,9 +19,15 @@ import { useAuth } from "@/hooks/useAuth";
 export const Route = createFileRoute("/ranking")({
   head: () => ({
     meta: [
-      { title: "Ranking ao vivo - PROVAZ" },
+      { title: "Ranking ao vivo de estudos - PROVAZ" },
       { name: "description", content: "Competição gamer premium: rankings global, semanal, mensal e por matéria. Quem estuda mais, sobe mais." },
+      { property: "og:title", content: "Ranking ao vivo de estudos — PROVAZ" },
+      { property: "og:description", content: "Rankings global, semanal, mensal e por matéria: veja quem mais estuda para o ENEM na PROVAZ." },
+      { property: "og:url", content: "https://provazpro.com/ranking" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://provazpro.com/ranking" }],
   }),
   component: RankingPage,
 });

@@ -16,8 +16,12 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/curso/$slug")({
   head: () => ({
     meta: [
-      { title: "Curso - PROVAZ Marketplace" },
-      { name: "description", content: "Compre cursos premium de professores especialistas em ENEM." },
+      { title: "Curso de professor especialista — PROVAZ Marketplace" },
+      { name: "description", content: "Compre cursos premium de professores especialistas em ENEM no marketplace PROVAZ: videoaulas, materiais e acompanhamento." },
+      { property: "og:title", content: "Curso de professor especialista — PROVAZ Marketplace" },
+      { property: "og:description", content: "Videoaulas, materiais e acompanhamento de professores especialistas em ENEM, dentro da plataforma PROVAZ." },
+      { property: "og:type", content: "product" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CoursePage,

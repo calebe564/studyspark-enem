@@ -127,7 +127,7 @@ function Benefits() {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
       <div className="text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
-          POR QUE SER PROFESSOR NA NA
+          POR QUE SER PROFESSOR NA PROVAZ
         </div>
         <h2 className="text-2xl sm:text-4xl font-bold">Benefícios <span className="text-gradient">exclusivos</span> para educadores</h2>
       </div>
@@ -161,7 +161,7 @@ function HowItWorks() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
             ETAPAS
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold">Como se tornar um professor <span className="text-gradient">NA</span></h2>
+          <h2 className="text-2xl sm:text-4xl font-bold">Como se tornar um professor <span className="text-gradient">PROVAZ</span></h2>
           <p className="text-muted-foreground mt-3">Três passos simples para começar a compartilhar seu conhecimento.</p>
         </div>
         <div className="grid md:grid-cols-3 gap-5 mb-12">
@@ -221,7 +221,7 @@ function Testimonials() {
     {
       name: "Prof. Ricardo M.",
       role: "Matemática ENEM",
-      text: "Em 3 meses na plataforma, já tinha mais de 200 alunos nas minhas turmas. A estrutura da NA me permite focar no que faço de melhor: ensinar.",
+      text: "Em 3 meses na plataforma, já tinha mais de 200 alunos nas minhas turmas. A estrutura da PROVAZ me permite focar no que faço de melhor: ensinar.",
     },
     {
       name: "Profa. Ana Caroline",

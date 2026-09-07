@@ -11,8 +11,9 @@ import {
   type TeacherSettings,
 } from "@/lib/teacher-settings.functions";
 import {
-  User, Bell, Wallet, Globe, Loader2, Save, Instagram, Youtube, Linkedin, Plus, X,
+  User, Bell, Wallet, Globe, Loader2, Save, Instagram, Youtube, Linkedin, Plus, X, ShieldAlert,
 } from "lucide-react";
+import { AccountDangerZone } from "@/components/AccountDangerZone";
 
 const settingsQuery = () =>
   queryOptions({
@@ -64,13 +65,14 @@ function LoadingState() {
   );
 }
 
-type TabKey = "perfil" | "notificacoes" | "repasse" | "preferencias";
+type TabKey = "perfil" | "notificacoes" | "repasse" | "preferencias" | "conta";
 
 const TABS: { key: TabKey; label: string; icon: typeof User }[] = [
   { key: "perfil", label: "Perfil público", icon: User },
   { key: "notificacoes", label: "Notificações", icon: Bell },
   { key: "repasse", label: "Dados de repasse", icon: Wallet },
   { key: "preferencias", label: "Preferências", icon: Globe },
+  { key: "conta", label: "Conta", icon: ShieldAlert },
 ];
 
 function SettingsContent() {
@@ -302,6 +304,9 @@ function SettingsContent() {
           </Card>
         )}
 
+        {tab === "conta" && <AccountDangerZone />}
+
+        {tab !== "conta" && (
         <div className="flex justify-end sticky bottom-4">
           <button
             onClick={() => mut.mutate()}
@@ -312,6 +317,7 @@ function SettingsContent() {
             Salvar alterações
           </button>
         </div>
+        )}
       </div>
     </div>
   );

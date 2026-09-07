@@ -146,7 +146,16 @@ function Dashboard() {
   const xpToNext = 500 - (plan.xp % 500);
   const levelPct = ((plan.xp % 500) / 500) * 100;
   const weakestArea = [...plan.scores].sort((a, b) => a.score - b.score)[0] ?? null;
-  const upcomingLives = (upcomingLivesData ?? []).slice(0, 3);
+  // A consulta vem em ordem decrescente: reordenamos para mostrar as aulas
+  // MAIS PRÓXIMAS e descartamos horários que já passaram.
+  const nowMs = Date.now();
+  const upcomingLives = [...(upcomingLivesData ?? [])]
+    .filter((l: LessonLive) => !l.scheduled_at || new Date(l.scheduled_at).getTime() >= nowMs - 2 * 60 * 60 * 1000)
+    .sort(
+      (a: LessonLive, b: LessonLive) =>
+        new Date(a.scheduled_at ?? 0).getTime() - new Date(b.scheduled_at ?? 0).getTime(),
+    )
+    .slice(0, 3);
 
   return (
     <StudentSidebarLayout>
