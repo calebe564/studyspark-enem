@@ -1,8 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { useQuery } from "@tanstack/react-query";
-import { listSchoolStudents } from "@/lib/school-dashboard.functions";
-import { Users } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  listSchoolStudents,
+  addSchoolStudent,
+  listSchoolClassrooms,
+} from "@/lib/school-dashboard.functions";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Users, Plus, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/escola/alunos")({
   component: EscolaAlunosPage,
@@ -13,6 +30,102 @@ const STATUS_LABEL: Record<string, { label: string; cls: string }> = {
   active: { label: "Ativo", cls: "bg-emerald-500/10 text-emerald-600" },
   inactive: { label: "Inativo", cls: "bg-muted text-muted-foreground" },
 };
+
+function NewStudentDialog() {
+  const [open, setOpen] = useState(false);
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [classroomId, setClassroomId] = useState<string>("");
+  const qc = useQueryClient();
+  const add = useServerFn(addSchoolStudent);
+  const listClassrooms = useServerFn(listSchoolClassrooms);
+  const { data: classroomsData } = useQuery({
+    queryKey: ["school-classrooms"],
+    queryFn: () => listClassrooms({ data: undefined }),
+    enabled: open,
+  });
+  const classrooms = classroomsData?.classrooms ?? [];
+
+  const mut = useMutation({
+    mutationFn: () =>
+      add({
+        data: {
+          fullName: fullName.trim(),
+          email: email.trim(),
+          classroomId: classroomId || undefined,
+        },
+      }),
+    onSuccess: () => {
+      toast.success("Aluno cadastrado!");
+      setOpen(false);
+      setFullName("");
+      setEmail("");
+      setClassroomId("");
+      qc.invalidateQueries({ queryKey: ["school-students"] });
+      qc.invalidateQueries({ queryKey: ["school-classrooms"] });
+      qc.invalidateQueries({ queryKey: ["school-dashboard"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button size="sm">
+          <Plus className="w-4 h-4 mr-1.5" /> Adicionar aluno
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Cadastrar aluno</DialogTitle>
+        </DialogHeader>
+        <div className="space-y-3">
+          <div>
+            <Label htmlFor="sName">Nome completo</Label>
+            <Input id="sName" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+          </div>
+          <div>
+            <Label htmlFor="sEmail">E-mail</Label>
+            <Input
+              id="sEmail"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+          <div>
+            <Label htmlFor="sClassroom">Turma (opcional)</Label>
+            <select
+              id="sClassroom"
+              value={classroomId}
+              onChange={(e) => setClassroomId(e.target.value)}
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+            >
+              <option value="">Sem turma definida</option>
+              {classrooms.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            O aluno recebe acesso vinculado à escola automaticamente.
+          </p>
+        </div>
+        <DialogFooter>
+          <Button
+            onClick={() => mut.mutate()}
+            disabled={fullName.trim().length < 2 || !email.includes("@") || mut.isPending}
+          >
+            {mut.isPending ? <Loader2 className="w-4 h-4 mr-1.5 animate-spin" /> : null}
+            Cadastrar
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 function EscolaAlunosPage() {
   const list = useServerFn(listSchoolStudents);
@@ -25,7 +138,10 @@ function EscolaAlunosPage() {
 
   return (
     <div className="p-4 sm:p-6 max-w-5xl mx-auto">
-      <h1 className="text-lg font-semibold mb-1">Alunos</h1>
+      <div className="flex items-center justify-between mb-1">
+        <h1 className="text-lg font-semibold">Alunos</h1>
+        <NewStudentDialog />
+      </div>
       <p className="text-xs text-muted-foreground mb-5">{students.length} aluno(s) cadastrado(s)</p>
 
       {isLoading ? (

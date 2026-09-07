@@ -6,7 +6,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 async function getMySchoolId(userId: string): Promise<string> {
-  const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+  const { supabaseAdmin: supabaseAdminTyped } =
+    await import("@/integrations/supabase/client.server");
   // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const supabaseAdmin = supabaseAdminTyped as any;
@@ -47,7 +48,8 @@ export type SchoolDashboardData = {
 export const getSchoolDashboard = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<SchoolDashboardData> => {
-    const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin: supabaseAdminTyped } =
+      await import("@/integrations/supabase/client.server");
     // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const supabaseAdmin = supabaseAdminTyped as any;
@@ -124,7 +126,8 @@ export type SchoolStudentRow = {
 export const listSchoolStudents = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<{ students: SchoolStudentRow[] }> => {
-    const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin: supabaseAdminTyped } =
+      await import("@/integrations/supabase/client.server");
     // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const supabaseAdmin = supabaseAdminTyped as any;
@@ -140,13 +143,13 @@ export const listSchoolStudents = createServerFn({ method: "GET" })
 
     const students: SchoolStudentRow[] = // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (data ?? []).map((s: any) => ({
-      id: s.id,
-      fullName: s.full_name,
-      email: s.email,
-      classroomName: (s.school_classrooms as { name: string } | null)?.name ?? null,
-      status: s.status,
-      createdAt: s.created_at,
-    }));
+        id: s.id,
+        fullName: s.full_name,
+        email: s.email,
+        classroomName: (s.school_classrooms as { name: string } | null)?.name ?? null,
+        status: s.status,
+        createdAt: s.created_at,
+      }));
     return { students };
   });
 
@@ -162,7 +165,8 @@ export type SchoolClassroomRow = {
 export const listSchoolClassrooms = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<{ classrooms: SchoolClassroomRow[] }> => {
-    const { supabaseAdmin: supabaseAdminTyped } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin: supabaseAdminTyped } =
+      await import("@/integrations/supabase/client.server");
     // Tabelas de Escolas Parceiras ainda ausentes nos tipos gerados do banco.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const supabaseAdmin = supabaseAdminTyped as any;
@@ -188,12 +192,140 @@ export const listSchoolClassrooms = createServerFn({ method: "GET" })
 
     const result: SchoolClassroomRow[] = // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (classrooms ?? []).map((c: any) => ({
-      id: c.id,
-      name: c.name,
-      grade: c.grade,
-      classroomCode: c.classroom_code,
-      codeActive: c.code_active,
-      studentCount: countByClassroom.get(c.id) ?? 0,
-    }));
+        id: c.id,
+        name: c.name,
+        grade: c.grade,
+        classroomCode: c.classroom_code,
+        codeActive: c.code_active,
+        studentCount: countByClassroom.get(c.id) ?? 0,
+      }));
     return { classrooms: result };
+  });
+
+// ---------------------------------------------------------------------------
+// Mutações do diretor: criar turma e cadastrar aluno.
+// ---------------------------------------------------------------------------
+import { z } from "zod";
+
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // sem 0/O e 1/I
+
+function randomCode(len: number): string {
+  let out = "";
+  for (let i = 0; i < len; i++) out += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+  return out;
+}
+
+export const createSchoolClassroom = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        name: z.string().trim().min(1).max(80),
+        grade: z.string().trim().max(40).optional(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }): Promise<{ classroomId: string; classroomCode: string }> => {
+    const { supabaseAdmin: supabaseAdminTyped } =
+      await import("@/integrations/supabase/client.server");
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabaseAdmin = supabaseAdminTyped as any;
+    const schoolId = await getMySchoolId(context.userId);
+
+    let code = "";
+    for (let attempt = 0; attempt < 20; attempt++) {
+      const candidate = `${randomCode(2)}-${randomCode(4)}`;
+      const { data: existing } = await supabaseAdmin
+        .from("school_classrooms")
+        .select("id")
+        .eq("classroom_code", candidate)
+        .maybeSingle();
+      if (!existing) {
+        code = candidate;
+        break;
+      }
+    }
+    if (!code)
+      throw new Response("Não foi possível gerar um código de turma único.", { status: 500 });
+
+    const { data: row, error } = await supabaseAdmin
+      .from("school_classrooms")
+      .insert({
+        school_id: schoolId,
+        name: data.name,
+        grade: data.grade ?? null,
+        classroom_code: code,
+      })
+      .select("id, classroom_code")
+      .single();
+    if (error) throw new Response(error.message, { status: 500 });
+
+    return { classroomId: row.id, classroomCode: row.classroom_code };
+  });
+
+export const addSchoolStudent = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        fullName: z.string().trim().min(2).max(160),
+        email: z.string().trim().email(),
+        classroomId: z.string().uuid().optional().nullable(),
+        registrationNumber: z.string().trim().max(40).optional(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }): Promise<{ studentId: string }> => {
+    const { supabaseAdmin: supabaseAdminTyped } =
+      await import("@/integrations/supabase/client.server");
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabaseAdmin = supabaseAdminTyped as any;
+    const schoolId = await getMySchoolId(context.userId);
+
+    // Respeita o limite de licenças do plano contratado.
+    const { data: school } = await supabaseAdmin
+      .from("schools")
+      .select("student_limit")
+      .eq("id", schoolId)
+      .single();
+    if (school?.student_limit !== null && school?.student_limit !== undefined) {
+      const { count } = await supabaseAdmin
+        .from("school_students")
+        .select("id", { count: "exact", head: true })
+        .eq("school_id", schoolId);
+      if ((count ?? 0) >= school.student_limit) {
+        throw new Response(
+          "Limite de licenças atingido. Entre em contato com a PROVAZ para ampliar seu plano.",
+          { status: 409 },
+        );
+      }
+    }
+
+    const { data: existing } = await supabaseAdmin
+      .from("school_students")
+      .select("id")
+      .eq("school_id", schoolId)
+      .eq("email", data.email)
+      .maybeSingle();
+    if (existing) {
+      throw new Response("Já existe um aluno cadastrado com este e-mail nesta escola.", {
+        status: 409,
+      });
+    }
+
+    const { data: row, error } = await supabaseAdmin
+      .from("school_students")
+      .insert({
+        school_id: schoolId,
+        classroom_id: data.classroomId ?? null,
+        full_name: data.fullName,
+        email: data.email,
+        registration_number: data.registrationNumber ?? null,
+        status: "invited",
+      })
+      .select("id")
+      .single();
+    if (error) throw new Response(error.message, { status: 500 });
+
+    return { studentId: row.id };
   });

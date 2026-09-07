@@ -1,13 +1,88 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { useQuery } from "@tanstack/react-query";
-import { listSchoolClassrooms } from "@/lib/school-dashboard.functions";
-import { BookOpen, Copy } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { listSchoolClassrooms, createSchoolClassroom } from "@/lib/school-dashboard.functions";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { BookOpen, Copy, Plus, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/escola/turmas")({
   component: EscolaTurmasPage,
 });
+
+function NewClassroomDialog() {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [grade, setGrade] = useState("");
+  const qc = useQueryClient();
+  const create = useServerFn(createSchoolClassroom);
+  const mut = useMutation({
+    mutationFn: () => create({ data: { name: name.trim(), grade: grade.trim() || undefined } }),
+    onSuccess: (r) => {
+      toast.success(`Turma criada! Código: ${r.classroomCode}`);
+      setOpen(false);
+      setName("");
+      setGrade("");
+      qc.invalidateQueries({ queryKey: ["school-classrooms"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button size="sm">
+          <Plus className="w-4 h-4 mr-1.5" /> Nova turma
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Criar turma</DialogTitle>
+        </DialogHeader>
+        <div className="space-y-3">
+          <div>
+            <Label htmlFor="tName">Nome da turma</Label>
+            <Input
+              id="tName"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Ex: 3º Ano A"
+            />
+          </div>
+          <div>
+            <Label htmlFor="tGrade">Série (opcional)</Label>
+            <Input
+              id="tGrade"
+              value={grade}
+              onChange={(e) => setGrade(e.target.value)}
+              placeholder="Ex: 3º Ano do Ensino Médio"
+            />
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Um código de acesso único é gerado automaticamente para a turma.
+          </p>
+        </div>
+        <DialogFooter>
+          <Button onClick={() => mut.mutate()} disabled={name.trim().length < 1 || mut.isPending}>
+            {mut.isPending ? <Loader2 className="w-4 h-4 mr-1.5 animate-spin" /> : null}
+            Criar turma
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 function EscolaTurmasPage() {
   const list = useServerFn(listSchoolClassrooms);
@@ -20,7 +95,10 @@ function EscolaTurmasPage() {
 
   return (
     <div className="p-4 sm:p-6 max-w-5xl mx-auto">
-      <h1 className="text-lg font-semibold mb-1">Turmas</h1>
+      <div className="flex items-center justify-between mb-1">
+        <h1 className="text-lg font-semibold">Turmas</h1>
+        <NewClassroomDialog />
+      </div>
       <p className="text-xs text-muted-foreground mb-5">{classrooms.length} turma(s) criada(s)</p>
 
       {isLoading ? (
