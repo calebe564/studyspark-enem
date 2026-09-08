@@ -3,6 +3,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireTeacherRole } from "./teacher-guard.server";
 
 const BUCKET = "course-materials";
 const MAX_VIDEO_MB = 500;
