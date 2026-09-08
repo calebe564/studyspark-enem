@@ -61,7 +61,7 @@ export const getMyLesson = createServerFn({ method: "POST" })
 // ---------------- SIGNED UPLOAD URL ----------------
 
 export const createLessonUploadUrl = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -100,7 +100,7 @@ export const createLessonUploadUrl = createServerFn({ method: "POST" })
 // ---------------- ATTACH VIDEO ----------------
 
 export const attachLessonVideo = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -124,7 +124,7 @@ export const attachLessonVideo = createServerFn({ method: "POST" })
   });
 
 export const removeLessonVideo = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ lessonId: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const { lesson } = await loadLessonForOwner(data.lessonId, context.userId);
@@ -143,7 +143,7 @@ export const removeLessonVideo = createServerFn({ method: "POST" })
 // ---------------- MATERIALS ----------------
 
 export const listLessonMaterials = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ lessonId: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     await loadLessonForOwner(data.lessonId, context.userId);
@@ -158,7 +158,7 @@ export const listLessonMaterials = createServerFn({ method: "POST" })
   });
 
 export const addLessonMaterial = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z
       .object({
@@ -206,7 +206,7 @@ export const addLessonMaterial = createServerFn({ method: "POST" })
   });
 
 export const deleteLessonMaterial = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ materialId: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -231,7 +231,7 @@ export const deleteLessonMaterial = createServerFn({ method: "POST" })
 // ---------------- SIGNED DOWNLOAD URL ----------------
 
 export const getLessonAssetUrl = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({ lessonId: z.string().uuid(), path: z.string().min(1).max(500) }).parse(d),
   )

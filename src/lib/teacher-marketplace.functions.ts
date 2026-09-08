@@ -66,7 +66,7 @@ export const listCoursePricing = createServerFn({ method: "GET" })
   });
 
 export const updateCoursePricing = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: {
     course_id: string;
     price_cents: number;
@@ -92,7 +92,7 @@ export const updateCoursePricing = createServerFn({ method: "POST" })
 
 // ------------------- COUPONS -------------------
 export const listCoupons = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .handler(async ({ context }): Promise<TeacherCoupon[]> => {
     const { data, error } = await context.supabase
       .from("teacher_coupons").select("*")
@@ -103,7 +103,7 @@ export const listCoupons = createServerFn({ method: "GET" })
   });
 
 export const createCoupon = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: {
     code: string;
     discount_type: "percent" | "fixed";
@@ -140,7 +140,7 @@ export const createCoupon = createServerFn({ method: "POST" })
   });
 
 export const toggleCoupon = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: { id: string; is_active: boolean }) =>
     z.object({ id: z.string().uuid(), is_active: z.boolean() }).parse(d))
   .handler(async ({ context, data }) => {
@@ -152,7 +152,7 @@ export const toggleCoupon = createServerFn({ method: "POST" })
   });
 
 export const deleteCoupon = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const { error } = await context.supabase
