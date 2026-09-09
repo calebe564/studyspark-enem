@@ -2,6 +2,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireTeacherRole } from "./teacher-guard.server";
 
 const BUCKET = "course-materials";
 const MAX_MB = 200;
@@ -50,7 +51,7 @@ export const listMyFiles = createServerFn({ method: "POST" })
   });
 
 export const createFileUploadUrl = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({
       filename: z.string().min(1).max(180),
@@ -72,7 +73,7 @@ export const createFileUploadUrl = createServerFn({ method: "POST" })
   });
 
 export const createFile = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({
       title: z.string().trim().min(1).max(160),
@@ -112,7 +113,7 @@ export const createFile = createServerFn({ method: "POST" })
   });
 
 export const updateFile = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({
       id: z.string().uuid(),
@@ -137,7 +138,7 @@ export const updateFile = createServerFn({ method: "POST" })
   });
 
 export const deleteFile = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     const { data: row } = await context.supabase
