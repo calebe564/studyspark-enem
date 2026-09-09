@@ -329,3 +329,70 @@ export const addSchoolStudent = createServerFn({ method: "POST" })
 
     return { studentId: row.id };
   });
+
+// ---------------------------------------------------------------------------
+// Solicitar aumento de plano (diretor pede, admin decide).
+// ---------------------------------------------------------------------------
+export const requestPlanIncrease = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        requestedPlanId: z.string().uuid(),
+        note: z.string().trim().max(500).optional(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }): Promise<{ ok: true }> => {
+    const { supabaseAdmin: supabaseAdminTyped } =
+      await import("@/integrations/supabase/client.server");
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabaseAdmin = supabaseAdminTyped as any;
+    const schoolId = await getMySchoolId(context.userId);
+
+    const { data: school } = await supabaseAdmin
+      .from("schools")
+      .select("plan_id")
+      .eq("id", schoolId)
+      .single();
+
+    const { data: existingPending } = await supabaseAdmin
+      .from("school_plan_change_requests")
+      .select("id")
+      .eq("school_id", schoolId)
+      .eq("status", "pending")
+      .maybeSingle();
+    if (existingPending) {
+      throw new Response("Já existe uma solicitação de mudança de plano em análise.", {
+        status: 409,
+      });
+    }
+
+    const { error } = await supabaseAdmin.from("school_plan_change_requests").insert({
+      school_id: schoolId,
+      current_plan_id: school?.plan_id ?? null,
+      requested_plan_id: data.requestedPlanId,
+      note: data.note ?? null,
+      requested_by: context.userId,
+    });
+    if (error) throw new Response(error.message, { status: 500 });
+
+    return { ok: true };
+  });
+
+export const getMyPendingPlanRequest = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<{ pending: boolean }> => {
+    const { supabaseAdmin: supabaseAdminTyped } =
+      await import("@/integrations/supabase/client.server");
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabaseAdmin = supabaseAdminTyped as any;
+    const schoolId = await getMySchoolId(context.userId);
+    const { data } = await supabaseAdmin
+      .from("school_plan_change_requests")
+      .select("id")
+      .eq("school_id", schoolId)
+      .eq("status", "pending")
+      .maybeSingle();
+    return { pending: !!data };
+  });

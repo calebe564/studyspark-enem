@@ -28,11 +28,7 @@ function randomCode(len: number): string {
 async function generateUniqueSchoolCode(): Promise<string> {
   for (let attempt = 0; attempt < 20; attempt++) {
     const code = `PROV-${randomCode(6)}`;
-    const { data } = await db
-      .from("schools")
-      .select("id")
-      .eq("school_code", code)
-      .maybeSingle();
+    const { data } = await db.from("schools").select("id").eq("school_code", code).maybeSingle();
     if (!data) return code;
   }
   throw new Response("Não foi possível gerar um código de escola único.", { status: 500 });
@@ -92,16 +88,16 @@ export const listSchoolRequests = createServerFn({ method: "POST" })
 
     const requests: SchoolRequestRow[] = // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (rows ?? []).map((r: any) => ({
-      id: r.id,
-      status: r.status,
-      billing_cycle: r.billing_cycle,
-      student_count_declared: r.student_count_declared,
-      school_data: r.school_data as Record<string, string>,
-      director_data: r.director_data as Record<string, string>,
-      created_at: r.created_at,
-      plan_id: r.plan_id,
-      plan_name: (r.school_plans as { name: string } | null)?.name ?? null,
-    }));
+        id: r.id,
+        status: r.status,
+        billing_cycle: r.billing_cycle,
+        student_count_declared: r.student_count_declared,
+        school_data: r.school_data as Record<string, string>,
+        director_data: r.director_data as Record<string, string>,
+        created_at: r.created_at,
+        plan_id: r.plan_id,
+        plan_name: (r.school_plans as { name: string } | null)?.name ?? null,
+      }));
     return { requests };
   });
 
@@ -256,6 +252,173 @@ export const rejectSchoolRequest = createServerFn({ method: "POST" })
     await db.from("school_audit_logs").insert({
       actor_user_id: context.userId,
       action: "rejected",
+      details: { request_id: data.requestId, reason: data.reason },
+    });
+
+    return { ok: true };
+  });
+
+// ---------------------------------------------------------------------------
+// Solicitações de aumento de plano (o diretor pede em /escola/financeiro).
+// ---------------------------------------------------------------------------
+export type PlanChangeRequestRow = {
+  id: string;
+  school_id: string;
+  school_name: string | null;
+  current_plan_name: string | null;
+  requested_plan_name: string | null;
+  requested_plan_id: string;
+  note: string | null;
+  status: string;
+  created_at: string;
+};
+
+export const listPlanChangeRequests = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({ status: z.enum(["pending", "approved", "rejected", "all"]).default("pending") })
+      .parse(d ?? {}),
+  )
+  .handler(async ({ context, data }): Promise<{ requests: PlanChangeRequestRow[] }> => {
+    await ensureAdmin(context.userId, { resource: "admin:school-plan-requests" });
+
+    let query = db
+      .from("school_plan_change_requests")
+      .select(
+        "id, school_id, requested_plan_id, note, status, created_at, schools(trade_name), current:current_plan_id(name), requested:requested_plan_id(name)",
+      )
+      .order("created_at", { ascending: false })
+      .limit(200);
+    if (data.status !== "all") query = query.eq("status", data.status);
+
+    const { data: rows, error } = await query;
+    if (error) throw new Response(error.message, { status: 500 });
+
+    type PlanChangeRow = {
+      id: string;
+      school_id: string;
+      requested_plan_id: string;
+      note: string | null;
+      status: string;
+      created_at: string;
+      schools: { trade_name: string } | null;
+      current: { name: string } | null;
+      requested: { name: string } | null;
+    };
+    const requests: PlanChangeRequestRow[] = ((rows ?? []) as unknown as PlanChangeRow[]).map(
+      (r) => ({
+        id: r.id,
+        school_id: r.school_id,
+        school_name: r.schools?.trade_name ?? null,
+        current_plan_name: r.current?.name ?? null,
+        requested_plan_name: r.requested?.name ?? null,
+        requested_plan_id: r.requested_plan_id,
+        note: r.note,
+        status: r.status,
+        created_at: r.created_at,
+      }),
+    );
+    return { requests };
+  });
+
+export const approvePlanChangeRequest = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ requestId: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    await ensureAdmin(context.userId, { resource: "admin:school-plan-requests" });
+
+    const { data: request, error: reqError } = await db
+      .from("school_plan_change_requests")
+      .select("*")
+      .eq("id", data.requestId)
+      .maybeSingle();
+    if (reqError || !request) throw new Response("Solicitação não encontrada.", { status: 404 });
+    if (request.status !== "pending") {
+      throw new Response("Esta solicitação já foi analisada.", { status: 409 });
+    }
+
+    const { data: plan, error: planError } = await db
+      .from("school_plans")
+      .select("id, student_limit, price_monthly_cents, price_annual_cents")
+      .eq("id", request.requested_plan_id)
+      .maybeSingle();
+    if (planError || !plan) throw new Response("Plano não encontrado.", { status: 404 });
+
+    const { data: activeContract } = await db
+      .from("school_contracts")
+      .select("billing_cycle")
+      .eq("school_id", request.school_id)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    const billingCycle = activeContract?.billing_cycle ?? "monthly";
+    const priceCents =
+      billingCycle === "monthly" ? plan.price_monthly_cents : plan.price_annual_cents;
+
+    await db
+      .from("schools")
+      .update({ plan_id: plan.id, student_limit: plan.student_limit })
+      .eq("id", request.school_id);
+
+    const contractNumber = `CTR-${new Date().getFullYear()}-${randomCode(6)}`;
+    const { data: newContract } = await db
+      .from("school_contracts")
+      .insert({
+        contract_number: contractNumber,
+        school_id: request.school_id,
+        plan_id: plan.id,
+        billing_cycle: billingCycle,
+        price_cents_snapshot: priceCents ?? 0,
+        student_limit_snapshot: plan.student_limit,
+        status: "active",
+      })
+      .select("id")
+      .single();
+
+    await db
+      .from("school_plan_change_requests")
+      .update({
+        status: "approved",
+        reviewed_by: context.userId,
+        reviewed_at: new Date().toISOString(),
+        resulting_contract_id: newContract?.id ?? null,
+      })
+      .eq("id", request.id);
+
+    await db.from("school_audit_logs").insert({
+      school_id: request.school_id,
+      actor_user_id: context.userId,
+      action: "plan_changed",
+      details: { request_id: request.id, new_plan_id: plan.id },
+    });
+
+    return { ok: true };
+  });
+
+export const rejectPlanChangeRequest = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z.object({ requestId: z.string().uuid(), reason: z.string().trim().min(2).max(500) }).parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await ensureAdmin(context.userId, { resource: "admin:school-plan-requests" });
+
+    const { error } = await db
+      .from("school_plan_change_requests")
+      .update({
+        status: "rejected",
+        reviewed_by: context.userId,
+        reviewed_at: new Date().toISOString(),
+        rejection_reason: data.reason,
+      })
+      .eq("id", data.requestId)
+      .eq("status", "pending");
+    if (error) throw new Response(error.message, { status: 500 });
+
+    await db.from("school_audit_logs").insert({
+      actor_user_id: context.userId,
+      action: "plan_change_rejected",
       details: { request_id: data.requestId, reason: data.reason },
     });
 
