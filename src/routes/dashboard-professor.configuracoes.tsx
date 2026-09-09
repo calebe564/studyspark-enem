@@ -42,7 +42,9 @@ export const Route = createFileRoute("/dashboard-professor/configuracoes")({
     return (
       <TeacherLayout>
         <div className="p-8 text-center text-white/70">
-          <p className="mb-4">Erro ao carregar configurações: {error.message}</p>
+          <p className="mb-4">
+            Erro ao carregar configurações: {error instanceof Error ? error.message : String(error)}
+          </p>
           <button
             onClick={() => { reset(); router.invalidate(); }}
             className="px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300"

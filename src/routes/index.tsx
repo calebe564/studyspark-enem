@@ -290,7 +290,7 @@ function RotatingArea() {
     return () => clearInterval(id);
   }, []);
   return (
-    <motion.span layout className="inline-block align-bottom overflow-hidden text-left">
+    <motion.span layout className="inline-flex align-bottom overflow-hidden text-left mx-[0.25em]">
       <AnimatePresence mode="wait">
         <motion.span
           key={AREAS[index].key}
@@ -343,7 +343,7 @@ function Hero() {
 
         <p className="max-w-2xl mx-auto mt-8 text-lg sm:text-xl text-muted-foreground leading-relaxed">
           O PROVAZ é o cursinho feito por quem entende de aprovação. Em 5 minutos você descobre o
-          que falta em{" "}<RotatingArea />{" "}<span className="inline-block">pra passar no ENEM.</span>
+          que falta em <RotatingArea /> pra passar no ENEM.
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 pt-10">
