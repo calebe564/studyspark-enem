@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Sparkles, Brain, Trophy, Rocket, Quote, Heart, Zap, Star, Crown, Flame, Target, Users } from "lucide-react";
 import { useState } from "react";
+import zuriHeroIcon from "@/assets/zuri-hero-icon.png";
 
 export const Route = createFileRoute("/marca")({
   component: MarcaPage,
