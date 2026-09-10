@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Sparkles, Brain, Trophy, Rocket, Quote, Heart, Zap, Star, Crown, Flame, Target, Users } from "lucide-react";
 import { useState } from "react";
+import zuriHeroIcon from "@/assets/zuri-hero-icon.png";
 
 export const Route = createFileRoute("/marca")({
   component: MarcaPage,
@@ -96,56 +97,19 @@ export default function MarcaPage() {
             {/* MASCOTE */}
             <div className="relative">
               <div className="absolute -inset-8 bg-gradient-to-br from-primary/30 via-fuchsia-500/20 to-amber-400/30 blur-3xl rounded-full" />
-              <Card className="relative aspect-square bg-gradient-to-br from-slate-900 to-slate-950 border-2 border-primary/30 overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <svg viewBox="0 0 200 200" className="w-[78%] h-[78%]">
-                    <defs>
-                      <linearGradient id="furG" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#FF8A3D"/>
-                        <stop offset="100%" stopColor="#FF5A1F"/>
-                      </linearGradient>
-                      <radialGradient id="cheek" cx="0.5" cy="0.5" r="0.5">
-                        <stop offset="0%" stopColor="#FCA5A5" stopOpacity="0.7"/>
-                        <stop offset="100%" stopColor="#FCA5A5" stopOpacity="0"/>
-                      </radialGradient>
-                    </defs>
-                    {/* head */}
-                    <ellipse cx="100" cy="108" rx="62" ry="58" fill="url(#furG)"/>
-                    {/* ears */}
-                    <polygon points="48,70 58,30 82,62" fill="url(#furG)"/>
-                    <polygon points="152,70 142,30 118,62" fill="url(#furG)"/>
-                    <polygon points="55,62 62,42 75,60" fill="#1E1B4B"/>
-                    <polygon points="145,62 138,42 125,60" fill="#1E1B4B"/>
-                    {/* face white */}
-                    <ellipse cx="100" cy="120" rx="42" ry="34" fill="#FFF7ED"/>
-                    {/* cheeks */}
-                    <circle cx="68" cy="128" r="12" fill="url(#cheek)"/>
-                    <circle cx="132" cy="128" r="12" fill="url(#cheek)"/>
-                    {/* eyes (glasses) */}
-                    <circle cx="80" cy="108" r="13" fill="#0F172A"/>
-                    <circle cx="120" cy="108" r="13" fill="#0F172A"/>
-                    <circle cx="83" cy="105" r="3.5" fill="#fff"/>
-                    <circle cx="123" cy="105" r="3.5" fill="#fff"/>
-                    {/* glasses frame */}
-                    <circle cx="80" cy="108" r="15" fill="none" stroke="#FACC15" strokeWidth="2.5"/>
-                    <circle cx="120" cy="108" r="15" fill="none" stroke="#FACC15" strokeWidth="2.5"/>
-                    <line x1="95" y1="108" x2="105" y2="108" stroke="#FACC15" strokeWidth="2.5"/>
-                    {/* nose + mouth */}
-                    <ellipse cx="100" cy="130" rx="4" ry="3" fill="#0F172A"/>
-                    <path d="M92 138 Q100 146 108 138" stroke="#0F172A" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-                    {/* graduation cap */}
-                    <rect x="62" y="54" width="76" height="8" fill="#0F172A"/>
-                    <polygon points="50,58 100,40 150,58 100,76" fill="#0F172A"/>
-                    <circle cx="100" cy="58" r="3" fill="#FACC15"/>
-                    <line x1="100" y1="58" x2="138" y2="62" stroke="#FACC15" strokeWidth="1.5"/>
-                    <circle cx="140" cy="64" r="3" fill="#FACC15"/>
-                  </svg>
+              <Card className="relative aspect-square bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-950 border-2 border-primary/30 overflow-hidden">
+                <div className="absolute inset-0 flex items-center justify-center p-6">
+                  <img
+                    src={zuriHeroIcon}
+                    alt="Zuri, mascote oficial da PROVAZ"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
                   <div>
                     <div className="text-[10px] tracking-[0.3em] text-primary font-bold">MASCOTE OFICIAL</div>
-                    <div className="font-display text-3xl font-black text-white">NA</div>
-                    <div className="text-xs text-slate-400">a raposa que não dorme antes da prova</div>
+                    <div className="font-display text-3xl font-black text-white">Zuri</div>
+                    <div className="text-xs text-slate-400">sua mentora de aprovação no ENEM</div>
                   </div>
                   <Badge variant="secondary" className="bg-amber-400/20 text-amber-300 border border-amber-400/40">est. 2024</Badge>
                 </div>
