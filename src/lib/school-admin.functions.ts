@@ -424,3 +424,95 @@ export const rejectPlanChangeRequest = createServerFn({ method: "POST" })
 
     return { ok: true };
   });
+
+// ---------------------------------------------------------------------------
+// Painel financeiro/funil comercial das Escolas Parceiras (admin).
+// Tudo calculado a partir de dado real já existente - nenhum número fixo.
+// ---------------------------------------------------------------------------
+export type SchoolFunnelStage = {
+  key: string;
+  label: string;
+  count: number;
+};
+
+export type SchoolFinancialOverview = {
+  funnel: SchoolFunnelStage[];
+  conversionTrialToPagante: number | null; // % ou null se não houver trial suficiente
+  mrrCents: number; // soma dos contratos ativos (mensal) + anuais/12
+  activeSchools: number;
+  trialSchools: number;
+  ticketMedioCents: number | null;
+};
+
+export const getSchoolFinancialOverview = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<SchoolFinancialOverview> => {
+    await ensureAdmin(context.userId, { resource: "admin:school-financial" });
+
+    const { data: requests } = await db.from("school_requests").select("status");
+    const { data: schools } = await db.from("schools").select("id, status");
+    const { data: contracts } = await db
+      .from("school_contracts")
+      .select("school_id, status, billing_cycle, price_cents_snapshot, created_at")
+      .order("created_at", { ascending: false });
+
+    const reqCounts = { submitted: 0, approved: 0, rejected: 0 };
+    for (const r of requests ?? []) {
+      if (r.status === "submitted" || r.status === "under_review") reqCounts.submitted++;
+      else if (r.status === "approved") reqCounts.approved++;
+      else if (r.status === "rejected") reqCounts.rejected++;
+    }
+
+    const schoolStatusCounts: Record<string, number> = {};
+    for (const s of schools ?? []) {
+      schoolStatusCounts[s.status] = (schoolStatusCounts[s.status] ?? 0) + 1;
+    }
+
+    const trialSchools = schoolStatusCounts["trial"] ?? 0;
+    const activeSchools = schoolStatusCounts["active"] ?? 0;
+    const suspendedSchools = schoolStatusCounts["suspended"] ?? 0;
+    const cancelledSchools = schoolStatusCounts["cancelled"] ?? 0;
+
+    const funnel: SchoolFunnelStage[] = [
+      { key: "submitted", label: "Solicitações", count: reqCounts.submitted },
+      { key: "approved", label: "Aprovadas", count: reqCounts.approved },
+      { key: "trial", label: "Período gratuito", count: trialSchools },
+      { key: "active", label: "Pagantes", count: activeSchools },
+      { key: "suspended", label: "Suspensas", count: suspendedSchools },
+      { key: "cancelled", label: "Canceladas", count: cancelledSchools },
+    ];
+
+    // Conversão trial -> pagante: só calcula se já existiu pelo menos 1 escola
+    // que passou por trial (ativa ou suspensa/cancelada depois de ter sido trial).
+    const everHadTrial = trialSchools + activeSchools + suspendedSchools + cancelledSchools;
+    const conversionTrialToPagante =
+      everHadTrial > 0 ? Math.round((activeSchools / everHadTrial) * 100) : null;
+
+    // MRR: soma dos contratos ativos mais recentes por escola (mensal direto,
+    // anual dividido por 12).
+    const latestContractBySchool = new Map<string, (typeof contracts)[number]>();
+    for (const c of contracts ?? []) {
+      if (!latestContractBySchool.has(c.school_id)) latestContractBySchool.set(c.school_id, c);
+    }
+    let mrrCents = 0;
+    let activeContractCount = 0;
+    for (const c of latestContractBySchool.values()) {
+      if (c.status !== "active") continue;
+      activeContractCount++;
+      mrrCents +=
+        c.billing_cycle === "annual"
+          ? Math.round(c.price_cents_snapshot / 12)
+          : c.price_cents_snapshot;
+    }
+    const ticketMedioCents =
+      activeContractCount > 0 ? Math.round(mrrCents / activeContractCount) : null;
+
+    return {
+      funnel,
+      conversionTrialToPagante,
+      mrrCents,
+      activeSchools,
+      trialSchools,
+      ticketMedioCents,
+    };
+  });

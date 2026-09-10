@@ -50,6 +50,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin/cargos", label: "Cargos", icon: ShieldCheck },
   { to: "/admin/professores", label: "Professores", icon: GraduationCap },
   { to: "/admin/escolas", label: "Escolas", icon: Building2 },
+  { to: "/admin/escolas-financeiro", label: "Financeiro Escolar", icon: DollarSign },
   { to: "/admin/conteudo", label: "Conteúdo", icon: BookOpen },
   { to: "/admin/simulados", label: "Simulados", icon: FileText },
   { to: "/admin/redacoes", label: "Redações", icon: PenLine },
@@ -188,7 +189,9 @@ export function AdminLayout({ children }: { children: ReactNode }) {
             <ChevronRight className="w-3 h-3" />
             <span className="text-[var(--con-ink)] font-semibold text-sm">{currentLabel}</span>
           </div>
-          <div className="sm:hidden text-sm text-[var(--con-ink)] font-semibold truncate">{currentLabel}</div>
+          <div className="sm:hidden text-sm text-[var(--con-ink)] font-semibold truncate">
+            {currentLabel}
+          </div>
 
           <div className="hidden md:flex flex-1 max-w-md ml-auto">
             <div className="relative w-full">

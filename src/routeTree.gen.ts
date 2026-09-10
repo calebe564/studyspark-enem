@@ -76,6 +76,7 @@ import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configura
 import { Route as AdminConteudoRouteImport } from './routes/admin.conteudo'
 import { Route as AdminErrosRouteImport } from './routes/admin.erros'
 import { Route as AdminEscolasRouteImport } from './routes/admin.escolas'
+import { Route as AdminEscolasFinanceiroRouteImport } from './routes/admin.escolas-financeiro'
 import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
 import { Route as AdminIaRouteImport } from './routes/admin.ia'
 import { Route as AdminMarketingRouteImport } from './routes/admin.marketing'
@@ -483,6 +484,11 @@ const AdminErrosRoute = AdminErrosRouteImport.update({
 const AdminEscolasRoute = AdminEscolasRouteImport.update({
   id: '/escolas',
   path: '/escolas',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEscolasFinanceiroRoute = AdminEscolasFinanceiroRouteImport.update({
+  id: '/escolas-financeiro',
+  path: '/escolas-financeiro',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminFinanceiroRoute = AdminFinanceiroRouteImport.update({
@@ -938,6 +944,7 @@ export interface FileRoutesByFullPath {
   '/admin/conteudo': typeof AdminConteudoRoute
   '/admin/erros': typeof AdminErrosRoute
   '/admin/escolas': typeof AdminEscolasRoute
+  '/admin/escolas-financeiro': typeof AdminEscolasFinanceiroRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/marketing': typeof AdminMarketingRoute
@@ -1074,6 +1081,7 @@ export interface FileRoutesByTo {
   '/admin/conteudo': typeof AdminConteudoRoute
   '/admin/erros': typeof AdminErrosRoute
   '/admin/escolas': typeof AdminEscolasRoute
+  '/admin/escolas-financeiro': typeof AdminEscolasFinanceiroRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/marketing': typeof AdminMarketingRoute
@@ -1215,6 +1223,7 @@ export interface FileRoutesById {
   '/admin/conteudo': typeof AdminConteudoRoute
   '/admin/erros': typeof AdminErrosRoute
   '/admin/escolas': typeof AdminEscolasRoute
+  '/admin/escolas-financeiro': typeof AdminEscolasFinanceiroRoute
   '/admin/financeiro': typeof AdminFinanceiroRoute
   '/admin/ia': typeof AdminIaRoute
   '/admin/marketing': typeof AdminMarketingRoute
@@ -1357,6 +1366,7 @@ export interface FileRouteTypes {
     | '/admin/conteudo'
     | '/admin/erros'
     | '/admin/escolas'
+    | '/admin/escolas-financeiro'
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/marketing'
@@ -1493,6 +1503,7 @@ export interface FileRouteTypes {
     | '/admin/conteudo'
     | '/admin/erros'
     | '/admin/escolas'
+    | '/admin/escolas-financeiro'
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/marketing'
@@ -1633,6 +1644,7 @@ export interface FileRouteTypes {
     | '/admin/conteudo'
     | '/admin/erros'
     | '/admin/escolas'
+    | '/admin/escolas-financeiro'
     | '/admin/financeiro'
     | '/admin/ia'
     | '/admin/marketing'
@@ -2247,6 +2259,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEscolasRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/escolas-financeiro': {
+      id: '/admin/escolas-financeiro'
+      path: '/escolas-financeiro'
+      fullPath: '/admin/escolas-financeiro'
+      preLoaderRoute: typeof AdminEscolasFinanceiroRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/financeiro': {
       id: '/admin/financeiro'
       path: '/financeiro'
@@ -2769,6 +2788,7 @@ interface AdminRouteChildren {
   AdminConteudoRoute: typeof AdminConteudoRoute
   AdminErrosRoute: typeof AdminErrosRoute
   AdminEscolasRoute: typeof AdminEscolasRoute
+  AdminEscolasFinanceiroRoute: typeof AdminEscolasFinanceiroRoute
   AdminFinanceiroRoute: typeof AdminFinanceiroRoute
   AdminIaRoute: typeof AdminIaRoute
   AdminMarketingRoute: typeof AdminMarketingRoute
@@ -2792,6 +2812,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminConteudoRoute: AdminConteudoRoute,
   AdminErrosRoute: AdminErrosRoute,
   AdminEscolasRoute: AdminEscolasRoute,
+  AdminEscolasFinanceiroRoute: AdminEscolasFinanceiroRoute,
   AdminFinanceiroRoute: AdminFinanceiroRoute,
   AdminIaRoute: AdminIaRoute,
   AdminMarketingRoute: AdminMarketingRoute,
