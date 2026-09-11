@@ -20,6 +20,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { useSubscription } from "@/hooks/useSubscription";
 import { supabase } from "@/integrations/supabase/client";
+import { toolCategories } from "@/lib/nav-tools";
+
 
 /**
  * StudentLayout - shell com menu lateral para a área do aluno, no estilo
@@ -40,6 +42,10 @@ const NAV: NavItem[] = [
   { to: "/comunidade", label: "Comunidade", icon: Users },
   { to: "/lives", label: "Aulas ao vivo", icon: Radio },
 ];
+
+// Rotas já presentes no bloco principal acima - não repetimos nas seções.
+const PRIMARY_ROUTES = new Set(NAV.map((i) => i.to));
+
 
 export function StudentSidebarLayout({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -87,7 +93,44 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
             </Link>
           );
         })}
+
+        {toolCategories.map((cat) => {
+          const items = cat.items.filter((i) => !PRIMARY_ROUTES.has(i.to));
+          if (items.length === 0) return null;
+          return (
+            <div key={cat.key} className="pt-4">
+              <p className="px-3 pb-1.5 text-[10px] font-semibold tracking-[0.18em] text-[var(--con-text-dim,inherit)] opacity-60">
+                {cat.label}
+              </p>
+              <div className="space-y-0.5">
+                {items.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to as never}
+                      onClick={() => setSidebarOpen(false)}
+                      className="console-nav-item"
+                      data-active={path.startsWith(item.to)}
+                    >
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span className="truncate">{item.label}</span>
+                      {item.badge && (
+                        <span
+                          className={`ml-auto shrink-0 rounded-full bg-gradient-to-r ${item.badge.className} px-1.5 py-0.5 text-[9px] font-bold leading-none`}
+                        >
+                          {item.badge.text}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
       </nav>
+
 
       {!isPremium && (
         <div className="mx-3 mb-3 rounded-xl bg-gradient-cta text-white p-4">
