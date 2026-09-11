@@ -41,6 +41,10 @@ const NAV: NavItem[] = [
   { to: "/lives", label: "Aulas ao vivo", icon: Radio },
 ];
 
+// Rotas já presentes no bloco principal acima - não repetimos nas seções.
+const PRIMARY_ROUTES = new Set(NAV.map((i) => i.to));
+
+
 export function StudentSidebarLayout({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const { plan } = useStudyPlan();
