@@ -20,6 +20,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useStudyPlan } from "@/hooks/useStudyPlan";
 import { useSubscription } from "@/hooks/useSubscription";
 import { supabase } from "@/integrations/supabase/client";
+import { toolCategories } from "@/lib/nav-tools";
+
 
 /**
  * StudentLayout - shell com menu lateral para a área do aluno, no estilo
