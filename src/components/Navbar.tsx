@@ -3,24 +3,6 @@ import {
   LogOut,
   User,
   LayoutGrid,
-  TrendingUp,
-  Brain,
-  Rocket,
-  Sparkles,
-  RotateCcw,
-  PenSquare,
-  ClipboardList,
-  Trophy,
-  Award,
-  BadgeCheck,
-  Store,
-  ShoppingBag,
-  Map,
-  Users,
-  Target,
-  Workflow,
-  Stethoscope,
-  Palette,
   Search,
   Home,
   Tv,
@@ -48,14 +30,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Logo } from "@/components/Logo";
 import { ShieldCheck } from "lucide-react";
 
-import {
-  BADGE,
-  moreItems,
-  toolCategories,
-  type MoreItem,
-} from "@/lib/nav-tools";
+import { moreItems, toolCategories, type MoreItem } from "@/lib/nav-tools";
 
-void BADGE;
 
 const primaryItems: MoreItem[] = [
   { to: "/", label: "Início", icon: Home },
