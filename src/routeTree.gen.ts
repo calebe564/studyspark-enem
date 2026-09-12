@@ -118,6 +118,7 @@ import { Route as EscolaRelatoriosRouteImport } from './routes/escola.relatorios
 import { Route as EscolaTurmasRouteImport } from './routes/escola.turmas'
 import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 import { Route as LivesIdRouteImport } from './routes/lives.$id'
+import { Route as ProfessorIndexRouteImport } from './routes/professor.index'
 import { Route as ProfessorSlugRouteImport } from './routes/professor.$slug'
 import { Route as SuperAdminIndexRouteImport } from './routes/super-admin.index'
 import { Route as SuperAdminAlunosRouteImport } from './routes/super-admin.alunos'
@@ -714,6 +715,11 @@ const LivesIdRoute = LivesIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => LivesRoute,
 } as any)
+const ProfessorIndexRoute = ProfessorIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProfessorRoute,
+} as any)
 const ProfessorSlugRoute = ProfessorSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -1003,6 +1009,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/dashboard-professor/': typeof DashboardProfessorIndexRoute
   '/escola/': typeof EscolaIndexRoute
+  '/professor/': typeof ProfessorIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -1054,7 +1061,6 @@ export interface FileRoutesByTo {
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
   '/privacidade': typeof PrivacidadeRoute
-  '/professor': typeof ProfessorRouteWithChildren
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
@@ -1140,6 +1146,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/dashboard-professor': typeof DashboardProfessorIndexRoute
   '/escola': typeof EscolaIndexRoute
+  '/professor': typeof ProfessorIndexRoute
   '/super-admin': typeof SuperAdminIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -1282,6 +1289,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/dashboard-professor/': typeof DashboardProfessorIndexRoute
   '/escola/': typeof EscolaIndexRoute
+  '/professor/': typeof ProfessorIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -1425,6 +1433,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/dashboard-professor/'
     | '/escola/'
+    | '/professor/'
     | '/super-admin/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -1476,7 +1485,6 @@ export interface FileRouteTypes {
     | '/premium'
     | '/pricing'
     | '/privacidade'
-    | '/professor'
     | '/ranking'
     | '/recompensas'
     | '/redacao'
@@ -1562,6 +1570,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard-professor'
     | '/escola'
+    | '/professor'
     | '/super-admin'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -1703,6 +1712,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/dashboard-professor/'
     | '/escola/'
+    | '/professor/'
     | '/super-admin/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -2553,6 +2563,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LivesIdRouteImport
       parentRoute: typeof LivesRoute
     }
+    '/professor/': {
+      id: '/professor/'
+      path: '/'
+      fullPath: '/professor/'
+      preLoaderRoute: typeof ProfessorIndexRouteImport
+      parentRoute: typeof ProfessorRoute
+    }
     '/professor/$slug': {
       id: '/professor/$slug'
       path: '/$slug'
@@ -3007,10 +3024,12 @@ const LivesRouteWithChildren = LivesRoute._addFileChildren(LivesRouteChildren)
 
 interface ProfessorRouteChildren {
   ProfessorSlugRoute: typeof ProfessorSlugRoute
+  ProfessorIndexRoute: typeof ProfessorIndexRoute
 }
 
 const ProfessorRouteChildren: ProfessorRouteChildren = {
   ProfessorSlugRoute: ProfessorSlugRoute,
+  ProfessorIndexRoute: ProfessorIndexRoute,
 }
 
 const ProfessorRouteWithChildren = ProfessorRoute._addFileChildren(
