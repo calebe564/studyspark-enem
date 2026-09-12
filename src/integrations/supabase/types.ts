@@ -4158,6 +4158,10 @@ export type Database = {
         Args: { _lesson_id: string; _user_id: string }
         Returns: boolean
       }
+      can_student_use_essay_prompt: {
+        Args: { _prompt_id: string; _user_id: string }
+        Returns: boolean
+      }
       convert_referral: { Args: { _invited_user: string }; Returns: Json }
       ensure_referral_code: { Args: { _user_id: string }; Returns: string }
       generate_class_invite_code: { Args: never; Returns: string }
@@ -4191,6 +4195,10 @@ export type Database = {
       }
       is_class_teacher: {
         Args: { _class_id: string; _user_id: string }
+        Returns: boolean
+      }
+      is_essay_prompt_owner: {
+        Args: { _prompt_id: string; _user_id: string }
         Returns: boolean
       }
       is_founder_user: { Args: { _user_id: string }; Returns: boolean }
