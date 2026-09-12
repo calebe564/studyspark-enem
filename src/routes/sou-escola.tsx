@@ -205,6 +205,25 @@ function SouEscolaPage() {
     );
   }, [school]);
 
+  const schoolValidationMessages = useMemo(() => {
+    const msgs: string[] = [];
+    if (school.cnpj.replace(/\D/g, "").length !== 14) msgs.push("CNPJ precisa ter 14 dígitos");
+    if (school.legalName.trim().length <= 1) msgs.push("Razão social é obrigatória");
+    if (school.tradeName.trim().length <= 1) msgs.push("Nome da escola é obrigatório");
+    if (!/\S+@\S+\.\S+/.test(school.institutionalEmail))
+      msgs.push("E-mail institucional inválido (ex: contato@suaescola.com.br)");
+    if (school.phone.trim().length < 8) msgs.push("Telefone é obrigatório");
+    if (school.zip.trim().length < 8) msgs.push("CEP precisa ter 8 dígitos");
+    if (school.street.trim().length <= 1) msgs.push("Endereço é obrigatório");
+    if (school.number.trim().length === 0) msgs.push("Número é obrigatório");
+    if (school.district.trim().length <= 1) msgs.push("Bairro é obrigatório");
+    if (school.city.trim().length <= 1) msgs.push("Cidade é obrigatória");
+    if (school.state.length !== 2) msgs.push("Selecione o estado");
+    if (school.website && !/^https?:\/\//.test(school.website))
+      msgs.push("Site deve começar com http:// ou https://");
+    return msgs;
+  }, [school]);
+
   const canGoDirector = useMemo(() => {
     return (
       director.fullName.trim().length > 1 &&
@@ -699,6 +718,19 @@ function SouEscolaPage() {
                   {school.tradeName || "minha escola"}.
                 </Label>
               </div>
+            </div>
+          )}
+
+          {step === 0 && !canGoSchool && schoolValidationMessages.length > 0 && (
+            <div className="mt-6 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
+              <p className="text-xs font-medium text-amber-700 dark:text-amber-400 mb-1.5">
+                Corrija antes de continuar:
+              </p>
+              <ul className="text-xs text-muted-foreground space-y-1 list-disc list-inside">
+                {schoolValidationMessages.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
             </div>
           )}
 
