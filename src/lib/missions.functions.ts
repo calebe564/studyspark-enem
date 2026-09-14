@@ -293,13 +293,15 @@ export const claimMission = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     if (!mission) throw new Error("Missão não encontrada");
     if (mission.status === "completed") return { ok: true, alreadyClaimed: true };
+    if (mission.progress < mission.target) {
+      throw new Error("Conclua todos os requisitos da missão antes de resgatar o XP.");
+    }
 
     const now = new Date().toISOString();
     const { error: upErr } = await supabaseAdmin
       .from("event_missions")
       .update({
         status: "completed",
-        progress: mission.target,
         completed_at: now,
       })
       .eq("id", mission.id)
