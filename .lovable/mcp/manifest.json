@@ -7,6 +7,9 @@
     "issuer": "https://buyuzpqudfhhvyqgdbge.supabase.co/auth/v1",
     "accepted_audiences": [
       "authenticated"
+    ],
+    "required_scopes": [
+      "openid"
     ]
   },
   "mcp": {
@@ -70,6 +73,61 @@
               "type": "integer",
               "minimum": -9007199254740991,
               "maximum": 9007199254740991
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_my_progress",
+        "title": "Get my progress",
+        "description": "Return the signed-in student's XP, level, streak, recent XP and study-task progress.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_my_weak_subjects",
+        "title": "Get my weak subjects",
+        "description": "Identify the signed-in student's weakest subjects from their latest diagnostic and active study plan.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_my_recent_activity",
+        "title": "Get my recent activity",
+        "description": "List recent XP events, completed study tasks and diagnostics for the signed-in student.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "limit": {
+              "description": "Maximum activities to return. Defaults to 20.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
             }
           }
         },
