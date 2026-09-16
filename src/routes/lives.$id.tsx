@@ -93,6 +93,7 @@ function LessonRoom() {
     <Room
       lesson={data.lesson}
       recordingUrl={data.recording_url}
+      recordingError={data.recording_error}
       userId={user.id}
       onRefetch={() => qc.invalidateQueries({ queryKey: ["live", id] })}
     />
@@ -102,11 +103,13 @@ function LessonRoom() {
 function Room({
   lesson,
   recordingUrl,
+  recordingError,
   userId,
   onRefetch,
 }: {
   lesson: LessonLive;
   recordingUrl: string | null;
+  recordingError: string | null;
   userId: string;
   onRefetch: () => void;
 }) {
@@ -198,7 +201,7 @@ function Room({
         <div className="grid lg:grid-cols-[1fr_360px] gap-4">
           {/* Coluna principal */}
           <section className="space-y-4">
-            <Stage lesson={lesson} recordingUrl={recordingUrl} />
+            <Stage lesson={lesson} recordingUrl={recordingUrl} recordingError={recordingError} />
             <Header lesson={lesson} isOwner={isOwner} onRefetch={onRefetch} />
             {pinned.length > 0 && (
               <PinnedStack
@@ -312,7 +315,15 @@ function Room({
   );
 }
 
-function Stage({ lesson, recordingUrl }: { lesson: LessonLive; recordingUrl: string | null }) {
+function Stage({
+  lesson,
+  recordingUrl,
+  recordingError,
+}: {
+  lesson: LessonLive;
+  recordingUrl: string | null;
+  recordingError: string | null;
+}) {
   if (lesson.status === "ended" && recordingUrl) {
     return (
       <div className="rounded-2xl overflow-hidden border border-white/10 bg-black aspect-video">
@@ -355,16 +366,32 @@ function Stage({ lesson, recordingUrl }: { lesson: LessonLive; recordingUrl: str
   }
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.02] aspect-video grid place-items-center">
-      <div className="text-center space-y-2 px-6">
+      <div className="text-center space-y-3 px-6">
         <PlayCircle className="w-10 h-10 mx-auto text-cyan-300" />
         <div className="font-display text-xl font-bold">
-          {lesson.status === "scheduled" ? "Aula agendada" : "Aula sem gravação"}
+          {lesson.status === "scheduled"
+            ? "Aula agendada"
+            : recordingError
+              ? "Gravação indisponível"
+              : "Aula sem gravação"}
         </div>
         <div className="text-sm text-white/50">
           {lesson.status === "scheduled"
             ? `Começa em ${new Date(lesson.scheduled_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}`
-            : "Aguardando publicação da gravação."}
+            : recordingError
+              ? recordingError
+              : "Aguardando publicação da gravação."}
         </div>
+        {lesson.status === "scheduled" && lesson.meeting_url && (
+          <a
+            href={lesson.meeting_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-white font-semibold text-sm transition-colors"
+          >
+            Reservar meu lugar <ExternalLink className="w-4 h-4" />
+          </a>
+        )}
       </div>
     </div>
   );

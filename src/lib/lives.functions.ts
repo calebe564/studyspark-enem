@@ -152,13 +152,19 @@ export const getLesson = createServerFn({ method: "GET" })
 
     // Signed URL para a gravação se existir
     let recording_url: string | null = null;
+    let recording_error: string | null = null;
     if (row.recording_path) {
-      const { data: signed } = await supabase.storage
+      const { data: signed, error: signError } = await supabase.storage
         .from(BUCKET)
         .createSignedUrl(row.recording_path, 60 * 60);
-      recording_url = signed?.signedUrl ?? null;
+      if (signError) {
+        recording_error =
+          "Não foi possível carregar a gravação (sem permissão de acesso ou arquivo indisponível).";
+      } else {
+        recording_url = signed?.signedUrl ?? null;
+      }
     }
-    return { lesson: row as unknown as LessonLive, recording_url };
+    return { lesson: row as unknown as LessonLive, recording_url, recording_error };
   });
 
 // -------- Live controls --------

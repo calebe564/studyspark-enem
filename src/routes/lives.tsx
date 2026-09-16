@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { Radio, Calendar, PlayCircle, Video } from "lucide-react";
+import { Radio, Calendar, PlayCircle, Video, ArrowLeft } from "lucide-react";
 import { listLessons, type LessonLive } from "@/lib/lives.functions";
 
 export const Route = createFileRoute("/lives")({
@@ -32,6 +32,13 @@ function LivesPage() {
   return (
     <main className="min-h-screen bg-[#070A14] text-white">
       <div className="max-w-6xl mx-auto px-6 py-10 space-y-10">
+        <Link
+          to="/dashboard"
+          className="inline-flex items-center gap-1.5 text-sm text-white/50 hover:text-white transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" /> Voltar
+        </Link>
+
         <header>
           <div className="text-[11px] tracking-[0.25em] text-fuchsia-400 font-bold">
             AULAS AO VIVO
@@ -126,14 +133,19 @@ function LessonCard({ l, accent }: { l: LessonLive; accent: string }) {
       <div className="relative space-y-2">
         <div className="flex items-center justify-between">
           <StatusBadge status={l.status} />
-          {l.subject ? <span className="text-[10px] uppercase tracking-widest text-white/40">{l.subject}</span> : null}
+          {l.subject ? (
+            <span className="text-[10px] uppercase tracking-widest text-white/40">{l.subject}</span>
+          ) : null}
         </div>
         <div className="font-semibold leading-tight">{l.title}</div>
         {l.description ? (
           <div className="text-xs text-white/50 line-clamp-2">{l.description}</div>
         ) : null}
         <div className="text-[11px] text-white/40 pt-1">
-          {new Date(l.scheduled_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
+          {new Date(l.scheduled_at).toLocaleString("pt-BR", {
+            dateStyle: "short",
+            timeStyle: "short",
+          })}
         </div>
       </div>
     </Link>
@@ -147,7 +159,9 @@ function StatusBadge({ status }: { status: LessonLive["status"] }) {
     ended: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
     cancelled: "bg-white/5 text-white/40 border-white/10",
   } as const;
-  const label = { live: "AO VIVO", scheduled: "AGENDADA", ended: "REPLAY", cancelled: "CANCELADA" }[status];
+  const label = { live: "AO VIVO", scheduled: "AGENDADA", ended: "REPLAY", cancelled: "CANCELADA" }[
+    status
+  ];
   return (
     <span
       className={`text-[10px] font-bold tracking-widest px-2 py-0.5 rounded border ${map[status]}`}
