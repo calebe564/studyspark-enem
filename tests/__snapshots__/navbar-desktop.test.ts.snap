@@ -1,7 +1,11 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutura desktop relevante 1`] = `
-"<nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 md:gap-4">
+"<nav
+        id="site-nav"
+        aria-label="Navegação principal"
+        className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 md:gap-4"
+      >
         <div className="flex items-center gap-2 shrink-0 min-w-0">
           {user && isOnTool && (
             <button
@@ -13,23 +17,46 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
               <ArrowLeft className="w-5 h-5" />
             </button>
           )}
-          <Link to="/" className="flex items-center gap-2 font-display font-bold text-base lg:text-lg min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-cta flex items-center justify-center shadow-glow shrink-0">
-              <GraduationCap className="w-5 h-5 text-white" />
-            </div>
-            <span className="hidden lg:inline truncate">Bom Estudo <span className="text-gradient">Enem</span></span>
-          </Link>
+          <Logo
+            variant="dark"
+            imgClassName="h-9 sm:h-11 dark:!h-6 sm:dark:!h-7"
+          />
         </div>
 
         {/* Desktop primary nav */}
         {user && (
           <div className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium shrink-0">
-            <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
-            <Link to="/aula" className="hover:text-primary transition-colors">Aula</Link>
-            <Link to="/eventos" className="hover:text-primary transition-colors flex items-center gap-1">
-              Eventos
-              <span className="text-[9px] font-bold bg-rose-500 text-white px-1.5 py-0.5 rounded-full">LIVE</span>
+            <Link to="/dashboard" className="hover:text-primary transition-colors">
+              Dashboard
             </Link>
+            <Link to="/aula" className="hover:text-primary transition-colors">
+              Aula
+            </Link>
+            <Link
+              to="/eventos"
+              className="hover:text-primary transition-colors flex items-center gap-1"
+            >
+              Eventos
+              <span className="text-[9px] font-bold bg-rose-500 text-white px-1.5 py-0.5 rounded-full">
+                LIVE
+              </span>
+            </Link>
+          </div>
+        )}
+        {!user && (
+          <div className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium shrink-0">
+            <a href="/#recursos" className="hover:text-primary transition-colors">
+              Recursos
+            </a>
+            <Link to="/pricing" className="hover:text-primary transition-colors">
+              Planos
+            </Link>
+            <a href="/#como-funciona" className="hover:text-primary transition-colors">
+              Como funciona
+            </a>
+            <a href="/#depoimentos" className="hover:text-primary transition-colors">
+              Depoimentos
+            </a>
           </div>
         )}
 
@@ -38,6 +65,7 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
           <Link to="/busca" className="p-2 hover:bg-muted rounded-lg" aria-label="Buscar">
             <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
           </Link>
+          {user && <OfflineQueuePopover />}
           {user && <NotificationBell />}
 
           {/* Aba "Ferramentas" ao lado da foto de perfil */}
@@ -67,7 +95,10 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
                 className="w-[420px] p-3 max-h-[70vh] overflow-y-auto"
               >
                 <div className="px-2 pb-2 mb-2 border-b border-border/50">
-                  <div id="tools-popover-title" className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground">
+                  <div
+                    id="tools-popover-title"
+                    className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground"
+                  >
                     FERRAMENTAS
                   </div>
                   <div className="text-xs text-muted-foreground/70 mt-0.5">
@@ -75,7 +106,10 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
                   </div>
                 </div>
                 <div className="relative mb-3 px-1">
-                  <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                  <Search
+                    aria-hidden="true"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground"
+                  />
                   <input
                     ref={toolsSearchRef}
                     type="text"
@@ -95,9 +129,7 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
                     className="mb-3 rounded-lg border border-border/50 bg-muted/30 overflow-hidden"
                   >
                     {desktopCats.flatMap((c) => c.items).slice(0, 5).length === 0 ? (
-                      <div className="text-xs text-muted-foreground px-3 py-2">
-                        Sem sugestões
-                      </div>
+                      <div className="text-xs text-muted-foreground px-3 py-2">Sem sugestões</div>
                     ) : (
                       desktopCats
                         .flatMap((c) => c.items)
@@ -114,9 +146,14 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
                             className="flex items-center gap-2 px-3 py-2 text-xs hover:bg-muted focus-visible:bg-muted focus-visible:outline-none transition-colors"
                           >
                             <item.icon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                            <span className="flex-1 truncate">{highlightMatch(item.label, toolQuery)}</span>
+                            <span className="flex-1 truncate">
+                              {highlightMatch(item.label, toolQuery)}
+                            </span>
                             {item.badge && (
-                              <span aria-hidden="true" className={\`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full \${item.badge.className}\`}>
+                              <span
+                                aria-hidden="true"
+                                className={\`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full \${item.badge.className}\`}
+                              >
                                 {item.badge.text}
                               </span>
                             )}
@@ -133,7 +170,11 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
                   role="presentation"
                 >
                   {desktopCats.length === 0 ? (
-                    <div role="status" aria-live="polite" className="text-center text-xs text-muted-foreground py-6">
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className="text-center text-xs text-muted-foreground py-6"
+                    >
                       Nenhuma ferramenta encontrada para "{toolQuery}"
                     </div>
                   ) : (
@@ -163,6 +204,9 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
             </Popover>
           )}
 
+          {/* Theme toggle — visível em desktop e mobile */}
+          <ThemeToggle />
+
           {/* Mobile: avatar/profile triggers full Sheet with everything */}
           {user ? (
             <>
@@ -170,7 +214,10 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
               <div className="hidden md:block">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all shadow-glow" aria-label="Conta">
+                    <button
+                      className="rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all shadow-glow"
+                      aria-label="Conta"
+                    >
                       <Avatar className="h-9 w-9">
                         <AvatarImage src={user.user_metadata?.avatar_url} alt={user.email ?? ""} />
                         <AvatarFallback className="bg-gradient-cta text-white text-sm font-semibold">
@@ -180,13 +227,35 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
                     </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-56">
-                    <DropdownMenuLabel className="truncate">{user.email}</DropdownMenuLabel>
+                    <DropdownMenuLabel className="truncate">
+                      {user.email}
+                      {isSuperAdmin && (
+                        <span className="ml-2 text-[9px] font-bold uppercase tracking-wider text-[#c9a96e]">
+                          Super
+                        </span>
+                      )}
+                    </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
-                      <Link to="/perfil" className="cursor-pointer"><User className="w-4 h-4 mr-2" /> Meu Perfil</Link>
+                      <Link to="/perfil" className="cursor-pointer">
+                        <User className="w-4 h-4 mr-2" /> Meu Perfil
+                      </Link>
                     </DropdownMenuItem>
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link
+                          to="/admin"
+                          className="cursor-pointer text-[#c9a96e] focus:text-[#c9a96e]"
+                        >
+                          <ShieldCheck className="w-4 h-4 mr-2" /> Painel Admin
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={() => signOut()} className="cursor-pointer text-destructive focus:text-destructive">
+                    <DropdownMenuItem
+                      onClick={() => signOut()}
+                      className="cursor-pointer text-destructive focus:text-destructive"
+                    >
                       <LogOut className="w-4 h-4 mr-2" /> Sair
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -248,7 +317,10 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
                   </SheetHeader>
 
                   <div className="flex-1 overflow-y-auto p-3">
-                    <div id="mobile-primary-title" className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
+                    <div
+                      id="mobile-primary-title"
+                      className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2"
+                    >
                       PRINCIPAL
                     </div>
                     <div
@@ -262,11 +334,17 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
                       ))}
                     </div>
 
-                    <div id="mobile-tools-title" className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2">
+                    <div
+                      id="mobile-tools-title"
+                      className="text-[10px] tracking-[0.25em] font-bold text-muted-foreground px-2 mb-2"
+                    >
                       FERRAMENTAS
                     </div>
                     <div className="relative mb-3 px-1">
-                      <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                      <Search
+                        aria-hidden="true"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground"
+                      />
                       <input
                         type="text"
                         value={mobileToolQuery}
@@ -302,10 +380,18 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
                                 }}
                                 className="flex items-center gap-2 px-3 py-2 text-xs hover:bg-muted focus-visible:bg-muted focus-visible:outline-none transition-colors"
                               >
-                                <item.icon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                                <span className="flex-1 truncate">{highlightMatch(item.label, mobileToolQuery)}</span>
+                                <item.icon
+                                  className="w-3.5 h-3.5 text-primary"
+                                  aria-hidden="true"
+                                />
+                                <span className="flex-1 truncate">
+                                  {highlightMatch(item.label, mobileToolQuery)}
+                                </span>
                                 {item.badge && (
-                                  <span aria-hidden="true" className={\`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full \${item.badge.className}\`}>
+                                  <span
+                                    aria-hidden="true"
+                                    className={\`text-[8px] font-bold bg-gradient-to-r px-1 py-0.5 rounded-full \${item.badge.className}\`}
+                                  >
                                     {item.badge.text}
                                   </span>
                                 )}
@@ -322,7 +408,11 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
                       className="space-y-3"
                     >
                       {mobileCats.length === 0 ? (
-                        <div role="status" aria-live="polite" className="text-center text-xs text-muted-foreground py-6">
+                        <div
+                          role="status"
+                          aria-live="polite"
+                          className="text-center text-xs text-muted-foreground py-6"
+                        >
                           Nada encontrado para "{mobileToolQuery}"
                         </div>
                       ) : (
@@ -354,7 +444,10 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
                     <Button
                       variant="outline"
                       className="w-full"
-                      onClick={() => { signOut(); close(); }}
+                      onClick={() => {
+                        signOut();
+                        close();
+                      }}
                     >
                       <LogOut className="w-4 h-4 mr-2" /> Sair
                     </Button>
@@ -364,11 +457,13 @@ exports[`Navbar desktop — sem gaps ou fragmentos vazios > snapshot da estrutur
             </>
           ) : (
             <>
-              <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
-                <Link to="/auth">Entrar</Link>
-              </Button>
-              <Button size="sm" className="bg-gradient-cta shadow-glow hover:opacity-90" asChild>
-                <Link to="/diagnostico">Começar grátis</Link>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-foreground hover:bg-transparent hover:text-foreground/80 shrink-0"
+                asChild
+              >
+                <Link to="/auth">Login</Link>
               </Button>
             </>
           )}

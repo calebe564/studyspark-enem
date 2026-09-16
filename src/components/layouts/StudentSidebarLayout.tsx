@@ -22,7 +22,6 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { supabase } from "@/integrations/supabase/client";
 import { toolCategories } from "@/lib/nav-tools";
 
-
 /**
  * StudentLayout - shell com menu lateral para a área do aluno, no estilo
  * pedido pelo usuário (referência de dashboard com sidebar). Usado hoje
@@ -45,7 +44,6 @@ const NAV: NavItem[] = [
 
 // Rotas já presentes no bloco principal acima - não repetimos nas seções.
 const PRIMARY_ROUTES = new Set(NAV.map((i) => i.to));
-
 
 export function StudentSidebarLayout({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -131,7 +129,6 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
         })}
       </nav>
 
-
       {!isPremium && (
         <div className="mx-3 mb-3 rounded-xl bg-gradient-cta text-white p-4">
           <p className="font-semibold text-sm">Plano Premium</p>
@@ -195,10 +192,7 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
                 {plan.streak} dia{plan.streak === 1 ? "" : "s"} de sequência
               </div>
             )}
-            <button
-              className="relative console-icon-btn"
-              aria-label="Notificações"
-            >
+            <button className="relative console-icon-btn" aria-label="Notificações">
               <Bell className="w-5 h-5" />
             </button>
             <Link to="/perfil" className="flex items-center gap-2">
@@ -214,7 +208,7 @@ export function StudentSidebarLayout({ children }: { children: ReactNode }) {
             </Link>
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto">{children}</main>
+        <div className="flex-1 overflow-y-auto">{children}</div>
       </div>
     </div>
   );

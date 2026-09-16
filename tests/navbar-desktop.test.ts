@@ -36,8 +36,7 @@ describe("Navbar desktop — sem gaps ou fragmentos vazios", () => {
     expect(source).toMatch(block);
 
     // E NÃO existe a versão antiga (div incondicional + fragmento interno):
-    const legacy =
-      /<div className="hidden md:flex[^"]*">\s*\n\s*\{user && \(\s*<>/;
+    const legacy = /<div className="hidden md:flex[^"]*">\s*\n\s*\{user && \(\s*<>/;
     expect(source).not.toMatch(legacy);
   });
 
@@ -49,8 +48,12 @@ describe("Navbar desktop — sem gaps ou fragmentos vazios", () => {
   });
 
   it("usa gaps consistentes em md→lg no <nav> e nos clusters", () => {
-    // Container nav
-    expect(source).toMatch(/<nav className="[^"]*gap-2 md:gap-4[^"]*"/);
+    // Container nav — o <nav> pode ter outros atributos (id, aria-label) antes
+    // do className e estar quebrado em várias linhas, então validamos a
+    // presença do gap dentro do bloco de abertura do <nav>.
+    const navOpen = source.match(/<nav[\s\S]*?>/);
+    expect(navOpen, "bloco de abertura do <nav> não encontrado").toBeTruthy();
+    expect(navOpen![0]).toMatch(/gap-2 md:gap-4/);
     // Primary nav
     expect(source).toMatch(/gap-4 lg:gap-6 text-sm font-medium shrink-0/);
     // Cluster direito
@@ -60,7 +63,7 @@ describe("Navbar desktop — sem gaps ou fragmentos vazios", () => {
   it("snapshot da estrutura desktop relevante", () => {
     // Captura apenas o trecho do <nav> até o final do </nav> para snapshot
     // estável e independente do resto do arquivo.
-    const navMatch = source.match(/<nav className="[\s\S]*?<\/nav>/);
+    const navMatch = source.match(/<nav[\s\S]*?<\/nav>/);
     expect(navMatch, "bloco <nav> não encontrado").toBeTruthy();
     expect(navMatch![0]).toMatchSnapshot();
   });

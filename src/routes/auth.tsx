@@ -230,189 +230,191 @@ function AuthPage() {
           <ThemeToggle />
         </header>
 
-        <main id="main-content" className="flex-1 flex items-center justify-center">
-          <section className="w-full max-w-sm px-4 py-6 sm:py-10">
-            <h1 className="text-2xl sm:text-[1.75rem] font-bold text-center leading-snug tracking-tight">
-              {mode === "signin"
-                ? "Entre para continuar seu plano de estudos"
-                : "Crie uma conta grátis e descubra seu plano personalizado"}
-            </h1>
+        <main id="main-content">
+          <div className="flex-1 flex items-center justify-center">
+            <section className="w-full max-w-sm px-4 py-6 sm:py-10">
+              <h1 className="text-2xl sm:text-[1.75rem] font-bold text-center leading-snug tracking-tight">
+                {mode === "signin"
+                  ? "Entre para continuar seu plano de estudos"
+                  : "Crie uma conta grátis e descubra seu plano personalizado"}
+              </h1>
 
-            {/* Botões sociais em pílula (estilo da referência) */}
-            <div
-              className={`mt-8 grid gap-3 ${mode === "signin" ? "grid-cols-2" : "grid-cols-1"}`}
-            >
-              <Button
-                type="button"
-                onClick={google}
-                variant="outline"
-                aria-label="Continuar com Google"
-                className="h-12 rounded-full"
+              {/* Botões sociais em pílula (estilo da referência) */}
+              <div
+                className={`mt-8 grid gap-3 ${mode === "signin" ? "grid-cols-2" : "grid-cols-1"}`}
               >
-                <svg className="w-5 h-5" viewBox="0 0 24 24">
-                  <path
-                    fill="#4285F4"
-                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                <Button
+                  type="button"
+                  onClick={google}
+                  variant="outline"
+                  aria-label="Continuar com Google"
+                  className="h-12 rounded-full"
+                >
+                  <svg className="w-5 h-5" viewBox="0 0 24 24">
+                    <path
+                      fill="#4285F4"
+                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                    />
+                  </svg>
+                </Button>
+                {mode === "signin" && (
+                  <PasskeySignInButton
+                    iconOnly
+                    email={email}
+                    onSuccess={async () => {
+                      await tryClaimInvite();
+                      const dest = await resolvePostLoginDestination(fetchMyRoles, safeRedirect);
+                      navigate({ to: dest as never, replace: true });
+                    }}
                   />
-                  <path
-                    fill="#34A853"
-                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                  />
-                  <path
-                    fill="#EA4335"
-                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                  />
-                </svg>
-              </Button>
-              {mode === "signin" && (
-                <PasskeySignInButton
-                  iconOnly
-                  email={email}
-                  onSuccess={async () => {
-                    await tryClaimInvite();
-                    const dest = await resolvePostLoginDestination(fetchMyRoles, safeRedirect);
-                    navigate({ to: dest as never, replace: true });
-                  }}
-                />
-              )}
-            </div>
+                )}
+              </div>
 
-            <div className="relative my-6 flex items-center">
-              <span className="flex-1 border-t border-border" />
-              <span className="px-3 text-[11px] tracking-widest text-muted-foreground">OU</span>
-              <span className="flex-1 border-t border-border" />
-            </div>
+              <div className="relative my-6 flex items-center">
+                <span className="flex-1 border-t border-border" />
+                <span className="px-3 text-[11px] tracking-widest text-muted-foreground">OU</span>
+                <span className="flex-1 border-t border-border" />
+              </div>
 
-            <form onSubmit={submit} className="space-y-3">
-              {mode === "signup" && (
+              <form onSubmit={submit} className="space-y-3">
+                {mode === "signup" && (
+                  <div>
+                    <Label htmlFor="name" className="sr-only">
+                      Nome
+                    </Label>
+                    <Input
+                      id="name"
+                      placeholder="Nome"
+                      className="h-12 rounded-xl"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      required
+                    />
+                  </div>
+                )}
                 <div>
-                  <Label htmlFor="name" className="sr-only">
-                    Nome
+                  <Label htmlFor="email" className="sr-only">
+                    E-mail
                   </Label>
                   <Input
-                    id="name"
-                    placeholder="Nome"
+                    id="email"
+                    type="email"
+                    placeholder="voce@gmail.com"
                     className="h-12 rounded-xl"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     required
                   />
                 </div>
-              )}
-              <div>
-                <Label htmlFor="email" className="sr-only">
-                  E-mail
-                </Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="voce@gmail.com"
-                  className="h-12 rounded-xl"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="relative">
-                <Label htmlFor="password" className="sr-only">
-                  Senha
-                </Label>
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Senha"
-                  minLength={6}
-                  className="h-12 rounded-xl pr-11"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((s) => !s)}
-                  aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-              {mode === "signin" && (
-                <div className="text-right">
+                <div className="relative">
+                  <Label htmlFor="password" className="sr-only">
+                    Senha
+                  </Label>
+                  <Input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Senha"
+                    minLength={6}
+                    className="h-12 rounded-xl pr-11"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
                   <button
                     type="button"
-                    onClick={async () => {
-                      if (!email) {
-                        toast.error("Digite seu e-mail acima para receber o link.");
-                        return;
-                      }
-                      const { error } = await supabase.auth.resetPasswordForEmail(email, {
-                        redirectTo: `${window.location.origin}/reset-password`,
-                      });
-                      if (error) toast.error(error.message);
-                      else toast.success("Enviamos um link de recuperação para seu e-mail.");
-                    }}
-                    className="text-xs font-medium text-primary hover:underline"
+                    onClick={() => setShowPassword((s) => !s)}
+                    aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    Esqueceu a senha?
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-              )}
-              <div className="pt-1">
-                <TurnstileWidget onToken={onCaptchaToken} onStatusChange={onCaptchaStatus} />
-              </div>
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full h-12 rounded-full bg-foreground text-background hover:bg-foreground/90 text-[15px] font-semibold"
-              >
-                {loading ? "Carregando..." : mode === "signin" ? "Entrar" : "Criar conta grátis"}
-              </Button>
-            </form>
+                {mode === "signin" && (
+                  <div className="text-right">
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        if (!email) {
+                          toast.error("Digite seu e-mail acima para receber o link.");
+                          return;
+                        }
+                        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                          redirectTo: `${window.location.origin}/reset-password`,
+                        });
+                        if (error) toast.error(error.message);
+                        else toast.success("Enviamos um link de recuperação para seu e-mail.");
+                      }}
+                      className="text-xs font-medium text-primary hover:underline"
+                    >
+                      Esqueceu a senha?
+                    </button>
+                  </div>
+                )}
+                <div className="pt-1">
+                  <TurnstileWidget onToken={onCaptchaToken} onStatusChange={onCaptchaStatus} />
+                </div>
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full h-12 rounded-full bg-foreground text-background hover:bg-foreground/90 text-[15px] font-semibold"
+                >
+                  {loading ? "Carregando..." : mode === "signin" ? "Entrar" : "Criar conta grátis"}
+                </Button>
+              </form>
 
-            <p className="mt-4 text-xs text-muted-foreground text-center leading-relaxed">
-              Ao clicar acima, você concorda com os{" "}
-              <Link to="/termos" className="underline hover:text-primary">
-                Termos de Uso
-              </Link>{" "}
-              e a{" "}
-              <Link to="/privacidade" className="underline hover:text-primary">
-                Política de Privacidade
-              </Link>{" "}
-              da PROVAZ.
-            </p>
+              <p className="mt-4 text-xs text-muted-foreground text-center leading-relaxed">
+                Ao clicar acima, você concorda com os{" "}
+                <Link to="/termos" className="underline hover:text-primary">
+                  Termos de Uso
+                </Link>{" "}
+                e a{" "}
+                <Link to="/privacidade" className="underline hover:text-primary">
+                  Política de Privacidade
+                </Link>{" "}
+                da PROVAZ.
+              </p>
 
-            <p className="mt-10 text-sm text-center text-muted-foreground">
-              {mode === "signin" ? "Novo por aqui?" : "Já tem conta?"}{" "}
-              <button
-                type="button"
-                onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-                className="text-foreground font-medium underline underline-offset-4 hover:text-primary"
-              >
-                {mode === "signin" ? "Criar conta" : "Entrar"}
-              </button>
-            </p>
+              <p className="mt-10 text-sm text-center text-muted-foreground">
+                {mode === "signin" ? "Novo por aqui?" : "Já tem conta?"}{" "}
+                <button
+                  type="button"
+                  onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+                  className="text-foreground font-medium underline underline-offset-4 hover:text-primary"
+                >
+                  {mode === "signin" ? "Criar conta" : "Entrar"}
+                </button>
+              </p>
 
-            <p className="mt-8 text-xs text-center text-muted-foreground">
-              <Link
-                to="/cadastro-professor"
-                className="underline underline-offset-4 hover:text-primary"
-              >
-                É professor?
-              </Link>
-              <span className="mx-2">·</span>
-              <Link to="/sou-escola" className="underline underline-offset-4 hover:text-primary">
-                Representa uma escola?
-              </Link>
-              <span className="mx-2">·</span>
-              <Link to="/diagnostico" className="underline underline-offset-4 hover:text-primary">
-                Testar sem login
-              </Link>
-            </p>
-          </section>
+              <p className="mt-8 text-xs text-center text-muted-foreground">
+                <Link
+                  to="/cadastro-professor"
+                  className="underline underline-offset-4 hover:text-primary"
+                >
+                  É professor?
+                </Link>
+                <span className="mx-2">·</span>
+                <Link to="/sou-escola" className="underline underline-offset-4 hover:text-primary">
+                  Representa uma escola?
+                </Link>
+                <span className="mx-2">·</span>
+                <Link to="/diagnostico" className="underline underline-offset-4 hover:text-primary">
+                  Testar sem login
+                </Link>
+              </p>
+            </section>
+          </div>
         </main>
 
         <div className="lg:hidden">

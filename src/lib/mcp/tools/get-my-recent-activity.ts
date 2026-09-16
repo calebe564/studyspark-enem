@@ -2,7 +2,13 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { toolError, toolResult, userClient } from "../user-client";
 
-type Activity = { type: string; occurred_at: string; title: string; details: Record<string, unknown> };
+type JsonPrimitive = string | number | boolean | null;
+type Activity = {
+  type: string;
+  occurred_at: string;
+  title: string;
+  details: Record<string, JsonPrimitive | undefined>;
+};
 
 export default defineTool({
   name: "get_my_recent_activity",
