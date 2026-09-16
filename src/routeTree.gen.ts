@@ -64,7 +64,6 @@ import { Route as SuperAdminRouteImport } from './routes/super-admin'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as TurmasRouteImport } from './routes/turmas'
 import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
-import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAlertasRouteImport } from './routes/admin.alertas'
@@ -118,6 +117,7 @@ import { Route as EscolaRelatoriosRouteImport } from './routes/escola.relatorios
 import { Route as EscolaTurmasRouteImport } from './routes/escola.turmas'
 import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 import { Route as LivesIdRouteImport } from './routes/lives.$id'
+import { Route as ProfessorIndexRouteImport } from './routes/professor.index'
 import { Route as ProfessorSlugRouteImport } from './routes/professor.$slug'
 import { Route as SuperAdminIndexRouteImport } from './routes/super-admin.index'
 import { Route as SuperAdminAlunosRouteImport } from './routes/super-admin.alunos'
@@ -136,7 +136,6 @@ import { Route as SuperAdminSolicitacoesProfessoresRouteImport } from './routes/
 import { Route as SuperAdminSuporteRouteImport } from './routes/super-admin.suporte'
 import { Route as TurmaCodeRouteImport } from './routes/turma.$code'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
-import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as AdminAlertasAlertIdRouteImport } from './routes/admin.alertas.$alertId'
 import { Route as ApiAdminEnsureSeedRouteImport } from './routes/api.admin.ensure-seed'
 import { Route as ComunidadeGSlugRouteImport } from './routes/comunidade.g.$slug'
@@ -424,12 +423,6 @@ const UnauthorizedRoute = UnauthorizedRouteImport.update({
   path: '/unauthorized',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Char91DotmcpChar93ListToolsRoute =
-  Char91DotmcpChar93ListToolsRouteImport.update({
-    id: '/.mcp/list-tools',
-    path: '/.mcp/list-tools',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
   Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
     id: '/.well-known/oauth-protected-resource',
@@ -714,6 +707,11 @@ const LivesIdRoute = LivesIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => LivesRoute,
 } as any)
+const ProfessorIndexRoute = ProfessorIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProfessorRoute,
+} as any)
 const ProfessorSlugRoute = ProfessorSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -807,12 +805,6 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Char91DotmcpChar93InvokeToolToolRoute =
-  Char91DotmcpChar93InvokeToolToolRouteImport.update({
-    id: '/.mcp/invoke-tool/$tool',
-    path: '/.mcp/invoke-tool/$tool',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const AdminAlertasAlertIdRoute = AdminAlertasAlertIdRouteImport.update({
   id: '/$alertId',
   path: '/$alertId',
@@ -933,7 +925,6 @@ export interface FileRoutesByFullPath {
   '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -1003,9 +994,9 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/dashboard-professor/': typeof DashboardProfessorIndexRoute
   '/escola/': typeof EscolaIndexRoute
+  '/professor/': typeof ProfessorIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
-  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
@@ -1054,7 +1045,6 @@ export interface FileRoutesByTo {
   '/premium': typeof PremiumRoute
   '/pricing': typeof PricingRoute
   '/privacidade': typeof PrivacidadeRoute
-  '/professor': typeof ProfessorRouteWithChildren
   '/ranking': typeof RankingRoute
   '/recompensas': typeof RecompensasRoute
   '/redacao': typeof RedacaoRoute
@@ -1070,7 +1060,6 @@ export interface FileRoutesByTo {
   '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -1140,9 +1129,9 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/dashboard-professor': typeof DashboardProfessorIndexRoute
   '/escola': typeof EscolaIndexRoute
+  '/professor': typeof ProfessorIndexRoute
   '/super-admin': typeof SuperAdminIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
-  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
@@ -1212,7 +1201,6 @@ export interface FileRoutesById {
   '/termos': typeof TermosRoute
   '/turmas': typeof TurmasRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/alertas': typeof AdminAlertasRouteWithChildren
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -1282,9 +1270,9 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/dashboard-professor/': typeof DashboardProfessorIndexRoute
   '/escola/': typeof EscolaIndexRoute
+  '/professor/': typeof ProfessorIndexRoute
   '/super-admin/': typeof SuperAdminIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
-  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/admin/alertas/$alertId': typeof AdminAlertasAlertIdRoute
   '/api/admin/ensure-seed': typeof ApiAdminEnsureSeedRoute
   '/comunidade/g/$slug': typeof ComunidadeGSlugRoute
@@ -1355,7 +1343,6 @@ export interface FileRouteTypes {
     | '/termos'
     | '/turmas'
     | '/unauthorized'
-    | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin/alertas'
     | '/admin/analytics'
@@ -1425,9 +1412,9 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/dashboard-professor/'
     | '/escola/'
+    | '/professor/'
     | '/super-admin/'
     | '/.lovable/oauth/consent'
-    | '/.mcp/invoke-tool/$tool'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
@@ -1476,7 +1463,6 @@ export interface FileRouteTypes {
     | '/premium'
     | '/pricing'
     | '/privacidade'
-    | '/professor'
     | '/ranking'
     | '/recompensas'
     | '/redacao'
@@ -1492,7 +1478,6 @@ export interface FileRouteTypes {
     | '/termos'
     | '/turmas'
     | '/unauthorized'
-    | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin/alertas'
     | '/admin/analytics'
@@ -1562,9 +1547,9 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard-professor'
     | '/escola'
+    | '/professor'
     | '/super-admin'
     | '/.lovable/oauth/consent'
-    | '/.mcp/invoke-tool/$tool'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
@@ -1633,7 +1618,6 @@ export interface FileRouteTypes {
     | '/termos'
     | '/turmas'
     | '/unauthorized'
-    | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin/alertas'
     | '/admin/analytics'
@@ -1703,9 +1687,9 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/dashboard-professor/'
     | '/escola/'
+    | '/professor/'
     | '/super-admin/'
     | '/.lovable/oauth/consent'
-    | '/.mcp/invoke-tool/$tool'
     | '/admin/alertas/$alertId'
     | '/api/admin/ensure-seed'
     | '/comunidade/g/$slug'
@@ -1775,14 +1759,12 @@ export interface RootRouteChildren {
   TermosRoute: typeof TermosRoute
   TurmasRoute: typeof TurmasRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
-  Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   AdminLoginRoute: typeof AdminLoginRoute
   CursoSlugRoute: typeof CursoSlugRoute
   InviteCodeRoute: typeof InviteCodeRoute
   TurmaCodeRoute: typeof TurmaCodeRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
-  Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
   ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -2175,13 +2157,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UnauthorizedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.mcp/list-tools': {
-      id: '/.mcp/list-tools'
-      path: '/.mcp/list-tools'
-      fullPath: '/.mcp/list-tools'
-      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/.well-known/oauth-protected-resource': {
       id: '/.well-known/oauth-protected-resource'
       path: '/.well-known/oauth-protected-resource'
@@ -2553,6 +2528,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LivesIdRouteImport
       parentRoute: typeof LivesRoute
     }
+    '/professor/': {
+      id: '/professor/'
+      path: '/'
+      fullPath: '/professor/'
+      preLoaderRoute: typeof ProfessorIndexRouteImport
+      parentRoute: typeof ProfessorRoute
+    }
     '/professor/$slug': {
       id: '/professor/$slug'
       path: '/$slug'
@@ -2677,13 +2659,6 @@ declare module '@tanstack/react-router' {
       path: '/.lovable/oauth/consent'
       fullPath: '/.lovable/oauth/consent'
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/.mcp/invoke-tool/$tool': {
-      id: '/.mcp/invoke-tool/$tool'
-      path: '/.mcp/invoke-tool/$tool'
-      fullPath: '/.mcp/invoke-tool/$tool'
-      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/alertas/$alertId': {
@@ -3007,10 +2982,12 @@ const LivesRouteWithChildren = LivesRoute._addFileChildren(LivesRouteChildren)
 
 interface ProfessorRouteChildren {
   ProfessorSlugRoute: typeof ProfessorSlugRoute
+  ProfessorIndexRoute: typeof ProfessorIndexRoute
 }
 
 const ProfessorRouteChildren: ProfessorRouteChildren = {
   ProfessorSlugRoute: ProfessorSlugRoute,
+  ProfessorIndexRoute: ProfessorIndexRoute,
 }
 
 const ProfessorRouteWithChildren = ProfessorRoute._addFileChildren(
@@ -3114,7 +3091,6 @@ const rootRouteChildren: RootRouteChildren = {
   TermosRoute: TermosRoute,
   TurmasRoute: TurmasRoute,
   UnauthorizedRoute: UnauthorizedRoute,
-  Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   AdminLoginRoute: AdminLoginRoute,
@@ -3122,7 +3098,6 @@ const rootRouteChildren: RootRouteChildren = {
   InviteCodeRoute: InviteCodeRoute,
   TurmaCodeRoute: TurmaCodeRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
-  Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
   ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
