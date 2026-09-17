@@ -50,6 +50,39 @@ export type Database = {
         }
         Relationships: []
       }
+      app_error_logs: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          source: string
+          stack: string | null
+          url: string | null
+          user_agent: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          source?: string
+          stack?: string | null
+          url?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          source?: string
+          stack?: string | null
+          url?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       avatar_favorites: {
         Row: {
           avatar_id: string
@@ -65,6 +98,42 @@ export type Database = {
           avatar_id?: string
           created_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      cakto_webhook_events: {
+        Row: {
+          created_at: string
+          error_message: string | null
+          event_key: string
+          event_type: string
+          id: string
+          payload: Json | null
+          processed_at: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          error_message?: string | null
+          event_key: string
+          event_type: string
+          id?: string
+          payload?: Json | null
+          processed_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          error_message?: string | null
+          event_key?: string
+          event_type?: string
+          id?: string
+          payload?: Json | null
+          processed_at?: string | null
+          status?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -862,6 +931,42 @@ export type Database = {
           user_id?: string
           user_level?: number
           xp?: number
+        }
+        Relationships: []
+      }
+      essays: {
+        Row: {
+          correction: Json
+          created_at: string
+          id: string
+          nota_total: number
+          text: string
+          theme: string
+          updated_at: string
+          user_id: string
+          word_count: number
+        }
+        Insert: {
+          correction: Json
+          created_at?: string
+          id?: string
+          nota_total: number
+          text: string
+          theme: string
+          updated_at?: string
+          user_id: string
+          word_count?: number
+        }
+        Update: {
+          correction?: Json
+          created_at?: string
+          id?: string
+          nota_total?: number
+          text?: string
+          theme?: string
+          updated_at?: string
+          user_id?: string
+          word_count?: number
         }
         Relationships: []
       }
@@ -2660,6 +2765,8 @@ export type Database = {
       }
       subscriptions: {
         Row: {
+          cakto_customer_email: string | null
+          cakto_transaction_id: string | null
           cancel_at_period_end: boolean | null
           created_at: string
           current_period_end: string | null
@@ -2676,6 +2783,8 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          cakto_customer_email?: string | null
+          cakto_transaction_id?: string | null
           cancel_at_period_end?: boolean | null
           created_at?: string
           current_period_end?: string | null
@@ -2692,6 +2801,8 @@ export type Database = {
           user_id: string
         }
         Update: {
+          cakto_customer_email?: string | null
+          cakto_transaction_id?: string | null
           cancel_at_period_end?: boolean | null
           created_at?: string
           current_period_end?: string | null
@@ -2830,6 +2941,27 @@ export type Database = {
           subject?: string
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      teacher_ai_usage: {
+        Row: {
+          created_at: string
+          id: string
+          teacher_id: string
+          tool: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          teacher_id: string
+          tool: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          teacher_id?: string
+          tool?: string
         }
         Relationships: []
       }
@@ -4163,6 +4295,7 @@ export type Database = {
         Returns: boolean
       }
       convert_referral: { Args: { _invited_user: string }; Returns: Json }
+      ensure_admin_seed: { Args: never; Returns: undefined }
       ensure_referral_code: { Args: { _user_id: string }; Returns: string }
       generate_class_invite_code: { Args: never; Returns: string }
       get_my_school_ids: { Args: { _user_id: string }; Returns: string[] }
@@ -4170,6 +4303,7 @@ export type Database = {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"]
       }
+      get_user_id_by_email: { Args: { _email: string }; Returns: string }
       has_active_subscription: { Args: { _user_id: string }; Returns: boolean }
       has_any_role: {
         Args: {
