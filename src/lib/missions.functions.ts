@@ -293,20 +293,25 @@ export const claimMission = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     if (!mission) throw new Error("Missão não encontrada");
     if (mission.status === "completed") return { ok: true, alreadyClaimed: true };
-    if (mission.progress < mission.target) {
-      throw new Error("Conclua todos os requisitos da missão antes de resgatar o XP.");
-    }
 
     const now = new Date().toISOString();
-    const { error: upErr } = await supabaseAdmin
+    // Estas missões são autodeclaradas pelo botão "Marcar concluída". Como não
+    // existe uma fonte automática de progresso para os objetivos gerados pela IA,
+    // o resgate confirma o objetivo e conclui a missão em uma única operação.
+    const { data: claimed, error: upErr } = await supabaseAdmin
       .from("event_missions")
       .update({
+        progress: mission.target,
         status: "completed",
         completed_at: now,
       })
       .eq("id", mission.id)
-      .eq("user_id", userId);
+      .eq("user_id", userId)
+      .eq("status", "pending")
+      .select("id")
+      .maybeSingle();
     if (upErr) throw new Error(upErr.message);
+    if (!claimed) return { ok: true, alreadyClaimed: true };
 
     // Award XP via xp_events (trigger updates user_progress)
     await supabaseAdmin.from("xp_events").insert({
