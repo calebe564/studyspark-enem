@@ -16,12 +16,12 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
-import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
+import { useServerFn } from "@tanstack/react-start";
+import { getCaktoCheckoutUrl } from "@/lib/cakto-checkout.functions";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import {
   DEFAULT_PLAN,
   isCheckoutPlanKey,
-  resolvePriceId,
   getPlanDisplay,
   togglePlanBilling,
   type CheckoutPlanKey,
@@ -55,12 +55,13 @@ function CheckoutPage() {
   const plan = planParam ?? DEFAULT_PLAN;
   const navigate = useNavigate();
   const display = getPlanDisplay(plan);
-  const priceId = resolvePriceId(plan);
 
   const [method, setMethod] = useState<"card" | "pix">("card");
-  const [showCheckout, setShowCheckout] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [user, setUser] = useState<{ id: string; email: string | null } | null>(null);
   const [loadingUser, setLoadingUser] = useState(true);
+  const resolveCheckoutUrl = useServerFn(getCaktoCheckoutUrl);
 
   useEffect(() => {
     let mounted = true;
@@ -89,11 +90,6 @@ function CheckoutPage() {
     });
   }, [source, from, plan]);
 
-  // Reset embedded checkout when the user changes plan/method
-  useEffect(() => {
-    setShowCheckout(false);
-  }, [plan, method]);
-
   const fmt = (n: number) =>
     n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -116,10 +112,9 @@ function CheckoutPage() {
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
       <PaymentTestModeBanner />
 
-      {/* Top trust bar */}
       <div className="bg-emerald-500/10 border-b border-emerald-500/20 text-center py-2 text-xs font-medium flex items-center justify-center gap-2">
         <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-        <span>Conexão segura · Pagamento processado por Stripe · PCI-DSS</span>
+        <span>Conexão segura · Pagamento processado por Cakto · Ambiente criptografado</span>
       </div>
 
       <header className="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between">
@@ -127,7 +122,7 @@ function CheckoutPage() {
           <ArrowLeft className="w-4 h-4" /> Voltar para planos
         </Link>
         <Link to="/" className="font-display font-bold flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-cta flex items-center justify-center text-white text-xs font-bold">N</div>
+          <div className="w-8 h-8 rounded-lg bg-gradient-cta flex items-center justify-center text-white text-xs font-bold">P</div>
           PROVAZ
         </Link>
       </header>
@@ -143,9 +138,7 @@ function CheckoutPage() {
         </div>
 
         <div className="grid lg:grid-cols-[1fr_400px] gap-6">
-          {/* LEFT - payment */}
           <div className="space-y-5 order-2 lg:order-1">
-            {/* Billing toggle */}
             <Card className="p-5 border-border/60">
               <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                 Forma de cobrança
@@ -195,7 +188,6 @@ function CheckoutPage() {
               </div>
             </Card>
 
-            {/* Payment method */}
             <Card className="p-5 border-border/60">
               <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                 Forma de pagamento
@@ -234,53 +226,57 @@ function CheckoutPage() {
               </div>
             </Card>
 
-            {/* Confirm / embedded checkout */}
             <Card className="p-5 border-border/60">
-              {!showCheckout && (
-                <>
-                  {!user && !loadingUser && (
-                    <div className="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-sm flex items-start gap-2">
-                      <AlertCircle className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
-                      <span>
-                        Você precisa estar logado para assinar.{" "}
-                        <Link to="/auth" className="underline font-medium">
-                          Entrar agora
-                        </Link>
-                        .
-                      </span>
-                    </div>
-                  )}
-                  <Button
-                    type="button"
-                    size="lg"
-                    disabled={!user || loadingUser}
-                    onClick={() => setShowCheckout(true)}
-                    className="w-full h-14 text-base bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 shadow-glow font-bold"
-                  >
-                    <Lock className="w-4 h-4 mr-2" />
-                    {loadingUser
-                      ? "Carregando..."
-                      : `Pagar ${fmt(display.total)} com ${method === "card" ? "cartão" : "PIX"}`}
-                  </Button>
-                  <p className="text-[11px] text-center text-muted-foreground mt-3">
-                    O formulário seguro do Stripe abrirá abaixo. {method === "pix" && "Selecione PIX no formulário."}
-                  </p>
-                </>
-              )}
-
-              {showCheckout && user && (
-                <div className="rounded-lg overflow-hidden bg-white">
-                  <StripeEmbeddedCheckout
-                    priceId={priceId}
-                    returnUrl={`${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}${
-                      source ? `&source=${encodeURIComponent(source)}` : ""
-                    }${from ? `&from=${encodeURIComponent(from)}` : ""}&plan=${encodeURIComponent(plan)}`}
-                  />
+              {!user && !loadingUser && (
+                <div className="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-sm flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                  <span>
+                    Você precisa estar logado para assinar.{" "}
+                    <Link to="/auth" className="underline font-medium">
+                      Entrar agora
+                    </Link>
+                    .
+                  </span>
                 </div>
               )}
+              {checkoutError && (
+                <div className="mb-4 p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-sm flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-destructive mt-0.5 flex-shrink-0" />
+                  <span>{checkoutError}</span>
+                </div>
+              )}
+              <Button
+                type="button"
+                size="lg"
+                disabled={!user || loadingUser || redirecting}
+                onClick={async () => {
+                  setCheckoutError(null);
+                  setRedirecting(true);
+                  try {
+                    const { url } = await resolveCheckoutUrl({ data: { plan } });
+                    window.location.href = url;
+                  } catch (err) {
+                    setCheckoutError(
+                      err instanceof Error ? err.message : "Não foi possível abrir o checkout. Tente novamente.",
+                    );
+                    setRedirecting(false);
+                  }
+                }}
+                className="w-full h-14 text-base bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 shadow-glow font-bold"
+              >
+                <Lock className="w-4 h-4 mr-2" />
+                {loadingUser
+                  ? "Carregando..."
+                  : redirecting
+                    ? "Abrindo checkout seguro..."
+                    : `Pagar ${fmt(display.total)} com ${method === "card" ? "cartão" : "PIX"}`}
+              </Button>
+              <p className="text-[11px] text-center text-muted-foreground mt-3">
+                Você será levado para o checkout seguro da Cakto para finalizar{" "}
+                {method === "pix" ? "com PIX" : "com cartão"}.
+              </p>
             </Card>
 
-            {/* Trust badges */}
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="p-3 rounded-lg bg-muted/30 border border-border/40">
                 <ShieldCheck className="w-5 h-5 mx-auto text-emerald-500 mb-1" />
@@ -298,18 +294,17 @@ function CheckoutPage() {
 
             <p className="text-[11px] text-center text-muted-foreground">
               Ao continuar, você concorda com os{" "}
-              <Link to="/" className="underline">
+              <Link to="/termos" className="underline">
                 Termos
               </Link>{" "}
               e{" "}
-              <Link to="/" className="underline">
+              <Link to="/privacidade" className="underline">
                 Política de Privacidade
               </Link>
               .
             </p>
           </div>
 
-          {/* RIGHT - order summary */}
           <aside className="space-y-4 order-1 lg:order-2 lg:sticky lg:top-6 lg:self-start">
             <Card className="overflow-hidden border-border/60 shadow-xl">
               <div
@@ -328,7 +323,6 @@ function CheckoutPage() {
               </div>
 
               <div className="p-5 space-y-4">
-                {/* Price block */}
                 <div className="space-y-1">
                   <div className="text-xs uppercase tracking-wider text-muted-foreground">
                     {display.billing === "annual" ? "Plano anual" : "Plano mensal"}
@@ -353,7 +347,6 @@ function CheckoutPage() {
                   )}
                 </div>
 
-                {/* Annual savings */}
                 {display.billing === "annual" && annualSavings > 0 && (
                   <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-3 py-2">
                     <TrendingDown className="w-3.5 h-3.5" />
@@ -361,7 +354,6 @@ function CheckoutPage() {
                   </div>
                 )}
 
-                {/* Benefits */}
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                     Incluído
@@ -376,7 +368,6 @@ function CheckoutPage() {
                   </ul>
                 </div>
 
-                {/* Total */}
                 <div className="border-t border-border/60 pt-4 flex items-baseline justify-between">
                   <span className="text-sm font-semibold">Total hoje</span>
                   <span className="font-display font-bold text-2xl">{fmt(display.total)}</span>
