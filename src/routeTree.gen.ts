@@ -146,6 +146,7 @@ import { Route as DashboardProfessorRedacoesIdRouteImport } from './routes/dashb
 import { Route as DashboardProfessorSimuladosIdRouteImport } from './routes/dashboard-professor.simulados.$id'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
 import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
+import { Route as ApiPublicPaymentsCaktoWebhookRouteImport } from './routes/api/public/payments/cakto-webhook'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -862,6 +863,12 @@ const ApiPublicHooksPremiumAlertsRoute =
     path: '/api/public/hooks/premium-alerts',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicPaymentsCaktoWebhookRoute =
+  ApiPublicPaymentsCaktoWebhookRouteImport.update({
+    id: '/api/public/payments/cakto-webhook',
+    path: '/api/public/payments/cakto-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -1007,6 +1014,7 @@ export interface FileRoutesByFullPath {
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
+  '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -1142,6 +1150,7 @@ export interface FileRoutesByTo {
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
+  '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -1283,6 +1292,7 @@ export interface FileRoutesById {
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
+  '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -1425,6 +1435,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
+    | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1560,6 +1571,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
+    | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
@@ -1700,6 +1712,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
     | '/api/public/hooks/premium-alerts'
+    | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -1767,6 +1780,7 @@ export interface RootRouteChildren {
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
   ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
+  ApiPublicPaymentsCaktoWebhookRoute: typeof ApiPublicPaymentsCaktoWebhookRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -2731,6 +2745,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksPremiumAlertsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/cakto-webhook': {
+      id: '/api/public/payments/cakto-webhook'
+      path: '/api/public/payments/cakto-webhook'
+      fullPath: '/api/public/payments/cakto-webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsCaktoWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -3100,6 +3121,7 @@ const rootRouteChildren: RootRouteChildren = {
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
   ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,
+  ApiPublicPaymentsCaktoWebhookRoute: ApiPublicPaymentsCaktoWebhookRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
