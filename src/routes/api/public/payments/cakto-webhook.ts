@@ -48,6 +48,57 @@ function extractPlanRef(data: Record<string, unknown>): string | undefined {
   );
 }
 
+const KNOWN_PLAN_SLUGS = new Set([
+  "premium_monthly",
+  "premium_annual",
+  "premium_yearly",
+  "elite_monthly",
+  "elite_annual",
+  "elite_yearly",
+  "pro_monthly",
+  "pro_yearly",
+]);
+
+/**
+ * Converte a referência crua da Cakto (product_id/offer_id/nome) em um slug
+ * de plano reconhecido pelo app (ex.: "premium_annual"). Sem isso, o campo
+ * subscriptions.plan guarda um código interno e quebra tier, label e receita.
+ */
+function resolvePlanSlug(data: Record<string, unknown>): string | undefined {
+  const product = (data.product ?? data.offer) as Record<string, unknown> | undefined;
+  const candidates: string[] = [];
+  const push = (v: unknown) => {
+    if (typeof v === "string" && v.length > 0) candidates.push(v);
+  };
+  push(data.plan);
+  push(data.plan_name);
+  push(data.product_id);
+  push(data.offer_id);
+  if (product) {
+    push(product.slug);
+    push(product.name);
+    push(product.id);
+    push(product.short_id);
+  }
+
+  const normalized = candidates.map((c) => c.toLowerCase().trim());
+  for (const c of normalized) {
+    if (KNOWN_PLAN_SLUGS.has(c)) return c;
+  }
+
+  for (const c of normalized) {
+    const tier = c.includes("elite") ? "elite" : c.includes("premium") || c.includes("pro") ? "premium" : undefined;
+    if (!tier) continue;
+    const isAnnual = /anual|annual|year|ano/.test(c);
+    const isMonthly = /mensal|monthly|month|m[eê]s/.test(c);
+    if (isAnnual) return `${tier}_annual`;
+    if (isMonthly) return `${tier}_monthly`;
+    return tier;
+  }
+
+  return extractPlanRef(data);
+}
+
 function buildEventKey(eventType: string, data: Record<string, unknown>): string {
   const txId = extractTransactionId(data) ?? "no-tx-id";
   const period = pick(data, ["current_period_end", "renewed_at", "created_at"]) ?? "";
