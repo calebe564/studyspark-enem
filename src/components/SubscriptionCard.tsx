@@ -21,6 +21,14 @@ const STATUS_LABEL: Record<SubscriptionStatus, string> = {
 const PLAN_LABEL: Record<string, string> = {
   pro_monthly: "Premium mensal",
   pro_yearly: "Premium anual",
+  premium_monthly: "Premium mensal",
+  premium_annual: "Premium anual",
+  premium_yearly: "Premium anual",
+  premium: "Premium",
+  elite_monthly: "Elite mensal",
+  elite_annual: "Elite anual",
+  elite_yearly: "Elite anual",
+  elite: "Elite",
 };
 
 function formatDate(iso: string | null): string | null {
