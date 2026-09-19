@@ -210,9 +210,19 @@ async function dispatch(eventType: string, data: Record<string, unknown>) {
       await upsertActiveSubscription({ userId, email, txId, planRef, status: "canceled" });
       return { ok: true as const };
     case "subscription_renewal_refused":
-    case "purchase_refused":
+    case "purchase_refused": {
+      // Recusa de pagamento NUNCA cria assinatura nova: sem um período pago
+      // existente, marcar "past_due" sem current_period_end liberaria Premium
+      // de graça. Só marca past_due em quem já tinha assinatura, preservando
+      // o fim do período pago como limite do acesso.
+      const existingPeriodEnd = await getExistingPeriodEnd(userId);
+      if (!existingPeriodEnd) {
+        log("warn", "refused_without_existing_subscription", { eventType, email, txId });
+        return { skipped: "no_existing_subscription" as const };
+      }
       await upsertActiveSubscription({ userId, email, txId, planRef, status: "past_due" });
       return { ok: true as const };
+    }
     default:
       log("info", "event_unhandled", { eventType });
       return { skipped: "unhandled_type" as const };
