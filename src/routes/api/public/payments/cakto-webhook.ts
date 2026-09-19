@@ -187,7 +187,7 @@ async function upsertActiveSubscription(opts: {
 async function dispatch(eventType: string, data: Record<string, unknown>) {
   const email = extractEmail(data);
   const txId = extractTransactionId(data) ?? "unknown";
-  const planRef = extractPlanRef(data);
+  const planRef = resolvePlanSlug(data);
 
   if (!email) {
     log("warn", "no_email_in_payload", { eventType, txId });
