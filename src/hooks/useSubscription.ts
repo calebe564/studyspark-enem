@@ -116,6 +116,13 @@ export function useSubscription() {
     if (!subscription) return false;
     const okStatuses: SubscriptionStatus[] = ["active", "trialing", "past_due"];
     if (okStatuses.includes(subscription.status)) {
+      // past_due = pagamento falhou: só mantém acesso até o fim do período já
+      // pago. Sem data limite registrada, não há como garantir que houve
+      // pagamento, então o acesso não é concedido.
+      if (subscription.status === "past_due") {
+        if (!subscription.current_period_end) return false;
+        return new Date(subscription.current_period_end).getTime() > Date.now();
+      }
       if (subscription.current_period_end) {
         return new Date(subscription.current_period_end).getTime() > Date.now();
       }

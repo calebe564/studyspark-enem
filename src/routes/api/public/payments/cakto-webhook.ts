@@ -48,6 +48,57 @@ function extractPlanRef(data: Record<string, unknown>): string | undefined {
   );
 }
 
+const KNOWN_PLAN_SLUGS = new Set([
+  "premium_monthly",
+  "premium_annual",
+  "premium_yearly",
+  "elite_monthly",
+  "elite_annual",
+  "elite_yearly",
+  "pro_monthly",
+  "pro_yearly",
+]);
+
+/**
+ * Converte a referência crua da Cakto (product_id/offer_id/nome) em um slug
+ * de plano reconhecido pelo app (ex.: "premium_annual"). Sem isso, o campo
+ * subscriptions.plan guarda um código interno e quebra tier, label e receita.
+ */
+function resolvePlanSlug(data: Record<string, unknown>): string | undefined {
+  const product = (data.product ?? data.offer) as Record<string, unknown> | undefined;
+  const candidates: string[] = [];
+  const push = (v: unknown) => {
+    if (typeof v === "string" && v.length > 0) candidates.push(v);
+  };
+  push(data.plan);
+  push(data.plan_name);
+  push(data.product_id);
+  push(data.offer_id);
+  if (product) {
+    push(product.slug);
+    push(product.name);
+    push(product.id);
+    push(product.short_id);
+  }
+
+  const normalized = candidates.map((c) => c.toLowerCase().trim());
+  for (const c of normalized) {
+    if (KNOWN_PLAN_SLUGS.has(c)) return c;
+  }
+
+  for (const c of normalized) {
+    const tier = c.includes("elite") ? "elite" : c.includes("premium") || c.includes("pro") ? "premium" : undefined;
+    if (!tier) continue;
+    const isAnnual = /anual|annual|year|ano/.test(c);
+    const isMonthly = /mensal|monthly|month|m[eê]s/.test(c);
+    if (isAnnual) return `${tier}_annual`;
+    if (isMonthly) return `${tier}_monthly`;
+    return tier;
+  }
+
+  return extractPlanRef(data);
+}
+
 function buildEventKey(eventType: string, data: Record<string, unknown>): string {
   const txId = extractTransactionId(data) ?? "no-tx-id";
   const period = pick(data, ["current_period_end", "renewed_at", "created_at"]) ?? "";
@@ -91,6 +142,19 @@ async function findUserIdByEmail(email: string): Promise<string | null> {
   return (data as string | null) ?? null;
 }
 
+async function getExistingPeriodEnd(userId: string): Promise<string | null> {
+  const { data, error } = await getSupabase()
+    .from("subscriptions")
+    .select("current_period_end")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) {
+    log("warn", "read_existing_subscription_failed", { userId, error: error.message });
+    return null;
+  }
+  return (data?.current_period_end as string | null) ?? null;
+}
+
 async function upsertActiveSubscription(opts: {
   userId: string;
   email: string;
@@ -99,6 +163,12 @@ async function upsertActiveSubscription(opts: {
   status: "active" | "canceled" | "past_due";
   periodEnd?: string | null;
 }) {
+  // periodEnd undefined = payload não informou; preserva o fim do período já
+  // registrado para não derrubar acesso pago (cancelamento) nem liberar acesso
+  // sem limite (pagamento recusado).
+  const periodEnd =
+    opts.periodEnd !== undefined ? opts.periodEnd : await getExistingPeriodEnd(opts.userId);
+
   const { error } = await getSupabase().from("subscriptions").upsert(
     {
       user_id: opts.userId,
@@ -106,7 +176,7 @@ async function upsertActiveSubscription(opts: {
       cakto_customer_email: opts.email,
       plan: opts.planRef ?? null,
       status: opts.status,
-      current_period_end: opts.periodEnd ?? null,
+      current_period_end: periodEnd,
       updated_at: new Date().toISOString(),
     },
     { onConflict: "user_id" },
@@ -117,7 +187,7 @@ async function upsertActiveSubscription(opts: {
 async function dispatch(eventType: string, data: Record<string, unknown>) {
   const email = extractEmail(data);
   const txId = extractTransactionId(data) ?? "unknown";
-  const planRef = extractPlanRef(data);
+  const planRef = resolvePlanSlug(data);
 
   if (!email) {
     log("warn", "no_email_in_payload", { eventType, txId });
@@ -140,9 +210,19 @@ async function dispatch(eventType: string, data: Record<string, unknown>) {
       await upsertActiveSubscription({ userId, email, txId, planRef, status: "canceled" });
       return { ok: true as const };
     case "subscription_renewal_refused":
-    case "purchase_refused":
+    case "purchase_refused": {
+      // Recusa de pagamento NUNCA cria assinatura nova: sem um período pago
+      // existente, marcar "past_due" sem current_period_end liberaria Premium
+      // de graça. Só marca past_due em quem já tinha assinatura, preservando
+      // o fim do período pago como limite do acesso.
+      const existingPeriodEnd = await getExistingPeriodEnd(userId);
+      if (!existingPeriodEnd) {
+        log("warn", "refused_without_existing_subscription", { eventType, email, txId });
+        return { skipped: "no_existing_subscription" as const };
+      }
       await upsertActiveSubscription({ userId, email, txId, planRef, status: "past_due" });
       return { ok: true as const };
+    }
     default:
       log("info", "event_unhandled", { eventType });
       return { skipped: "unhandled_type" as const };
