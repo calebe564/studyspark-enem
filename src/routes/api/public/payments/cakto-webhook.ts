@@ -142,6 +142,19 @@ async function findUserIdByEmail(email: string): Promise<string | null> {
   return (data as string | null) ?? null;
 }
 
+async function getExistingPeriodEnd(userId: string): Promise<string | null> {
+  const { data, error } = await getSupabase()
+    .from("subscriptions")
+    .select("current_period_end")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) {
+    log("warn", "read_existing_subscription_failed", { userId, error: error.message });
+    return null;
+  }
+  return (data?.current_period_end as string | null) ?? null;
+}
+
 async function upsertActiveSubscription(opts: {
   userId: string;
   email: string;
@@ -150,6 +163,12 @@ async function upsertActiveSubscription(opts: {
   status: "active" | "canceled" | "past_due";
   periodEnd?: string | null;
 }) {
+  // periodEnd undefined = payload não informou; preserva o fim do período já
+  // registrado para não derrubar acesso pago (cancelamento) nem liberar acesso
+  // sem limite (pagamento recusado).
+  const periodEnd =
+    opts.periodEnd !== undefined ? opts.periodEnd : await getExistingPeriodEnd(opts.userId);
+
   const { error } = await getSupabase().from("subscriptions").upsert(
     {
       user_id: opts.userId,
@@ -157,7 +176,7 @@ async function upsertActiveSubscription(opts: {
       cakto_customer_email: opts.email,
       plan: opts.planRef ?? null,
       status: opts.status,
-      current_period_end: opts.periodEnd ?? null,
+      current_period_end: periodEnd,
       updated_at: new Date().toISOString(),
     },
     { onConflict: "user_id" },
