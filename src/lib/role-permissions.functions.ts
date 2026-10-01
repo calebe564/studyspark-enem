@@ -66,6 +66,7 @@ async function requireSuperAdmin(supabase: { rpc: typeof import("@supabase/supab
 export const listRolePermissions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
+    await requireSuperAdmin(context.supabase, context.userId);
     const { data, error } = await context.supabase
       .from("role_permissions")
       .select("role,permission_key");
