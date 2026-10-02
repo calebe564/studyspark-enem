@@ -204,7 +204,14 @@ async function dispatch(eventType: string, data: Record<string, unknown>) {
     case "purchase_approved":
     case "subscription_created":
     case "subscription_renewed":
-      await upsertActiveSubscription({ userId, email, txId, planRef, status: "active" });
+      await upsertActiveSubscription({
+        userId,
+        email,
+        txId,
+        planRef,
+        status: "active",
+        periodEnd: computePeriodEnd(data, planRef),
+      });
       return { ok: true as const };
     case "subscription_canceled":
       await upsertActiveSubscription({ userId, email, txId, planRef, status: "canceled" });
