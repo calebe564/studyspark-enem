@@ -184,6 +184,24 @@ async function upsertActiveSubscription(opts: {
   if (error) throw new Error(`upsert subscriptions failed: ${error.message}`);
 }
 
+// Fim do ciclo pago: usa a data da próxima cobrança informada pela Cakto;
+// senão deriva do ciclo do plano (anual = +1 ano, demais = +1 mês) a partir
+// da data de pagamento (ou agora).
+function computePeriodEnd(data: Record<string, unknown>, planSlug: string | null | undefined): string {
+  const sub = (data.subscription ?? {}) as Record<string, unknown>;
+  const explicit = [sub.next_payment_date, sub.nextPaymentDate, sub.current_period_end, data.next_payment_date]
+    .find((v) => typeof v === "string" && !Number.isNaN(Date.parse(v as string))) as string | undefined;
+  if (explicit) return new Date(explicit).toISOString();
+  const paidRaw = [data.paidAt, data.paid_at, data.createdAt, data.created_at]
+    .find((v) => typeof v === "string" && !Number.isNaN(Date.parse(v as string))) as string | undefined;
+  const base = paidRaw ? new Date(paidRaw) : new Date();
+  const annual = /annual|yearly/.test(planSlug ?? "");
+  const end = new Date(base);
+  if (annual) end.setUTCFullYear(end.getUTCFullYear() + 1);
+  else end.setUTCMonth(end.getUTCMonth() + 1);
+  return end.toISOString();
+}
+
 async function dispatch(eventType: string, data: Record<string, unknown>) {
   const email = extractEmail(data);
   const txId = extractTransactionId(data) ?? "unknown";
@@ -204,7 +222,14 @@ async function dispatch(eventType: string, data: Record<string, unknown>) {
     case "purchase_approved":
     case "subscription_created":
     case "subscription_renewed":
-      await upsertActiveSubscription({ userId, email, txId, planRef, status: "active" });
+      await upsertActiveSubscription({
+        userId,
+        email,
+        txId,
+        planRef,
+        status: "active",
+        periodEnd: computePeriodEnd(data, planRef),
+      });
       return { ok: true as const };
     case "subscription_canceled":
       await upsertActiveSubscription({ userId, email, txId, planRef, status: "canceled" });
