@@ -121,6 +121,7 @@ import { Route as ProfessorIndexRouteImport } from './routes/professor.index'
 import { Route as ProfessorSlugRouteImport } from './routes/professor.$slug'
 import { Route as SuperAdminIndexRouteImport } from './routes/super-admin.index'
 import { Route as SuperAdminAlunosRouteImport } from './routes/super-admin.alunos'
+import { Route as SuperAdminAssinaturasRouteImport } from './routes/super-admin.assinaturas'
 import { Route as SuperAdminAulasRouteImport } from './routes/super-admin.aulas'
 import { Route as SuperAdminCargosRouteImport } from './routes/super-admin.cargos'
 import { Route as SuperAdminConfiguracoesRouteImport } from './routes/super-admin.configuracoes'
@@ -728,6 +729,11 @@ const SuperAdminAlunosRoute = SuperAdminAlunosRouteImport.update({
   path: '/alunos',
   getParentRoute: () => SuperAdminRoute,
 } as any)
+const SuperAdminAssinaturasRoute = SuperAdminAssinaturasRouteImport.update({
+  id: '/assinaturas',
+  path: '/assinaturas',
+  getParentRoute: () => SuperAdminRoute,
+} as any)
 const SuperAdminAulasRoute = SuperAdminAulasRouteImport.update({
   id: '/aulas',
   path: '/aulas',
@@ -984,6 +990,7 @@ export interface FileRoutesByFullPath {
   '/lives/$id': typeof LivesIdRoute
   '/professor/$slug': typeof ProfessorSlugRoute
   '/super-admin/alunos': typeof SuperAdminAlunosRoute
+  '/super-admin/assinaturas': typeof SuperAdminAssinaturasRoute
   '/super-admin/aulas': typeof SuperAdminAulasRoute
   '/super-admin/cargos': typeof SuperAdminCargosRoute
   '/super-admin/configuracoes': typeof SuperAdminConfiguracoesRoute
@@ -1120,6 +1127,7 @@ export interface FileRoutesByTo {
   '/lives/$id': typeof LivesIdRoute
   '/professor/$slug': typeof ProfessorSlugRoute
   '/super-admin/alunos': typeof SuperAdminAlunosRoute
+  '/super-admin/assinaturas': typeof SuperAdminAssinaturasRoute
   '/super-admin/aulas': typeof SuperAdminAulasRoute
   '/super-admin/cargos': typeof SuperAdminCargosRoute
   '/super-admin/configuracoes': typeof SuperAdminConfiguracoesRoute
@@ -1262,6 +1270,7 @@ export interface FileRoutesById {
   '/lives/$id': typeof LivesIdRoute
   '/professor/$slug': typeof ProfessorSlugRoute
   '/super-admin/alunos': typeof SuperAdminAlunosRoute
+  '/super-admin/assinaturas': typeof SuperAdminAssinaturasRoute
   '/super-admin/aulas': typeof SuperAdminAulasRoute
   '/super-admin/cargos': typeof SuperAdminCargosRoute
   '/super-admin/configuracoes': typeof SuperAdminConfiguracoesRoute
@@ -1405,6 +1414,7 @@ export interface FileRouteTypes {
     | '/lives/$id'
     | '/professor/$slug'
     | '/super-admin/alunos'
+    | '/super-admin/assinaturas'
     | '/super-admin/aulas'
     | '/super-admin/cargos'
     | '/super-admin/configuracoes'
@@ -1541,6 +1551,7 @@ export interface FileRouteTypes {
     | '/lives/$id'
     | '/professor/$slug'
     | '/super-admin/alunos'
+    | '/super-admin/assinaturas'
     | '/super-admin/aulas'
     | '/super-admin/cargos'
     | '/super-admin/configuracoes'
@@ -1682,6 +1693,7 @@ export interface FileRouteTypes {
     | '/lives/$id'
     | '/professor/$slug'
     | '/super-admin/alunos'
+    | '/super-admin/assinaturas'
     | '/super-admin/aulas'
     | '/super-admin/cargos'
     | '/super-admin/configuracoes'
@@ -2570,6 +2582,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuperAdminAlunosRouteImport
       parentRoute: typeof SuperAdminRoute
     }
+    '/super-admin/assinaturas': {
+      id: '/super-admin/assinaturas'
+      path: '/assinaturas'
+      fullPath: '/super-admin/assinaturas'
+      preLoaderRoute: typeof SuperAdminAssinaturasRouteImport
+      parentRoute: typeof SuperAdminRoute
+    }
     '/super-admin/aulas': {
       id: '/super-admin/aulas'
       path: '/aulas'
@@ -3017,6 +3036,7 @@ const ProfessorRouteWithChildren = ProfessorRoute._addFileChildren(
 
 interface SuperAdminRouteChildren {
   SuperAdminAlunosRoute: typeof SuperAdminAlunosRoute
+  SuperAdminAssinaturasRoute: typeof SuperAdminAssinaturasRoute
   SuperAdminAulasRoute: typeof SuperAdminAulasRoute
   SuperAdminCargosRoute: typeof SuperAdminCargosRoute
   SuperAdminConfiguracoesRoute: typeof SuperAdminConfiguracoesRoute
@@ -3035,6 +3055,7 @@ interface SuperAdminRouteChildren {
 
 const SuperAdminRouteChildren: SuperAdminRouteChildren = {
   SuperAdminAlunosRoute: SuperAdminAlunosRoute,
+  SuperAdminAssinaturasRoute: SuperAdminAssinaturasRoute,
   SuperAdminAulasRoute: SuperAdminAulasRoute,
   SuperAdminCargosRoute: SuperAdminCargosRoute,
   SuperAdminConfiguracoesRoute: SuperAdminConfiguracoesRoute,
