@@ -187,7 +187,7 @@ async function upsertActiveSubscription(opts: {
 // Fim do ciclo pago: usa a data da próxima cobrança informada pela Cakto;
 // senão deriva do ciclo do plano (anual = +1 ano, demais = +1 mês) a partir
 // da data de pagamento (ou agora).
-function computePeriodEnd(data: Record<string, unknown>, planSlug: string | null): string {
+function computePeriodEnd(data: Record<string, unknown>, planSlug: string | null | undefined): string {
   const sub = (data.subscription ?? {}) as Record<string, unknown>;
   const explicit = [sub.next_payment_date, sub.nextPaymentDate, sub.current_period_end, data.next_payment_date]
     .find((v) => typeof v === "string" && !Number.isNaN(Date.parse(v as string))) as string | undefined;
