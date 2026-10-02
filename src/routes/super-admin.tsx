@@ -29,6 +29,7 @@ const NAV: NavItem[] = [
   { to: "/super-admin/dashboard-executivo",         label: "Dashboard Executivo", icon: BarChart3,                  group: "Operação", badge: "Live" },
   { to: "/super-admin/relatorios",                  label: "Relatórios",        icon: BarChart3,                    group: "Operação" },
   { to: "/super-admin/financeiro",                  label: "Financeiro",        icon: DollarSign,                   group: "Operação" },
+  { to: "/super-admin/assinaturas",                 label: "Assinaturas",       icon: CreditCard,                   group: "Operação", badge: "Novo" },
   { to: "/super-admin/marketing",                   label: "Marketing",         icon: Megaphone,                    group: "Operação", badge: "Novo" },
   { to: "/super-admin/suporte",                     label: "Suporte",           icon: LifeBuoy,                     group: "Operação", badge: "Novo" },
 
