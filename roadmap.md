@@ -1,0 +1,2 @@
+- [em andamento] Tela de assinaturas do Super Admin (rota + função criadas; validar typecheck/build)
+- [pendente] Instalar links reais de checkout Cakto (secrets CAKTO_CHECKOUT_URL_* — aguardando links do usuário)
