@@ -1,2 +1,2 @@
-- [em andamento] Tela de assinaturas do Super Admin (rota + função criadas; validar typecheck/build)
-- [pendente] Instalar links reais de checkout Cakto (secrets CAKTO_CHECKOUT_URL_* — aguardando links do usuário)
+- [concluído] Tela de assinaturas do Super Admin (super-admin.assinaturas.tsx + listSubscriptions; typecheck/build OK)
+- [concluído] Links reais de checkout Cakto: secrets CAKTO_CHECKOUT_URL_* já configurados; checkout e webhook ativos
