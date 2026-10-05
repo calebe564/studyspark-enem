@@ -13,9 +13,12 @@ export type SubscriptionStatus =
 export interface SubscriptionRow {
   status: SubscriptionStatus;
   plan: string | null;
+  current_period_start: string | null;
   current_period_end: string | null;
   cancel_at_period_end: boolean | null;
   stripe_customer_id: string | null;
+  stripe_subscription_id: string | null;
+  cakto_transaction_id: string | null;
 }
 
 export function useSubscription() {
@@ -33,7 +36,7 @@ export function useSubscription() {
     setLoading(true);
     const { data, error } = await supabase
       .from("subscriptions")
-      .select("status, plan, current_period_end, cancel_at_period_end, stripe_customer_id")
+      .select("status, plan, current_period_start, current_period_end, cancel_at_period_end, stripe_customer_id, stripe_subscription_id, cakto_transaction_id")
       .eq("user_id", user.id)
       .eq("environment", env)
       .order("created_at", { ascending: false })
