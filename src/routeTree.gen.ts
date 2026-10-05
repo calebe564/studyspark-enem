@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AplicarProfessorRouteImport } from './routes/aplicar-professor'
 import { Route as AplicarProfessorSucessoRouteImport } from './routes/aplicar-professor-sucesso'
+import { Route as AssinaturaRouteImport } from './routes/assinatura'
 import { Route as AulaRouteImport } from './routes/aula'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AvataresRouteImport } from './routes/avatares'
@@ -168,6 +169,11 @@ const AplicarProfessorRoute = AplicarProfessorRouteImport.update({
 const AplicarProfessorSucessoRoute = AplicarProfessorSucessoRouteImport.update({
   id: '/aplicar-professor-sucesso',
   path: '/aplicar-professor-sucesso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssinaturaRoute = AssinaturaRouteImport.update({
+  id: '/assinatura',
+  path: '/assinatura',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AulaRoute = AulaRouteImport.update({
@@ -887,6 +893,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/aplicar-professor': typeof AplicarProfessorRoute
   '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
+  '/assinatura': typeof AssinaturaRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/avatares': typeof AvataresRoute
@@ -1028,6 +1035,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aplicar-professor': typeof AplicarProfessorRoute
   '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
+  '/assinatura': typeof AssinaturaRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/avatares': typeof AvataresRoute
@@ -1167,6 +1175,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/aplicar-professor': typeof AplicarProfessorRoute
   '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
+  '/assinatura': typeof AssinaturaRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/avatares': typeof AvataresRoute
@@ -1311,6 +1320,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aplicar-professor'
     | '/aplicar-professor-sucesso'
+    | '/assinatura'
     | '/aula'
     | '/auth'
     | '/avatares'
@@ -1452,6 +1462,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aplicar-professor'
     | '/aplicar-professor-sucesso'
+    | '/assinatura'
     | '/aula'
     | '/auth'
     | '/avatares'
@@ -1590,6 +1601,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aplicar-professor'
     | '/aplicar-professor-sucesso'
+    | '/assinatura'
     | '/aula'
     | '/auth'
     | '/avatares'
@@ -1733,6 +1745,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   AplicarProfessorRoute: typeof AplicarProfessorRoute
   AplicarProfessorSucessoRoute: typeof AplicarProfessorSucessoRoute
+  AssinaturaRoute: typeof AssinaturaRoute
   AulaRoute: typeof AulaRoute
   AuthRoute: typeof AuthRoute
   AvataresRoute: typeof AvataresRoute
@@ -1824,6 +1837,13 @@ declare module '@tanstack/react-router' {
       path: '/aplicar-professor-sucesso'
       fullPath: '/aplicar-professor-sucesso'
       preLoaderRoute: typeof AplicarProfessorSucessoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assinatura': {
+      id: '/assinatura'
+      path: '/assinatura'
+      fullPath: '/assinatura'
+      preLoaderRoute: typeof AssinaturaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aula': {
@@ -3082,6 +3102,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   AplicarProfessorRoute: AplicarProfessorRoute,
   AplicarProfessorSucessoRoute: AplicarProfessorSucessoRoute,
+  AssinaturaRoute: AssinaturaRoute,
   AulaRoute: AulaRoute,
   AuthRoute: AuthRoute,
   AvataresRoute: AvataresRoute,
