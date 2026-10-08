@@ -147,6 +147,7 @@ import { Route as DashboardProfessorCursosIdRouteImport } from './routes/dashboa
 import { Route as DashboardProfessorRedacoesIdRouteImport } from './routes/dashboard-professor.redacoes.$id'
 import { Route as DashboardProfessorSimuladosIdRouteImport } from './routes/dashboard-professor.simulados.$id'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
+import { Route as ApiPublicCronSubscriptionRemindersRouteImport } from './routes/api/public/cron/subscription-reminders'
 import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
 import { Route as ApiPublicPaymentsCaktoWebhookRouteImport } from './routes/api/public/payments/cakto-webhook'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
@@ -869,6 +870,12 @@ const DashboardProfessorTurmasIdRoute =
     path: '/$id',
     getParentRoute: () => DashboardProfessorTurmasRoute,
   } as any)
+const ApiPublicCronSubscriptionRemindersRoute =
+  ApiPublicCronSubscriptionRemindersRouteImport.update({
+    id: '/api/public/cron/subscription-reminders',
+    path: '/api/public/cron/subscription-reminders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksPremiumAlertsRoute =
   ApiPublicHooksPremiumAlertsRouteImport.update({
     id: '/api/public/hooks/premium-alerts',
@@ -1027,6 +1034,7 @@ export interface FileRoutesByFullPath {
   '/dashboard-professor/redacoes/$id': typeof DashboardProfessorRedacoesIdRoute
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
+  '/api/public/cron/subscription-reminders': typeof ApiPublicCronSubscriptionRemindersRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -1165,6 +1173,7 @@ export interface FileRoutesByTo {
   '/dashboard-professor/redacoes/$id': typeof DashboardProfessorRedacoesIdRoute
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
+  '/api/public/cron/subscription-reminders': typeof ApiPublicCronSubscriptionRemindersRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -1309,6 +1318,7 @@ export interface FileRoutesById {
   '/dashboard-professor/redacoes/$id': typeof DashboardProfessorRedacoesIdRoute
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
+  '/api/public/cron/subscription-reminders': typeof ApiPublicCronSubscriptionRemindersRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -1454,6 +1464,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/redacoes/$id'
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
+    | '/api/public/cron/subscription-reminders'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
@@ -1592,6 +1603,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/redacoes/$id'
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
+    | '/api/public/cron/subscription-reminders'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
@@ -1735,6 +1747,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/redacoes/$id'
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
+    | '/api/public/cron/subscription-reminders'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
@@ -1804,6 +1817,7 @@ export interface RootRouteChildren {
   TurmaCodeRoute: typeof TurmaCodeRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
+  ApiPublicCronSubscriptionRemindersRoute: typeof ApiPublicCronSubscriptionRemindersRoute
   ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
   ApiPublicPaymentsCaktoWebhookRoute: typeof ApiPublicPaymentsCaktoWebhookRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -2777,6 +2791,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfessorTurmasIdRouteImport
       parentRoute: typeof DashboardProfessorTurmasRoute
     }
+    '/api/public/cron/subscription-reminders': {
+      id: '/api/public/cron/subscription-reminders'
+      path: '/api/public/cron/subscription-reminders'
+      fullPath: '/api/public/cron/subscription-reminders'
+      preLoaderRoute: typeof ApiPublicCronSubscriptionRemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/premium-alerts': {
       id: '/api/public/hooks/premium-alerts'
       path: '/api/public/hooks/premium-alerts'
@@ -3162,6 +3183,8 @@ const rootRouteChildren: RootRouteChildren = {
   TurmaCodeRoute: TurmaCodeRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
+  ApiPublicCronSubscriptionRemindersRoute:
+    ApiPublicCronSubscriptionRemindersRoute,
   ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,
   ApiPublicPaymentsCaktoWebhookRoute: ApiPublicPaymentsCaktoWebhookRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
