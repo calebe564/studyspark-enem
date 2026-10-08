@@ -101,6 +101,7 @@ function AuthPage() {
   const verifyCaptcha = useServerFn(verifyTurnstileToken);
   const fetchMyRoles = useServerFn(getMyRoles);
   const claimInvite = useServerFn(claimReferral);
+  const sendWelcome = useServerFn(sendWelcomeEmail);
   const onCaptchaToken = useCallback((t: string | null) => setCaptchaToken(t), []);
   const onCaptchaStatus = useCallback((s: TurnstileStatus) => setCaptchaStatus(s), []);
   const captchaReady = captchaStatus === "verified" && !!captchaToken;
