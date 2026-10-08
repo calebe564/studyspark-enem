@@ -28,9 +28,17 @@ export const Route = createFileRoute("/api/public/cron/subscription-reminders")(
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const expected = process.env.CRON_SECRET;
-        if (!expected) {
-          log("error", "cron_secret_not_configured");
+        // Segredo compartilhado guardado no banco (tabela cron_config,
+        // acessível só ao service role): o agendamento diário lê de lá e
+        // envia no cabeçalho x-cron-secret.
+        const { data: cfg, error: cfgError } = await getSupabase()
+          .from("cron_config")
+          .select("value")
+          .eq("key", "subscription_reminders")
+          .maybeSingle();
+        const expected = cfg?.value as string | undefined;
+        if (cfgError || !expected) {
+          log("error", "cron_secret_not_configured", { error: cfgError?.message });
           return new Response("Cron secret not configured", { status: 500 });
         }
         const received = request.headers.get("x-cron-secret") ?? "";
