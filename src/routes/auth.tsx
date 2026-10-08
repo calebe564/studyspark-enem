@@ -181,6 +181,10 @@ function AuthPage() {
         // Se sessão já está ativa (email auto-confirmado), reivindica indicação
         if (signUpData.session) {
           await tryClaimInvite();
+          // Boas-vindas por e-mail (melhor esforço; idempotente no servidor)
+          sendWelcome({ data: {} }).catch((e) =>
+            console.warn("[auth] welcome email falhou", e),
+          );
         }
         toast.success("Conta criada! Verifique seu e-mail.");
       } else {
