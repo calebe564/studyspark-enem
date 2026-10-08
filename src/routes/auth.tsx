@@ -17,6 +17,7 @@ import { verifyTurnstileToken } from "@/lib/turnstile.functions";
 import { getMyRoles } from "@/lib/roles.functions";
 import { defaultDashboardFor } from "@/lib/roles";
 import { claimReferral } from "@/lib/referrals.functions";
+import { sendWelcomeEmail } from "@/lib/email.functions";
 import { getPendingInvite, clearPendingInvite, getDeviceHash } from "@/lib/referral-storage";
 import { PasskeySignInButton } from "@/components/PasskeySignInButton";
 
