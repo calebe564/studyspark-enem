@@ -934,6 +934,30 @@ export type Database = {
         }
         Relationships: []
       }
+      email_log: {
+        Row: {
+          email_type: string
+          id: string
+          ref: string
+          sent_at: string
+          user_id: string
+        }
+        Insert: {
+          email_type: string
+          id?: string
+          ref?: string
+          sent_at?: string
+          user_id: string
+        }
+        Update: {
+          email_type?: string
+          id?: string
+          ref?: string
+          sent_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       essays: {
         Row: {
           correction: Json
