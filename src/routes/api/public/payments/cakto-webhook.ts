@@ -48,6 +48,17 @@ function extractPlanRef(data: Record<string, unknown>): string | undefined {
   );
 }
 
+const PLAN_LABELS: Record<string, string> = {
+  premium_monthly: "Premium mensal",
+  premium_annual: "Premium anual",
+  premium_yearly: "Premium anual",
+  elite_monthly: "Elite mensal",
+  elite_annual: "Elite anual",
+  elite_yearly: "Elite anual",
+  pro_monthly: "Premium mensal",
+  pro_yearly: "Premium anual",
+};
+
 const KNOWN_PLAN_SLUGS = new Set([
   "premium_monthly",
   "premium_annual",
@@ -222,14 +233,25 @@ async function dispatch(eventType: string, data: Record<string, unknown>) {
     case "purchase_approved":
     case "subscription_created":
     case "subscription_renewed":
+      const periodEnd = computePeriodEnd(data, planRef);
       await upsertActiveSubscription({
         userId,
         email,
         txId,
         planRef,
         status: "active",
-        periodEnd: computePeriodEnd(data, planRef),
+        periodEnd,
       });
+      // E-mail de confirmação: melhor esforço, nunca derruba o webhook.
+      // A idempotência do evento (claimEvent) garante envio único por compra.
+      try {
+        const { sendGmailEmail, subscriptionConfirmedEmail } = await import("@/lib/gmail.server");
+        const planLabel = PLAN_LABELS[planRef ?? ""] ?? planRef ?? "Premium";
+        const tpl = subscriptionConfirmedEmail({ name: email.split("@")[0], planLabel, periodEnd });
+        await sendGmailEmail({ to: email, subject: tpl.subject, text: tpl.text, html: tpl.html });
+      } catch (e) {
+        log("warn", "confirmation_email_failed", { txId, error: e instanceof Error ? e.message : String(e) });
+      }
       return { ok: true as const };
     case "subscription_canceled":
       await upsertActiveSubscription({ userId, email, txId, planRef, status: "canceled" });

@@ -17,6 +17,7 @@ import { verifyTurnstileToken } from "@/lib/turnstile.functions";
 import { getMyRoles } from "@/lib/roles.functions";
 import { defaultDashboardFor } from "@/lib/roles";
 import { claimReferral } from "@/lib/referrals.functions";
+import { sendWelcomeEmail } from "@/lib/email.functions";
 import { getPendingInvite, clearPendingInvite, getDeviceHash } from "@/lib/referral-storage";
 import { PasskeySignInButton } from "@/components/PasskeySignInButton";
 
@@ -100,6 +101,7 @@ function AuthPage() {
   const verifyCaptcha = useServerFn(verifyTurnstileToken);
   const fetchMyRoles = useServerFn(getMyRoles);
   const claimInvite = useServerFn(claimReferral);
+  const sendWelcome = useServerFn(sendWelcomeEmail);
   const onCaptchaToken = useCallback((t: string | null) => setCaptchaToken(t), []);
   const onCaptchaStatus = useCallback((s: TurnstileStatus) => setCaptchaStatus(s), []);
   const captchaReady = captchaStatus === "verified" && !!captchaToken;
@@ -181,6 +183,10 @@ function AuthPage() {
         // Se sessão já está ativa (email auto-confirmado), reivindica indicação
         if (signUpData.session) {
           await tryClaimInvite();
+          // Boas-vindas por e-mail (melhor esforço; idempotente no servidor)
+          sendWelcome({ data: {} }).catch((e) =>
+            console.warn("[auth] welcome email falhou", e),
+          );
         }
         toast.success("Conta criada! Verifique seu e-mail.");
       } else {

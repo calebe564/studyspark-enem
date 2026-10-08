@@ -889,6 +889,24 @@ export type Database = {
         }
         Relationships: []
       }
+      cron_config: {
+        Row: {
+          created_at: string
+          key: string
+          value: string
+        }
+        Insert: {
+          created_at?: string
+          key: string
+          value: string
+        }
+        Update: {
+          created_at?: string
+          key?: string
+          value?: string
+        }
+        Relationships: []
+      }
       diagnostic_attempts: {
         Row: {
           answers: Json
@@ -931,6 +949,30 @@ export type Database = {
           user_id?: string
           user_level?: number
           xp?: number
+        }
+        Relationships: []
+      }
+      email_log: {
+        Row: {
+          email_type: string
+          id: string
+          ref: string
+          sent_at: string
+          user_id: string
+        }
+        Insert: {
+          email_type: string
+          id?: string
+          ref?: string
+          sent_at?: string
+          user_id: string
+        }
+        Update: {
+          email_type?: string
+          id?: string
+          ref?: string
+          sent_at?: string
+          user_id?: string
         }
         Relationships: []
       }
