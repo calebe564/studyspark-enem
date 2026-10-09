@@ -14,6 +14,56 @@ export type Database = {
   }
   public: {
     Tables: {
+      activity_submissions: {
+        Row: {
+          activity_id: string
+          content: string | null
+          feedback: string | null
+          file_name: string | null
+          file_path: string | null
+          graded_at: string | null
+          id: string
+          score: number | null
+          status: string
+          student_id: string
+          submitted_at: string
+        }
+        Insert: {
+          activity_id: string
+          content?: string | null
+          feedback?: string | null
+          file_name?: string | null
+          file_path?: string | null
+          graded_at?: string | null
+          id?: string
+          score?: number | null
+          status?: string
+          student_id: string
+          submitted_at?: string
+        }
+        Update: {
+          activity_id?: string
+          content?: string | null
+          feedback?: string | null
+          file_name?: string | null
+          file_path?: string | null
+          graded_at?: string | null
+          id?: string
+          score?: number | null
+          status?: string
+          student_id?: string
+          submitted_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activity_submissions_activity_id_fkey"
+            columns: ["activity_id"]
+            isOneToOne: false
+            referencedRelation: "teacher_activities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       admin_access_logs: {
         Row: {
           action: string
@@ -2986,6 +3036,81 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_activities: {
+        Row: {
+          audience: string
+          class_ids: string[]
+          created_at: string
+          description: string | null
+          due_at: string | null
+          duration_minutes: number | null
+          file_mime: string | null
+          file_name: string | null
+          file_path: string | null
+          file_size: number | null
+          id: string
+          is_published: boolean
+          kind: string
+          max_score: number | null
+          meet_url: string | null
+          starts_at: string | null
+          subject: string | null
+          teacher_id: string
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+          video_url: string | null
+        }
+        Insert: {
+          audience?: string
+          class_ids?: string[]
+          created_at?: string
+          description?: string | null
+          due_at?: string | null
+          duration_minutes?: number | null
+          file_mime?: string | null
+          file_name?: string | null
+          file_path?: string | null
+          file_size?: number | null
+          id?: string
+          is_published?: boolean
+          kind: string
+          max_score?: number | null
+          meet_url?: string | null
+          starts_at?: string | null
+          subject?: string | null
+          teacher_id: string
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Update: {
+          audience?: string
+          class_ids?: string[]
+          created_at?: string
+          description?: string | null
+          due_at?: string | null
+          duration_minutes?: number | null
+          file_mime?: string | null
+          file_name?: string | null
+          file_path?: string | null
+          file_size?: number | null
+          id?: string
+          is_published?: boolean
+          kind?: string
+          max_score?: number | null
+          meet_url?: string | null
+          starts_at?: string | null
+          subject?: string | null
+          teacher_id?: string
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Relationships: []
+      }
       teacher_ai_usage: {
         Row: {
           created_at: string
@@ -4334,6 +4459,10 @@ export type Database = {
       }
       can_student_use_essay_prompt: {
         Args: { _prompt_id: string; _user_id: string }
+        Returns: boolean
+      }
+      can_view_activity: {
+        Args: { _activity_id: string; _user_id: string }
         Returns: boolean
       }
       convert_referral: { Args: { _invited_user: string }; Returns: Json }
