@@ -14,6 +14,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AplicarProfessorRouteImport } from './routes/aplicar-professor'
 import { Route as AplicarProfessorSucessoRouteImport } from './routes/aplicar-professor-sucesso'
 import { Route as AssinaturaRouteImport } from './routes/assinatura'
+import { Route as AtividadesRouteImport } from './routes/atividades'
 import { Route as AulaRouteImport } from './routes/aula'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AvataresRouteImport } from './routes/avatares'
@@ -94,6 +95,7 @@ import { Route as DashboardProfessorIndexRouteImport } from './routes/dashboard-
 import { Route as DashboardProfessorAlunosRouteImport } from './routes/dashboard-professor.alunos'
 import { Route as DashboardProfessorAnalyticsRouteImport } from './routes/dashboard-professor.analytics'
 import { Route as DashboardProfessorArquivosRouteImport } from './routes/dashboard-professor.arquivos'
+import { Route as DashboardProfessorAtividadesRouteImport } from './routes/dashboard-professor.atividades'
 import { Route as DashboardProfessorAvaliacoesRouteImport } from './routes/dashboard-professor.avaliacoes'
 import { Route as DashboardProfessorBancoQuestoesRouteImport } from './routes/dashboard-professor.banco-questoes'
 import { Route as DashboardProfessorBoasVindasRouteImport } from './routes/dashboard-professor.boas-vindas'
@@ -175,6 +177,11 @@ const AplicarProfessorSucessoRoute = AplicarProfessorSucessoRouteImport.update({
 const AssinaturaRoute = AssinaturaRouteImport.update({
   id: '/assinatura',
   path: '/assinatura',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtividadesRoute = AtividadesRouteImport.update({
+  id: '/atividades',
+  path: '/atividades',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AulaRoute = AulaRouteImport.update({
@@ -581,6 +588,12 @@ const DashboardProfessorArquivosRoute =
     path: '/arquivos',
     getParentRoute: () => DashboardProfessorRoute,
   } as any)
+const DashboardProfessorAtividadesRoute =
+  DashboardProfessorAtividadesRouteImport.update({
+    id: '/atividades',
+    path: '/atividades',
+    getParentRoute: () => DashboardProfessorRoute,
+  } as any)
 const DashboardProfessorAvaliacoesRoute =
   DashboardProfessorAvaliacoesRouteImport.update({
     id: '/avaliacoes',
@@ -901,6 +914,7 @@ export interface FileRoutesByFullPath {
   '/aplicar-professor': typeof AplicarProfessorRoute
   '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
   '/assinatura': typeof AssinaturaRoute
+  '/atividades': typeof AtividadesRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/avatares': typeof AvataresRoute
@@ -979,6 +993,7 @@ export interface FileRoutesByFullPath {
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRouteWithChildren
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
   '/dashboard-professor/arquivos': typeof DashboardProfessorArquivosRoute
+  '/dashboard-professor/atividades': typeof DashboardProfessorAtividadesRoute
   '/dashboard-professor/avaliacoes': typeof DashboardProfessorAvaliacoesRoute
   '/dashboard-professor/banco-questoes': typeof DashboardProfessorBancoQuestoesRoute
   '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
@@ -1044,6 +1059,7 @@ export interface FileRoutesByTo {
   '/aplicar-professor': typeof AplicarProfessorRoute
   '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
   '/assinatura': typeof AssinaturaRoute
+  '/atividades': typeof AtividadesRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/avatares': typeof AvataresRoute
@@ -1118,6 +1134,7 @@ export interface FileRoutesByTo {
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRouteWithChildren
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
   '/dashboard-professor/arquivos': typeof DashboardProfessorArquivosRoute
+  '/dashboard-professor/atividades': typeof DashboardProfessorAtividadesRoute
   '/dashboard-professor/avaliacoes': typeof DashboardProfessorAvaliacoesRoute
   '/dashboard-professor/banco-questoes': typeof DashboardProfessorBancoQuestoesRoute
   '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
@@ -1185,6 +1202,7 @@ export interface FileRoutesById {
   '/aplicar-professor': typeof AplicarProfessorRoute
   '/aplicar-professor-sucesso': typeof AplicarProfessorSucessoRoute
   '/assinatura': typeof AssinaturaRoute
+  '/atividades': typeof AtividadesRoute
   '/aula': typeof AulaRoute
   '/auth': typeof AuthRoute
   '/avatares': typeof AvataresRoute
@@ -1263,6 +1281,7 @@ export interface FileRoutesById {
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRouteWithChildren
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
   '/dashboard-professor/arquivos': typeof DashboardProfessorArquivosRoute
+  '/dashboard-professor/atividades': typeof DashboardProfessorAtividadesRoute
   '/dashboard-professor/avaliacoes': typeof DashboardProfessorAvaliacoesRoute
   '/dashboard-professor/banco-questoes': typeof DashboardProfessorBancoQuestoesRoute
   '/dashboard-professor/boas-vindas': typeof DashboardProfessorBoasVindasRoute
@@ -1331,6 +1350,7 @@ export interface FileRouteTypes {
     | '/aplicar-professor'
     | '/aplicar-professor-sucesso'
     | '/assinatura'
+    | '/atividades'
     | '/aula'
     | '/auth'
     | '/avatares'
@@ -1409,6 +1429,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
     | '/dashboard-professor/arquivos'
+    | '/dashboard-professor/atividades'
     | '/dashboard-professor/avaliacoes'
     | '/dashboard-professor/banco-questoes'
     | '/dashboard-professor/boas-vindas'
@@ -1474,6 +1495,7 @@ export interface FileRouteTypes {
     | '/aplicar-professor'
     | '/aplicar-professor-sucesso'
     | '/assinatura'
+    | '/atividades'
     | '/aula'
     | '/auth'
     | '/avatares'
@@ -1548,6 +1570,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
     | '/dashboard-professor/arquivos'
+    | '/dashboard-professor/atividades'
     | '/dashboard-professor/avaliacoes'
     | '/dashboard-professor/banco-questoes'
     | '/dashboard-professor/boas-vindas'
@@ -1614,6 +1637,7 @@ export interface FileRouteTypes {
     | '/aplicar-professor'
     | '/aplicar-professor-sucesso'
     | '/assinatura'
+    | '/atividades'
     | '/aula'
     | '/auth'
     | '/avatares'
@@ -1692,6 +1716,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
     | '/dashboard-professor/arquivos'
+    | '/dashboard-professor/atividades'
     | '/dashboard-professor/avaliacoes'
     | '/dashboard-professor/banco-questoes'
     | '/dashboard-professor/boas-vindas'
@@ -1759,6 +1784,7 @@ export interface RootRouteChildren {
   AplicarProfessorRoute: typeof AplicarProfessorRoute
   AplicarProfessorSucessoRoute: typeof AplicarProfessorSucessoRoute
   AssinaturaRoute: typeof AssinaturaRoute
+  AtividadesRoute: typeof AtividadesRoute
   AulaRoute: typeof AulaRoute
   AuthRoute: typeof AuthRoute
   AvataresRoute: typeof AvataresRoute
@@ -1858,6 +1884,13 @@ declare module '@tanstack/react-router' {
       path: '/assinatura'
       fullPath: '/assinatura'
       preLoaderRoute: typeof AssinaturaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atividades': {
+      id: '/atividades'
+      path: '/atividades'
+      fullPath: '/atividades'
+      preLoaderRoute: typeof AtividadesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aula': {
@@ -2418,6 +2451,13 @@ declare module '@tanstack/react-router' {
       path: '/arquivos'
       fullPath: '/dashboard-professor/arquivos'
       preLoaderRoute: typeof DashboardProfessorArquivosRouteImport
+      parentRoute: typeof DashboardProfessorRoute
+    }
+    '/dashboard-professor/atividades': {
+      id: '/dashboard-professor/atividades'
+      path: '/atividades'
+      fullPath: '/dashboard-professor/atividades'
+      preLoaderRoute: typeof DashboardProfessorAtividadesRouteImport
       parentRoute: typeof DashboardProfessorRoute
     }
     '/dashboard-professor/avaliacoes': {
@@ -2982,6 +3022,7 @@ interface DashboardProfessorRouteChildren {
   DashboardProfessorAlunosRoute: typeof DashboardProfessorAlunosRouteWithChildren
   DashboardProfessorAnalyticsRoute: typeof DashboardProfessorAnalyticsRoute
   DashboardProfessorArquivosRoute: typeof DashboardProfessorArquivosRoute
+  DashboardProfessorAtividadesRoute: typeof DashboardProfessorAtividadesRoute
   DashboardProfessorAvaliacoesRoute: typeof DashboardProfessorAvaliacoesRoute
   DashboardProfessorBancoQuestoesRoute: typeof DashboardProfessorBancoQuestoesRoute
   DashboardProfessorBoasVindasRoute: typeof DashboardProfessorBoasVindasRoute
@@ -3007,6 +3048,7 @@ const DashboardProfessorRouteChildren: DashboardProfessorRouteChildren = {
   DashboardProfessorAlunosRoute: DashboardProfessorAlunosRouteWithChildren,
   DashboardProfessorAnalyticsRoute: DashboardProfessorAnalyticsRoute,
   DashboardProfessorArquivosRoute: DashboardProfessorArquivosRoute,
+  DashboardProfessorAtividadesRoute: DashboardProfessorAtividadesRoute,
   DashboardProfessorAvaliacoesRoute: DashboardProfessorAvaliacoesRoute,
   DashboardProfessorBancoQuestoesRoute: DashboardProfessorBancoQuestoesRoute,
   DashboardProfessorBoasVindasRoute: DashboardProfessorBoasVindasRoute,
@@ -3124,6 +3166,7 @@ const rootRouteChildren: RootRouteChildren = {
   AplicarProfessorRoute: AplicarProfessorRoute,
   AplicarProfessorSucessoRoute: AplicarProfessorSucessoRoute,
   AssinaturaRoute: AssinaturaRoute,
+  AtividadesRoute: AtividadesRoute,
   AulaRoute: AulaRoute,
   AuthRoute: AuthRoute,
   AvataresRoute: AvataresRoute,

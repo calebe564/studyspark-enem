@@ -112,6 +112,7 @@ export const toolCategories: ToolCategory[] = [
         badge: { text: "XP", className: BADGE.pro },
       },
       { to: "/comunidade", label: "Comunidade", icon: Users },
+      { to: "/atividades", label: "Atividades", icon: ClipboardList, badge: { text: "NEW", className: BADGE.new } },
       { to: "/assinatura", label: "Assinatura", icon: BadgeCheck, badge: { text: "NEW", className: BADGE.new } },
       { to: "/marca", label: "Marca", icon: Palette, badge: { text: "NA", className: BADGE.new } },
     ],

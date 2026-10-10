@@ -75,6 +75,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: "Ferramentas",
     items: [
       { to: "/dashboard-professor/calendario", label: "Agenda", icon: Calendar },
+      { to: "/dashboard-professor/atividades", label: "Atividades", icon: ClipboardList },
       { to: "/dashboard-professor/arquivos", label: "Arquivos", icon: FolderOpen },
       { to: "/dashboard-professor/certificados", label: "Certificados", icon: GraduationCap },
       { to: "/dashboard-professor/ia", label: "IA para professores", icon: Bot },
