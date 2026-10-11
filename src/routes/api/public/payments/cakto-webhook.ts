@@ -232,7 +232,7 @@ async function dispatch(eventType: string, data: Record<string, unknown>) {
   switch (eventType) {
     case "purchase_approved":
     case "subscription_created":
-    case "subscription_renewed":
+    case "subscription_renewed": {
       const periodEnd = computePeriodEnd(data, planRef);
       await upsertActiveSubscription({
         userId,
@@ -253,6 +253,7 @@ async function dispatch(eventType: string, data: Record<string, unknown>) {
         log("warn", "confirmation_email_failed", { txId, error: e instanceof Error ? e.message : String(e) });
       }
       return { ok: true as const };
+    }
     case "subscription_canceled":
       await upsertActiveSubscription({ userId, email, txId, planRef, status: "canceled" });
       return { ok: true as const };
@@ -307,10 +308,13 @@ export const Route = createFileRoute("/api/public/payments/cakto-webhook")({
         const eventType = String(body.event ?? "unknown");
         const data = (body.data ?? {}) as Record<string, unknown>;
         const eventKey = buildEventKey(eventType, data);
+        // Nunca persista o segredo enviado pelo provedor junto com o payload.
+        const storedBody = { ...body };
+        delete storedBody.secret;
 
         let claim: Awaited<ReturnType<typeof claimEvent>>;
         try {
-          claim = await claimEvent(eventKey, eventType, body);
+          claim = await claimEvent(eventKey, eventType, storedBody);
         } catch (e) {
           log("error", "claim_failed", { error: e instanceof Error ? e.message : String(e) });
           return new Response("Idempotency store unavailable", { status: 500 });

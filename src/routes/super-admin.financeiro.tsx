@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { getFinancialReport, type FinancialReport } from "@/lib/financial.functions";
+import { downloadXlsx } from "@/lib/export-xlsx.client";
 
 export const Route = createFileRoute("/super-admin/financeiro")({
   component: FinanceiroPage,
@@ -36,9 +37,6 @@ function FinanceiroPage() {
   const onExportXlsx = async () => {
     if (!report) return;
     try {
-      const XLSX = await import("xlsx");
-      const wb = XLSX.utils.book_new();
-
       const kpis = [
         ["Métrica", "Valor"],
         ["Gerado em", new Date(report.generatedAt).toLocaleString("pt-BR")],
@@ -55,45 +53,42 @@ function FinanceiroPage() {
         ["Reembolsos (30d)", report.kpis.refunds30d],
         ["Valor reembolsado (30d)", fmtBRLcents(report.kpis.refundedCents30d)],
       ];
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(kpis), "KPIs");
-
-      XLSX.utils.book_append_sheet(
-        wb,
-        XLSX.utils.json_to_sheet(report.series.revenueDaily.map((r) => ({ Dia: r.d, "Receita (R$)": r.v }))),
-        "Receita diária"
-      );
-      XLSX.utils.book_append_sheet(
-        wb,
-        XLSX.utils.json_to_sheet(report.series.revenueMonthly.map((r) => ({ Mês: r.m, "Receita (R$)": r.v }))),
-        "Receita mensal"
-      );
-      XLSX.utils.book_append_sheet(
-        wb,
-        XLSX.utils.json_to_sheet(report.series.revenueByPlan.map((r) => ({ Plano: r.plan, "MRR (R$)": r.v }))),
-        "MRR por plano"
-      );
-      XLSX.utils.book_append_sheet(
-        wb,
-        XLSX.utils.json_to_sheet(report.series.subscriptionsByStatus),
-        "Assinaturas"
-      );
-      XLSX.utils.book_append_sheet(
-        wb,
-        XLSX.utils.json_to_sheet(
-          report.recentTransactions.map((t) => ({
-            ID: t.id,
-            Email: t.user_email,
-            Plano: t.plan,
-            Status: t.status,
-            "Valor (R$)": t.amount,
-            Data: new Date(t.created_at).toLocaleString("pt-BR"),
-          }))
-        ),
-        "Transações recentes"
-      );
+      const sheets = [
+        { name: "KPIs", rows: kpis },
+        {
+          name: "Receita diária",
+          rows: [["Dia", "Receita (R$)"], ...report.series.revenueDaily.map((r) => [r.d, r.v])],
+        },
+        {
+          name: "Receita mensal",
+          rows: [["Mês", "Receita (R$)"], ...report.series.revenueMonthly.map((r) => [r.m, r.v])],
+        },
+        {
+          name: "MRR por plano",
+          rows: [["Plano", "MRR (R$)"], ...report.series.revenueByPlan.map((r) => [r.plan, r.v])],
+        },
+        {
+          name: "Assinaturas",
+          rows: [["Nome", "Quantidade"], ...report.series.subscriptionsByStatus.map((r) => [r.name, r.value])],
+        },
+        {
+          name: "Transações recentes",
+          rows: [
+            ["ID", "Email", "Plano", "Status", "Valor (R$)", "Data"],
+            ...report.recentTransactions.map((t) => [
+              t.id,
+              t.user_email,
+              t.plan,
+              t.status,
+              t.amount,
+              new Date(t.created_at).toLocaleString("pt-BR"),
+            ]),
+          ],
+        },
+      ];
 
       const stamp = new Date().toISOString().slice(0, 10);
-      XLSX.writeFile(wb, `relatorio-financeiro-${stamp}.xlsx`);
+      downloadXlsx(sheets, `relatorio-financeiro-${stamp}.xlsx`);
       toast.success("Excel exportado.");
     } catch (e) {
       toast.error((e as Error).message);

@@ -60,12 +60,16 @@ export const adminPasswordLogin = createServerFn({ method: "POST" })
 
     // 1. Contagem server-side de falhas recentes (e-mail + IP).
     const countFails = async (column: "email" | "ip_address", value: string) => {
-      const { count } = await supabaseAdmin
+      const { count, error } = await supabaseAdmin
         .from("admin_access_logs")
         .select("id", { count: "exact", head: true })
         .eq("action", "admin_login_failed")
         .eq(column, value)
         .gte("created_at", since);
+      if (error) {
+        console.error("[admin-login] rate-limit check failed", error);
+        throw new Response("Não foi possível validar o limite de tentativas.", { status: 503 });
+      }
       return count ?? 0;
     };
 
