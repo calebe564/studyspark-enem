@@ -40,8 +40,10 @@ export type AdminOverview = {
 // padrão quando o `plan` não tem mapeamento de preço (mesmo valor exibido
 // no marketing). Ajustar quando integrar tabela de planos.
 const DEFAULT_PRICE_CENTS: Record<string, number> = {
-  premium_monthly: 4700,
-  premium_yearly: 39000,
+  premium_monthly: 3990,
+  premium_annual: 29700,
+  elite_monthly: 5990,
+  elite_annual: 49700,
 };
 const FALLBACK_PRICE_CENTS = 4700;
 

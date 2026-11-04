@@ -237,8 +237,12 @@ export const getLessonAssetUrl = createServerFn({ method: "POST" })
     z.object({ lessonId: z.string().uuid(), path: z.string().min(1).max(500) }).parse(d),
   )
   .handler(async ({ context, data }) => {
-    await loadLessonForOwner(data.lessonId, context.userId);
+    const { lesson, course } = await loadLessonForOwner(data.lessonId, context.userId);
     if (/^https?:\/\//.test(data.path)) return { url: data.path };
+    const prefix = `${course.teacher_id}/${course.id}/${lesson.id}/`;
+    if (!data.path.startsWith(prefix) || data.path.includes("..")) {
+      throw new Response("Arquivo não pertence a esta aula.", { status: 403 });
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: signed, error } = await supabaseAdmin.storage
       .from(BUCKET)

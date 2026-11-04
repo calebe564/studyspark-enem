@@ -2,7 +2,8 @@
 // Gera questões, planos de aula, resumos e reescritas via Lovable AI Gateway.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireTeacherRole } from "./teacher-guard.server";
+import { enforceAiCooldown } from "./ai-cooldown.server";
 
 const AI_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const MODEL = "google/gemini-3-flash-preview";
@@ -57,7 +58,7 @@ export type AIGeneratedQuestion = {
 };
 
 export const generateQuestions = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({
       topic: z.string().trim().min(3).max(500),
@@ -66,7 +67,8 @@ export const generateQuestions = createServerFn({ method: "POST" })
       subject: z.string().trim().max(80).optional(),
     }).parse(d),
   )
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    await enforceAiCooldown(context.userId, "generate_questions", 15);
     const apiKey = process.env.LOVABLE_API_KEY;
     if (!apiKey) throw new Response("IA indisponível.", { status: 500 });
 
@@ -141,7 +143,7 @@ uma explicação clara do gabarito e tags de assunto. Nunca copie textos protegi
   });
 
 export const saveGeneratedQuestions = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({
       subject: z.string().trim().max(80).optional().nullable(),
@@ -187,7 +189,7 @@ export const saveGeneratedQuestions = createServerFn({ method: "POST" })
 // -------------------- PLANO DE AULA --------------------
 
 export const generateLessonPlan = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({
       topic: z.string().trim().min(3).max(500),
@@ -195,7 +197,8 @@ export const generateLessonPlan = createServerFn({ method: "POST" })
       audience: z.string().trim().max(160).optional(),
     }).parse(d),
   )
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    await enforceAiCooldown(context.userId, "generate_lesson_plan", 15);
     const apiKey = process.env.LOVABLE_API_KEY;
     if (!apiKey) throw new Response("IA indisponível.", { status: 500 });
 
@@ -261,14 +264,15 @@ Monte um plano de aula completo, prático e realista em português do Brasil.`,
 // -------------------- REESCRITA / SIMPLIFICAÇÃO --------------------
 
 export const simplifyExplanation = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
     z.object({
       text: z.string().trim().min(10).max(6000),
       level: z.enum(["fundamental", "medio", "vestibular"]).default("medio"),
     }).parse(d),
   )
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    await enforceAiCooldown(context.userId, "simplify_explanation", 15);
     const apiKey = process.env.LOVABLE_API_KEY;
     if (!apiKey) throw new Response("IA indisponível.", { status: 500 });
 

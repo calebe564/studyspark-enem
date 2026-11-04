@@ -289,6 +289,10 @@ export const generateLessonAi = createServerFn({ method: "POST" })
     if (lerr) throw new Error(lerr.message);
     if (!lesson) throw new Error("Aula não encontrada");
     if (lesson.owner_id !== userId) throw new Error("Apenas o dono pode processar a aula");
+    {
+      const { enforceAiCooldown } = await import("./ai-cooldown.server");
+      await enforceAiCooldown(userId, `lesson_ai:${lesson.id}`, 60);
+    }
 
     const apiKey = process.env.LOVABLE_API_KEY;
     if (!apiKey) throw new Error("LOVABLE_API_KEY ausente");

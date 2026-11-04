@@ -5,10 +5,10 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { ensureAdmin } from "./role-guard.server";
 
 const DEFAULT_PRICE_CENTS: Record<string, number> = {
-  premium_monthly: 4700,
-  premium_yearly: 39000,
-  pro_monthly: 9700,
-  pro_yearly: 79000,
+  premium_monthly: 3990,
+  premium_annual: 29700,
+  elite_monthly: 5990,
+  elite_annual: 49700,
 };
 const FALLBACK_PRICE_CENTS = 4700;
 const ACTIVE_STATUSES = new Set(["active", "trialing", "past_due"]);

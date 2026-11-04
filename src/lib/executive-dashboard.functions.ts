@@ -7,10 +7,10 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { ensureSuperAdmin } from "./role-guard.server";
 
 const DEFAULT_PRICE_CENTS: Record<string, number> = {
-  premium_monthly: 4700,
-  premium_yearly: 39000,
-  pro_monthly: 9700,
-  pro_yearly: 79000,
+  premium_monthly: 3990,
+  premium_annual: 29700,
+  elite_monthly: 5990,
+  elite_annual: 49700,
 };
 const FALLBACK_PRICE_CENTS = 4700;
 
@@ -40,7 +40,7 @@ export type ExecutiveDashboard = {
     courses: number;
     lessons: number;
     simulados: number;       // diagnostic_attempts
-    redacoes: number;        // 0 enquanto módulo não existir
+    redacoes: number;
   };
   series: {
     revenue: Array<{ d: string; v: number }>;          // últimos 30 dias (R$)
@@ -83,6 +83,7 @@ export const getExecutiveDashboard = createServerFn({ method: "POST" })
       simuladosCnt,
       signupsRange,
       xpRange,
+      essaysCnt,
     ] = await Promise.all([
       supabaseAdmin.from("profiles").select("id", { count: "exact", head: true }),
       supabaseAdmin.from("profiles").select("id", { count: "exact", head: true })
@@ -98,6 +99,7 @@ export const getExecutiveDashboard = createServerFn({ method: "POST" })
       supabaseAdmin.from("profiles").select("created_at").gte("created_at", start30.toISOString()),
       supabaseAdmin.from("xp_events").select("user_id, created_at")
         .gte("created_at", start30.toISOString()),
+      supabaseAdmin.from("essays").select("id", { count: "exact", head: true }),
     ]);
 
     // ===== Users
@@ -197,7 +199,7 @@ export const getExecutiveDashboard = createServerFn({ method: "POST" })
         courses: coursesCnt.count ?? 0,
         lessons: lessonsCnt.count ?? 0,
         simulados: simuladosCnt.count ?? 0,
-        redacoes: 0,
+        redacoes: essaysCnt.count ?? 0,
       },
       series: {
         revenue: revenueSeries,
