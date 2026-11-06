@@ -292,6 +292,30 @@ export const addStudentByEmail = createServerFn({ method: "POST" })
     await assertCanManage(context.userId, data.class_id);
     const uid = await findUserIdByEmail(data.email);
     if (!uid) throw new Response("Nenhum usuário cadastrado com este e-mail.", { status: 404 });
+    const { data: clsRow } = await supabaseAdmin
+      .from("classes")
+      .select("max_students")
+      .eq("id", data.class_id)
+      .maybeSingle();
+    const maxStudents = (clsRow?.max_students as number | null) ?? null;
+    if (maxStudents) {
+      const { data: existing } = await supabaseAdmin
+        .from("class_members")
+        .select("id")
+        .eq("class_id", data.class_id)
+        .eq("user_id", uid)
+        .maybeSingle();
+      if (!existing) {
+        const { count } = await supabaseAdmin
+          .from("class_members")
+          .select("id", { count: "exact", head: true })
+          .eq("class_id", data.class_id)
+          .eq("role", "student");
+        if ((count ?? 0) >= maxStudents) {
+          throw new Response("Esta turma já atingiu o limite de alunos.", { status: 409 });
+        }
+      }
+    }
     const { error } = await supabaseAdmin.from("class_members").upsert(
       {
         class_id: data.class_id,

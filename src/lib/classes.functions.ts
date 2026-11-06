@@ -24,6 +24,7 @@ export type ClassRow = {
   invite_code: string;
   plan_slug: string | null;
   is_active: boolean;
+  is_open: boolean;
   max_students: number | null;
   course_id: string | null;
   lesson_id: string | null;
@@ -41,6 +42,25 @@ export type ClassMemberRow = {
   joined_at: string;
 };
 
+async function assertClassHasRoom(classId: string, maxStudents: number | null, userId: string) {
+  if (!maxStudents) return;
+  const { data: existing } = await supabaseAdmin
+    .from("class_members")
+    .select("id")
+    .eq("class_id", classId)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (existing) return;
+  const { count } = await supabaseAdmin
+    .from("class_members")
+    .select("id", { count: "exact", head: true })
+    .eq("class_id", classId)
+    .eq("role", "student");
+  if ((count ?? 0) >= maxStudents) {
+    throw new Response("Esta turma já atingiu o limite de alunos.", { status: 409 });
+  }
+}
+
 // -------- Criação --------
 
 const createInput = z.object({
@@ -55,6 +75,7 @@ const createInput = z.object({
     .optional()
     .nullable(),
   max_students: z.number().int().positive().max(10_000).optional().nullable(),
+  is_open: z.boolean().optional(),
   course_id: z.string().uuid().optional().nullable(),
   lesson_id: z.string().uuid().optional().nullable(),
 });
@@ -82,6 +103,7 @@ export const createClass = createServerFn({ method: "POST" })
         subject: data.subject ?? null,
         plan_slug: data.plan_slug ?? null,
         max_students: data.max_students ?? null,
+        is_open: data.is_open ?? false,
         course_id: data.course_id ?? null,
         lesson_id: data.lesson_id ?? null,
         // invite_code é gerado pelo trigger BEFORE INSERT - passamos placeholder
@@ -145,6 +167,7 @@ export const listMyEnrolledClasses = createServerFn({ method: "GET" })
       .select("*")
       .in("id", classIds)
       .eq("is_active", true)
+      .eq("is_open", true)
       .order("created_at", { ascending: false });
     if (cErr) { console.error("[server-fn] db error", cErr); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
     const byId = new Map((classes ?? []).map((c) => [c.id, c as ClassRow]));
@@ -291,7 +314,7 @@ export const joinClassByInviteCode = createServerFn({ method: "POST" })
     if (!cls || !cls.is_active) {
       throw new Response("Turma não encontrada ou inativa.", { status: 404 });
     }
-    // Turmas são abertas: sem limite de alunos.
+    await assertClassHasRoom(cls.id as string, (cls.max_students as number | null) ?? null, context.userId);
 
     const { data: row, error } = await supabaseAdmin
       .from("class_members")
@@ -361,6 +384,7 @@ export const updateClass = createServerFn({ method: "POST" })
           .optional(),
         max_students: z.number().int().positive().max(10_000).nullable().optional(),
         is_active: z.boolean().optional(),
+        is_open: z.boolean().optional(),
         course_id: z.string().uuid().nullable().optional(),
         lesson_id: z.string().uuid().nullable().optional(),
       })
@@ -427,8 +451,7 @@ export const removeMember = createServerFn({ method: "POST" })
 
 // -------- Turmas abertas (aluno) --------
 
-// Lista todas as turmas ativas em que o usuário ainda não está matriculado.
-// Turmas são abertas: qualquer aluno pode entrar, sem código e sem limite.
+// Lista turmas ativas e abertas (is_open) em que o usuário ainda não está matriculado.
 export const listOpenClasses = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -477,19 +500,23 @@ export const listOpenClasses = createServerFn({ method: "GET" })
     };
   });
 
-// Entrada direta por id, sem código de convite e sem limite de alunos.
+// Entrada direta por id, sem código de convite; só para turmas abertas.
 export const joinOpenClass = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ class_id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { data: cls } = await supabaseAdmin
       .from("classes")
-      .select("id, is_active")
+      .select("id, is_active, is_open, max_students")
       .eq("id", data.class_id)
       .maybeSingle();
     if (!cls || !cls.is_active) {
       throw new Response("Turma não encontrada ou inativa.", { status: 404 });
     }
+    if (cls.is_open !== true) {
+      throw new Response("Esta turma não aceita entrada livre.", { status: 403 });
+    }
+    await assertClassHasRoom(cls.id as string, (cls.max_students as number | null) ?? null, context.userId);
     const { error } = await supabaseAdmin
       .from("class_members")
       .upsert(

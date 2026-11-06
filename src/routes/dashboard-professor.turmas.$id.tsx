@@ -40,6 +40,7 @@ import {
   UserPlus,
   Users,
 } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import { getClassDetail, regenerateInviteCode, removeMember, updateClass } from "@/lib/classes.functions";
 import {
   addStudentByEmail,
@@ -927,6 +928,7 @@ function SettingsTab({ id }: { id: string }) {
     description: string;
     plan_slug: string;
     max_students: string;
+    is_open: boolean;
   } | null>(null);
 
   const cls = data?.class;
@@ -936,6 +938,7 @@ function SettingsTab({ id }: { id: string }) {
     description: cls?.description ?? "",
     plan_slug: cls?.plan_slug ?? "",
     max_students: cls?.max_students ? String(cls.max_students) : "",
+    is_open: (cls as { is_open?: boolean } | undefined)?.is_open ?? false,
   };
 
   const saveM = useMutation({
@@ -948,6 +951,7 @@ function SettingsTab({ id }: { id: string }) {
           description: current.description.trim() || null,
           plan_slug: current.plan_slug.trim() ? current.plan_slug.trim().toLowerCase() : null,
           max_students: null,
+          is_open: current.is_open,
         },
       }),
     onSuccess: () => {
@@ -993,9 +997,10 @@ function SettingsTab({ id }: { id: string }) {
       <div>
         <Label>Plano vinculado</Label>
         <Input value={current.plan_slug} onChange={(e) => set({ plan_slug: e.target.value })} />
-        <p className="text-xs text-white/40 mt-1">
-          Turmas são abertas: qualquer aluno pode entrar, sem limite de vagas.
-        </p>
+      </div>
+      <div className="flex items-center justify-between gap-3">
+        <Label htmlFor="class-is-open-edit">Turma aberta: qualquer aluno pode entrar sem código</Label>
+        <Switch id="class-is-open-edit" checked={current.is_open} onCheckedChange={(v) => set({ is_open: v })} />
       </div>
       <div className="flex flex-wrap gap-2 pt-2">
         <Button onClick={() => saveM.mutate()} disabled={saveM.isPending || current.name.trim().length < 2}>

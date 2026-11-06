@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Award, Plus, Trash2, Download, ShieldOff, Check, Palette } from "lucide-react";
 import { TeacherLayout } from "@/components/layouts/TeacherLayout";
+import { RoleGuard } from "@/components/RoleGuard";
 import { TeacherCard } from "@/components/teacher/TeacherCard";
 import { TeacherKpi } from "@/components/teacher/TeacherKpi";
 import { Button } from "@/components/ui/button";
@@ -156,6 +157,7 @@ function CertificatesPage() {
   }
 
   return (
+    <RoleGuard allow={["super_admin", "admin", "teacher"]}>
     <TeacherLayout>
       <div className="space-y-6">
         <header className="flex items-start justify-between gap-4 flex-wrap">
@@ -542,5 +544,6 @@ function CertificatesPage() {
         </DialogContent>
       </Dialog>
     </TeacherLayout>
+    </RoleGuard>
   );
 }

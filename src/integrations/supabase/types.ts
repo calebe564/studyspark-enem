@@ -310,6 +310,7 @@ export type Database = {
           id: string
           invite_code: string
           is_active: boolean
+          is_open: boolean
           lesson_id: string | null
           max_students: number | null
           name: string
@@ -326,6 +327,7 @@ export type Database = {
           id?: string
           invite_code: string
           is_active?: boolean
+          is_open?: boolean
           lesson_id?: string | null
           max_students?: number | null
           name: string
@@ -342,6 +344,7 @@ export type Database = {
           id?: string
           invite_code?: string
           is_active?: boolean
+          is_open?: boolean
           lesson_id?: string | null
           max_students?: number | null
           name?: string

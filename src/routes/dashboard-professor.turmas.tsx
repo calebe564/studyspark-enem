@@ -57,6 +57,7 @@ import {
   QrCode,
   Calendar,
 } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import { createClass } from "@/lib/classes.functions";
 import {
   listClassesAdvanced,
@@ -407,6 +408,7 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
   const [planSlug, setPlanSlug] = useState("");
   const [courseId, setCourseId] = useState<string>("none");
   const [lessonId, setLessonId] = useState<string>("none");
+  const [isOpen, setIsOpen] = useState(false);
   const qc = useQueryClient();
   const fn = useServerFn(createClass);
 
@@ -425,6 +427,7 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
           plan_slug: planSlug.trim() ? planSlug.trim().toLowerCase() : null,
           course_id: courseId !== "none" ? courseId : null,
           lesson_id: lessonId !== "none" ? lessonId : null,
+          is_open: isOpen,
         },
       }),
     onSuccess: () => {
@@ -436,6 +439,7 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
       setPlanSlug("");
       setCourseId("none");
       setLessonId("none");
+      setIsOpen(false);
       qc.invalidateQueries({ queryKey: ["classes-advanced"] });
     },
     onError: (e: Error) => toast.error(e.message),
@@ -524,6 +528,10 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
               onChange={(e) => setPlanSlug(e.target.value)}
               placeholder="Ex: medicina, engenharia, direito"
             />
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <Label htmlFor="class-is-open">Turma aberta: qualquer aluno pode entrar sem código</Label>
+            <Switch id="class-is-open" checked={isOpen} onCheckedChange={setIsOpen} />
           </div>
         </div>
         <DialogFooter>

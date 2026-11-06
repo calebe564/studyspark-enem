@@ -60,18 +60,20 @@ export const listTeacherCoursesForAnnouncements = createServerFn({ method: "POST
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const [courses, lessons] = await Promise.all([
-      supabaseAdmin
-        .from("courses")
-        .select("id, title")
-        .eq("teacher_id", context.userId)
-        .order("title"),
-      supabaseAdmin
-        .from("course_lessons")
-        .select("id, course_id, title")
-        .order("order_index"),
-    ]);
+    const courses = await supabaseAdmin
+      .from("courses")
+      .select("id, title")
+      .eq("teacher_id", context.userId)
+      .order("title");
     if (courses.error) throw new Response(courses.error.message, { status: 500 });
+    const ids = (courses.data ?? []).map((c) => c.id as string);
+    if (!ids.length) return { courses: [], lessons: [] };
+    const lessons = await supabaseAdmin
+      .from("course_lessons")
+      .select("id, course_id, title")
+      .in("course_id", ids)
+      .order("order_index");
+    if (lessons.error) throw new Response(lessons.error.message, { status: 500 });
     return { courses: courses.data ?? [], lessons: lessons.data ?? [] };
   });
 
