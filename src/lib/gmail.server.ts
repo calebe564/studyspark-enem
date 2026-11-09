@@ -41,6 +41,7 @@ export async function sendGmailEmail(opts: SendEmailOptions): Promise<void> {
 
   const boundary = `provaz_${Date.now().toString(36)}`;
   const parts: string[] = [
+    `From: ${header("Provaz Pro")} <provazprosuporte@gmail.com>`,
     `To: ${opts.to}`,
     `Subject: ${header(opts.subject)}`,
     "MIME-Version: 1.0",
