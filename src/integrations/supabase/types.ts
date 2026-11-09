@@ -865,9 +865,11 @@ export type Database = {
           published_at: string | null
           rating_count: number
           requirements: string[]
+          review_notes: string | null
           slug: string
           status: string
           subject: string
+          submitted_at: string | null
           subtitle: string | null
           tags: string[]
           teacher_id: string
@@ -896,9 +898,11 @@ export type Database = {
           published_at?: string | null
           rating_count?: number
           requirements?: string[]
+          review_notes?: string | null
           slug: string
           status?: string
           subject: string
+          submitted_at?: string | null
           subtitle?: string | null
           tags?: string[]
           teacher_id: string
@@ -927,9 +931,11 @@ export type Database = {
           published_at?: string | null
           rating_count?: number
           requirements?: string[]
+          review_notes?: string | null
           slug?: string
           status?: string
           subject?: string
+          submitted_at?: string | null
           subtitle?: string | null
           tags?: string[]
           teacher_id?: string

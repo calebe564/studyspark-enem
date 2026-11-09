@@ -5,7 +5,11 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { requireTeacherRole } from "./teacher-guard.server";
 
-const COURSE_STATUSES = ["draft", "published", "archived"] as const;
+const COURSE_STATUSES = ["draft", "pending_review", "published", "rejected", "archived"] as const;
+// Status que o próprio professor pode definir. "published" só a equipe (aprovação).
+const TEACHER_SETTABLE = ["draft", "pending_review", "archived"] as const;
+/** Comissão da plataforma sobre cada venda (20%). */
+export const PLATFORM_FEE_RATE = 0.2;
 
 function slugify(input: string): string {
   return (
@@ -170,11 +174,19 @@ export const updateMyCourse = createServerFn({ method: "POST" })
           .optional()
           .nullable(),
         level: z.enum(["iniciante", "intermediario", "avancado"]).optional(),
+        is_free: z.boolean().optional(),
+        price_cents: z.number().int().min(0).max(999_900).optional(),
+        original_price_cents: z.number().int().min(0).max(999_900).optional().nullable(),
+        cover_url: z.string().trim().url().max(1000).optional().nullable(),
       })
       .parse(d),
   )
   .handler(async ({ context, data }) => {
     await assertCourseOwner(data.id, context.userId);
+    if (data.is_free === false && data.price_cents !== undefined && data.price_cents < 990) {
+      throw new Response("O preço mínimo de um curso pago é R$ 9,90.", { status: 400 });
+    }
+    if (data.is_free === true) data.price_cents = 0;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { id, ...patch } = data;
     const { error } = await supabaseAdmin.from("courses").update(patch).eq("id", id);
@@ -185,13 +197,23 @@ export const updateMyCourse = createServerFn({ method: "POST" })
 export const setMyCourseStatus = createServerFn({ method: "POST" })
   .middleware([requireTeacherRole])
   .inputValidator((d: unknown) =>
-    z.object({ id: z.string().uuid(), status: z.enum(COURSE_STATUSES) }).parse(d),
+    z.object({ id: z.string().uuid(), status: z.enum(TEACHER_SETTABLE) }).parse(d),
   )
   .handler(async ({ context, data }) => {
     await assertCourseOwner(data.id, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const patch: { status: string; published_at?: string } = { status: data.status };
-    if (data.status === "published") patch.published_at = new Date().toISOString();
+    const patch: { status: string; submitted_at?: string; review_notes?: null } = { status: data.status };
+    if (data.status === "pending_review") {
+      const { data: c } = await supabaseAdmin.from("courses").select("is_free,price_cents,title").eq("id", data.id).maybeSingle();
+      if (!c) throw new Response("Curso não encontrado", { status: 404 });
+      if (!c.is_free && (c.price_cents ?? 0) < 990) {
+        throw new Response("Defina o preço do curso (mínimo R$ 9,90) antes de enviar para revisão.", { status: 400 });
+      }
+      const { count } = await supabaseAdmin.from("course_lessons").select("id", { count: "exact", head: true }).eq("course_id", data.id);
+      if (!count) throw new Response("Adicione ao menos uma aula antes de enviar para revisão.", { status: 400 });
+      patch.submitted_at = new Date().toISOString();
+      patch.review_notes = null;
+    }
     const { error } = await supabaseAdmin.from("courses").update(patch).eq("id", data.id);
     if (error) throw new Response(error.message, { status: 500 });
     return { ok: true };

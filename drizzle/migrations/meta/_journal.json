@@ -29,6 +29,13 @@
       "when": 1793971882644,
       "tag": "0003_classes_is_open",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794236013228,
+      "tag": "0004_course_marketplace_review_and_sales",
+      "breakpoints": true
     }
   ]
 }

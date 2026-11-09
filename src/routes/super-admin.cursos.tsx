@@ -30,7 +30,7 @@ export const Route = createFileRoute("/super-admin/cursos")({
   component: CoursesPage,
 });
 
-type StatusFilter = "all" | "draft" | "published" | "archived";
+type StatusFilter = "all" | "draft" | "pending_review" | "published" | "rejected" | "archived";
 type CourseRow = {
   id: string; title: string; subject: string; level: string; status: string;
   total_lessons: number; total_students: number; is_free: boolean; price_cents: number;
@@ -92,7 +92,7 @@ function CoursesPage() {
           />
         </div>
         <div className="flex items-center gap-1 p-1 rounded-lg border border-[var(--sa-border)] bg-white/[0.02]">
-          {(["all", "published", "draft", "archived"] as StatusFilter[]).map((s) => (
+          {(["all", "pending_review", "published", "draft", "rejected", "archived"] as StatusFilter[]).map((s) => (
             <button
               key={s}
               onClick={() => setStatus(s)}
@@ -100,7 +100,7 @@ function CoursesPage() {
                 status === s ? "bg-[var(--sa-primary)]/20 text-[var(--sa-primary-hover)]" : "text-[var(--sa-text-soft)] hover:text-white"
               }`}
             >
-              {s === "all" ? "Todos" : s === "draft" ? "Rascunho" : s === "published" ? "Publicado" : "Arquivado"}
+              {s === "all" ? "Todos" : s === "draft" ? "Rascunho" : s === "pending_review" ? "Em revisão" : s === "rejected" ? "Reprovado" : s === "published" ? "Publicado" : "Arquivado"}
             </button>
           ))}
         </div>
@@ -195,6 +195,8 @@ function StatusPill({ status }: { status: string }) {
     draft: { label: "Rascunho", cls: "bg-amber-400/10 text-amber-300 border-amber-400/30" },
     published: { label: "Publicado", cls: "bg-emerald-400/10 text-emerald-300 border-emerald-400/30" },
     archived: { label: "Arquivado", cls: "bg-slate-400/10 text-slate-300 border-slate-400/30" },
+    pending_review: { label: "Em revisão", cls: "bg-sky-400/10 text-sky-300 border-sky-400/30" },
+    rejected: { label: "Reprovado", cls: "bg-rose-400/10 text-rose-300 border-rose-400/30" },
   };
   const v = map[status] ?? { label: status, cls: "bg-white/5 text-white/70 border-white/10" };
   return <span className={`text-[9.5px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded border ${v.cls}`}>{v.label}</span>;
@@ -215,8 +217,18 @@ function CourseEditor({ courseId, onChanged, onClose }: { courseId: string; onCh
   const delCourse = useServerFn(deleteCourse);
 
   const statusMut = useMutation({
-    mutationFn: (status: "draft" | "published" | "archived") => setStatusFn({ data: { id: courseId, status } }),
-    onSuccess: (_, status) => { toast.success(`Curso marcado como ${status}.`); invalidate(); },
+    mutationFn: (status: "draft" | "published" | "archived" | "rejected") => {
+      let review_notes: string | undefined;
+      if (status === "rejected") {
+        review_notes = window.prompt("Motivo da reprovação (o professor verá esta mensagem):")?.trim() || undefined;
+        if (!review_notes) return Promise.reject(new Error("Reprovação cancelada: informe o motivo."));
+      }
+      return setStatusFn({ data: { id: courseId, status, review_notes } });
+    },
+    onSuccess: (_, status) => {
+      toast.success(status === "published" ? "Curso aprovado e publicado." : status === "rejected" ? "Curso reprovado." : "Status atualizado.");
+      invalidate();
+    },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -246,7 +258,12 @@ function CourseEditor({ courseId, onChanged, onClose }: { courseId: string; onCh
         <div className="flex flex-wrap gap-2 mt-4">
           {course.status !== "published" && (
             <button onClick={() => statusMut.mutate("published")} className="sa-btn sa-btn-primary">
-              <Globe className="w-3.5 h-3.5" /> Publicar
+              <Globe className="w-3.5 h-3.5" /> {course.status === "pending_review" ? "Aprovar e publicar" : "Publicar"}
+            </button>
+          )}
+          {course.status === "pending_review" && (
+            <button onClick={() => statusMut.mutate("rejected")} className="sa-btn sa-btn-ghost text-rose-300">
+              <X className="w-3.5 h-3.5" /> Reprovar
             </button>
           )}
           {course.status === "published" && (

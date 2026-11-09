@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
+import { CourseSalesPanel } from "@/components/teacher/CourseSalesPanel";
 import {
   DndContext,
   DragEndEvent,
@@ -178,7 +179,10 @@ function Editor() {
   if (isLoading || !data) {
     return <div className="p-10 text-white/40">Carregando…</div>;
   }
-  const course = data.course as { id: string; title: string; subject: string; status: string };
+  const course = data.course as {
+    id: string; title: string; subject: string; status: string;
+    is_free: boolean; price_cents: number; original_price_cents: number | null; review_notes: string | null;
+  };
   const allMaterials = (data.materials ?? []) as Material[];
   const materialCounts = allMaterials.reduce<Record<string, number>>((acc, m) => {
     if (m.lesson_id) acc[m.lesson_id] = (acc[m.lesson_id] ?? 0) + 1;
@@ -197,6 +201,16 @@ function Editor() {
       </Link>
 
       <CourseHeader courseId={course.id} title={course.title} subject={course.subject} status={course.status} />
+
+      <CourseSalesPanel
+        key={`${course.id}-${course.status}`}
+        courseId={course.id}
+        status={course.status}
+        isFree={course.is_free}
+        priceCents={course.price_cents ?? 0}
+        originalPriceCents={course.original_price_cents}
+        reviewNotes={course.review_notes}
+      />
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <StatBox label="Módulos" value={modules.length} />
@@ -277,7 +291,7 @@ function CourseHeader({
     onError: (e: Error) => toast.error(e.message),
   });
   const statusMut = useMutation({
-    mutationFn: (next: "draft" | "published" | "archived") =>
+    mutationFn: (next: "draft" | "archived") =>
       setStatus({ data: { id: courseId, status: next } }),
     onSuccess: () => {
       toast.success("Status atualizado");
@@ -298,7 +312,7 @@ function CourseHeader({
   });
 
   const statusLabel =
-    status === "published" ? "Publicado" : status === "archived" ? "Arquivado" : "Rascunho";
+    status === "published" ? "Publicado" : status === "archived" ? "Arquivado" : status === "pending_review" ? "Em revisão" : status === "rejected" ? "Reprovado" : "Rascunho";
 
   if (!editing) {
     return (
@@ -323,11 +337,7 @@ function CourseHeader({
           <h1 className="text-2xl sm:text-3xl font-display font-bold mt-1">{title}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {status !== "published" ? (
-            <Button size="sm" onClick={() => statusMut.mutate("published")} disabled={statusMut.isPending}>
-              Publicar
-            </Button>
-          ) : (
+          {status === "draft" || status === "rejected" ? null : (
             <Button size="sm" variant="outline" onClick={() => statusMut.mutate("draft")} disabled={statusMut.isPending}>
               Voltar a rascunho
             </Button>

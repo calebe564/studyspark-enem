@@ -5,7 +5,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { ensureAdmin } from "./role-guard.server";
 
-const COURSE_STATUSES = ["draft", "published", "archived"] as const;
+const COURSE_STATUSES = ["draft", "pending_review", "published", "rejected", "archived"] as const;
 const MATERIAL_KINDS = ["pdf", "exercise", "extra", "slide", "link"] as const;
 
 function slugify(input: string): string {
@@ -133,11 +133,19 @@ export const setCourseStatus = createServerFn({ method: "POST" })
     z.object({
       id: z.string().uuid(),
       status: z.enum(COURSE_STATUSES),
+      review_notes: z.string().trim().max(1000).optional(),
     }).parse(d)
   )
   .handler(async ({ context, data }) => {
     await ensureAdmin(context.userId, { resource: `admin:courses:status:${data.status}` });
-    const patch = { status: data.status, ...(data.status === "published" ? { published_at: new Date().toISOString() } : {}) };
+    if (data.status === "rejected" && !data.review_notes) {
+      throw new Response("Informe o motivo da reprovação.", { status: 400 });
+    }
+    const patch = {
+      status: data.status,
+      review_notes: data.status === "rejected" ? data.review_notes! : data.status === "published" ? null : undefined,
+      ...(data.status === "published" ? { published_at: new Date().toISOString() } : {}),
+    };
     const { error } = await supabaseAdmin.from("courses").update(patch).eq("id", data.id);
     if (error) throw new Response(error.message, { status: 500 });
     return { ok: true };
