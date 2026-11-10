@@ -40,6 +40,7 @@ import { Route as MarcaRouteImport } from './routes/marca'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MetasRouteImport } from './routes/metas'
+import { Route as MeusCursosRouteImport } from './routes/meus-cursos'
 import { Route as MissoesRouteImport } from './routes/missoes'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
@@ -120,6 +121,7 @@ import { Route as EscolaRelatoriosRouteImport } from './routes/escola.relatorios
 import { Route as EscolaTurmasRouteImport } from './routes/escola.turmas'
 import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 import { Route as LivesIdRouteImport } from './routes/lives.$id'
+import { Route as MeusCursosSlugRouteImport } from './routes/meus-cursos.$slug'
 import { Route as ProfessorIndexRouteImport } from './routes/professor.index'
 import { Route as ProfessorSlugRouteImport } from './routes/professor.$slug'
 import { Route as SuperAdminIndexRouteImport } from './routes/super-admin.index'
@@ -307,6 +309,11 @@ const McpRoute = McpRouteImport.update({
 const MetasRoute = MetasRouteImport.update({
   id: '/metas',
   path: '/metas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeusCursosRoute = MeusCursosRouteImport.update({
+  id: '/meus-cursos',
+  path: '/meus-cursos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MissoesRoute = MissoesRouteImport.update({
@@ -729,6 +736,11 @@ const LivesIdRoute = LivesIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => LivesRoute,
 } as any)
+const MeusCursosSlugRoute = MeusCursosSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => MeusCursosRoute,
+} as any)
 const ProfessorIndexRoute = ProfessorIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -940,6 +952,7 @@ export interface FileRoutesByFullPath {
   '/marketplace': typeof MarketplaceRoute
   '/mcp': typeof McpRoute
   '/metas': typeof MetasRoute
+  '/meus-cursos': typeof MeusCursosRouteWithChildren
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
@@ -1017,6 +1030,7 @@ export interface FileRoutesByFullPath {
   '/escola/turmas': typeof EscolaTurmasRoute
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
+  '/meus-cursos/$slug': typeof MeusCursosSlugRoute
   '/professor/$slug': typeof ProfessorSlugRoute
   '/super-admin/alunos': typeof SuperAdminAlunosRoute
   '/super-admin/assinaturas': typeof SuperAdminAssinaturasRoute
@@ -1083,6 +1097,7 @@ export interface FileRoutesByTo {
   '/marketplace': typeof MarketplaceRoute
   '/mcp': typeof McpRoute
   '/metas': typeof MetasRoute
+  '/meus-cursos': typeof MeusCursosRouteWithChildren
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
@@ -1158,6 +1173,7 @@ export interface FileRoutesByTo {
   '/escola/turmas': typeof EscolaTurmasRoute
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
+  '/meus-cursos/$slug': typeof MeusCursosSlugRoute
   '/professor/$slug': typeof ProfessorSlugRoute
   '/super-admin/alunos': typeof SuperAdminAlunosRoute
   '/super-admin/assinaturas': typeof SuperAdminAssinaturasRoute
@@ -1228,6 +1244,7 @@ export interface FileRoutesById {
   '/marketplace': typeof MarketplaceRoute
   '/mcp': typeof McpRoute
   '/metas': typeof MetasRoute
+  '/meus-cursos': typeof MeusCursosRouteWithChildren
   '/missoes': typeof MissoesRoute
   '/notificacoes': typeof NotificacoesRoute
   '/onboarding': typeof OnboardingRoute
@@ -1305,6 +1322,7 @@ export interface FileRoutesById {
   '/escola/turmas': typeof EscolaTurmasRoute
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
+  '/meus-cursos/$slug': typeof MeusCursosSlugRoute
   '/professor/$slug': typeof ProfessorSlugRoute
   '/super-admin/alunos': typeof SuperAdminAlunosRoute
   '/super-admin/assinaturas': typeof SuperAdminAssinaturasRoute
@@ -1376,6 +1394,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/mcp'
     | '/metas'
+    | '/meus-cursos'
     | '/missoes'
     | '/notificacoes'
     | '/onboarding'
@@ -1453,6 +1472,7 @@ export interface FileRouteTypes {
     | '/escola/turmas'
     | '/invite/$code'
     | '/lives/$id'
+    | '/meus-cursos/$slug'
     | '/professor/$slug'
     | '/super-admin/alunos'
     | '/super-admin/assinaturas'
@@ -1519,6 +1539,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/mcp'
     | '/metas'
+    | '/meus-cursos'
     | '/missoes'
     | '/notificacoes'
     | '/onboarding'
@@ -1594,6 +1615,7 @@ export interface FileRouteTypes {
     | '/escola/turmas'
     | '/invite/$code'
     | '/lives/$id'
+    | '/meus-cursos/$slug'
     | '/professor/$slug'
     | '/super-admin/alunos'
     | '/super-admin/assinaturas'
@@ -1663,6 +1685,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/mcp'
     | '/metas'
+    | '/meus-cursos'
     | '/missoes'
     | '/notificacoes'
     | '/onboarding'
@@ -1740,6 +1763,7 @@ export interface FileRouteTypes {
     | '/escola/turmas'
     | '/invite/$code'
     | '/lives/$id'
+    | '/meus-cursos/$slug'
     | '/professor/$slug'
     | '/super-admin/alunos'
     | '/super-admin/assinaturas'
@@ -1810,6 +1834,7 @@ export interface RootRouteChildren {
   MarketplaceRoute: typeof MarketplaceRoute
   McpRoute: typeof McpRoute
   MetasRoute: typeof MetasRoute
+  MeusCursosRoute: typeof MeusCursosRouteWithChildren
   MissoesRoute: typeof MissoesRoute
   NotificacoesRoute: typeof NotificacoesRoute
   OnboardingRoute: typeof OnboardingRoute
@@ -2066,6 +2091,13 @@ declare module '@tanstack/react-router' {
       path: '/metas'
       fullPath: '/metas'
       preLoaderRoute: typeof MetasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meus-cursos': {
+      id: '/meus-cursos'
+      path: '/meus-cursos'
+      fullPath: '/meus-cursos'
+      preLoaderRoute: typeof MeusCursosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/missoes': {
@@ -2628,6 +2660,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LivesIdRouteImport
       parentRoute: typeof LivesRoute
     }
+    '/meus-cursos/$slug': {
+      id: '/meus-cursos/$slug'
+      path: '/$slug'
+      fullPath: '/meus-cursos/$slug'
+      preLoaderRoute: typeof MeusCursosSlugRouteImport
+      parentRoute: typeof MeusCursosRoute
+    }
     '/professor/': {
       id: '/professor/'
       path: '/'
@@ -3103,6 +3142,18 @@ const LivesRouteChildren: LivesRouteChildren = {
 
 const LivesRouteWithChildren = LivesRoute._addFileChildren(LivesRouteChildren)
 
+interface MeusCursosRouteChildren {
+  MeusCursosSlugRoute: typeof MeusCursosSlugRoute
+}
+
+const MeusCursosRouteChildren: MeusCursosRouteChildren = {
+  MeusCursosSlugRoute: MeusCursosSlugRoute,
+}
+
+const MeusCursosRouteWithChildren = MeusCursosRoute._addFileChildren(
+  MeusCursosRouteChildren,
+)
+
 interface ProfessorRouteChildren {
   ProfessorSlugRoute: typeof ProfessorSlugRoute
   ProfessorIndexRoute: typeof ProfessorIndexRoute
@@ -3192,6 +3243,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketplaceRoute: MarketplaceRoute,
   McpRoute: McpRoute,
   MetasRoute: MetasRoute,
+  MeusCursosRoute: MeusCursosRouteWithChildren,
   MissoesRoute: MissoesRoute,
   NotificacoesRoute: NotificacoesRoute,
   OnboardingRoute: OnboardingRoute,
