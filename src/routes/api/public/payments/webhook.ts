@@ -202,8 +202,46 @@ async function handleSubscriptionDeleted(subscription: any, env: StripeEnv) {
   return { ok: true as const };
 }
 
+/** Comissão da plataforma sobre vendas de cursos de professores (20%). */
+const COURSE_PLATFORM_FEE = 0.2;
+
+async function handleCoursePurchase(session: any) {
+  const m = session.metadata ?? {};
+  if (m.kind !== "course") return { skipped: "not_course" as const };
+  if (session.payment_status === "unpaid") return { skipped: "unpaid" as const };
+  if (!m.userId || !m.courseId || !m.teacherId) {
+    log("warn", "course_purchase_missing_metadata", { session_id: session.id });
+    return { skipped: "missing_metadata" as const };
+  }
+  const gross = Number(session.amount_total ?? 0);
+  const fee = Math.round(gross * COURSE_PLATFORM_FEE);
+  const supabase = getSupabase();
+  const { error } = await supabase.from("teacher_sales").insert({
+    teacher_id: m.teacherId,
+    course_id: m.courseId,
+    student_id: m.userId,
+    gross_cents: gross,
+    discount_cents: 0,
+    platform_fee_cents: fee,
+    net_cents: gross - fee,
+    status: "paid",
+    external_ref: session.id,
+  } as never);
+  if (error && error.code !== "23505") throw new Error(`course sale insert failed: ${error.message}`);
+  if (!error) {
+    const { data: c } = await supabase.from("courses").select("total_students").eq("id", m.courseId).maybeSingle();
+    await supabase.from("courses")
+      .update({ total_students: ((c as { total_students?: number } | null)?.total_students ?? 0) + 1 } as never)
+      .eq("id", m.courseId);
+  }
+  return { ok: true as const };
+}
+
 async function dispatch(event: VerifiedStripeEvent, env: StripeEnv) {
   switch (event.type) {
+    case "checkout.session.completed":
+    case "checkout.session.async_payment_succeeded":
+      return handleCoursePurchase(event.data.object);
     case "customer.subscription.created":
       return handleSubscriptionCreated(event.data.object, env);
     case "customer.subscription.updated":

@@ -11,7 +11,7 @@ import {
   GraduationCap, Award, Loader2, Sparkles, PlayCircle,
 } from "lucide-react";
 import { getCourseBySlug } from "@/lib/marketplace.functions";
-import { toast } from "sonner";
+import { CourseBuyButton } from "@/components/marketplace/CourseBuyButton";
 
 export const Route = createFileRoute("/curso/$slug")({
   head: () => ({
@@ -159,15 +159,7 @@ function CoursePage() {
                   )}
                 </div>
 
-                <Button
-                  className="w-full mt-5 h-12 text-base gap-2"
-                  onClick={() => toast.info("Checkout do marketplace chega na próxima fatia (pagamento + comissão).")}
-                >
-                  <ShoppingCart className="h-4 w-4" /> Comprar agora
-                </Button>
-                <Button variant="outline" className="w-full mt-2 h-11">
-                  <Lock className="h-4 w-4 mr-2" /> Adicionar à carteira
-                </Button>
+                <CourseBuyButton courseId={course.id} slug={course.slug} isFree={course.is_free} />
 
                 <ul className="mt-6 space-y-2 text-sm">
                   <li className="flex items-center gap-2 text-muted-foreground"><CheckCircle2 className="h-4 w-4 text-green-500" /> Acesso vitalício</li>

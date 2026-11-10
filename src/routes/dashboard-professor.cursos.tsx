@@ -73,7 +73,7 @@ function Page() {
 
 function CoursesList() {
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<"all" | "draft" | "published" | "archived">("all");
+  const [status, setStatus] = useState<"all" | "draft" | "pending_review" | "published" | "rejected" | "archived">("all");
   const list = useServerFn(listMyCourses);
   const { data, isLoading } = useQuery({
     queryKey: ["my-courses", search, status],
@@ -111,6 +111,8 @@ function CoursesList() {
             <SelectItem value="all">Todos</SelectItem>
             <SelectItem value="draft">Rascunho</SelectItem>
             <SelectItem value="published">Publicado</SelectItem>
+            <SelectItem value="pending_review">Em revisão</SelectItem>
+            <SelectItem value="rejected">Reprovado</SelectItem>
             <SelectItem value="archived">Arquivado</SelectItem>
           </SelectContent>
         </Select>
@@ -160,6 +162,10 @@ function statusBadge(s: string) {
     };
   if (s === "archived")
     return { label: "Arquivado", cls: "bg-white/10 text-white/60 border-white/20", icon: Archive };
+  if (s === "pending_review")
+    return { label: "Em revisão", cls: "bg-sky-400/15 text-sky-300 border-sky-400/30", icon: Clock };
+  if (s === "rejected")
+    return { label: "Reprovado", cls: "bg-rose-400/15 text-rose-300 border-rose-400/30", icon: Archive };
   return {
     label: "Rascunho",
     cls: "bg-amber-400/15 text-amber-300 border-amber-400/30",
@@ -180,7 +186,7 @@ function CourseCard({ c }: { c: Course }) {
     onError: (e: Error) => toast.error(e.message),
   });
   const publishMut = useMutation({
-    mutationFn: (status: "draft" | "published" | "archived") =>
+    mutationFn: (status: "draft" | "archived") =>
       setStatusFn({ data: { id: c.id, status } }),
     onSuccess: () => {
       toast.success("Status atualizado");
@@ -225,16 +231,7 @@ function CourseCard({ c }: { c: Course }) {
             <ArrowRight className="w-3.5 h-3.5 ml-1" />
           </Link>
         </Button>
-        {c.status !== "published" ? (
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => publishMut.mutate("published")}
-            disabled={publishMut.isPending}
-          >
-            Publicar
-          </Button>
-        ) : (
+        {c.status !== "published" ? null : (
           <Button
             size="sm"
             variant="outline"
