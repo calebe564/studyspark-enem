@@ -45,7 +45,17 @@ export function CourseBuyButton({ courseId, slug, isFree }: Props) {
       </Button>
     );
   }
-  if (isFree || data?.owned) {
+  if (data?.owned) {
+    return (
+      <Button asChild className="w-full mt-5 h-12 text-base gap-2">
+        <Link to="/meus-cursos/$slug" params={{ slug }}>
+          <CheckCircle2 className="h-4 w-4" />
+          {data.isOwner ? "Você é o professor · Ver aulas" : "Assistir curso"}
+        </Link>
+      </Button>
+    );
+  }
+  if (isFree) {
     return (
       <Button className="w-full mt-5 h-12 text-base gap-2" disabled>
         <CheckCircle2 className="h-4 w-4" />
