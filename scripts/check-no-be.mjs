@@ -28,9 +28,12 @@
  */
 import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(process.cwd());
-const SELF = relative(ROOT, new URL(import.meta.url).pathname);
+const SELF = relative(ROOT, fileURLToPath(import.meta.url))
+  .split(sep)
+  .join("/");
 const ARGS = process.argv.slice(2);
 const JSON_MODE = ARGS.includes("--json");
 const REPORT_ARG = ARGS.find((a) => a.startsWith("--report="));
@@ -63,9 +66,7 @@ const IGNORED_DIRS = new Set([
 
 // Path-prefix ignores (relative, POSIX). Historical migrations record the
 // legacy brand names that were live at the time — do not rewrite them.
-const IGNORED_PREFIXES = [
-  "supabase/migrations/",
-];
+const IGNORED_PREFIXES = ["supabase/migrations/"];
 
 const IGNORED_FILES = new Set([
   "src/routeTree.gen.ts",
@@ -76,9 +77,23 @@ const IGNORED_FILES = new Set([
 ]);
 
 const SCANNED_EXT = new Set([
-  ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs",
-  ".html", ".md", ".mdx", ".json", ".css", ".scss",
-  ".txt", ".yml", ".yaml", ".toml", ".sql",
+  ".ts",
+  ".tsx",
+  ".js",
+  ".jsx",
+  ".mjs",
+  ".cjs",
+  ".html",
+  ".md",
+  ".mdx",
+  ".json",
+  ".css",
+  ".scss",
+  ".txt",
+  ".yml",
+  ".yaml",
+  ".toml",
+  ".sql",
 ]);
 
 const RULES = [
@@ -113,13 +128,24 @@ function walk(dir) {
     if (IGNORED_FILES.has(rel)) continue;
     if (IGNORED_PREFIXES.some((p) => rel.startsWith(p))) continue;
     let s;
-    try { s = statSync(full); } catch { continue; }
-    if (s.isDirectory()) { walk(full); continue; }
+    try {
+      s = statSync(full);
+    } catch {
+      continue;
+    }
+    if (s.isDirectory()) {
+      walk(full);
+      continue;
+    }
     const dot = entry.lastIndexOf(".");
     const ext = dot >= 0 ? entry.slice(dot) : "";
     if (!SCANNED_EXT.has(ext)) continue;
     let content;
-    try { content = readFileSync(full, "utf8"); } catch { continue; }
+    try {
+      content = readFileSync(full, "utf8");
+    } catch {
+      continue;
+    }
     scannedFiles++;
     const lines = content.split("\n");
     // Precompute line-start offsets to derive column numbers cheaply.
@@ -134,10 +160,12 @@ function walk(dir) {
         const prefixLen = rule.offsetGroup != null ? m[rule.offsetGroup].length : 0;
         const tokenStart = m.index + prefixLen;
         // Binary search for the line index of tokenStart.
-        let lo = 0, hi = lineStarts.length - 1;
+        let lo = 0,
+          hi = lineStarts.length - 1;
         while (lo < hi) {
           const mid = (lo + hi + 1) >> 1;
-          if (lineStarts[mid] <= tokenStart) lo = mid; else hi = mid - 1;
+          if (lineStarts[mid] <= tokenStart) lo = mid;
+          else hi = mid - 1;
         }
         const line = lo + 1;
         const col = tokenStart - lineStarts[lo] + 1;
@@ -163,7 +191,11 @@ if (offenders.length === 0) {
   if (JSON_MODE) {
     process.stdout.write(JSON.stringify({ ok: true, scannedFiles, offenders: [] }, null, 2) + "\n");
   } else {
-    console.log(green("✓ Brand guard"), dim(`(${scannedFiles} files scanned)`), "— no legacy \"Be.\" or \"Norta\" occurrences found.");
+    console.log(
+      green("✓ Brand guard"),
+      dim(`(${scannedFiles} files scanned)`),
+      '— no legacy "Be." or "Norta" occurrences found.',
+    );
   }
   process.exit(0);
 }
@@ -193,7 +225,9 @@ if (IS_GHA) {
       .replace(/%/g, "%25")
       .replace(/\r/g, "%0D")
       .replace(/\n/g, "%0A");
-    console.log(`::error file=${o.file},line=${o.line},col=${o.col},title=Brand guard (${o.rule})::${msg}`);
+    console.log(
+      `::error file=${o.file},line=${o.line},col=${o.col},title=Brand guard (${o.rule})::${msg}`,
+    );
   }
 }
 
@@ -207,8 +241,17 @@ const ruleCounts = new Map();
 for (const o of offenders) ruleCounts.set(o.rule, (ruleCounts.get(o.rule) ?? 0) + 1);
 
 console.error("");
-console.error(red(bold("✘ Brand guard failed")) + dim(` — ${offenders.length} occurrence(s) in ${byFile.size} file(s) (${scannedFiles} scanned).`));
-console.error(dim("  A marca atual é ") + bold("PROVAZ") + dim(". Substitua todas as ocorrências visíveis ao usuário abaixo.\n"));
+console.error(
+  red(bold("✘ Brand guard failed")) +
+    dim(
+      ` — ${offenders.length} occurrence(s) in ${byFile.size} file(s) (${scannedFiles} scanned).`,
+    ),
+);
+console.error(
+  dim("  A marca atual é ") +
+    bold("PROVAZ") +
+    dim(". Substitua todas as ocorrências visíveis ao usuário abaixo.\n"),
+);
 
 const summary = [...ruleCounts.entries()].map(([r, n]) => `${bold(r)}×${n}`).join("  ");
 console.error("  " + dim("Resumo por regra: ") + summary + "\n");
@@ -229,9 +272,7 @@ for (const [file, list] of byFile) {
     const tokenEnd = tokenStart + o.matchLength;
     const raw = o.snippet;
     const highlighted =
-      raw.slice(0, tokenStart) +
-      red(bold(raw.slice(tokenStart, tokenEnd))) +
-      raw.slice(tokenEnd);
+      raw.slice(0, tokenStart) + red(bold(raw.slice(tokenStart, tokenEnd))) + raw.slice(tokenEnd);
     for (let i = 0; i < o.before.length; i++) {
       const ln = o.line - o.before.length + i;
       console.error(dim(`   ${String(ln).padStart(5)} │ `) + dim(o.before[i]));
@@ -249,5 +290,11 @@ for (const [file, list] of byFile) {
   }
 }
 
-console.error(dim("Dica: rode ") + bold("npm run check:brand") + dim(" localmente. Para JSON: ") + bold("node scripts/check-no-be.mjs --json") + dim(" ou --report=path/to/brand-report.json"));
+console.error(
+  dim("Dica: rode ") +
+    bold("npm run check:brand") +
+    dim(" localmente. Para JSON: ") +
+    bold("node scripts/check-no-be.mjs --json") +
+    dim(" ou --report=path/to/brand-report.json"),
+);
 process.exit(1);
