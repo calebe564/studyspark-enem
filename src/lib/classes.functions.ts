@@ -15,6 +15,13 @@ const inviteCodeSchema = z
   .transform((s) => s.toUpperCase())
   .refine((s) => /^[A-HJKMNP-Z2-9]{6}$/.test(s), "Código inválido");
 
+/** Vazio = sem limite; undefined = valor inválido e não deve ser enviado. */
+export function parseMaxStudentsInput(value: string): number | null | undefined {
+  if (!value.trim()) return null;
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed > 0 && parsed <= 10_000 ? parsed : undefined;
+}
+
 export type ClassRow = {
   id: string;
   owner_id: string;

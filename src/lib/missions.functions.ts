@@ -35,6 +35,15 @@ export type EventMission = {
   created_at: string;
 };
 
+export function hasMissionBatchToday(
+  missions: Array<Pick<EventMission, "created_at">>,
+  now = new Date(),
+): boolean {
+  const startOfToday = new Date(now);
+  startOfToday.setUTCHours(0, 0, 0, 0);
+  return missions.some((m) => new Date(m.created_at).getTime() >= startOfToday.getTime());
+}
+
 export type EventParticipant = {
   id: string;
   event_id: string;
@@ -234,6 +243,12 @@ export const getMyEventMissions = createServerFn({ method: "POST" })
     const hasActive = (existing ?? []).some((m) => m.status === "pending");
     if (hasActive) return { missions: (existing ?? []) as EventMission[] };
 
+    // No máximo um lote novo por dia, usuário e evento. Mesmo depois de
+    // concluir todas as missões, o aluno só recebe outro lote no dia seguinte.
+    if (hasMissionBatchToday(existing ?? [])) {
+      return { missions: (existing ?? []) as EventMission[] };
+    }
+
     // Otherwise generate a fresh batch with Zuri IA
     const { data: event } = await supabase
       .from("season_events")
@@ -313,13 +328,16 @@ export const claimMission = createServerFn({ method: "POST" })
     if (upErr) throw new Error(upErr.message);
     if (!claimed) return { ok: true, alreadyClaimed: true };
 
-    // Award XP via xp_events (trigger updates user_progress)
-    await supabaseAdmin.from("xp_events").insert({
-      user_id: userId,
-      xp: mission.xp_reward,
+    // XP centralizado: referência única por missão e teto diário da fonte.
+    const { awardXpChecked } = await import("./xp-award.server");
+    const award = await awardXpChecked({
+      userId,
       source: "mission",
+      area: "event_mission",
+      ref: mission.id,
       metadata: { kind: "event_mission", mission_id: mission.id, title: mission.title },
     });
+    const xpAwarded = award.ok ? award.xp : 0;
 
     // Increment participant score
     const { data: participant } = await supabase
@@ -332,7 +350,7 @@ export const claimMission = createServerFn({ method: "POST" })
       await supabaseAdmin
         .from("event_participants")
         .update({
-          score: participant.score + mission.xp_reward,
+          score: participant.score + xpAwarded,
           missions_done: participant.missions_done + 1,
           last_activity_at: now,
         })
@@ -342,12 +360,12 @@ export const claimMission = createServerFn({ method: "POST" })
       await supabaseAdmin.from("event_participants").insert({
         event_id: mission.event_id,
         user_id: userId,
-        score: mission.xp_reward,
+        score: xpAwarded,
         missions_done: 1,
       });
     }
 
-    return { ok: true, xpAwarded: mission.xp_reward };
+    return { ok: true, xpAwarded };
   });
 
 export const regenerateMissions = createServerFn({ method: "POST" })

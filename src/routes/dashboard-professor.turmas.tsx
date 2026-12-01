@@ -58,7 +58,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
-import { createClass } from "@/lib/classes.functions";
+import { createClass, parseMaxStudentsInput } from "@/lib/classes.functions";
 import {
   listClassesAdvanced,
   setClassArchived,
@@ -409,8 +409,11 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
   const [courseId, setCourseId] = useState<string>("none");
   const [lessonId, setLessonId] = useState<string>("none");
   const [isOpen, setIsOpen] = useState(false);
+  const [maxStudents, setMaxStudents] = useState("");
   const qc = useQueryClient();
   const fn = useServerFn(createClass);
+
+  const parsedMaxStudents = parseMaxStudentsInput(maxStudents);
 
   const lessonsForCourse = useMemo(
     () => (picker?.lessons ?? []).filter((l) => l.course_id === courseId),
@@ -418,8 +421,11 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
   );
 
   const m = useMutation({
-    mutationFn: () =>
-      fn({
+    mutationFn: () => {
+      if (parsedMaxStudents === undefined) {
+        throw new Error("O limite de alunos deve ser um número inteiro positivo.");
+      }
+      return fn({
         data: {
           name: name.trim(),
           subject: subject.trim() || null,
@@ -427,9 +433,11 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
           plan_slug: planSlug.trim() ? planSlug.trim().toLowerCase() : null,
           course_id: courseId !== "none" ? courseId : null,
           lesson_id: lessonId !== "none" ? lessonId : null,
+          max_students: parsedMaxStudents,
           is_open: isOpen,
         },
-      }),
+      });
+    },
     onSuccess: () => {
       toast.success("Turma criada! Código gerado automaticamente.");
       setOpen(false);
@@ -440,6 +448,7 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
       setCourseId("none");
       setLessonId("none");
       setIsOpen(false);
+      setMaxStudents("");
       qc.invalidateQueries({ queryKey: ["classes-advanced"] });
     },
     onError: (e: Error) => toast.error(e.message),
@@ -529,6 +538,20 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
               placeholder="Ex: medicina, engenharia, direito"
             />
           </div>
+          <div>
+            <Label htmlFor="class-max-students">Limite de alunos</Label>
+            <Input
+              id="class-max-students"
+              type="number"
+              min={1}
+              max={10000}
+              step={1}
+              inputMode="numeric"
+              value={maxStudents}
+              onChange={(e) => setMaxStudents(e.target.value)}
+              placeholder="Vazio = sem limite"
+            />
+          </div>
           <div className="flex items-center justify-between gap-3">
             <Label htmlFor="class-is-open">Turma aberta: qualquer aluno pode entrar sem código</Label>
             <Switch id="class-is-open" checked={isOpen} onCheckedChange={setIsOpen} />
@@ -540,7 +563,7 @@ function CreateClassDialog({ picker }: { picker?: PickerData }) {
           </Button>
           <Button
             onClick={() => m.mutate()}
-            disabled={!name.trim() || m.isPending}
+            disabled={!name.trim() || m.isPending || parsedMaxStudents === undefined}
             className="bg-emerald-500 hover:bg-emerald-400 text-black"
           >
             {m.isPending ? "Criando…" : "Criar turma"}

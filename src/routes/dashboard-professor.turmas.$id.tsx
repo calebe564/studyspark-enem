@@ -41,7 +41,7 @@ import {
   Users,
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
-import { getClassDetail, regenerateInviteCode, removeMember, updateClass } from "@/lib/classes.functions";
+import { getClassDetail, parseMaxStudentsInput, regenerateInviteCode, removeMember, updateClass } from "@/lib/classes.functions";
 import {
   addStudentByEmail,
   createClassEssayPrompt,
@@ -941,19 +941,25 @@ function SettingsTab({ id }: { id: string }) {
     is_open: (cls as { is_open?: boolean } | undefined)?.is_open ?? false,
   };
 
+  const parsedMaxStudents = parseMaxStudentsInput(current.max_students);
+
   const saveM = useMutation({
-    mutationFn: () =>
-      updateFn({
+    mutationFn: () => {
+      if (parsedMaxStudents === undefined) {
+        throw new Error("O limite de alunos deve ser um número inteiro positivo.");
+      }
+      return updateFn({
         data: {
           class_id: id,
           name: current.name.trim(),
           subject: current.subject.trim() || null,
           description: current.description.trim() || null,
           plan_slug: current.plan_slug.trim() ? current.plan_slug.trim().toLowerCase() : null,
-          max_students: null,
+          max_students: parsedMaxStudents,
           is_open: current.is_open,
         },
-      }),
+      });
+    },
     onSuccess: () => {
       toast.success("Informações salvas");
       qc.invalidateQueries({ queryKey: ["class-detail", id] });
@@ -998,12 +1004,29 @@ function SettingsTab({ id }: { id: string }) {
         <Label>Plano vinculado</Label>
         <Input value={current.plan_slug} onChange={(e) => set({ plan_slug: e.target.value })} />
       </div>
+      <div>
+        <Label htmlFor="class-max-students-edit">Limite de alunos</Label>
+        <Input
+          id="class-max-students-edit"
+          type="number"
+          min={1}
+          max={10000}
+          step={1}
+          inputMode="numeric"
+          value={current.max_students}
+          onChange={(e) => set({ max_students: e.target.value })}
+          placeholder="Vazio = sem limite"
+        />
+      </div>
       <div className="flex items-center justify-between gap-3">
         <Label htmlFor="class-is-open-edit">Turma aberta: qualquer aluno pode entrar sem código</Label>
         <Switch id="class-is-open-edit" checked={current.is_open} onCheckedChange={(v) => set({ is_open: v })} />
       </div>
       <div className="flex flex-wrap gap-2 pt-2">
-        <Button onClick={() => saveM.mutate()} disabled={saveM.isPending || current.name.trim().length < 2}>
+        <Button
+          onClick={() => saveM.mutate()}
+          disabled={saveM.isPending || current.name.trim().length < 2 || parsedMaxStudents === undefined}
+        >
           {saveM.isPending ? "Salvando…" : "Salvar alterações"}
         </Button>
         <Button variant="secondary" onClick={() => archiveM.mutate(true)}>

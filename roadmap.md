@@ -1,2 +1,6 @@
 - [concluído] Tela de assinaturas do Super Admin (super-admin.assinaturas.tsx + listSubscriptions; typecheck/build OK)
 - [concluído] Links reais de checkout Cakto: secrets CAKTO_CHECKOUT_URL_* já configurados; checkout e webhook ativos
+- [concluído] Preservar e definir max_students na criação e configuração de turmas
+- [concluído] Validar turma, prazo, palavras e status no envio de redações
+- [concluído] Aplicar teto de XP e um lote diário de missões por evento
+- [concluído] Cancelar acesso em reembolso/chargeback e tratar atraso como past_due

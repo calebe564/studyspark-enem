@@ -212,6 +212,26 @@ const submitSchema = z.object({
   content: z.string().trim().min(10).max(20000),
 });
 
+export function assertEssaySubmissionRules(
+  prompt: { min_words: number | null; max_words: number | null; due_at: string | null },
+  wordCount: number,
+  existingStatus: string | null,
+  now = Date.now(),
+) {
+  if (prompt.due_at && new Date(prompt.due_at).getTime() < now) {
+    throw new Response("O prazo desta proposta já encerrou.", { status: 400 });
+  }
+  if (prompt.min_words !== null && wordCount < prompt.min_words) {
+    throw new Response(`A redação deve ter pelo menos ${prompt.min_words} palavras.`, { status: 400 });
+  }
+  if (prompt.max_words !== null && wordCount > prompt.max_words) {
+    throw new Response(`A redação deve ter no máximo ${prompt.max_words} palavras.`, { status: 400 });
+  }
+  if (existingStatus && ["em_correcao", "corrigida", "devolvida"].includes(existingStatus)) {
+    throw new Response("Esta redação já foi enviada para correção.", { status: 409 });
+  }
+}
+
 export const submitEssay = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => submitSchema.parse(d))
@@ -219,13 +239,36 @@ export const submitEssay = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: prompt, error: pErr } = await supabaseAdmin
       .from("teacher_essay_prompts")
-      .select("id, owner_id, status")
+      .select("id, owner_id, status, class_id, min_words, max_words, due_at")
       .eq("id", data.prompt_id)
       .maybeSingle();
     if (pErr) throw new Response(pErr.message, { status: 500 });
     if (!prompt || prompt.status !== "publicado") throw new Response("Proposta indisponível", { status: 404 });
 
+    if (prompt.class_id) {
+      const { data: membership, error: membershipError } = await supabaseAdmin
+        .from("class_members")
+        .select("id")
+        .eq("class_id", prompt.class_id)
+        .eq("user_id", context.userId)
+        .maybeSingle();
+      if (membershipError) throw new Response(membershipError.message, { status: 500 });
+      if (!membership) {
+        throw new Response("Você não faz parte da turma desta proposta.", { status: 403 });
+      }
+    }
+
     const wordCount = data.content.trim().split(/\s+/).filter(Boolean).length;
+    const { data: existing, error: existingError } = await supabaseAdmin
+      .from("teacher_essay_submissions")
+      .select("status")
+      .eq("prompt_id", data.prompt_id)
+      .eq("student_id", context.userId)
+      .maybeSingle();
+    if (existingError) throw new Response(existingError.message, { status: 500 });
+
+    assertEssaySubmissionRules(prompt, wordCount, existing?.status ?? null);
+
     const { data: row, error } = await supabaseAdmin
       .from("teacher_essay_submissions")
       .upsert(

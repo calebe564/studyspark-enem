@@ -213,6 +213,19 @@ function computePeriodEnd(data: Record<string, unknown>, planSlug: string | null
   return end.toISOString();
 }
 
+export function caktoSubscriptionStatusForEvent(
+  eventType: string,
+): "active" | "canceled" | "past_due" | null {
+  if (["purchase_approved", "subscription_created", "subscription_renewed"].includes(eventType)) {
+    return "active";
+  }
+  if (["subscription_canceled", "refund", "chargeback"].includes(eventType)) return "canceled";
+  if (["subscription_delayed", "subscription_renewal_refused", "purchase_refused"].includes(eventType)) {
+    return "past_due";
+  }
+  return null;
+}
+
 async function dispatch(eventType: string, data: Record<string, unknown>) {
   const email = extractEmail(data);
   const txId = extractTransactionId(data) ?? "unknown";
@@ -229,51 +242,52 @@ async function dispatch(eventType: string, data: Record<string, unknown>) {
     return { skipped: "user_not_found" as const };
   }
 
-  switch (eventType) {
-    case "purchase_approved":
-    case "subscription_created":
-    case "subscription_renewed":
-      const periodEnd = computePeriodEnd(data, planRef);
-      await upsertActiveSubscription({
-        userId,
-        email,
-        txId,
-        planRef,
-        status: "active",
-        periodEnd,
-      });
-      // E-mail de confirmação: melhor esforço, nunca derruba o webhook.
-      // A idempotência do evento (claimEvent) garante envio único por compra.
-      try {
-        const { sendGmailEmail, subscriptionConfirmedEmail } = await import("@/lib/gmail.server");
-        const planLabel = PLAN_LABELS[planRef ?? ""] ?? planRef ?? "Premium";
-        const tpl = subscriptionConfirmedEmail({ name: email.split("@")[0], planLabel, periodEnd });
-        await sendGmailEmail({ to: email, subject: tpl.subject, text: tpl.text, html: tpl.html });
-      } catch (e) {
-        log("warn", "confirmation_email_failed", { txId, error: e instanceof Error ? e.message : String(e) });
-      }
-      return { ok: true as const };
-    case "subscription_canceled":
-      await upsertActiveSubscription({ userId, email, txId, planRef, status: "canceled" });
-      return { ok: true as const };
-    case "subscription_renewal_refused":
-    case "purchase_refused": {
-      // Recusa de pagamento NUNCA cria assinatura nova: sem um período pago
-      // existente, marcar "past_due" sem current_period_end liberaria Premium
-      // de graça. Só marca past_due em quem já tinha assinatura, preservando
-      // o fim do período pago como limite do acesso.
-      const existingPeriodEnd = await getExistingPeriodEnd(userId);
-      if (!existingPeriodEnd) {
-        log("warn", "refused_without_existing_subscription", { eventType, email, txId });
-        return { skipped: "no_existing_subscription" as const };
-      }
-      await upsertActiveSubscription({ userId, email, txId, planRef, status: "past_due" });
-      return { ok: true as const };
+  const targetStatus = caktoSubscriptionStatusForEvent(eventType);
+
+  if (targetStatus === "active") {
+    const periodEnd = computePeriodEnd(data, planRef);
+    await upsertActiveSubscription({
+      userId,
+      email,
+      txId,
+      planRef,
+      status: "active",
+      periodEnd,
+    });
+    // E-mail de confirmação: melhor esforço, nunca derruba o webhook.
+    // A idempotência do evento (claimEvent) garante envio único por compra.
+    try {
+      const { sendGmailEmail, subscriptionConfirmedEmail } = await import("@/lib/gmail.server");
+      const planLabel = PLAN_LABELS[planRef ?? ""] ?? planRef ?? "Premium";
+      const tpl = subscriptionConfirmedEmail({ name: email.split("@")[0], planLabel, periodEnd });
+      await sendGmailEmail({ to: email, subject: tpl.subject, text: tpl.text, html: tpl.html });
+    } catch (e) {
+      log("warn", "confirmation_email_failed", { txId, error: e instanceof Error ? e.message : String(e) });
     }
-    default:
-      log("info", "event_unhandled", { eventType });
-      return { skipped: "unhandled_type" as const };
+    return { ok: true as const };
   }
+
+  if (targetStatus === "canceled") {
+    await upsertActiveSubscription({ userId, email, txId, planRef, status: "canceled" });
+    return { ok: true as const };
+  }
+
+  if (targetStatus === "past_due") {
+    // Recusa de pagamento NUNCA cria assinatura nova: sem um período pago
+    // existente, marcar "past_due" sem current_period_end liberaria Premium
+    // de graça. Só marca past_due em quem já tinha assinatura, preservando
+    // o fim do período pago como limite do acesso.
+    const existingPeriodEnd = await getExistingPeriodEnd(userId);
+    if (!existingPeriodEnd) {
+      log("warn", "refused_without_existing_subscription", { eventType, email, txId });
+      return { skipped: "no_existing_subscription" as const };
+    }
+    await upsertActiveSubscription({ userId, email, txId, planRef, status: "past_due" });
+    return { ok: true as const };
+  }
+
+  log("info", "event_unhandled", { eventType });
+  return { skipped: "unhandled_type" as const };
 }
 
 export const Route = createFileRoute("/api/public/payments/cakto-webhook")({
