@@ -1,6 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { timingSafeEqual } from "node:crypto";
+import {
+  buildEventKey,
+  caktoSubscriptionStatusForEvent,
+  computePeriodEnd,
+  extractCallbackToken,
+  extractEmail,
+  extractTransactionId,
+  PLAN_LABELS,
+  resolvePlanSlug,
+} from "@/lib/cakto-shared";
 
 let _supabase: SupabaseClient | null = null;
 function getSupabase(): SupabaseClient {
@@ -26,94 +36,6 @@ function pick(obj: Record<string, unknown>, keys: string[]): string | undefined 
     if (typeof v === "string" && v.length > 0) return v;
   }
   return undefined;
-}
-
-function extractEmail(data: Record<string, unknown>): string | undefined {
-  const customer = (data.customer ?? data.buyer ?? data.client) as Record<string, unknown> | undefined;
-  return (
-    pick(data, ["customer_email", "buyer_email", "email"]) ??
-    (customer ? pick(customer, ["email"]) : undefined)
-  );
-}
-
-function extractTransactionId(data: Record<string, unknown>): string | undefined {
-  return pick(data, ["id", "transaction_id", "order_id", "subscription_id", "sale_id"]);
-}
-
-function extractPlanRef(data: Record<string, unknown>): string | undefined {
-  const product = (data.product ?? data.offer) as Record<string, unknown> | undefined;
-  return (
-    pick(data, ["product_id", "offer_id"]) ??
-    (product ? pick(product, ["id", "short_id"]) : undefined)
-  );
-}
-
-const PLAN_LABELS: Record<string, string> = {
-  premium_monthly: "Premium mensal",
-  premium_annual: "Premium anual",
-  premium_yearly: "Premium anual",
-  elite_monthly: "Elite mensal",
-  elite_annual: "Elite anual",
-  elite_yearly: "Elite anual",
-  pro_monthly: "Premium mensal",
-  pro_yearly: "Premium anual",
-};
-
-const KNOWN_PLAN_SLUGS = new Set([
-  "premium_monthly",
-  "premium_annual",
-  "premium_yearly",
-  "elite_monthly",
-  "elite_annual",
-  "elite_yearly",
-  "pro_monthly",
-  "pro_yearly",
-]);
-
-/**
- * Converte a referência crua da Cakto (product_id/offer_id/nome) em um slug
- * de plano reconhecido pelo app (ex.: "premium_annual"). Sem isso, o campo
- * subscriptions.plan guarda um código interno e quebra tier, label e receita.
- */
-function resolvePlanSlug(data: Record<string, unknown>): string | undefined {
-  const product = (data.product ?? data.offer) as Record<string, unknown> | undefined;
-  const candidates: string[] = [];
-  const push = (v: unknown) => {
-    if (typeof v === "string" && v.length > 0) candidates.push(v);
-  };
-  push(data.plan);
-  push(data.plan_name);
-  push(data.product_id);
-  push(data.offer_id);
-  if (product) {
-    push(product.slug);
-    push(product.name);
-    push(product.id);
-    push(product.short_id);
-  }
-
-  const normalized = candidates.map((c) => c.toLowerCase().trim());
-  for (const c of normalized) {
-    if (KNOWN_PLAN_SLUGS.has(c)) return c;
-  }
-
-  for (const c of normalized) {
-    const tier = c.includes("elite") ? "elite" : c.includes("premium") || c.includes("pro") ? "premium" : undefined;
-    if (!tier) continue;
-    const isAnnual = /anual|annual|year|ano/.test(c);
-    const isMonthly = /mensal|monthly|month|m[eê]s/.test(c);
-    if (isAnnual) return `${tier}_annual`;
-    if (isMonthly) return `${tier}_monthly`;
-    return tier;
-  }
-
-  return extractPlanRef(data);
-}
-
-function buildEventKey(eventType: string, data: Record<string, unknown>): string {
-  const txId = extractTransactionId(data) ?? "no-tx-id";
-  const period = pick(data, ["current_period_end", "renewed_at", "created_at"]) ?? "";
-  return `${eventType}:${txId}:${period}`;
 }
 
 async function claimEvent(eventKey: string, eventType: string, payload: unknown) {
@@ -153,6 +75,34 @@ async function findUserIdByEmail(email: string): Promise<string | null> {
   return (data as string | null) ?? null;
 }
 
+/**
+ * Resolve o comprador pelo token opaco `callback` gerado no checkout.
+ * É o que permite liberar o acesso mesmo quando o e-mail do pagamento
+ * difere do e-mail da conta — o token foi gerado para a sessão daquele
+ * usuário, antes do pagamento.
+ */
+async function findUserIdByCallback(token: string): Promise<string | null> {
+  const { data, error } = await getSupabase()
+    .from("cakto_callbacks")
+    .select("user_id")
+    .eq("token", token)
+    .maybeSingle();
+  if (error) {
+    log("warn", "find_user_by_callback_failed", { error: error.message });
+    return null;
+  }
+  return (data?.user_id as string | null) ?? null;
+}
+
+async function markCallbackUsed(token: string, eventKey: string): Promise<void> {
+  const { error } = await getSupabase()
+    .from("cakto_callbacks")
+    .update({ used_at: new Date().toISOString(), used_event_key: eventKey })
+    .eq("token", token)
+    .is("used_at", null);
+  if (error) log("warn", "mark_callback_used_failed", { error: error.message });
+}
+
 async function getExistingPeriodEnd(userId: string): Promise<string | null> {
   const { data, error } = await getSupabase()
     .from("subscriptions")
@@ -168,7 +118,7 @@ async function getExistingPeriodEnd(userId: string): Promise<string | null> {
 
 async function upsertActiveSubscription(opts: {
   userId: string;
-  email: string;
+  email: string | undefined;
   txId: string;
   planRef: string | undefined;
   status: "active" | "canceled" | "past_due";
@@ -184,7 +134,7 @@ async function upsertActiveSubscription(opts: {
     {
       user_id: opts.userId,
       cakto_transaction_id: opts.txId,
-      cakto_customer_email: opts.email,
+      cakto_customer_email: opts.email ?? null,
       plan: opts.planRef ?? null,
       status: opts.status,
       current_period_end: periodEnd,
@@ -195,49 +145,32 @@ async function upsertActiveSubscription(opts: {
   if (error) throw new Error(`upsert subscriptions failed: ${error.message}`);
 }
 
-// Fim do ciclo pago: usa a data da próxima cobrança informada pela Cakto;
-// senão deriva do ciclo do plano (anual = +1 ano, demais = +1 mês) a partir
-// da data de pagamento (ou agora).
-function computePeriodEnd(data: Record<string, unknown>, planSlug: string | null | undefined): string {
-  const sub = (data.subscription ?? {}) as Record<string, unknown>;
-  const explicit = [sub.next_payment_date, sub.nextPaymentDate, sub.current_period_end, data.next_payment_date]
-    .find((v) => typeof v === "string" && !Number.isNaN(Date.parse(v as string))) as string | undefined;
-  if (explicit) return new Date(explicit).toISOString();
-  const paidRaw = [data.paidAt, data.paid_at, data.createdAt, data.created_at]
-    .find((v) => typeof v === "string" && !Number.isNaN(Date.parse(v as string))) as string | undefined;
-  const base = paidRaw ? new Date(paidRaw) : new Date();
-  const annual = /annual|yearly/.test(planSlug ?? "");
-  const end = new Date(base);
-  if (annual) end.setUTCFullYear(end.getUTCFullYear() + 1);
-  else end.setUTCMonth(end.getUTCMonth() + 1);
-  return end.toISOString();
-}
-
-export function caktoSubscriptionStatusForEvent(
-  eventType: string,
-): "active" | "canceled" | "past_due" | null {
-  if (["purchase_approved", "subscription_created", "subscription_renewed"].includes(eventType)) {
-    return "active";
-  }
-  if (["subscription_canceled", "refund", "chargeback"].includes(eventType)) return "canceled";
-  if (["subscription_delayed", "subscription_renewal_refused", "purchase_refused"].includes(eventType)) {
-    return "past_due";
-  }
-  return null;
-}
-
 async function dispatch(eventType: string, data: Record<string, unknown>) {
   const email = extractEmail(data);
   const txId = extractTransactionId(data) ?? "unknown";
   const planRef = resolvePlanSlug(data);
+  const callbackToken = extractCallbackToken(data);
 
-  if (!email) {
-    log("warn", "no_email_in_payload", { eventType, txId });
-    return { skipped: "no_email_found" as const };
+  // Identidade do comprador — nesta ordem:
+  // 1) token `callback` do checkout (opaco, gerado para a sessão): resolve o
+  //    usuário mesmo que o e-mail do pagamento difira do e-mail da conta;
+  // 2) e-mail do pagamento (comportamento anterior).
+  let userId: string | null = null;
+  let resolvedBy: "callback" | "email" | null = null;
+  if (callbackToken) {
+    userId = await findUserIdByCallback(callbackToken);
+    if (userId) resolvedBy = "callback";
+  }
+  if (!userId && email) {
+    userId = await findUserIdByEmail(email);
+    if (userId) resolvedBy = "email";
   }
 
-  const userId = await findUserIdByEmail(email);
   if (!userId) {
+    if (!email && !callbackToken) {
+      log("warn", "no_email_in_payload", { eventType, txId });
+      return { skipped: "no_email_found" as const };
+    }
     log("warn", "user_not_found_for_email", { eventType, email });
     return { skipped: "user_not_found" as const };
   }
@@ -254,15 +187,20 @@ async function dispatch(eventType: string, data: Record<string, unknown>) {
       status: "active",
       periodEnd,
     });
+    if (callbackToken && resolvedBy === "callback") {
+      await markCallbackUsed(callbackToken, buildEventKey(eventType, data));
+    }
     // E-mail de confirmação: melhor esforço, nunca derruba o webhook.
     // A idempotência do evento (claimEvent) garante envio único por compra.
-    try {
-      const { sendGmailEmail, subscriptionConfirmedEmail } = await import("@/lib/gmail.server");
-      const planLabel = PLAN_LABELS[planRef ?? ""] ?? planRef ?? "Premium";
-      const tpl = subscriptionConfirmedEmail({ name: email.split("@")[0], planLabel, periodEnd });
-      await sendGmailEmail({ to: email, subject: tpl.subject, text: tpl.text, html: tpl.html });
-    } catch (e) {
-      log("warn", "confirmation_email_failed", { txId, error: e instanceof Error ? e.message : String(e) });
+    if (email) {
+      try {
+        const { sendGmailEmail, subscriptionConfirmedEmail } = await import("@/lib/gmail.server");
+        const planLabel = PLAN_LABELS[planRef ?? ""] ?? planRef ?? "Premium";
+        const tpl = subscriptionConfirmedEmail({ name: email.split("@")[0], planLabel, periodEnd });
+        await sendGmailEmail({ to: email, subject: tpl.subject, text: tpl.text, html: tpl.html });
+      } catch (e) {
+        log("warn", "confirmation_email_failed", { txId, error: e instanceof Error ? e.message : String(e) });
+      }
     }
     return { ok: true as const };
   }

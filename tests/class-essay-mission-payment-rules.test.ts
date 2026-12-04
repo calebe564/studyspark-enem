@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseMaxStudentsInput } from "@/lib/classes.functions";
 import { assertEssaySubmissionRules } from "@/lib/teacher-essays.functions";
 import { hasMissionBatchToday } from "@/lib/missions.functions";
-import { caktoSubscriptionStatusForEvent } from "@/routes/api/public/payments/cakto-webhook";
+import { caktoSubscriptionStatusForEvent } from "@/lib/cakto-shared";
 
 async function expectResponse(
   fn: () => void,

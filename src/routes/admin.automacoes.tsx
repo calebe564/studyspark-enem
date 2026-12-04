@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -21,7 +24,20 @@ import {
   Pencil,
   Save,
   BarChart3,
+  Play,
+  FlaskConical,
+  Loader2,
 } from "lucide-react";
+import {
+  listAutomations,
+  saveAutomation,
+  toggleAutomation,
+  runAutomation,
+  testAutomation,
+  AUTOMATION_SEGMENTS,
+  type Automation,
+  type AutomationRun,
+} from "@/lib/automations.functions";
 
 export const Route = createFileRoute("/admin/automacoes")({
   head: () => ({
@@ -42,22 +58,8 @@ export const Route = createFileRoute("/admin/automacoes")({
   component: AutomacoesPage,
 });
 
-const STORAGE = "bomestudo:automations:v1";
-
 type Channel = "email" | "whatsapp" | "both";
 type Trigger = "abandono" | "revisao" | "streak" | "upgrade" | "motivacao";
-
-interface Automation {
-  id: string;
-  name: string;
-  trigger: Trigger;
-  channel: Channel;
-  segment: string;
-  delay: string;
-  subject: string;
-  body: string;
-  enabled: boolean;
-}
 
 const TRIGGERS: Record<Trigger, { label: string; icon: typeof Mail; color: string; desc: string }> =
   {
@@ -93,73 +95,8 @@ const TRIGGERS: Record<Trigger, { label: string; icon: typeof Mail; color: strin
     },
   };
 
-const SEGMENTS = [
-  "Todos os alunos",
-  "Free engajados (>3 dias)",
-  "Free inativos (7+ dias)",
-  "Premium novos (<30 dias)",
-  "Premium ativos",
-  "Sprint ENEM 30 dias",
-  "Aniversariantes da semana",
-];
-
-const SEED: Automation[] = [
-  {
-    id: "a1",
-    name: "Volte para os estudos 💜",
-    trigger: "abandono",
-    channel: "both",
-    segment: "Free inativos (7+ dias)",
-    delay: "7 dias sem login",
-    subject: "{{nome}}, seu plano de estudos está te esperando",
-    body: "Oi {{nome}}! Notamos que você ficou {{dias}} dias longe. Que tal voltar com 1 bloco de 25 minutos? Preparei {{questoes_pendentes}} questões personalizadas para hoje.",
-    enabled: true,
-  },
-  {
-    id: "a2",
-    name: "Revisão do dia",
-    trigger: "revisao",
-    channel: "whatsapp",
-    segment: "Premium ativos",
-    delay: "Diariamente às 19h",
-    subject: "🔁 {{cards}} cards de revisão hoje",
-    body: "{{nome}}, você tem {{cards}} cards prontos para revisão. Faça em 12 minutos e mantenha sua memória afiada 🧠",
-    enabled: true,
-  },
-  {
-    id: "a3",
-    name: "Salve seu streak 🔥",
-    trigger: "streak",
-    channel: "whatsapp",
-    segment: "Todos os alunos",
-    delay: "21h se 0 questões",
-    subject: "Seu streak de {{streak}} dias vai quebrar!",
-    body: "Faltam {{horas}}h para perder seu streak de {{streak}} dias, {{nome}}. Faça 5 questões e mantenha a chama acesa 🔥",
-    enabled: true,
-  },
-  {
-    id: "a4",
-    name: "Upgrade Premium - 30% OFF",
-    trigger: "upgrade",
-    channel: "email",
-    segment: "Free engajados (>3 dias)",
-    delay: "Após 3 dias seguidos",
-    subject: "{{nome}}, você está pronto para o próximo nível",
-    body: "Vimos que você está com {{streak}} dias seguidos. Liberamos 30% OFF no Premium por 48h: simulados ilimitados, IA tutor e correções de redação. Garanta o seu.",
-    enabled: false,
-  },
-  {
-    id: "a5",
-    name: "Motivação de segunda",
-    trigger: "motivacao",
-    channel: "email",
-    segment: "Todos os alunos",
-    delay: "Toda segunda 7h",
-    subject: "Sua semana começa agora ✨",
-    body: "Bom dia, {{nome}}! Esta semana sua meta é {{meta_semanal}} questões. Lembre-se: constância vence intensidade. Vamos juntos.",
-    enabled: true,
-  },
-];
+// Segmentos sem critério real no banco (sem dado de sprint/aniversário).
+const SEGMENT_WITHOUT_CRITERIA = new Set(["Sprint ENEM 30 dias", "Aniversariantes da semana"]);
 
 function ChannelBadge({ c }: { c: Channel }) {
   const map = {
@@ -187,19 +124,22 @@ function ChannelBadge({ c }: { c: Channel }) {
 }
 
 function AutomacoesPage() {
-  const [items, setItems] = useState<Automation[]>(SEED);
+  const queryClient = useQueryClient();
+  const fetchList = useServerFn(listAutomations);
+  const toggleFn = useServerFn(toggleAutomation);
+  const runFn = useServerFn(runAutomation);
+  const testFn = useServerFn(testAutomation);
+  const saveFn = useServerFn(saveAutomation);
+
+  const q = useQuery({ queryKey: ["admin", "automations"], queryFn: () => fetchList() });
+  const items = (q.data?.automations ?? []) as Automation[];
+  const runs = (q.data?.runs ?? []) as AutomationRun[];
   const [filter, setFilter] = useState<"all" | Trigger>("all");
   const [editing, setEditing] = useState<Automation | null>(null);
+  const [runningId, setRunningId] = useState<string | null>(null);
+  const [testingId, setTestingId] = useState<string | null>(null);
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE);
-      if (raw) setItems(JSON.parse(raw));
-    } catch {}
-  }, []);
-  useEffect(() => {
-    localStorage.setItem(STORAGE, JSON.stringify(items));
-  }, [items]);
+  const refresh = () => void queryClient.invalidateQueries({ queryKey: ["admin", "automations"] });
 
   const filtered = useMemo(
     () => (filter === "all" ? items : items.filter((i) => i.trigger === filter)),
@@ -211,13 +151,67 @@ function AutomacoesPage() {
     return { active };
   }, [items]);
 
-  const toggle = (id: string) =>
-    setItems((arr) => arr.map((a) => (a.id === id ? { ...a, enabled: !a.enabled } : a)));
-
-  const save = (a: Automation) => {
-    setItems((arr) => arr.map((i) => (i.id === a.id ? a : i)));
-    setEditing(null);
+  const toggle = async (a: Automation) => {
+    try {
+      await toggleFn({ data: { id: a.id, enabled: !a.enabled } });
+      refresh();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Falha ao alterar automação.");
+    }
   };
+
+  const save = async (a: Automation) => {
+    try {
+      await saveFn({ data: a });
+      setEditing(null);
+      toast.success("Automação salva.");
+      refresh();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Falha ao salvar automação.");
+    }
+  };
+
+  const runNow = async (a: Automation) => {
+    if (a.channel === "whatsapp") {
+      toast.error("WhatsApp ainda não tem provedor configurado — só e-mail dispara por enquanto.");
+      return;
+    }
+    setRunningId(a.id);
+    try {
+      const r = await runFn({ data: { id: a.id } });
+      refresh();
+      if (r.recipients === 0) {
+        toast(r.note ?? "Nenhum destinatário neste segmento agora.");
+      } else {
+        toast.success(
+          `Disparo concluído: ${r.sent} e-mail(s) enviado(s) para ${r.recipients} aluno(s).` +
+            (r.skippedWhatsapp ? ` ${r.skippedWhatsapp} envio(s) de WhatsApp ignorado(s) (sem provedor).` : ""),
+        );
+      }
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Falha ao executar automação.");
+    } finally {
+      setRunningId(null);
+    }
+  };
+
+  const testSend = async (a: Automation) => {
+    setTestingId(a.id);
+    try {
+      const r = await testFn({ data: { id: a.id } });
+      toast.success(`E-mail de teste enviado para ${r.to}.`);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Falha ao enviar teste.");
+    } finally {
+      setTestingId(null);
+    }
+  };
+
+  const lastRunById = useMemo(() => {
+    const m = new Map<string, AutomationRun>();
+    for (const r of runs) if (!m.has(r.automationId)) m.set(r.automationId, r);
+    return m;
+  }, [runs]);
 
   return (
     <div className="min-h-full text-foreground">
@@ -263,8 +257,9 @@ function AutomacoesPage() {
             />
             <div className="rounded-xl border border-border/50 bg-card/50 p-3 flex items-center gap-2 text-xs text-muted-foreground">
               <Send className="w-4 h-4 shrink-0" />
-              Métricas de envio (abertura, clique, conversão) aparecem aqui quando o motor de
-              disparo estiver ativo.
+              {runs.length === 0
+                ? "Nenhuma execução registrada ainda. Use “Executar agora” ou “Testar envio”."
+                : `Última execução: ${new Date(runs[0].createdAt).toLocaleString("pt-BR")} — ${runs[0].sentCount} enviado(s).`}
             </div>
           </div>
         </div>
@@ -273,84 +268,106 @@ function AutomacoesPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-3 gap-6">
         {/* MAIN */}
         <section className="lg:col-span-2 space-y-6">
-          {/* Filter chips */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground mr-1">
-              <Filter className="w-3.5 h-3.5" /> Filtrar:
-            </span>
-            <Chip active={filter === "all"} onClick={() => setFilter("all")}>
-              Todas
-            </Chip>
-            {(Object.keys(TRIGGERS) as Trigger[]).map((t) => (
-              <Chip key={t} active={filter === t} onClick={() => setFilter(t)}>
-                {TRIGGERS[t].label}
-              </Chip>
-            ))}
-          </div>
+          {q.isLoading ? (
+            <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin" /></div>
+          ) : q.isError ? (
+            <p className="text-sm text-destructive">Não foi possível carregar as automações.</p>
+          ) : (
+            <>
+              {/* Filter chips */}
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground mr-1">
+                  <Filter className="w-3.5 h-3.5" /> Filtrar:
+                </span>
+                <Chip active={filter === "all"} onClick={() => setFilter("all")}>
+                  Todas
+                </Chip>
+                {(Object.keys(TRIGGERS) as Trigger[]).map((t) => (
+                  <Chip key={t} active={filter === t} onClick={() => setFilter(t)}>
+                    {TRIGGERS[t].label}
+                  </Chip>
+                ))}
+              </div>
 
-          {/* Automation list */}
-          <div className="space-y-3">
-            {filtered.map((a) => {
-              const T = TRIGGERS[a.trigger];
-              const Icon = T.icon;
-              return (
-                <div
-                  key={a.id}
-                  className="rounded-2xl border border-border/60 bg-card overflow-hidden"
-                >
-                  <div className={`h-1 bg-gradient-to-r ${T.color}`} />
-                  <div className="p-5">
-                    <div className="flex items-start justify-between gap-4 flex-wrap">
-                      <div className="flex items-start gap-3 min-w-0">
-                        <div
-                          className={`w-11 h-11 rounded-xl bg-gradient-to-br ${T.color} flex items-center justify-center shadow-[0_0_25px_-8px_rgba(255,255,255,0.4)] flex-shrink-0`}
-                        >
-                          <Icon className="w-5 h-5 text-white" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="font-display text-lg font-bold truncate">{a.name}</h3>
-                            <ChannelBadge c={a.channel} />
+              {/* Automation list */}
+              <div className="space-y-3">
+                {filtered.map((a) => {
+                  const T = TRIGGERS[a.trigger as Trigger];
+                  const Icon = T.icon;
+                  const lastRun = lastRunById.get(a.id);
+                  return (
+                    <div
+                      key={a.id}
+                      className="rounded-2xl border border-border/60 bg-card overflow-hidden"
+                    >
+                      <div className={`h-1 bg-gradient-to-r ${T.color}`} />
+                      <div className="p-5">
+                        <div className="flex items-start justify-between gap-4 flex-wrap">
+                          <div className="flex items-start gap-3 min-w-0">
+                            <div
+                              className={`w-11 h-11 rounded-xl bg-gradient-to-br ${T.color} flex items-center justify-center shadow-[0_0_25px_-8px_rgba(255,255,255,0.4)] flex-shrink-0`}
+                            >
+                              <Icon className="w-5 h-5 text-white" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <h3 className="font-display text-lg font-bold truncate">{a.name}</h3>
+                                <ChannelBadge c={a.channel as Channel} />
+                              </div>
+                              <p className="text-xs text-muted-foreground mt-0.5">
+                                {T.label} · {a.segment} · <span className="opacity-70">{a.delay}</span>
+                              </p>
+                            </div>
                           </div>
-                          <p className="text-xs text-muted-foreground mt-0.5">
-                            {T.label} · {a.segment} · <span className="opacity-70">{a.delay}</span>
-                          </p>
+
+                          <div className="flex items-center gap-3">
+                            <div className="text-right">
+                              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                                Status
+                              </div>
+                              <div
+                                className={`text-xs font-bold ${a.enabled ? "text-emerald-400" : "text-muted-foreground"}`}
+                              >
+                                {a.enabled ? "Ativa" : "Pausada"}
+                              </div>
+                            </div>
+                            <Switch checked={a.enabled} onCheckedChange={() => void toggle(a)} />
+                          </div>
+                        </div>
+
+                        <div className="mt-4 rounded-lg border border-dashed border-border/60 px-3 py-2 text-xs text-muted-foreground">
+                          {a.channel === "whatsapp"
+                            ? "Canal WhatsApp sem provedor configurado: esta automação não dispara por enquanto. Troque o canal para Email para enviar de verdade."
+                            : lastRun
+                              ? `Última execução: ${new Date(lastRun.createdAt).toLocaleString("pt-BR")} — ${lastRun.sentCount} de ${lastRun.recipientsCount} enviado(s)${lastRun.skippedWhatsapp ? ` · ${lastRun.skippedWhatsapp} WhatsApp ignorado(s)` : ""}${lastRun.errorMessage ? ` · erro: ${lastRun.errorMessage}` : ""}.`
+                              : "Nunca executada. Use “Executar agora” para disparar para o segmento, ou “Testar envio” para receber um e-mail de teste."}
+                        </div>
+
+                        <div className="mt-4 flex items-center justify-between gap-2 flex-wrap">
+                          <div className="text-xs text-muted-foreground line-clamp-1 flex-1 min-w-0">
+                            <span className="font-medium text-foreground/80">Assunto:</span> {a.subject}
+                          </div>
+                          <div className="flex gap-2">
+                            <Button size="sm" variant="outline" onClick={() => void testSend(a)} disabled={testingId === a.id}>
+                              {testingId === a.id ? <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" /> : <FlaskConical className="w-3.5 h-3.5 mr-1" />}
+                              Testar envio
+                            </Button>
+                            <Button size="sm" variant="outline" onClick={() => void runNow(a)} disabled={runningId === a.id || !a.enabled}>
+                              {runningId === a.id ? <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" /> : <Play className="w-3.5 h-3.5 mr-1" />}
+                              Executar agora
+                            </Button>
+                            <Button size="sm" variant="outline" onClick={() => setEditing(a)}>
+                              <Pencil className="w-3.5 h-3.5 mr-1" /> Editar
+                            </Button>
+                          </div>
                         </div>
                       </div>
-
-                      <div className="flex items-center gap-3">
-                        <div className="text-right">
-                          <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                            Status
-                          </div>
-                          <div
-                            className={`text-xs font-bold ${a.enabled ? "text-emerald-400" : "text-muted-foreground"}`}
-                          >
-                            {a.enabled ? "Ativa" : "Pausada"}
-                          </div>
-                        </div>
-                        <Switch checked={a.enabled} onCheckedChange={() => toggle(a.id)} />
-                      </div>
                     </div>
-
-                    <div className="mt-4 rounded-lg border border-dashed border-border/60 px-3 py-2 text-xs text-muted-foreground">
-                      Envios ainda não são disparados automaticamente - esta automação fica
-                      configurada e pronta para quando o motor de disparo entrar no ar.
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between gap-2 flex-wrap">
-                      <div className="text-xs text-muted-foreground line-clamp-1 flex-1 min-w-0">
-                        <span className="font-medium text-foreground/80">Assunto:</span> {a.subject}
-                      </div>
-                      <Button size="sm" variant="outline" onClick={() => setEditing(a)}>
-                        <Pencil className="w-3.5 h-3.5 mr-1" /> Editar
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </section>
 
         {/* SIDEBAR */}
@@ -361,27 +378,48 @@ function AutomacoesPage() {
               <h3 className="font-display text-lg font-bold">Segmentos de alunos</h3>
             </div>
             <ul className="space-y-2">
-              {SEGMENTS.map((s) => (
+              {AUTOMATION_SEGMENTS.map((s) => (
                 <li
                   key={s}
                   className="flex items-center justify-between rounded-lg border border-border/50 p-2.5 text-sm"
                 >
                   <span className="truncate">{s}</span>
-                  <span className="text-[10px] text-muted-foreground">definir critério</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    {SEGMENT_WITHOUT_CRITERIA.has(s) ? "sem critério" : "no servidor"}
+                  </span>
                 </li>
               ))}
             </ul>
             <p className="text-xs text-muted-foreground mt-3">
-              Quantidade de alunos por segmento aparece aqui quando o critério de cada segmento
-              estiver configurado no backend.
+              Segmentos resolvidos no servidor a cada execução. “Sprint ENEM 30 dias” e
+              “Aniversariantes da semana” ainda não têm critério no banco.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-dashed border-border/60 bg-card/50 p-5 text-center">
-            <BarChart3 className="w-6 h-6 mx-auto text-muted-foreground/50" />
-            <h3 className="font-display text-sm font-semibold mt-2">Performance por canal</h3>
-            <p className="text-xs text-muted-foreground mt-1">
-              Disponível assim que os disparos reais começarem a rodar.
+          <div className="rounded-2xl border border-border/60 bg-card p-5">
+            <div className="flex items-center gap-2 mb-3">
+              <BarChart3 className="w-5 h-5 text-muted-foreground" />
+              <h3 className="font-display text-lg font-bold">Últimas execuções</h3>
+            </div>
+            {runs.length === 0 ? (
+              <p className="text-xs text-muted-foreground">Nenhuma execução registrada ainda.</p>
+            ) : (
+              <ul className="space-y-2 text-xs">
+                {runs.slice(0, 8).map((r) => (
+                  <li key={r.id} className="flex items-center justify-between gap-2 rounded-lg border border-border/50 px-2.5 py-2">
+                    <span className="truncate">{r.automationId} · {r.sentCount}/{r.recipientsCount} enviados</span>
+                    <span className="shrink-0 text-muted-foreground">
+                      {new Date(r.createdAt).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="text-xs text-muted-foreground mt-3">
+              Para disparo automático agendado, configure um cron externo para{" "}
+              <code className="text-[11px]">POST /api/public/cron/automations</code> com o
+              segredo da chave <code className="text-[11px]">automations</code> em{" "}
+              <code className="text-[11px]">cron_config</code>.
             </p>
           </div>
 
@@ -391,8 +429,11 @@ function AutomacoesPage() {
               <h3 className="font-display text-lg font-bold">IA de personalização</h3>
             </div>
             <p className="text-sm text-muted-foreground">
-              Variáveis automáticas:{" "}
-              <code className="text-xs">{`{{nome}} {{streak}} {{cards}} {{meta_semanal}} {{questoes_pendentes}} {{dias}} {{horas}}`}</code>
+              Variáveis com dados reais:{" "}
+              <code className="text-xs">{`{{nome}} {{streak}} {{dias}} {{horas}}`}</code>
+              {". "}
+              <code className="text-xs">{`{{cards}} {{questoes_pendentes}} {{meta_semanal}}`}</code>{" "}
+              usam texto neutro (sem dado real no banco).
             </p>
             <Button
               asChild
@@ -415,7 +456,7 @@ function AutomacoesPage() {
             className="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-border/60 bg-card shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <EditorPanel item={editing} onSave={save} onClose={() => setEditing(null)} />
+            <EditorPanel item={editing} onSave={(a) => void save(a)} onClose={() => setEditing(null)} />
           </div>
         </div>
       )}
@@ -433,7 +474,7 @@ function EditorPanel({
   onClose: () => void;
 }) {
   const [draft, setDraft] = useState<Automation>(item);
-  const T = TRIGGERS[draft.trigger];
+  const T = TRIGGERS[draft.trigger as Trigger];
   return (
     <div>
       <div className={`h-1.5 bg-gradient-to-r ${T.color}`} />
@@ -498,6 +539,12 @@ function EditorPanel({
                   </button>
                 ))}
               </div>
+              {draft.channel !== "email" && (
+                <p className="text-xs text-amber-600 mt-2">
+                  WhatsApp não tem provedor configurado: envios por WhatsApp serão contados como
+                  ignorados até um provedor ser conectado.
+                </p>
+              )}
             </Field>
             <Field label="Segmento">
               <select
@@ -505,7 +552,7 @@ function EditorPanel({
                 value={draft.segment}
                 onChange={(e) => setDraft({ ...draft, segment: e.target.value })}
               >
-                {SEGMENTS.map((s) => (
+                {AUTOMATION_SEGMENTS.map((s) => (
                   <option key={s}>{s}</option>
                 ))}
               </select>
@@ -521,7 +568,7 @@ function EditorPanel({
           <TabsContent value="preview" className="mt-4">
             <div className="rounded-xl border border-border/60 overflow-hidden">
               <div className="bg-muted/40 px-4 py-2 text-xs flex items-center gap-2 border-b border-border/60">
-                <ChannelBadge c={draft.channel} />
+                <ChannelBadge c={draft.channel as Channel} />
                 <span className="text-muted-foreground truncate">para Maria Silva</span>
               </div>
               <div className="p-4 bg-background">

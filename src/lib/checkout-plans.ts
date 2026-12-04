@@ -1,5 +1,16 @@
-// Mapa centralizado de planos -> priceId do Stripe.
-// Mantenha em sincronia com os produtos criados via create_product.
+// Catálogo de planos exibido no site.
+// ─── DE ONDE VEM CADA VALOR ──────────────────────────────────────────────
+// Os planos são vendidos 100% pela Cakto (checkout hospedado). O VALOR
+// COBRADO é o configurado em cada link de checkout no painel da Cakto
+// (envs CAKTO_CHECKOUT_URL_* em src/lib/cakto-checkout.functions.ts).
+// Os valores abaixo são APENAS exibição: precisam ser iguais aos do painel
+// Cakto. Se o preço mudar na Cakto, mude aqui também — e vice-versa.
+// Não existe API da Cakto consultada em tempo real para buscar o preço;
+// por isso o checkout mostra o aviso "valor confirmado na página da Cakto".
+// Valores conferidos em 2026-12-04 contra o painel Cakto:
+//   Premium mensal R$ 39,90 · Premium anual R$ 297,00
+//   Elite mensal R$ 59,90 · Elite anual R$ 497,00
+// ─────────────────────────────────────────────────────────────────────────
 export const CHECKOUT_PLANS = {
   premium_monthly: "premium_monthly",
   premium_annual: "premium_annual",
@@ -9,16 +20,15 @@ export const CHECKOUT_PLANS = {
   elite_annual_card: "elite_annual",
 } as const;
 
+/** Origem do valor cobrado — sempre o painel Cakto, nunca o Stripe. */
+export const PRICE_SOURCE = "Cakto (painel do produto — link de checkout)" as const;
+
 export type CheckoutPlanKey = keyof typeof CHECKOUT_PLANS;
 
 export const DEFAULT_PLAN: CheckoutPlanKey = "premium_annual";
 
 export function isCheckoutPlanKey(value: unknown): value is CheckoutPlanKey {
   return typeof value === "string" && value in CHECKOUT_PLANS;
-}
-
-export function resolvePriceId(plan: CheckoutPlanKey | undefined): string {
-  return CHECKOUT_PLANS[plan ?? DEFAULT_PLAN];
 }
 
 export type PlanTier = "premium" | "elite";
@@ -31,8 +41,10 @@ export type PlanDisplay = {
   name: string;
   tagline: string;
   monthlyEquivalent: number; // R$/mês para exibição
-  total: number; // valor total cobrado agora
+  total: number; // valor total exibido — deve ser igual ao do link Cakto (ver cabeçalho)
   fullPrice?: number; // valor "de" para exibir economia (apenas anual)
+  /** De onde vem o valor cobrado (exibição ≠ cobrança: a cobrança é na Cakto). */
+  priceSource: typeof PRICE_SOURCE;
   benefits: string[];
 };
 
@@ -45,6 +57,7 @@ export const PLAN_CATALOG: Record<CheckoutPlanKey, PlanDisplay> = {
     tagline: "O plano mais escolhido por quem busca aprovação.",
     monthlyEquivalent: 39.9,
     total: 39.9,
+    priceSource: PRICE_SOURCE,
     benefits: [
       "Todos os cursos liberados",
       "Todas as disciplinas do ENEM",
@@ -64,6 +77,7 @@ export const PLAN_CATALOG: Record<CheckoutPlanKey, PlanDisplay> = {
     tagline: "12 meses de acesso completo com a melhor economia.",
     monthlyEquivalent: 24.75,
     total: 297,
+    priceSource: PRICE_SOURCE,
     fullPrice: 478.8,
     benefits: [
       "Todos os cursos liberados",
@@ -84,6 +98,7 @@ export const PLAN_CATALOG: Record<CheckoutPlanKey, PlanDisplay> = {
     tagline: "A melhor experiência para acelerar sua aprovação.",
     monthlyEquivalent: 59.9,
     total: 59.9,
+    priceSource: PRICE_SOURCE,
     benefits: [
       "Tudo do Premium",
       "Correção prioritária",
@@ -103,6 +118,7 @@ export const PLAN_CATALOG: Record<CheckoutPlanKey, PlanDisplay> = {
     tagline: "Experiência completa por 12 meses com economia máxima.",
     monthlyEquivalent: 41.42,
     total: 497,
+    priceSource: PRICE_SOURCE,
     fullPrice: 718.8,
     benefits: [
       "Tudo do Premium",
@@ -123,6 +139,7 @@ export const PLAN_CATALOG: Record<CheckoutPlanKey, PlanDisplay> = {
     tagline: "Experiência completa por 12 meses com economia máxima.",
     monthlyEquivalent: 41.42,
     total: 497,
+    priceSource: PRICE_SOURCE,
     fullPrice: 718.8,
     benefits: [
       "Tudo do Premium",

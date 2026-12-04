@@ -1,3 +1,8 @@
+// Pagamentos Stripe restantes: portal de gerenciamento para assinantes
+// legados do Stripe + status de sessão. O checkout de PLANOS via Stripe foi
+// removido em 2026-12-04 (planos são 100% Cakto); o checkout de CURSOS
+// avulsos continua em src/lib/course-checkout.functions.ts e o webhook em
+// src/routes/api/public/payments/webhook.ts.
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { type StripeEnv, createStripeClient } from "@/lib/stripe.server";
@@ -56,124 +61,6 @@ function assertSameOriginReturnUrl(url: string) {
     throw new Error("Invalid returnUrl: cross-origin not allowed");
   }
 }
-
-async function resolveOrCreateCustomer(
-  stripe: ReturnType<typeof createStripeClient>,
-  options: { email?: string; userId: string },
-): Promise<string> {
-  const found = await stripe.customers.search({
-    query: `metadata['userId']:'${options.userId}'`,
-    limit: 1,
-  });
-  if (found.data.length) return found.data[0].id;
-
-  if (options.email) {
-    const existing = await stripe.customers.list({ email: options.email, limit: 1 });
-    if (existing.data.length) {
-      const customer = existing.data[0];
-      if (customer.metadata?.userId !== options.userId) {
-        await stripe.customers.update(customer.id, {
-          metadata: { ...customer.metadata, userId: options.userId },
-        });
-      }
-      return customer.id;
-    }
-  }
-  const created = await stripe.customers.create({
-    ...(options.email && { email: options.email }),
-    metadata: { userId: options.userId },
-  });
-  return created.id;
-}
-
-export const createCheckoutSession = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((data: {
-    priceId: string;
-    quantity?: number;
-    returnUrl: string;
-    environment: StripeEnv;
-  }) => {
-    if (!/^[a-zA-Z0-9_-]+$/.test(data.priceId)) throw new Error("Invalid priceId");
-    if (data.environment !== "sandbox" && data.environment !== "live") {
-      throw new Error("Invalid environment");
-    }
-    // O ambiente é escolhido pelo cliente: em produção, sandbox (cartão de
-    // teste do Stripe) concedia assinatura real, porque o webhook e
-    // `has_active_subscription` não distinguiam o ambiente. Só DEV/preview
-    // pode usar sandbox.
-    if (data.environment === "sandbox" && process.env.NODE_ENV === "production") {
-      throw new Error("Sandbox indisponível em produção.");
-    }
-    if (typeof data.returnUrl !== "string" || data.returnUrl.length > 2048) {
-      throw new Error("Invalid returnUrl");
-    }
-    assertSameOriginReturnUrl(data.returnUrl);
-    if (data.quantity !== undefined && data.quantity !== 1) {
-      throw new Error("Invalid quantity");
-    }
-    return data;
-  })
-  .handler(async ({ data, context }) => {
-    const stripe = createStripeClient(data.environment);
-
-    // Identity is enforced from the verified JWT claims, not from client input.
-    const userId = context.userId;
-    const customerEmail =
-      typeof context.claims.email === "string" ? context.claims.email : undefined;
-
-    const prices = await stripe.prices.list({ lookup_keys: [data.priceId] });
-    if (!prices.data.length) throw new Error("Price not found");
-    const stripePrice = prices.data[0];
-    const isRecurring = stripePrice.type === "recurring";
-
-    const customerId = await resolveOrCreateCustomer(stripe, {
-      email: customerEmail,
-      userId,
-    });
-
-    const session = await stripe.checkout.sessions.create({
-      line_items: [{ price: stripePrice.id, quantity: 1 }],
-      mode: isRecurring ? "subscription" : "payment",
-      ui_mode: "embedded_page" as any,
-      return_url: data.returnUrl,
-      customer: customerId,
-      metadata: { userId },
-      ...(isRecurring && { subscription_data: { metadata: { userId } } }),
-    } as any);
-
-    return (session as any).client_secret as string;
-  });
-
-export type CheckoutSessionStatus = {
-  status: "complete" | "open" | "expired" | "unknown";
-  paymentStatus: "paid" | "unpaid" | "no_payment_required" | "unknown";
-  mode: "payment" | "subscription" | "setup" | "unknown";
-  belongsToUser: boolean;
-};
-
-export const getCheckoutSessionStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((data: { sessionId: string; environment: StripeEnv }) => {
-    if (typeof data.sessionId !== "string" || !/^cs_(test|live)_[a-zA-Z0-9]+$/.test(data.sessionId)) {
-      throw new Error("Invalid sessionId");
-    }
-    if (data.environment !== "sandbox" && data.environment !== "live") {
-      throw new Error("Invalid environment");
-    }
-    return data;
-  })
-  .handler(async ({ data, context }): Promise<CheckoutSessionStatus> => {
-    const stripe = createStripeClient(data.environment);
-    const session = await stripe.checkout.sessions.retrieve(data.sessionId);
-    const metaUserId = (session.metadata as Record<string, string> | null)?.userId;
-    return {
-      status: (session.status as CheckoutSessionStatus["status"]) ?? "unknown",
-      paymentStatus: (session.payment_status as CheckoutSessionStatus["paymentStatus"]) ?? "unknown",
-      mode: (session.mode as CheckoutSessionStatus["mode"]) ?? "unknown",
-      belongsToUser: !metaUserId || metaUserId === context.userId,
-    };
-  });
 
 export const createPortalSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

@@ -15,7 +15,28 @@ export const listMyCourses = createServerFn({ method: "POST" })
     const { data: courses } = await supabaseAdmin
       .from("courses").select("id, slug, title, subtitle, cover_url, total_lessons")
       .in("id", ids);
-    return { courses: courses ?? [] };
+    const list = courses ?? [];
+    // Progresso por curso (para a barra de conclusão e "retomar").
+    const { data: progressRows } = await supabaseAdmin
+      .from("course_lesson_progress")
+      .select("course_id, lesson_id")
+      .eq("user_id", context.userId)
+      .eq("completed", true)
+      .in("course_id", list.map((c) => c.id));
+    const doneByCourse = new Map<string, number>();
+    for (const p of progressRows ?? []) {
+      doneByCourse.set(p.course_id as string, (doneByCourse.get(p.course_id as string) ?? 0) + 1);
+    }
+    return {
+      courses: list.map((c) => ({
+        ...c,
+        completedLessons: doneByCourse.get(c.id as string) ?? 0,
+        progressPercent:
+          (c.total_lessons as number) > 0
+            ? Math.min(100, Math.round(((doneByCourse.get(c.id as string) ?? 0) / (c.total_lessons as number)) * 100))
+            : 0,
+      })),
+    };
   });
 
 export const getCoursePlayer = createServerFn({ method: "POST" })
@@ -35,10 +56,23 @@ export const getCoursePlayer = createServerFn({ method: "POST" })
       allowed = !!sale;
     }
     if (!allowed) return { error: "Você ainda não comprou este curso." as const };
-    const { data: lessons } = await supabaseAdmin
-      .from("course_lessons")
-      .select("id, title, description, video_url, duration_seconds, order_index")
-      .eq("course_id", course.id).eq("is_published", true)
-      .order("order_index", { ascending: true });
-    return { course: { id: course.id, slug: course.slug, title: course.title }, lessons: lessons ?? [] };
+    const [{ data: lessons }, { data: materials }] = await Promise.all([
+      supabaseAdmin
+        .from("course_lessons")
+        .select("id, title, description, video_url, duration_seconds, order_index")
+        .eq("course_id", course.id).eq("is_published", true)
+        .order("order_index", { ascending: true }),
+      // Materiais do curso (PDFs, exercícios, slides, links): antes existiam
+      // no banco mas nunca chegavam ao comprador dentro do player.
+      supabaseAdmin
+        .from("course_materials")
+        .select("id, title, description, kind, file_url, external_url, file_size_bytes, mime_type, order_index, lesson_id")
+        .eq("course_id", course.id).eq("is_published", true)
+        .order("order_index", { ascending: true }),
+    ]);
+    return {
+      course: { id: course.id, slug: course.slug, title: course.title },
+      lessons: lessons ?? [],
+      materials: materials ?? [],
+    };
   });

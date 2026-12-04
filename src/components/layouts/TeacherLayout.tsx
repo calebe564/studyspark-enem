@@ -3,19 +3,21 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   GraduationCap, Users, Radio, Sparkles, LogOut, ChevronRight, BookOpen,
-  Menu, X, Search, Bell, Command, LayoutDashboard, ClipboardList, FileText,
+  Menu, X, Search, Command, LayoutDashboard, ClipboardList, FileText,
   PenSquare, BarChart3, MessagesSquare, Video, Calendar, FolderOpen, Bot, Settings,
 } from "lucide-react";
 import { PROVAZIcon } from "@/components/Logo";
 import { useRoles } from "@/hooks/useRoles";
 import { supabase } from "@/integrations/supabase/client";
+import { NotificationBell } from "@/components/NotificationBell";
+import { TeacherSearchPalette } from "@/components/teacher/TeacherSearchPalette";
 
 /**
  * TeacherLayout - shell EXCLUSIVO da área do professor (PROVAZ).
  *
  * Fase 1 premium:
  *  - Sidebar fixa com grupos (Painel · Ensino · Avaliação · Crescimento · Ferramentas).
- *  - Topbar com busca global (⌘K stub), notificações, avatar.
+ *  - Topbar com busca global (⌘K, real) e notificações reais.
  *  - Drawer mobile (md-).
  *  - Identidade emerald/cyan preservada, isolada de admin/aluno.
  */
@@ -91,6 +93,7 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const activeItem =
     ALL_ITEMS.find((n) => (n.exact ? path === n.to : n.to !== "/dashboard-professor" && path.startsWith(n.to))) ??
@@ -225,28 +228,22 @@ export function TeacherLayout({ children }: { children: ReactNode }) {
 
           <div className="flex-1" />
 
-          <div
-            className="console-pill hidden md:flex border-dashed cursor-not-allowed select-none"
-            title="Busca global - em breve"
-            aria-disabled="true"
+          <button
+            onClick={() => setSearchOpen(true)}
+            className="console-pill hidden md:flex"
+            title="Busca global (cursos, aulas e alunos)"
+            aria-label="Buscar cursos, aulas e alunos"
           >
             <Search className="w-3.5 h-3.5" />
             <span>Buscar…</span>
             <span className="ml-3 inline-flex items-center px-1.5 py-0.5 rounded bg-[var(--con-surface-2)] border border-[var(--con-line)] text-[9px] font-bold uppercase tracking-wider">
-              Em breve
+              <Command className="w-2.5 h-2.5" />K
             </span>
-            <span className="sr-only">
-              <Command className="w-2.5 h-2.5" />
-            </span>
-          </div>
+          </button>
 
-          <div
-            className="relative console-icon-btn cursor-not-allowed select-none"
-            title="Notificações - em breve"
-            aria-disabled="true"
-          >
-            <Bell className="w-4 h-4" />
-          </div>
+          <NotificationBell />
+
+          <TeacherSearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
         </header>
 
         <main className="flex-1 overflow-y-auto">{children}</main>

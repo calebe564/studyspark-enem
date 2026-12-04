@@ -36,6 +36,7 @@ import {
   LineChart,
 } from "recharts";
 import { getAdminOverview } from "@/lib/admin-stats.functions";
+import { getSystemHealth, type HealthStatus } from "@/lib/system-health.functions";
 import {
   SaPageHeader,
   SaKpi,
@@ -123,6 +124,12 @@ function SuperAdminOverview() {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["super-admin", "overview"],
     queryFn: () => fetchOverview({ data: { rangeDays: 30 } }),
+  });
+  const fetchHealth = useServerFn(getSystemHealth);
+  const healthQ = useQuery({
+    queryKey: ["super-admin", "system-health"],
+    queryFn: () => fetchHealth(),
+    refetchInterval: 60_000,
   });
 
   const [range, setRange] = useState("30d");
@@ -506,14 +513,40 @@ function SuperAdminOverview() {
             <div className="space-y-4">
               <SaCard
                 title="Saúde do sistema"
-                description="Monitoramento de serviços críticos"
+                description="Monitoramento de serviços críticos — atualizado a cada minuto"
                 padded={false}
                 delay={0.4}
               >
-                <div className="px-5 py-4 text-[12px] text-[var(--sa-text-soft)]">
-                  Monitoramento automático de serviços (pagamentos, banco de dados, autenticação,
-                  storage) ainda não está integrado. Em breve.
-                </div>
+                {healthQ.isLoading ? (
+                  <div className="px-5 py-4 text-[12px] text-[var(--sa-text-soft)] flex items-center gap-2">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" /> Verificando serviços…
+                  </div>
+                ) : healthQ.isError || !healthQ.data ? (
+                  <div className="px-5 py-4 text-[12px] text-[var(--sa-text-soft)]">
+                    Não foi possível verificar a saúde do sistema agora.
+                  </div>
+                ) : (
+                  <ul className="divide-y divide-[rgba(148,163,220,0.08)]">
+                    {healthQ.data.checks.map((c) => (
+                      <li key={c.service} className="flex items-start gap-2.5 px-5 py-3">
+                        <span
+                          className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+                            c.status === "ok"
+                              ? "bg-emerald-400"
+                              : c.status === "warn"
+                                ? "bg-amber-400"
+                                : "bg-rose-500"
+                          }`}
+                          aria-label={c.status}
+                        />
+                        <div className="min-w-0">
+                          <p className="text-[13px] font-semibold text-[var(--sa-text)]">{c.service}</p>
+                          <p className="text-[12px] text-[var(--sa-text-soft)]">{c.detail}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </SaCard>
 
               <SaCard title="Crescimento de novos usuários" description="Sinal diário" delay={0.45}>

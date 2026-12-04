@@ -1,14 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import {
   Crown, Sparkles, Calendar, CalendarCheck, CalendarX, CreditCard,
-  ShieldCheck, Loader2, RefreshCw, AlertTriangle, CheckCircle2, Clock,
+  ShieldCheck, Loader2, RefreshCw, AlertTriangle, CheckCircle2, Clock, Link2,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import { useSubscription, type SubscriptionStatus } from "@/hooks/useSubscription";
 import { SubscriptionCard } from "@/components/SubscriptionCard";
+import { claimCaktoPayment } from "@/lib/cakto-reconcile.functions";
 
 export const Route = createFileRoute("/assinatura")({
   head: () => ({
@@ -203,7 +207,69 @@ function AssinaturaPage() {
             </Button>
           </Card>
         )}
+
+        {!isPremium && !loading && <ClaimCaktoPaymentCard onClaimed={() => refresh()} />}
       </main>
     </div>
+  );
+}
+
+function ClaimCaktoPaymentCard({ onClaimed }: { onClaimed: () => void }) {
+  const claim = useServerFn(claimCaktoPayment);
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const submit = async () => {
+    if (!email.trim()) return;
+    setBusy(true);
+    setMessage(null);
+    try {
+      const r = await claim({ data: { paymentEmail: email.trim().toLowerCase() } });
+      if (r.ok) {
+        setMessage({
+          ok: true,
+          text: `Pagamento vinculado! Plano ${r.planLabel} ativo até ${formatDate(r.periodEnd)}.`,
+        });
+        onClaimed();
+      } else {
+        setMessage({ ok: false, text: r.message });
+      }
+    } catch {
+      setMessage({ ok: false, text: "Não foi possível verificar o pagamento. Tente novamente." });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card className="p-6">
+      <h2 className="font-display font-bold text-lg">Pagou com outro e-mail?</h2>
+      <p className="text-sm text-muted-foreground mt-1">
+        Se você assinou com um e-mail diferente do da sua conta, informe aqui o e-mail usado no
+        pagamento para vincular a assinatura a esta conta.
+      </p>
+      <div className="mt-4 flex flex-col sm:flex-row gap-2">
+        <Input
+          type="email"
+          placeholder="e-mail usado no pagamento"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") void submit();
+          }}
+          disabled={busy}
+        />
+        <Button onClick={() => void submit()} disabled={busy || !email.trim()} className="gap-2">
+          {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Link2 className="w-4 h-4" />}
+          Vincular pagamento
+        </Button>
+      </div>
+      {message && (
+        <p className={`mt-3 text-sm ${message.ok ? "text-emerald-600" : "text-destructive"}`}>
+          {message.text}
+        </p>
+      )}
+    </Card>
   );
 }

@@ -358,7 +358,7 @@ function FinanceiroPage() {
           {/* Footnote */}
           <div className="text-[11px] text-[var(--sa-text-faint)] flex items-center gap-2">
             <BadgePercent className="w-3 h-3" />
-            Reembolsos estimados a partir de cancelamentos nos últimos 30 dias quando integração de pagamentos não fornece dados detalhados.
+            {report.kpis.refundsNote}
           </div>
         </>
       )}

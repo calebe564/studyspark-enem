@@ -133,6 +133,92 @@ export type Database = {
         }
         Relationships: []
       }
+      automation_runs: {
+        Row: {
+          automation_id: string
+          created_at: string
+          error_message: string | null
+          id: string
+          recipients_count: number
+          run_by: string | null
+          sent_count: number
+          skipped_whatsapp: number
+          status: string
+        }
+        Insert: {
+          automation_id: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          recipients_count?: number
+          run_by?: string | null
+          sent_count?: number
+          skipped_whatsapp?: number
+          status?: string
+        }
+        Update: {
+          automation_id?: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          recipients_count?: number
+          run_by?: string | null
+          sent_count?: number
+          skipped_whatsapp?: number
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "automation_runs_automation_id_fkey"
+            columns: ["automation_id"]
+            isOneToOne: false
+            referencedRelation: "automations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      automations: {
+        Row: {
+          body: string
+          channel: string
+          created_at: string
+          delay: string
+          enabled: boolean
+          id: string
+          name: string
+          segment: string
+          subject: string
+          trigger: string
+          updated_at: string
+        }
+        Insert: {
+          body?: string
+          channel?: string
+          created_at?: string
+          delay?: string
+          enabled?: boolean
+          id: string
+          name: string
+          segment?: string
+          subject?: string
+          trigger: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          channel?: string
+          created_at?: string
+          delay?: string
+          enabled?: boolean
+          id?: string
+          name?: string
+          segment?: string
+          subject?: string
+          trigger?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       avatar_favorites: {
         Row: {
           avatar_id: string
@@ -147,6 +233,33 @@ export type Database = {
         Update: {
           avatar_id?: string
           created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      cakto_callbacks: {
+        Row: {
+          created_at: string
+          plan: string
+          token: string
+          used_at: string | null
+          used_event_key: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          plan: string
+          token: string
+          used_at?: string | null
+          used_event_key?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          plan?: string
+          token?: string
+          used_at?: string | null
+          used_event_key?: string | null
           user_id?: string
         }
         Relationships: []
@@ -725,6 +838,86 @@ export type Database = {
             columns: ["module_id"]
             isOneToOne: false
             referencedRelation: "course_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_certificates: {
+        Row: {
+          certificate_code: string
+          course_id: string
+          id: string
+          issued_at: string
+          user_id: string
+        }
+        Insert: {
+          certificate_code: string
+          course_id: string
+          id?: string
+          issued_at?: string
+          user_id: string
+        }
+        Update: {
+          certificate_code?: string
+          course_id?: string
+          id?: string
+          issued_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_certificates_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_lesson_progress: {
+        Row: {
+          completed: boolean
+          completed_at: string | null
+          course_id: string
+          created_at: string
+          id: string
+          lesson_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean
+          completed_at?: string | null
+          course_id: string
+          created_at?: string
+          id?: string
+          lesson_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean
+          completed_at?: string | null
+          course_id?: string
+          created_at?: string
+          id?: string
+          lesson_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_lesson_progress_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_lesson_progress_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "course_lessons"
             referencedColumns: ["id"]
           },
         ]

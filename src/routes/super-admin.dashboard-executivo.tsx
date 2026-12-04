@@ -122,7 +122,7 @@ function ExecutiveDashboardPage() {
             <Kpi label="Cursos" value={fmtNum(data.catalog.courses)} icon={<BookOpen className="w-3.5 h-3.5" />} />
             <Kpi label="Aulas" value={fmtNum(data.catalog.lessons)} icon={<PlayCircle className="w-3.5 h-3.5" />} />
             <Kpi label="Simulados" value={fmtNum(data.catalog.simulados)} icon={<FileText className="w-3.5 h-3.5" />} />
-            <Kpi label="Redações" value={fmtNum(data.catalog.redacoes)} hint="módulo em breve" icon={<PenTool className="w-3.5 h-3.5" />} />
+            <Kpi label="Redações" value={fmtNum(data.catalog.redacoes)} icon={<PenTool className="w-3.5 h-3.5" />} />
           </div>
 
           {/* === GRÁFICOS principais === */}

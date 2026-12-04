@@ -1,12 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
+import { toast } from "sonner";
 import {
   CreditCard, Search, RefreshCw, Loader2, AlertTriangle, ChevronLeft, ChevronRight,
-  CalendarClock, CheckCircle2, Clock, XCircle, AlertCircle,
+  CalendarClock, CheckCircle2, Clock, XCircle, AlertCircle, Link2,
 } from "lucide-react";
 import { listSubscriptions, type SubscriptionRow } from "@/lib/subscriptions-admin.functions";
+import {
+  listUnmatchedCaktoPayments,
+  reprocessCaktoEvent,
+  type UnmatchedCaktoPayment,
+} from "@/lib/cakto-reconcile.functions";
 import { SaPageHeader, SaCard } from "@/components/super-admin/SuperAdminSection";
 
 export const Route = createFileRoute("/super-admin/assinaturas")({
@@ -240,8 +246,91 @@ function AssinaturasPage() {
             </div>
           )}
         </SaCard>
+
+        <UnmatchedPaymentsCard />
       </div>
     </div>
+  );
+}
+
+function UnmatchedPaymentsCard() {
+  const queryClient = useQueryClient();
+  const fetchUnmatched = useServerFn(listUnmatchedCaktoPayments);
+  const reprocessFn = useServerFn(reprocessCaktoEvent);
+  const q = useQuery({
+    queryKey: ["admin", "cakto-unmatched"],
+    queryFn: () => fetchUnmatched(),
+  });
+  const payments = q.data?.payments ?? [];
+  const [accountEmail, setAccountEmail] = useState<Record<string, string>>({});
+  const [busyKey, setBusyKey] = useState<string | null>(null);
+
+  const reprocess = async (p: UnmatchedCaktoPayment) => {
+    const email = (accountEmail[p.eventKey] ?? "").trim().toLowerCase();
+    if (!email) {
+      toast.error("Informe o e-mail da conta do aluno.");
+      return;
+    }
+    setBusyKey(p.eventKey);
+    try {
+      const r = await reprocessFn({ data: { eventKey: p.eventKey, accountEmail: email } });
+      toast.success(`Assinatura ${r.planLabel} vinculada a ${r.accountEmail}.`);
+      void queryClient.invalidateQueries({ queryKey: ["admin", "cakto-unmatched"] });
+      void queryClient.invalidateQueries({ queryKey: ["admin", "subscriptions"] });
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Falha ao vincular pagamento.");
+    } finally {
+      setBusyKey(null);
+    }
+  };
+
+  return (
+    <SaCard
+      title="Pagamentos Cakto sem conta"
+      description="Compras aprovadas cujo e-mail não bateu com nenhuma conta. Vincule manualmente ao e-mail da conta do aluno — ou peça ao aluno para vincular em Minha assinatura."
+    >
+      {q.isLoading ? (
+        <div className="px-5 py-4 text-[12px] text-[var(--sa-text-soft)] flex items-center gap-2">
+          <Loader2 className="w-3.5 h-3.5 animate-spin" /> Carregando…
+        </div>
+      ) : payments.length === 0 ? (
+        <p className="px-5 py-4 text-[12px] text-[var(--sa-text-soft)]">
+          Nenhum pagamento pendente de vinculação.
+        </p>
+      ) : (
+        <ul className="divide-y divide-[rgba(148,163,220,0.08)]">
+          {payments.map((p) => (
+            <li key={p.eventKey} className="flex flex-wrap items-center gap-3 px-5 py-3">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400" />
+              <div className="min-w-0 flex-1">
+                <p className="text-[13px] font-semibold text-[var(--sa-text)]">
+                  {p.planLabel} · {p.email ?? "sem e-mail"}
+                </p>
+                <p className="text-[11px] text-[var(--sa-text-soft)]">
+                  {new Date(p.createdAt).toLocaleString("pt-BR")}
+                  {p.txId ? ` · transação ${p.txId}` : ""}
+                </p>
+              </div>
+              <input
+                type="email"
+                placeholder="e-mail da conta do aluno"
+                value={accountEmail[p.eventKey] ?? ""}
+                onChange={(e) => setAccountEmail((m) => ({ ...m, [p.eventKey]: e.target.value }))}
+                className="sa-input w-64"
+              />
+              <button
+                className="sa-btn sa-btn-primary"
+                onClick={() => void reprocess(p)}
+                disabled={busyKey === p.eventKey}
+              >
+                {busyKey === p.eventKey ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Link2 className="w-3.5 h-3.5" />}
+                Vincular
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </SaCard>
   );
 }
 

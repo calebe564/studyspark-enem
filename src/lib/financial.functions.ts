@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { ensureAdmin } from "./role-guard.server";
+import { extractAmountCents, resolvePlanSlug } from "./cakto-shared";
 
 const DEFAULT_PRICE_CENTS: Record<string, number> = {
   premium_monthly: 3990,
@@ -34,6 +35,8 @@ export type FinancialReport = {
     canceledSubs30d: number;
     refunds30d: number;
     refundedCents30d: number;
+    /** De onde vieram os números de reembolso (dados reais, não estimativa). */
+    refundsNote: string;
     churnRatePct: number;
   };
   series: {
@@ -171,9 +174,41 @@ export const getFinancialReport = createServerFn({ method: "POST" })
       }
     }
 
-    // Refunds: não temos tabela própria - usamos canceled como aproximação reembolsável.
-    const refunds30d = canceledRange30.length;
-    const refundedCents30d = canceledRange30.reduce((a, s) => a + priceCents(s.plan), 0);
+    // Reembolsos — DADOS REAIS, não estimativa a partir de cancelamentos:
+    // 1) eventos `refund`/`chargeback` da Cakto processados nos últimos 30d
+    //    (valor do payload quando informado, senão preço do plano);
+    // 2) vendas de cursos com status `refunded` (valor líquido da venda).
+    // Cancelamento sem reembolso (ex.: fim de ciclo) NÃO conta aqui.
+    const [caktoRefundsR, courseRefundsR] = await Promise.all([
+      supabaseAdmin
+        .from("cakto_webhook_events")
+        .select("event_type, payload, created_at")
+        .in("event_type", ["refund", "chargeback"])
+        .eq("status", "processed")
+        .gte("created_at", start30.toISOString()),
+      supabaseAdmin
+        .from("teacher_sales")
+        .select("net_cents, created_at")
+        .eq("status", "refunded")
+        .gte("created_at", start30.toISOString()),
+    ]);
+    const caktoRefunds = caktoRefundsR.data ?? [];
+    const courseRefunds = courseRefundsR.data ?? [];
+    const caktoRefundedCents = caktoRefunds.reduce((a, r) => {
+      const payload = (r.payload ?? {}) as Record<string, unknown>;
+      const data = (payload.data ?? payload) as Record<string, unknown>;
+      return a + (extractAmountCents(data) ?? priceCents(resolvePlanSlug(data)));
+    }, 0);
+    const courseRefundedCents = courseRefunds.reduce(
+      (a, r) => a + ((r.net_cents as number | null) ?? 0),
+      0,
+    );
+    const refunds30d = caktoRefunds.length + courseRefunds.length;
+    const refundedCents30d = caktoRefundedCents + courseRefundedCents;
+    const refundsNote =
+      `Reembolsos reais dos últimos 30 dias: ${caktoRefunds.length} via Cakto (refund/chargeback) + ` +
+      `${courseRefunds.length} curso(s) reembolsado(s) via Stripe. ` +
+      `Cancelamentos sem reembolso não entram nesta conta.`;
 
     return {
       generatedAt: new Date().toISOString(),
@@ -184,6 +219,7 @@ export const getFinancialReport = createServerFn({ method: "POST" })
         canceledSubs30d: canceledRange30.length,
         refunds30d,
         refundedCents30d,
+        refundsNote,
         churnRatePct: +(churnRate * 100).toFixed(2),
       },
       series: { revenueDaily, revenueMonthly, subscriptionsByStatus, revenueByPlan },

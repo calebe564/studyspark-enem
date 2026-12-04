@@ -55,7 +55,15 @@ function MeusCursos() {
                 <div className="p-4">
                   <h2 className="font-semibold group-hover:text-primary">{c.title}</h2>
                   {c.subtitle && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{c.subtitle}</p>}
-                  <p className="mt-2 text-xs text-muted-foreground">{c.total_lessons} aulas</p>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {c.completedLessons} de {c.total_lessons} aulas concluídas
+                  </p>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted" aria-label={`Progresso: ${c.progressPercent}%`}>
+                    <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${c.progressPercent}%` }} />
+                  </div>
+                  <p className="mt-1 text-xs font-medium text-primary">
+                    {c.progressPercent === 100 ? "Concluído — certificado disponível" : c.progressPercent > 0 ? `${c.progressPercent}% concluído · Continuar` : "Começar"}
+                  </p>
                 </div>
               </Link>
             ))}

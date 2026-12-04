@@ -5,8 +5,6 @@ import {
   Lock,
   Check,
   AlertCircle,
-  CreditCard,
-  QrCode,
   Crown,
   Zap,
   TrendingDown,
@@ -56,7 +54,6 @@ function CheckoutPage() {
   const navigate = useNavigate();
   const display = getPlanDisplay(plan);
 
-  const [method, setMethod] = useState<"card" | "pix">("card");
   const [redirecting, setRedirecting] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [user, setUser] = useState<{ id: string; email: string | null } | null>(null);
@@ -188,42 +185,17 @@ function CheckoutPage() {
               </div>
             </Card>
 
+            {/* A forma de pagamento (cartão/PIX) é escolhida na página da Cakto —
+                o seletor antigo era cosmético: a escolha não era enviada ao
+                checkout. Removido em 2026-12-04. */}
             <Card className="p-5 border-border/60">
               <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                 Forma de pagamento
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setMethod("card")}
-                  className={`flex items-center gap-3 rounded-xl border-2 p-4 transition-all ${
-                    method === "card"
-                      ? "border-primary bg-primary/5 shadow-sm"
-                      : "border-border hover:border-border/80"
-                  }`}
-                >
-                  <CreditCard className={`w-5 h-5 ${method === "card" ? "text-primary" : "text-muted-foreground"}`} />
-                  <div className="text-left">
-                    <div className="font-semibold text-sm">Cartão de crédito</div>
-                    <div className="text-xs text-muted-foreground">Visa · Master · Elo</div>
-                  </div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMethod("pix")}
-                  className={`flex items-center gap-3 rounded-xl border-2 p-4 transition-all ${
-                    method === "pix"
-                      ? "border-primary bg-primary/5 shadow-sm"
-                      : "border-border hover:border-border/80"
-                  }`}
-                >
-                  <QrCode className={`w-5 h-5 ${method === "pix" ? "text-primary" : "text-muted-foreground"}`} />
-                  <div className="text-left">
-                    <div className="font-semibold text-sm">PIX</div>
-                    <div className="text-xs text-muted-foreground">Aprovação imediata</div>
-                  </div>
-                </button>
-              </div>
+              <p className="text-sm text-muted-foreground">
+                Cartão de crédito ou PIX — você escolhe na página segura da Cakto, onde o
+                pagamento é finalizado.
+              </p>
             </Card>
 
             <Card className="p-5 border-border/60">
@@ -269,11 +241,14 @@ function CheckoutPage() {
                   ? "Carregando..."
                   : redirecting
                     ? "Abrindo checkout seguro..."
-                    : `Pagar ${fmt(display.total)} com ${method === "card" ? "cartão" : "PIX"}`}
+                    : `Pagar ${fmt(display.total)}`}
               </Button>
               <p className="text-[11px] text-center text-muted-foreground mt-3">
-                Você será levado para o checkout seguro da Cakto para finalizar{" "}
-                {method === "pix" ? "com PIX" : "com cartão"}.
+                Você será levado para o checkout seguro da Cakto para finalizar o pagamento.
+              </p>
+              <p className="text-[11px] text-center text-muted-foreground mt-1">
+                Valor exibido conforme a configuração do produto na Cakto; o valor final é
+                confirmado na página de pagamento.
               </p>
             </Card>
 

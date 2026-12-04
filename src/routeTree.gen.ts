@@ -90,7 +90,7 @@ import { Route as AdminSegurancaRouteImport } from './routes/admin.seguranca'
 import { Route as AdminSimuladosRouteImport } from './routes/admin.simulados'
 import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
-import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
+import { Route as CheckoutCaktoReturnRouteImport } from './routes/checkout.cakto-return'
 import { Route as CursoSlugRouteImport } from './routes/curso.$slug'
 import { Route as DashboardProfessorIndexRouteImport } from './routes/dashboard-professor.index'
 import { Route as DashboardProfessorAlunosRouteImport } from './routes/dashboard-professor.alunos'
@@ -151,6 +151,7 @@ import { Route as DashboardProfessorCursosIdRouteImport } from './routes/dashboa
 import { Route as DashboardProfessorRedacoesIdRouteImport } from './routes/dashboard-professor.redacoes.$id'
 import { Route as DashboardProfessorSimuladosIdRouteImport } from './routes/dashboard-professor.simulados.$id'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
+import { Route as ApiPublicCronAutomationsRouteImport } from './routes/api/public/cron/automations'
 import { Route as ApiPublicCronSubscriptionRemindersRouteImport } from './routes/api/public/cron/subscription-reminders'
 import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
 import { Route as ApiPublicPaymentsCaktoWebhookRouteImport } from './routes/api/public/payments/cakto-webhook'
@@ -562,9 +563,9 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
-  id: '/return',
-  path: '/return',
+const CheckoutCaktoReturnRoute = CheckoutCaktoReturnRouteImport.update({
+  id: '/cakto-return',
+  path: '/cakto-return',
   getParentRoute: () => CheckoutRoute,
 } as any)
 const CursoSlugRoute = CursoSlugRouteImport.update({
@@ -895,6 +896,12 @@ const DashboardProfessorTurmasIdRoute =
     path: '/$id',
     getParentRoute: () => DashboardProfessorTurmasRoute,
   } as any)
+const ApiPublicCronAutomationsRoute =
+  ApiPublicCronAutomationsRouteImport.update({
+    id: '/api/public/cron/automations',
+    path: '/api/public/cron/automations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicCronSubscriptionRemindersRoute =
   ApiPublicCronSubscriptionRemindersRouteImport.update({
     id: '/api/public/cron/subscription-reminders',
@@ -1001,7 +1008,7 @@ export interface FileRoutesByFullPath {
   '/admin/simulados': typeof AdminSimuladosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
-  '/checkout/return': typeof CheckoutReturnRoute
+  '/checkout/cakto-return': typeof CheckoutCaktoReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRouteWithChildren
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
@@ -1063,6 +1070,7 @@ export interface FileRoutesByFullPath {
   '/dashboard-professor/redacoes/$id': typeof DashboardProfessorRedacoesIdRoute
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
+  '/api/public/cron/automations': typeof ApiPublicCronAutomationsRoute
   '/api/public/cron/subscription-reminders': typeof ApiPublicCronSubscriptionRemindersRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
@@ -1144,7 +1152,7 @@ export interface FileRoutesByTo {
   '/admin/simulados': typeof AdminSimuladosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
-  '/checkout/return': typeof CheckoutReturnRoute
+  '/checkout/cakto-return': typeof CheckoutCaktoReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRouteWithChildren
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
@@ -1206,6 +1214,7 @@ export interface FileRoutesByTo {
   '/dashboard-professor/redacoes/$id': typeof DashboardProfessorRedacoesIdRoute
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
+  '/api/public/cron/automations': typeof ApiPublicCronAutomationsRoute
   '/api/public/cron/subscription-reminders': typeof ApiPublicCronSubscriptionRemindersRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
@@ -1293,7 +1302,7 @@ export interface FileRoutesById {
   '/admin/simulados': typeof AdminSimuladosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin_/login': typeof AdminLoginRoute
-  '/checkout/return': typeof CheckoutReturnRoute
+  '/checkout/cakto-return': typeof CheckoutCaktoReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRouteWithChildren
   '/dashboard-professor/analytics': typeof DashboardProfessorAnalyticsRoute
@@ -1355,6 +1364,7 @@ export interface FileRoutesById {
   '/dashboard-professor/redacoes/$id': typeof DashboardProfessorRedacoesIdRoute
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
+  '/api/public/cron/automations': typeof ApiPublicCronAutomationsRoute
   '/api/public/cron/subscription-reminders': typeof ApiPublicCronSubscriptionRemindersRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
@@ -1443,7 +1453,7 @@ export interface FileRouteTypes {
     | '/admin/simulados'
     | '/admin/usuarios'
     | '/admin/login'
-    | '/checkout/return'
+    | '/checkout/cakto-return'
     | '/curso/$slug'
     | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
@@ -1505,6 +1515,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/redacoes/$id'
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
+    | '/api/public/cron/automations'
     | '/api/public/cron/subscription-reminders'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/cakto-webhook'
@@ -1586,7 +1597,7 @@ export interface FileRouteTypes {
     | '/admin/simulados'
     | '/admin/usuarios'
     | '/admin/login'
-    | '/checkout/return'
+    | '/checkout/cakto-return'
     | '/curso/$slug'
     | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
@@ -1648,6 +1659,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/redacoes/$id'
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
+    | '/api/public/cron/automations'
     | '/api/public/cron/subscription-reminders'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/cakto-webhook'
@@ -1734,7 +1746,7 @@ export interface FileRouteTypes {
     | '/admin/simulados'
     | '/admin/usuarios'
     | '/admin_/login'
-    | '/checkout/return'
+    | '/checkout/cakto-return'
     | '/curso/$slug'
     | '/dashboard-professor/alunos'
     | '/dashboard-professor/analytics'
@@ -1796,6 +1808,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/redacoes/$id'
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
+    | '/api/public/cron/automations'
     | '/api/public/cron/subscription-reminders'
     | '/api/public/hooks/premium-alerts'
     | '/api/public/payments/cakto-webhook'
@@ -1868,6 +1881,7 @@ export interface RootRouteChildren {
   TurmaCodeRoute: typeof TurmaCodeRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiAdminEnsureSeedRoute: typeof ApiAdminEnsureSeedRoute
+  ApiPublicCronAutomationsRoute: typeof ApiPublicCronAutomationsRoute
   ApiPublicCronSubscriptionRemindersRoute: typeof ApiPublicCronSubscriptionRemindersRoute
   ApiPublicHooksPremiumAlertsRoute: typeof ApiPublicHooksPremiumAlertsRoute
   ApiPublicPaymentsCaktoWebhookRoute: typeof ApiPublicPaymentsCaktoWebhookRoute
@@ -2443,11 +2457,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/checkout/return': {
-      id: '/checkout/return'
-      path: '/return'
-      fullPath: '/checkout/return'
-      preLoaderRoute: typeof CheckoutReturnRouteImport
+    '/checkout/cakto-return': {
+      id: '/checkout/cakto-return'
+      path: '/cakto-return'
+      fullPath: '/checkout/cakto-return'
+      preLoaderRoute: typeof CheckoutCaktoReturnRouteImport
       parentRoute: typeof CheckoutRoute
     }
     '/curso/$slug': {
@@ -2870,6 +2884,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfessorTurmasIdRouteImport
       parentRoute: typeof DashboardProfessorTurmasRoute
     }
+    '/api/public/cron/automations': {
+      id: '/api/public/cron/automations'
+      path: '/api/public/cron/automations'
+      fullPath: '/api/public/cron/automations'
+      preLoaderRoute: typeof ApiPublicCronAutomationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/cron/subscription-reminders': {
       id: '/api/public/cron/subscription-reminders'
       path: '/api/public/cron/subscription-reminders'
@@ -2964,11 +2985,11 @@ const AdminRouteChildren: AdminRouteChildren = {
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface CheckoutRouteChildren {
-  CheckoutReturnRoute: typeof CheckoutReturnRoute
+  CheckoutCaktoReturnRoute: typeof CheckoutCaktoReturnRoute
 }
 
 const CheckoutRouteChildren: CheckoutRouteChildren = {
-  CheckoutReturnRoute: CheckoutReturnRoute,
+  CheckoutCaktoReturnRoute: CheckoutCaktoReturnRoute,
 }
 
 const CheckoutRouteWithChildren = CheckoutRoute._addFileChildren(
@@ -3278,6 +3299,7 @@ const rootRouteChildren: RootRouteChildren = {
   TurmaCodeRoute: TurmaCodeRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiAdminEnsureSeedRoute: ApiAdminEnsureSeedRoute,
+  ApiPublicCronAutomationsRoute: ApiPublicCronAutomationsRoute,
   ApiPublicCronSubscriptionRemindersRoute:
     ApiPublicCronSubscriptionRemindersRoute,
   ApiPublicHooksPremiumAlertsRoute: ApiPublicHooksPremiumAlertsRoute,
