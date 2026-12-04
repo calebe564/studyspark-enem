@@ -1,7 +1,9 @@
 // Progresso de aulas, retomada e certificado de curso.
-// O card do curso promete "Certificado digital": ao concluir 100% das aulas
-// publicadas, o aluno ganha um certificado (registro em course_certificates
-// + PDF gerado no cliente com src/lib/certificate-pdf.ts).
+// O card do curso promete "Certificado digital": o certificado (registro em
+// course_certificates + PDF gerado no cliente com src/lib/certificate-pdf.ts)
+// só é emitido após APROVAÇÃO na prova final do curso
+// (src/lib/course-final-exam.functions.ts). Concluir 100% das aulas libera
+// a prova final, mas não emite certificado sozinho.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -16,7 +18,7 @@ export function isCourseComplete(totalLessons: number, completedLessons: number)
   return totalLessons > 0 && completedLessons >= totalLessons;
 }
 
-function newCertificateCode(): string {
+export function newCertificateCode(): string {
   const hex = crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
   return `PRVZ-${hex}`;
 }
@@ -58,6 +60,14 @@ export type CourseProgress = {
   completedLessonIds: string[];
   nextLessonId: string | null;
   certificate: { code: string; issuedAt: string } | null;
+  /** Prova final: só existe certificado após aprovação nela. */
+  finalExam: {
+    hasFinalExam: boolean;
+    canTake: boolean;
+    passed: boolean;
+    bestScore: number | null;
+    attemptsCount: number;
+  };
 };
 
 async function readCourseProgress(
@@ -65,7 +75,13 @@ async function readCourseProgress(
   courseId: string,
   userId: string,
 ): Promise<CourseProgress> {
-  const [{ data: lessons }, { data: progress }, { data: cert }] = await Promise.all([
+  const [
+    { data: lessons },
+    { data: progress },
+    { data: cert },
+    { data: finalExam },
+    { data: attempts },
+  ] = await Promise.all([
     supabaseAdmin
       .from("course_lessons")
       .select("id")
@@ -84,11 +100,25 @@ async function readCourseProgress(
       .eq("course_id", courseId)
       .eq("user_id", userId)
       .maybeSingle(),
+    supabaseAdmin
+      .from("teacher_exams")
+      .select("id")
+      .eq("course_id", courseId)
+      .eq("is_final_exam", true)
+      .eq("status", "published")
+      .maybeSingle(),
+    supabaseAdmin
+      .from("course_final_attempts")
+      .select("score_percent, passed")
+      .eq("course_id", courseId)
+      .eq("user_id", userId),
   ]);
   const lessonIds = (lessons ?? []).map((l) => l.id as string);
   const completedIds = new Set((progress ?? []).map((p) => p.lesson_id as string));
   const completedLessonIds = lessonIds.filter((id) => completedIds.has(id));
   const nextLessonId = lessonIds.find((id) => !completedIds.has(id)) ?? null;
+  const allComplete = isCourseComplete(lessonIds.length, completedLessonIds.length);
+  const attemptRows = (attempts ?? []) as { score_percent: number; passed: boolean }[];
   return {
     courseId,
     totalLessons: lessonIds.length,
@@ -99,6 +129,15 @@ async function readCourseProgress(
     certificate: cert
       ? { code: cert.certificate_code as string, issuedAt: cert.issued_at as string }
       : null,
+    finalExam: {
+      hasFinalExam: !!finalExam,
+      canTake: allComplete && !attemptRows.some((a) => a.passed),
+      passed: attemptRows.some((a) => a.passed),
+      bestScore: attemptRows.length
+        ? Math.max(...attemptRows.map((a) => Number(a.score_percent ?? 0)))
+        : null,
+      attemptsCount: attemptRows.length,
+    },
   };
 }
 
@@ -129,37 +168,24 @@ export const toggleLessonComplete = createServerFn({ method: "POST" })
     const access = await loadCourseWithAccess(supabaseAdmin, courseId, context.userId);
     if ("error" in access) return { error: access.error };
 
-    const { error: upsertError } = await supabaseAdmin
-      .from("course_lesson_progress")
-      .upsert(
-        {
-          user_id: context.userId,
-          course_id: courseId,
-          lesson_id: data.lessonId,
-          completed: data.completed,
-          completed_at: data.completed ? new Date().toISOString() : null,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: "user_id,lesson_id" },
-      );
+    const { error: upsertError } = await supabaseAdmin.from("course_lesson_progress").upsert(
+      {
+        user_id: context.userId,
+        course_id: courseId,
+        lesson_id: data.lessonId,
+        completed: data.completed,
+        completed_at: data.completed ? new Date().toISOString() : null,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "user_id,lesson_id" },
+    );
     if (upsertError) throw new Error(`Falha ao salvar progresso: ${upsertError.message}`);
 
     const progress = await readCourseProgress(supabaseAdmin, courseId, context.userId);
 
-    // Concluiu a última aula? Emite o certificado (idempotente) e recarrega
-    // o progresso para já devolver o certificado emitido.
-    if (data.completed && isCourseComplete(progress.totalLessons, progress.completedCount)) {
-      await supabaseAdmin.from("course_certificates").upsert(
-        {
-          user_id: context.userId,
-          course_id: courseId,
-          certificate_code: newCertificateCode(),
-        },
-        { onConflict: "user_id,course_id", ignoreDuplicates: true },
-      );
-      return readCourseProgress(supabaseAdmin, courseId, context.userId);
-    }
-
+    // Concluir 100% das aulas NÃO emite mais o certificado: ele só sai após
+    // aprovação na prova final (submitFinalExam). Antes, qualquer aluno que
+    // marcasse todas as aulas ganhava certificado sem avaliação.
     return progress;
   });
 
@@ -182,18 +208,21 @@ export const listMyCertificates = createServerFn({ method: "POST" })
         .select("certificate_code, issued_at, course_id")
         .eq("user_id", context.userId)
         .order("issued_at", { ascending: false }),
-      supabaseAdmin
-        .from("profiles")
-        .select("display_name")
-        .eq("id", context.userId)
-        .maybeSingle(),
+      supabaseAdmin.from("profiles").select("display_name").eq("id", context.userId).maybeSingle(),
     ]);
-    const rows = (certs ?? []) as { certificate_code: string; issued_at: string; course_id: string }[];
+    const rows = (certs ?? []) as {
+      certificate_code: string;
+      issued_at: string;
+      course_id: string;
+    }[];
     if (!rows.length) return { certificates: [] };
     const { data: courses } = await supabaseAdmin
       .from("courses")
       .select("id, title, slug")
-      .in("id", rows.map((r) => r.course_id));
+      .in(
+        "id",
+        rows.map((r) => r.course_id),
+      );
     const byId = new Map((courses ?? []).map((c) => [c.id as string, c]));
     const emailName =
       typeof context.claims.email === "string" ? context.claims.email.split("@")[0] : "Aluno(a)";

@@ -11,15 +11,22 @@ const MAX_MATERIAL_MB = 100;
 
 function sanitizeFilename(name: string): string {
   const dot = name.lastIndexOf(".");
-  const ext = dot >= 0 ? name.slice(dot).toLowerCase().replace(/[^a-z0-9.]/g, "") : "";
-  const base = (dot >= 0 ? name.slice(0, dot) : name)
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9-]+/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 60) || "file";
+  const ext =
+    dot >= 0
+      ? name
+          .slice(dot)
+          .toLowerCase()
+          .replace(/[^a-z0-9.]/g, "")
+      : "";
+  const base =
+    (dot >= 0 ? name.slice(0, dot) : name)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9-]+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 60) || "file";
   return `${base}${ext}`;
 }
 
@@ -27,7 +34,9 @@ async function loadLessonForOwner(lessonId: string, userId: string) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: lesson, error } = await supabaseAdmin
     .from("course_lessons")
-    .select("id, course_id, module_id, title, description, video_url, duration_seconds, is_published, is_preview")
+    .select(
+      "id, course_id, module_id, title, description, video_url, duration_seconds, is_published, is_preview",
+    )
     .eq("id", lessonId)
     .maybeSingle();
   if (error) throw new Response(error.message, { status: 500 });
@@ -83,7 +92,12 @@ export const createLessonUploadUrl = createServerFn({ method: "POST" })
     if (data.kind === "video" && !/^(video|application\/(x-|)mpegurl)/i.test(data.contentType)) {
       throw new Response("Tipo de arquivo inválido para vídeo", { status: 400 });
     }
-    if (data.kind === "material" && !/^(application\/pdf|image\/|application\/zip|application\/msword|application\/vnd\.)/i.test(data.contentType)) {
+    if (
+      data.kind === "material" &&
+      !/^(application\/pdf|image\/|application\/zip|application\/msword|application\/vnd\.)/i.test(
+        data.contentType,
+      )
+    ) {
       throw new Response("Tipo de arquivo não suportado", { status: 400 });
     }
 
@@ -94,7 +108,8 @@ export const createLessonUploadUrl = createServerFn({ method: "POST" })
     const { data: signed, error } = await supabaseAdmin.storage
       .from(BUCKET)
       .createSignedUploadUrl(path);
-    if (error || !signed) throw new Response(error?.message ?? "Falha ao gerar URL", { status: 500 });
+    if (error || !signed)
+      throw new Response(error?.message ?? "Falha ao gerar URL", { status: 500 });
     return { path, token: signed.token, signedUrl: signed.signedUrl, bucket: BUCKET };
   });
 
@@ -107,12 +122,25 @@ export const attachLessonVideo = createServerFn({ method: "POST" })
       .object({
         lessonId: z.string().uuid(),
         path: z.string().min(1).max(500),
-        durationSeconds: z.number().int().min(0).max(60 * 60 * 24).optional(),
+        durationSeconds: z
+          .number()
+          .int()
+          .min(0)
+          .max(60 * 60 * 24)
+          .optional(),
       })
       .parse(d),
   )
   .handler(async ({ context, data }) => {
-    await loadLessonForOwner(data.lessonId, context.userId);
+    // O caminho precisa ser o do upload desta aula (createLessonUploadUrl
+    // gera "<userId>/<courseId>/<lessonId>/videos/..."). Sem isso, um
+    // professor poderia anexar o vídeo de outra aula — ou de outro
+    // professor — como se fosse seu.
+    const { lesson, course } = await loadLessonForOwner(data.lessonId, context.userId);
+    const expectedPrefix = `${context.userId}/${course.id}/${lesson.id}/videos/`;
+    if (!data.path.startsWith(expectedPrefix) || data.path.includes("..")) {
+      throw new Response("Arquivo de vídeo inválido para esta aula.", { status: 400 });
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const patch: { video_url: string; duration_seconds?: number } = { video_url: data.path };
     if (typeof data.durationSeconds === "number") patch.duration_seconds = data.durationSeconds;
@@ -247,6 +275,7 @@ export const getLessonAssetUrl = createServerFn({ method: "POST" })
     const { data: signed, error } = await supabaseAdmin.storage
       .from(BUCKET)
       .createSignedUrl(data.path, 60 * 60);
-    if (error || !signed) throw new Response(error?.message ?? "Falha ao assinar URL", { status: 500 });
+    if (error || !signed)
+      throw new Response(error?.message ?? "Falha ao assinar URL", { status: 500 });
     return { url: signed.signedUrl };
   });

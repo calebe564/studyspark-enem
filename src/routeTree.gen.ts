@@ -152,6 +152,7 @@ import { Route as DashboardProfessorCursosIdRouteImport } from './routes/dashboa
 import { Route as DashboardProfessorRedacoesIdRouteImport } from './routes/dashboard-professor.redacoes.$id'
 import { Route as DashboardProfessorSimuladosIdRouteImport } from './routes/dashboard-professor.simulados.$id'
 import { Route as DashboardProfessorTurmasIdRouteImport } from './routes/dashboard-professor.turmas.$id'
+import { Route as MeusCursosSlugProvaFinalRouteImport } from './routes/meus-cursos.$slug.prova-final'
 import { Route as ApiPublicCronAutomationsRouteImport } from './routes/api/public/cron/automations'
 import { Route as ApiPublicCronSubscriptionRemindersRouteImport } from './routes/api/public/cron/subscription-reminders'
 import { Route as ApiPublicHooksPremiumAlertsRouteImport } from './routes/api/public/hooks/premium-alerts'
@@ -902,6 +903,12 @@ const DashboardProfessorTurmasIdRoute =
     path: '/$id',
     getParentRoute: () => DashboardProfessorTurmasRoute,
   } as any)
+const MeusCursosSlugProvaFinalRoute =
+  MeusCursosSlugProvaFinalRouteImport.update({
+    id: '/prova-final',
+    path: '/prova-final',
+    getParentRoute: () => MeusCursosSlugRoute,
+  } as any)
 const ApiPublicCronAutomationsRoute =
   ApiPublicCronAutomationsRouteImport.update({
     id: '/api/public/cron/automations',
@@ -1044,7 +1051,7 @@ export interface FileRoutesByFullPath {
   '/escola/turmas': typeof EscolaTurmasRoute
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
-  '/meus-cursos/$slug': typeof MeusCursosSlugRoute
+  '/meus-cursos/$slug': typeof MeusCursosSlugRouteWithChildren
   '/professor/$slug': typeof ProfessorSlugRoute
   '/super-admin/alunos': typeof SuperAdminAlunosRoute
   '/super-admin/assinaturas': typeof SuperAdminAssinaturasRoute
@@ -1077,6 +1084,7 @@ export interface FileRoutesByFullPath {
   '/dashboard-professor/redacoes/$id': typeof DashboardProfessorRedacoesIdRoute
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
+  '/meus-cursos/$slug/prova-final': typeof MeusCursosSlugProvaFinalRoute
   '/api/public/cron/automations': typeof ApiPublicCronAutomationsRoute
   '/api/public/cron/subscription-reminders': typeof ApiPublicCronSubscriptionRemindersRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
@@ -1189,7 +1197,7 @@ export interface FileRoutesByTo {
   '/escola/turmas': typeof EscolaTurmasRoute
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
-  '/meus-cursos/$slug': typeof MeusCursosSlugRoute
+  '/meus-cursos/$slug': typeof MeusCursosSlugRouteWithChildren
   '/professor/$slug': typeof ProfessorSlugRoute
   '/super-admin/alunos': typeof SuperAdminAlunosRoute
   '/super-admin/assinaturas': typeof SuperAdminAssinaturasRoute
@@ -1222,6 +1230,7 @@ export interface FileRoutesByTo {
   '/dashboard-professor/redacoes/$id': typeof DashboardProfessorRedacoesIdRoute
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
+  '/meus-cursos/$slug/prova-final': typeof MeusCursosSlugProvaFinalRoute
   '/api/public/cron/automations': typeof ApiPublicCronAutomationsRoute
   '/api/public/cron/subscription-reminders': typeof ApiPublicCronSubscriptionRemindersRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
@@ -1340,7 +1349,7 @@ export interface FileRoutesById {
   '/escola/turmas': typeof EscolaTurmasRoute
   '/invite/$code': typeof InviteCodeRoute
   '/lives/$id': typeof LivesIdRoute
-  '/meus-cursos/$slug': typeof MeusCursosSlugRoute
+  '/meus-cursos/$slug': typeof MeusCursosSlugRouteWithChildren
   '/professor/$slug': typeof ProfessorSlugRoute
   '/super-admin/alunos': typeof SuperAdminAlunosRoute
   '/super-admin/assinaturas': typeof SuperAdminAssinaturasRoute
@@ -1373,6 +1382,7 @@ export interface FileRoutesById {
   '/dashboard-professor/redacoes/$id': typeof DashboardProfessorRedacoesIdRoute
   '/dashboard-professor/simulados/$id': typeof DashboardProfessorSimuladosIdRoute
   '/dashboard-professor/turmas/$id': typeof DashboardProfessorTurmasIdRoute
+  '/meus-cursos/$slug/prova-final': typeof MeusCursosSlugProvaFinalRoute
   '/api/public/cron/automations': typeof ApiPublicCronAutomationsRoute
   '/api/public/cron/subscription-reminders': typeof ApiPublicCronSubscriptionRemindersRoute
   '/api/public/hooks/premium-alerts': typeof ApiPublicHooksPremiumAlertsRoute
@@ -1525,6 +1535,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/redacoes/$id'
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
+    | '/meus-cursos/$slug/prova-final'
     | '/api/public/cron/automations'
     | '/api/public/cron/subscription-reminders'
     | '/api/public/hooks/premium-alerts'
@@ -1670,6 +1681,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/redacoes/$id'
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
+    | '/meus-cursos/$slug/prova-final'
     | '/api/public/cron/automations'
     | '/api/public/cron/subscription-reminders'
     | '/api/public/hooks/premium-alerts'
@@ -1820,6 +1832,7 @@ export interface FileRouteTypes {
     | '/dashboard-professor/redacoes/$id'
     | '/dashboard-professor/simulados/$id'
     | '/dashboard-professor/turmas/$id'
+    | '/meus-cursos/$slug/prova-final'
     | '/api/public/cron/automations'
     | '/api/public/cron/subscription-reminders'
     | '/api/public/hooks/premium-alerts'
@@ -2903,6 +2916,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardProfessorTurmasIdRouteImport
       parentRoute: typeof DashboardProfessorTurmasRoute
     }
+    '/meus-cursos/$slug/prova-final': {
+      id: '/meus-cursos/$slug/prova-final'
+      path: '/prova-final'
+      fullPath: '/meus-cursos/$slug/prova-final'
+      preLoaderRoute: typeof MeusCursosSlugProvaFinalRouteImport
+      parentRoute: typeof MeusCursosSlugRoute
+    }
     '/api/public/cron/automations': {
       id: '/api/public/cron/automations'
       path: '/api/public/cron/automations'
@@ -3194,12 +3214,24 @@ const LivesRouteChildren: LivesRouteChildren = {
 
 const LivesRouteWithChildren = LivesRoute._addFileChildren(LivesRouteChildren)
 
+interface MeusCursosSlugRouteChildren {
+  MeusCursosSlugProvaFinalRoute: typeof MeusCursosSlugProvaFinalRoute
+}
+
+const MeusCursosSlugRouteChildren: MeusCursosSlugRouteChildren = {
+  MeusCursosSlugProvaFinalRoute: MeusCursosSlugProvaFinalRoute,
+}
+
+const MeusCursosSlugRouteWithChildren = MeusCursosSlugRoute._addFileChildren(
+  MeusCursosSlugRouteChildren,
+)
+
 interface MeusCursosRouteChildren {
-  MeusCursosSlugRoute: typeof MeusCursosSlugRoute
+  MeusCursosSlugRoute: typeof MeusCursosSlugRouteWithChildren
 }
 
 const MeusCursosRouteChildren: MeusCursosRouteChildren = {
-  MeusCursosSlugRoute: MeusCursosSlugRoute,
+  MeusCursosSlugRoute: MeusCursosSlugRouteWithChildren,
 }
 
 const MeusCursosRouteWithChildren = MeusCursosRoute._addFileChildren(

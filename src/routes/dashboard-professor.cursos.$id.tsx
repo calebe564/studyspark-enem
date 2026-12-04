@@ -29,6 +29,7 @@ import {
   Eye,
   EyeOff,
   FileText,
+  GraduationCap,
   GripVertical,
   Link2,
   Loader2,
@@ -57,6 +58,7 @@ import {
   updateMyLesson,
   updateMyModule,
 } from "@/lib/teacher-courses.functions";
+import { listMyExams, setCourseFinalExam } from "@/lib/teacher-exams.functions";
 import {
   addLessonMaterial,
   createLessonUploadUrl,
@@ -81,6 +83,9 @@ type Lesson = {
   order_index: number;
   video_url: string | null;
   is_published: boolean;
+  content_type?: string | null;
+  pdf_path?: string | null;
+  pdf_page_count?: number | null;
 };
 type Material = {
   id: string;
@@ -180,8 +185,14 @@ function Editor() {
     return <div className="p-10 text-white/40">Carregando…</div>;
   }
   const course = data.course as {
-    id: string; title: string; subject: string; status: string;
-    is_free: boolean; price_cents: number; original_price_cents: number | null; review_notes: string | null;
+    id: string;
+    title: string;
+    subject: string;
+    status: string;
+    is_free: boolean;
+    price_cents: number;
+    original_price_cents: number | null;
+    review_notes: string | null;
   };
   const allMaterials = (data.materials ?? []) as Material[];
   const materialCounts = allMaterials.reduce<Record<string, number>>((acc, m) => {
@@ -200,7 +211,12 @@ function Editor() {
         <ArrowLeft className="w-4 h-4" /> Meus cursos
       </Link>
 
-      <CourseHeader courseId={course.id} title={course.title} subject={course.subject} status={course.status} />
+      <CourseHeader
+        courseId={course.id}
+        title={course.title}
+        subject={course.subject}
+        status={course.status}
+      />
 
       <CourseSalesPanel
         key={`${course.id}-${course.status}`}
@@ -210,6 +226,22 @@ function Editor() {
         priceCents={course.price_cents ?? 0}
         originalPriceCents={course.original_price_cents}
         reviewNotes={course.review_notes}
+      />
+
+      <FinalExamSection
+        courseId={course.id}
+        finalExam={
+          (
+            data as {
+              finalExam?: {
+                id: string;
+                title: string;
+                status: string;
+                passing_score: number | null;
+              } | null;
+            }
+          ).finalExam ?? null
+        }
       />
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -230,8 +262,15 @@ function Editor() {
             Nenhum módulo. Comece criando o primeiro.
           </div>
         ) : (
-          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEndModules}>
-            <SortableContext items={modules.map((m) => m.id)} strategy={verticalListSortingStrategy}>
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={onDragEndModules}
+          >
+            <SortableContext
+              items={modules.map((m) => m.id)}
+              strategy={verticalListSortingStrategy}
+            >
               <div className="space-y-3">
                 {modules.map((m) => (
                   <ModuleRow
@@ -249,6 +288,111 @@ function Editor() {
         )}
       </section>
     </div>
+  );
+}
+
+function FinalExamSection({
+  courseId,
+  finalExam,
+}: {
+  courseId: string;
+  finalExam: { id: string; title: string; status: string; passing_score: number | null } | null;
+}) {
+  const qc = useQueryClient();
+  const listExams = useServerFn(listMyExams);
+  const setFinal = useServerFn(setCourseFinalExam);
+  const [selected, setSelected] = useState("");
+  const { data, isLoading } = useQuery({
+    queryKey: ["my-exams"],
+    queryFn: () => listExams(),
+  });
+  const exams = (
+    (data?.exams ?? []) as {
+      id: string;
+      title: string;
+      status: string;
+      course_id: string | null;
+      question_count: number;
+    }[]
+  ).filter((e) => e.course_id === courseId && e.status === "published");
+  const refresh = () => {
+    qc.invalidateQueries({ queryKey: ["my-course-tree", courseId] });
+    qc.invalidateQueries({ queryKey: ["my-exams"] });
+  };
+  const setMut = useMutation({
+    mutationFn: (examId: string | null) =>
+      setFinal({ data: { course_id: courseId, exam_id: examId } }),
+    onSuccess: () => {
+      toast.success("Prova final atualizada");
+      setSelected("");
+      refresh();
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  return (
+    <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-3">
+      <h2 className="text-lg font-semibold flex items-center gap-2">
+        <GraduationCap className="w-5 h-5 text-cyan-400" /> Prova final do curso
+      </h2>
+      <p className="text-sm text-white/50">
+        O aluno só recebe o certificado após ser aprovado nesta prova. A prova precisa ser um
+        simulado publicado deste curso, com questões de múltipla escolha com gabarito — a IA avalia
+        o resultado e dá feedback por questão e por tema.
+      </p>
+      {finalExam ? (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm">
+          <span className="font-medium">{finalExam.title}</span>
+          <span className="text-white/50">nota de corte {finalExam.passing_score ?? 70}%</span>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setMut.mutate(null)}
+            disabled={setMut.isPending}
+          >
+            Remover prova final
+          </Button>
+        </div>
+      ) : (
+        <p className="text-sm text-amber-300">
+          Nenhuma prova final definida — alunos que concluírem as aulas não receberão certificado
+          até você definir uma.
+        </p>
+      )}
+      {isLoading ? (
+        <p className="text-xs text-white/40">Carregando simulados…</p>
+      ) : exams.length === 0 ? (
+        <p className="text-sm text-white/50">
+          Nenhum simulado publicado neste curso. Crie questões no Banco de Questões, monte o
+          simulado em Simulados, publique-o e volte aqui para defini-lo como prova final.
+        </p>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          <select
+            value={selected}
+            onChange={(e) => setSelected(e.target.value)}
+            className="h-9 rounded-md border border-white/10 bg-transparent px-2 text-sm"
+          >
+            <option value="" className="bg-slate-900">
+              Escolher simulado publicado…
+            </option>
+            {exams.map((e) => (
+              <option key={e.id} value={e.id} className="bg-slate-900">
+                {e.title} ({e.question_count} questões)
+              </option>
+            ))}
+          </select>
+          <Button
+            size="sm"
+            disabled={!selected || setMut.isPending}
+            onClick={() => setMut.mutate(selected)}
+          >
+            {setMut.isPending && <Loader2 className="w-4 h-4 animate-spin mr-2" />}
+            Definir como prova final
+          </Button>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -291,8 +435,7 @@ function CourseHeader({
     onError: (e: Error) => toast.error(e.message),
   });
   const statusMut = useMutation({
-    mutationFn: (next: "draft" | "archived") =>
-      setStatus({ data: { id: courseId, status: next } }),
+    mutationFn: (next: "draft" | "archived") => setStatus({ data: { id: courseId, status: next } }),
     onSuccess: () => {
       toast.success("Status atualizado");
       qc.invalidateQueries({ queryKey: ["my-course-tree", courseId] });
@@ -312,7 +455,15 @@ function CourseHeader({
   });
 
   const statusLabel =
-    status === "published" ? "Publicado" : status === "archived" ? "Arquivado" : status === "pending_review" ? "Em revisão" : status === "rejected" ? "Reprovado" : "Rascunho";
+    status === "published"
+      ? "Publicado"
+      : status === "archived"
+        ? "Arquivado"
+        : status === "pending_review"
+          ? "Em revisão"
+          : status === "rejected"
+            ? "Reprovado"
+            : "Rascunho";
 
   if (!editing) {
     return (
@@ -338,17 +489,37 @@ function CourseHeader({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {status === "draft" || status === "rejected" ? null : (
-            <Button size="sm" variant="outline" onClick={() => statusMut.mutate("draft")} disabled={statusMut.isPending}>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => statusMut.mutate("draft")}
+              disabled={statusMut.isPending}
+            >
               Voltar a rascunho
             </Button>
           )}
           {status !== "archived" && (
-            <Button size="sm" variant="outline" onClick={() => statusMut.mutate("archived")} disabled={statusMut.isPending}>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => statusMut.mutate("archived")}
+              disabled={statusMut.isPending}
+            >
               Arquivar
             </Button>
           )}
-          <Button size="sm" variant="outline" className="gap-2" onClick={() => dupMut.mutate()} disabled={dupMut.isPending}>
-            {dupMut.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Copy className="w-4 h-4" />}
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-2"
+            onClick={() => dupMut.mutate()}
+            disabled={dupMut.isPending}
+          >
+            {dupMut.isPending ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <Copy className="w-4 h-4" />
+            )}
             Duplicar
           </Button>
           <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
@@ -417,7 +588,6 @@ function CreateModuleButton({ courseId }: { courseId: string }) {
   );
 }
 
-
 function ModuleRow({
   m,
   lessons,
@@ -475,7 +645,11 @@ function ModuleRow({
   };
 
   return (
-    <div ref={setNodeRef} style={style} className="rounded-2xl border border-white/10 bg-white/[0.02]">
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="rounded-2xl border border-white/10 bg-white/[0.02]"
+    >
       <div className="flex items-center gap-2 p-3">
         <button
           {...attributes}
@@ -524,7 +698,11 @@ function ModuleRow({
           onClick={() => dupMut.mutate()}
           disabled={dupMut.isPending}
         >
-          {dupMut.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Copy className="w-4 h-4" />}
+          {dupMut.isPending ? (
+            <Loader2 className="w-4 h-4 animate-spin" />
+          ) : (
+            <Copy className="w-4 h-4" />
+          )}
         </Button>
         <Button
           size="icon"
@@ -541,8 +719,15 @@ function ModuleRow({
 
       {expanded && (
         <div className="px-3 pb-3 pl-10 space-y-2">
-          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEndLessons}>
-            <SortableContext items={lessons.map((l) => l.id)} strategy={verticalListSortingStrategy}>
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={onDragEndLessons}
+          >
+            <SortableContext
+              items={lessons.map((l) => l.id)}
+              strategy={verticalListSortingStrategy}
+            >
               {lessons.map((l) => (
                 <LessonRow key={l.id} l={l} materialCount={materialCounts[l.id] ?? 0} />
               ))}
@@ -563,10 +748,15 @@ function LessonRow({ l, materialCount }: { l: Lesson; materialCount: number }) {
   const [showMaterials, setShowMaterials] = useState(false);
   const [title, setTitle] = useState(l.title);
   const [video, setVideo] = useState(l.video_url ?? "");
+  const [lessonType, setLessonType] = useState<"video" | "pdf">(
+    l.content_type === "pdf" ? "pdf" : "video",
+  );
+  const [uploadingPdf, setUploadingPdf] = useState(false);
   const qc = useQueryClient();
   const update = useServerFn(updateMyLesson);
   const del = useServerFn(deleteMyLesson);
   const dup = useServerFn(duplicateMyLesson);
+  const createUpload = useServerFn(createLessonUploadUrl);
   const invalidate = () => qc.invalidateQueries({ queryKey: ["my-course-tree", l.course_id] });
   const updateMut = useMutation({
     mutationFn: () =>
@@ -574,7 +764,9 @@ function LessonRow({ l, materialCount }: { l: Lesson; materialCount: number }) {
         data: {
           id: l.id,
           title,
-          video_url: video.trim() ? video.trim() : null,
+          video_url: lessonType === "video" && video.trim() ? video.trim() : null,
+          content_type: lessonType,
+          ...(lessonType === "pdf" ? { pdf_path: l.pdf_path ?? undefined } : {}),
         },
       }),
     onSuccess: () => {
@@ -584,6 +776,42 @@ function LessonRow({ l, materialCount }: { l: Lesson; materialCount: number }) {
     },
     onError: (e: Error) => toast.error(e.message),
   });
+
+  async function handlePdfUpload(file: File) {
+    if (file.type !== "application/pdf") {
+      toast.error("Envie um arquivo PDF.");
+      return;
+    }
+    setUploadingPdf(true);
+    try {
+      const signed = await createUpload({
+        data: {
+          lessonId: l.id,
+          filename: file.name,
+          kind: "material",
+          contentType: file.type,
+          sizeBytes: file.size,
+        },
+      });
+      const res = await fetch(signed.signedUrl, {
+        method: "PUT",
+        headers: { "content-type": file.type },
+        body: file,
+      });
+      if (!res.ok) throw new Error("Falha no upload do PDF");
+      await update({
+        data: { id: l.id, title, content_type: "pdf", pdf_path: signed.path },
+      });
+      toast.success("PDF da aula enviado");
+      setLessonType("pdf");
+      invalidate();
+      setEditing(false);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Falha no upload do PDF");
+    } finally {
+      setUploadingPdf(false);
+    }
+  }
   const publishMut = useMutation({
     mutationFn: () => update({ data: { id: l.id, is_published: !l.is_published } }),
     onSuccess: () => {
@@ -616,7 +844,11 @@ function LessonRow({ l, materialCount }: { l: Lesson; materialCount: number }) {
   };
 
   return (
-    <div ref={setNodeRef} style={style} className="rounded-lg border border-white/5 bg-white/[0.02]">
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="rounded-lg border border-white/5 bg-white/[0.02]"
+    >
       <div className="flex items-center gap-2 p-2">
         <button
           {...attributes}
@@ -629,8 +861,61 @@ function LessonRow({ l, materialCount }: { l: Lesson; materialCount: number }) {
         <Video className="w-4 h-4 text-cyan-400 shrink-0" />
         {editing ? (
           <div className="flex-1 grid gap-2">
-            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Título da aula" />
-            <Input value={video} onChange={(e) => setVideo(e.target.value)} placeholder="URL do vídeo (opcional)" />
+            <Input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Título da aula"
+            />
+            <select
+              value={lessonType}
+              onChange={(e) => setLessonType(e.target.value as "video" | "pdf")}
+              className="h-9 rounded-md border border-white/10 bg-transparent px-2 text-sm"
+              aria-label="Tipo de aula"
+            >
+              <option value="video" className="bg-slate-900">
+                Aula em vídeo
+              </option>
+              <option value="pdf" className="bg-slate-900">
+                Aula em PDF
+              </option>
+            </select>
+            {lessonType === "video" ? (
+              <Input
+                value={video}
+                onChange={(e) => setVideo(e.target.value)}
+                placeholder="URL do vídeo (YouTube, Vimeo ou mp4 — opcional)"
+              />
+            ) : (
+              <div className="flex flex-wrap items-center gap-2 text-xs text-white/60">
+                {l.pdf_path ? (
+                  <span className="inline-flex items-center gap-1 text-emerald-300">
+                    <FileText className="w-3.5 h-3.5" /> PDF enviado
+                    {l.pdf_page_count ? ` · ${l.pdf_page_count} páginas` : ""}
+                  </span>
+                ) : (
+                  <span>Nenhum PDF enviado ainda.</span>
+                )}
+                <label className="inline-flex items-center gap-2 h-9 px-3 rounded-md border border-white/10 text-white/70 hover:text-cyan-300 hover:border-cyan-400/40 cursor-pointer transition-colors">
+                  {uploadingPdf ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Upload className="w-3.5 h-3.5" />
+                  )}
+                  {l.pdf_path ? "Trocar PDF" : "Enviar PDF"}
+                  <input
+                    type="file"
+                    accept="application/pdf"
+                    className="hidden"
+                    disabled={uploadingPdf}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      e.target.value = "";
+                      if (f) void handlePdfUpload(f);
+                    }}
+                  />
+                </label>
+              </div>
+            )}
             <div className="flex gap-2 justify-end">
               <Button size="sm" variant="ghost" onClick={() => setEditing(false)}>
                 Cancelar
@@ -646,11 +931,15 @@ function LessonRow({ l, materialCount }: { l: Lesson; materialCount: number }) {
             className="flex-1 text-left text-sm hover:text-cyan-300 truncate"
           >
             {l.title}
-            {l.video_url && (
+            {l.content_type === "pdf" ? (
+              <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-violet-500/10 text-violet-300 border border-violet-500/20">
+                PDF
+              </span>
+            ) : l.video_url ? (
               <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
                 vídeo
               </span>
-            )}
+            ) : null}
             <span
               className={`ml-2 text-[10px] px-1.5 py-0.5 rounded border ${
                 l.is_published
@@ -680,7 +969,11 @@ function LessonRow({ l, materialCount }: { l: Lesson; materialCount: number }) {
               onClick={() => publishMut.mutate()}
               disabled={publishMut.isPending}
             >
-              {l.is_published ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+              {l.is_published ? (
+                <Eye className="w-3.5 h-3.5" />
+              ) : (
+                <EyeOff className="w-3.5 h-3.5" />
+              )}
             </Button>
             <Button
               size="icon"
@@ -690,7 +983,11 @@ function LessonRow({ l, materialCount }: { l: Lesson; materialCount: number }) {
               onClick={() => dupMut.mutate()}
               disabled={dupMut.isPending}
             >
-              {dupMut.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Copy className="w-3.5 h-3.5" />}
+              {dupMut.isPending ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
             </Button>
             <Link
               to="/dashboard-professor/aula/$lessonId"
@@ -841,7 +1138,10 @@ function MaterialsPanel({ lesson }: { lesson: Lesson }) {
               ) : (
                 <FileText className="w-3.5 h-3.5 text-cyan-400" />
               )}
-              <button onClick={() => openMaterial(m)} className="flex-1 text-left truncate hover:text-cyan-300">
+              <button
+                onClick={() => openMaterial(m)}
+                className="flex-1 text-left truncate hover:text-cyan-300"
+              >
                 {m.title}
               </button>
               <span className="text-[10px] uppercase text-white/40">{m.kind}</span>
@@ -881,7 +1181,11 @@ function MaterialsPanel({ lesson }: { lesson: Lesson }) {
           </select>
         </div>
         <label className="inline-flex items-center justify-center gap-2 h-9 px-3 rounded-md border border-white/10 text-xs text-white/70 hover:text-cyan-300 hover:border-cyan-400/40 cursor-pointer transition-colors">
-          {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+          {uploading ? (
+            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          ) : (
+            <Upload className="w-3.5 h-3.5" />
+          )}
           Enviar arquivo
           <input
             type="file"

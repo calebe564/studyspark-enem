@@ -179,7 +179,9 @@ export const getExamDetail = createServerFn({ method: "POST" })
       supabaseAdmin.from("teacher_exams").select("*").eq("id", data.id).single(),
       supabaseAdmin
         .from("teacher_exam_questions")
-        .select("id,exam_id,question_id,order_index,points, teacher_questions(id,statement,difficulty,type,subject,topic,points,status)")
+        .select(
+          "id,exam_id,question_id,order_index,points, teacher_questions(id,statement,difficulty,type,subject,topic,points,status)",
+        )
         .eq("exam_id", data.id)
         .order("order_index"),
     ]);
@@ -275,10 +277,7 @@ export const removeExamQuestion = createServerFn({ method: "POST" })
       .maybeSingle();
     if (!link) throw new Response("Vínculo não encontrado", { status: 404 });
     await assertExamOwner(link.exam_id, context.userId);
-    const { error } = await supabaseAdmin
-      .from("teacher_exam_questions")
-      .delete()
-      .eq("id", data.id);
+    const { error } = await supabaseAdmin.from("teacher_exam_questions").delete().eq("id", data.id);
     if (error) throw new Response(error.message, { status: 500 });
     return { ok: true };
   });
@@ -327,4 +326,106 @@ export const updateExamQuestionPoints = createServerFn({ method: "POST" })
       .eq("id", data.id);
     if (error) throw new Response(error.message, { status: 500 });
     return { ok: true };
+  });
+
+// ============================================================
+// PROVA FINAL DO CURSO (Parte A)
+// ============================================================
+
+/**
+ * Define (ou remove, com exam_id null) o simulado que é a prova final de
+ * um curso. Só vale simulado publicado, do próprio professor, com ao
+ * menos 1 questão publicada de múltipla escolha com gabarito — senão o
+ * aluno não conseguiria ser corrigido objetivamente. No máximo uma prova
+ * final por curso (índice único parcial na migration).
+ */
+export const setCourseFinalExam = createServerFn({ method: "POST" })
+  .middleware([requireTeacherRole])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        course_id: z.string().uuid(),
+        exam_id: z.string().uuid().nullable(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: course } = await supabaseAdmin
+      .from("courses")
+      .select("id, teacher_id")
+      .eq("id", data.course_id)
+      .maybeSingle();
+    if (!course) throw new Response("Curso não encontrado", { status: 404 });
+    const isOwner = course.teacher_id === context.userId;
+    if (!isOwner) {
+      const { data: roles } = await supabaseAdmin
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", context.userId);
+      const isAdmin = (roles ?? []).some((r) =>
+        ["admin", "super_admin"].includes(r.role as string),
+      );
+      if (!isAdmin) throw new Response("Sem permissão", { status: 403 });
+    }
+
+    // Remover a prova final atual do curso.
+    if (!data.exam_id) {
+      const { error } = await supabaseAdmin
+        .from("teacher_exams")
+        .update({ is_final_exam: false })
+        .eq("course_id", data.course_id)
+        .eq("is_final_exam", true);
+      if (error) throw new Response(error.message, { status: 500 });
+      return { ok: true };
+    }
+
+    await assertExamOwner(data.exam_id, context.userId);
+    const { data: exam } = await supabaseAdmin
+      .from("teacher_exams")
+      .select("id, course_id, status")
+      .eq("id", data.exam_id)
+      .maybeSingle();
+    if (!exam) throw new Response("Simulado não encontrado", { status: 404 });
+    if (exam.course_id !== data.course_id) {
+      throw new Response("O simulado precisa pertencer a este curso.", { status: 400 });
+    }
+    if (exam.status !== "published") {
+      throw new Response("Publique o simulado antes de defini-lo como prova final.", {
+        status: 400,
+      });
+    }
+    const { data: links } = await supabaseAdmin
+      .from("teacher_exam_questions")
+      .select("question_id, teacher_questions(id, type, correct_answer, status)")
+      .eq("exam_id", data.exam_id);
+    const gradeable = (links ?? []).filter((l) => {
+      const q = l.teacher_questions as unknown as Record<string, unknown> | null;
+      return (
+        q &&
+        q.status === "published" &&
+        q.type === "multiple_choice" &&
+        typeof q.correct_answer === "string" &&
+        (q.correct_answer as string).trim() !== ""
+      );
+    });
+    if (gradeable.length < 1) {
+      throw new Response(
+        "A prova final precisa ter ao menos 1 questão publicada de múltipla escolha com gabarito.",
+        { status: 400 },
+      );
+    }
+    // Desmarca eventual prova final anterior do curso e marca a nova.
+    const { error: clearError } = await supabaseAdmin
+      .from("teacher_exams")
+      .update({ is_final_exam: false })
+      .eq("course_id", data.course_id)
+      .eq("is_final_exam", true);
+    if (clearError) throw new Response(clearError.message, { status: 500 });
+    const { error } = await supabaseAdmin
+      .from("teacher_exams")
+      .update({ is_final_exam: true })
+      .eq("id", data.exam_id);
+    if (error) throw new Response(error.message, { status: 500 });
+    return { ok: true, questionCount: gradeable.length };
   });

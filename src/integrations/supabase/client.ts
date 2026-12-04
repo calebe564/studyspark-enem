@@ -2,12 +2,27 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
+import { getPublicSupabaseEnv } from './public-env';
 
 function createSupabaseClient() {
   // Use import.meta.env for client-side (Vite build-time replacement)
   // Fall back to process.env for SSR (server-side rendering)
-  const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
-  const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY;
+  //
+  // CORREÇÃO 2026-12-04 (site fora do ar): o deploy b7325fa1 foi construído
+  // sem VITE_SUPABASE_URL/VITE_SUPABASE_PUBLISHABLE_KEY e o primeiro acesso
+  // ao cliente lançava "Missing Supabase environment variable(s)", quebrando
+  // TODAS as rotas no navegador (o SSR seguia 200). Como último recurso, o
+  // cliente usa a config pública injetada pelo servidor no HTML durante o
+  // SSR (window.__PROVAZ_ENV__, ver public-env.ts e __root.tsx) — URL +
+  // chave publicável já vão para o navegador em qualquer build normal.
+  // Se nem isso existir, o erro original continua sendo lançado.
+  const runtimeEnv = getPublicSupabaseEnv();
+  const SUPABASE_URL =
+    import.meta.env.VITE_SUPABASE_URL || runtimeEnv?.supabaseUrl || process.env.SUPABASE_URL;
+  const SUPABASE_PUBLISHABLE_KEY =
+    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    runtimeEnv?.publishableKey ||
+    process.env.SUPABASE_PUBLISHABLE_KEY;
 
   if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
     const missing = [

@@ -10,6 +10,26 @@ const COURSE_STATUSES = ["draft", "pending_review", "published", "rejected", "ar
 const TEACHER_SETTABLE = ["draft", "pending_review", "archived"] as const;
 /** Comissão da plataforma sobre cada venda (20%). */
 export const PLATFORM_FEE_RATE = 0.2;
+/** Preço mínimo de um curso pago (R$ 9,90). */
+export const MIN_COURSE_PRICE_CENTS = 990;
+
+/**
+ * Preço efetivo após um updateMyCourse, considerando o valor atual no
+ * banco. BUG CORRIGIDO (2026-12-04): antes, marcar is_free=false sem
+ * enviar price_cents deixava o curso como "pago" com price_cents=0 —
+ * a validação só olhava o corpo da requisição, não o preço vigente.
+ */
+export function resolveCoursePrice(
+  current: { is_free: boolean; price_cents: number },
+  patch: { is_free?: boolean; price_cents?: number },
+): { isFree: boolean; priceCents: number } {
+  const isFree = patch.is_free ?? current.is_free;
+  const priceCents = isFree ? 0 : (patch.price_cents ?? current.price_cents);
+  return { isFree, priceCents };
+}
+
+/** Tipos de aula: vídeo (YouTube/Vimeo/upload) ou PDF (aula em PDF). */
+export const LESSON_CONTENT_TYPES = ["video", "pdf"] as const;
 
 function slugify(input: string): string {
   return (
@@ -78,7 +98,7 @@ export const getMyCourseTree = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await assertCourseOwner(data.courseId, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const [course, modules, lessons, materials] = await Promise.all([
+    const [course, modules, lessons, materials, finalExam] = await Promise.all([
       supabaseAdmin.from("courses").select("*").eq("id", data.courseId).maybeSingle(),
       supabaseAdmin
         .from("course_modules")
@@ -95,6 +115,12 @@ export const getMyCourseTree = createServerFn({ method: "POST" })
         .select("*")
         .eq("course_id", data.courseId)
         .order("order_index"),
+      supabaseAdmin
+        .from("teacher_exams")
+        .select("id, title, status, passing_score")
+        .eq("course_id", data.courseId)
+        .eq("is_final_exam", true)
+        .maybeSingle(),
     ]);
     if (course.error) throw new Response(course.error.message, { status: 500 });
     if (!course.data) throw new Response("Curso não encontrado", { status: 404 });
@@ -103,6 +129,7 @@ export const getMyCourseTree = createServerFn({ method: "POST" })
       modules: modules.data ?? [],
       lessons: lessons.data ?? [],
       materials: materials.data ?? [],
+      finalExam: finalExam.data ?? null,
     };
   });
 
@@ -183,11 +210,23 @@ export const updateMyCourse = createServerFn({ method: "POST" })
   )
   .handler(async ({ context, data }) => {
     await assertCourseOwner(data.id, context.userId);
-    if (data.is_free === false && data.price_cents !== undefined && data.price_cents < 990) {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    // Valida o preço EFETIVO (vigente no banco + patch): antes, virar o
+    // curso para pago sem enviar price_cents deixava price_cents=0.
+    const { data: current } = await supabaseAdmin
+      .from("courses")
+      .select("is_free, price_cents")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (!current) throw new Response("Curso não encontrado", { status: 404 });
+    const effective = resolveCoursePrice(
+      { is_free: current.is_free as boolean, price_cents: (current.price_cents as number) ?? 0 },
+      { is_free: data.is_free, price_cents: data.price_cents },
+    );
+    if (!effective.isFree && effective.priceCents < MIN_COURSE_PRICE_CENTS) {
       throw new Response("O preço mínimo de um curso pago é R$ 9,90.", { status: 400 });
     }
     if (data.is_free === true) data.price_cents = 0;
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { id, ...patch } = data;
     const { error } = await supabaseAdmin.from("courses").update(patch).eq("id", id);
     if (error) throw new Response(error.message, { status: 500 });
@@ -202,15 +241,30 @@ export const setMyCourseStatus = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await assertCourseOwner(data.id, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const patch: { status: string; submitted_at?: string; review_notes?: null } = { status: data.status };
+    const patch: { status: string; submitted_at?: string; review_notes?: null } = {
+      status: data.status,
+    };
     if (data.status === "pending_review") {
-      const { data: c } = await supabaseAdmin.from("courses").select("is_free,price_cents,title").eq("id", data.id).maybeSingle();
+      const { data: c } = await supabaseAdmin
+        .from("courses")
+        .select("is_free,price_cents,title")
+        .eq("id", data.id)
+        .maybeSingle();
       if (!c) throw new Response("Curso não encontrado", { status: 404 });
       if (!c.is_free && (c.price_cents ?? 0) < 990) {
-        throw new Response("Defina o preço do curso (mínimo R$ 9,90) antes de enviar para revisão.", { status: 400 });
+        throw new Response(
+          "Defina o preço do curso (mínimo R$ 9,90) antes de enviar para revisão.",
+          { status: 400 },
+        );
       }
-      const { count } = await supabaseAdmin.from("course_lessons").select("id", { count: "exact", head: true }).eq("course_id", data.id);
-      if (!count) throw new Response("Adicione ao menos uma aula antes de enviar para revisão.", { status: 400 });
+      const { count } = await supabaseAdmin
+        .from("course_lessons")
+        .select("id", { count: "exact", head: true })
+        .eq("course_id", data.id);
+      if (!count)
+        throw new Response("Adicione ao menos uma aula antes de enviar para revisão.", {
+          status: 400,
+        });
       patch.submitted_at = new Date().toISOString();
       patch.review_notes = null;
     }
@@ -320,11 +374,16 @@ export const createMyLesson = createServerFn({ method: "POST" })
         module_id: z.string().uuid(),
         title: z.string().trim().min(1).max(160),
         video_url: z.string().url().optional().nullable(),
+        content_type: z.enum(LESSON_CONTENT_TYPES).default("video"),
+        pdf_path: z.string().min(1).max(500).optional().nullable(),
       })
       .parse(d),
   )
   .handler(async ({ context, data }) => {
     await assertCourseOwner(data.course_id, context.userId);
+    if (data.content_type === "pdf" && !data.pdf_path) {
+      throw new Response("Envie o PDF da aula antes de criar uma aula em PDF.", { status: 400 });
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { count } = await supabaseAdmin
       .from("course_lessons")
@@ -337,6 +396,8 @@ export const createMyLesson = createServerFn({ method: "POST" })
         module_id: data.module_id,
         title: data.title,
         video_url: data.video_url ?? null,
+        content_type: data.content_type,
+        pdf_path: data.pdf_path ?? null,
         duration_seconds: 0,
         is_preview: false,
         order_index: count ?? 0,
@@ -359,6 +420,9 @@ export const updateMyLesson = createServerFn({ method: "POST" })
         duration_seconds: z.number().int().min(0).optional(),
         is_published: z.boolean().optional(),
         is_preview: z.boolean().optional(),
+        content_type: z.enum(LESSON_CONTENT_TYPES).optional(),
+        pdf_path: z.string().min(1).max(500).optional().nullable(),
+        pdf_page_count: z.number().int().positive().optional().nullable(),
       })
       .parse(d),
   )
@@ -366,12 +430,22 @@ export const updateMyLesson = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: l } = await supabaseAdmin
       .from("course_lessons")
-      .select("course_id")
+      .select("course_id, content_type, pdf_path")
       .eq("id", data.id)
       .maybeSingle();
     if (!l) throw new Response("Aula não encontrada", { status: 404 });
     await assertCourseOwner(l.course_id, context.userId);
+    // Virar a aula para PDF exige o arquivo; voltar para vídeo limpa o PDF.
+    const nextType = data.content_type ?? (l.content_type as string);
+    const nextPdf = data.pdf_path !== undefined ? data.pdf_path : (l.pdf_path as string | null);
+    if (nextType === "pdf" && !nextPdf) {
+      throw new Response("Envie o PDF da aula para torná-la uma aula em PDF.", { status: 400 });
+    }
     const { id, ...patch } = data;
+    if (patch.content_type === "video") {
+      (patch as Record<string, unknown>).pdf_path = null;
+      (patch as Record<string, unknown>).pdf_page_count = null;
+    }
     const { error } = await supabaseAdmin.from("course_lessons").update(patch).eq("id", id);
     if (error) throw new Response(error.message, { status: 500 });
     return { ok: true };
@@ -542,6 +616,9 @@ export const duplicateMyCourse = createServerFn({ method: "POST" })
           title: l.title,
           description: l.description,
           video_url: l.video_url,
+          content_type: l.content_type ?? "video",
+          pdf_path: l.pdf_path ?? null,
+          pdf_page_count: l.pdf_page_count ?? null,
           duration_seconds: l.duration_seconds,
           order_index: l.order_index,
           is_published: false,
@@ -651,6 +728,9 @@ export const duplicateMyLesson = createServerFn({ method: "POST" })
         title: `${l.title} (cópia)`,
         description: l.description,
         video_url: l.video_url,
+        content_type: l.content_type ?? "video",
+        pdf_path: l.pdf_path ?? null,
+        pdf_page_count: l.pdf_page_count ?? null,
         duration_seconds: l.duration_seconds,
         order_index: count ?? 0,
         is_published: false,

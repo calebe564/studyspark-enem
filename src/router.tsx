@@ -1,8 +1,23 @@
+import { useEffect } from "react";
 import { createRouter, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import { reportCaughtError } from "@/lib/error-logging";
+import { isMissingSupabaseEnvError } from "@/integrations/supabase/public-env";
 
 function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
+
+  // Registra o erro em app_error_logs (best-effort; sem ele, um crash do
+  // router não deixava nenhum rastro no banco).
+  useEffect(() => {
+    if (error) reportCaughtError(error, "router-error-boundary");
+  }, [error]);
+
+  // Erro de configuração que derrubou o site inteiro em 2026-12-04: o build
+  // saiu sem VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY. Mostrar a
+  // causa exata (em vez do texto genérico em inglês) para diagnosticar em
+  // segundos da próxima vez.
+  const missingEnv = isMissingSupabaseEnvError(error);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -23,10 +38,24 @@ function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
             />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Something went wrong</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          An unexpected error occurred. Please try again.
-        </p>
+        {missingEnv ? (
+          <>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
+              O site não conseguiu se conectar ao banco de dados
+            </h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              A configuração do Supabase não chegou a este deploy. Reconecte o Supabase
+              no Lovable Cloud e faça um novo deploy para restaurar o acesso.
+            </p>
+          </>
+        ) : (
+          <>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">Something went wrong</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              An unexpected error occurred. Please try again.
+            </p>
+          </>
+        )}
         {import.meta.env.DEV && error instanceof Error && error.message && (
           <pre className="mt-4 max-h-40 overflow-auto rounded-md bg-muted p-3 text-left font-mono text-xs text-destructive">
             {error.message}

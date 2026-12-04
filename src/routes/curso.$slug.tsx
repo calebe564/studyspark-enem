@@ -125,9 +125,11 @@ function CoursePage() {
                 <div className="flex items-center gap-1.5 text-muted-foreground">
                   <Users className="h-4 w-4" /> {course.total_students} alunos
                 </div>
-                <div className="flex items-center gap-1.5 text-muted-foreground">
-                  <Clock className="h-4 w-4" /> {Math.round(course.duration_minutes / 60)}h de conteúdo
-                </div>
+                {course.duration_minutes > 0 && (
+                  <div className="flex items-center gap-1.5 text-muted-foreground">
+                    <Clock className="h-4 w-4" /> {Math.round(course.duration_minutes / 60)}h de conteúdo
+                  </div>
+                )}
                 <div className="flex items-center gap-1.5 text-muted-foreground">
                   <BookOpen className="h-4 w-4" /> {course.total_lessons} aulas
                 </div>

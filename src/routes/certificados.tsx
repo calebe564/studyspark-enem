@@ -57,11 +57,14 @@ function CertificadosPage() {
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
         <h1 className="font-display text-3xl font-bold">Meus certificados</h1>
         <p className="text-sm text-muted-foreground mt-2">
-          Conclua 100% das aulas de um curso para ganhar o certificado digital.
+          Conclua 100% das aulas de um curso e seja aprovado na prova final para ganhar o
+          certificado digital.
         </p>
 
         {q.isLoading ? (
-          <div className="mt-10 flex justify-center"><Loader2 className="h-6 w-6 animate-spin" /></div>
+          <div className="mt-10 flex justify-center">
+            <Loader2 className="h-6 w-6 animate-spin" />
+          </div>
         ) : certs.length === 0 ? (
           <Card className="p-10 text-center mt-8">
             <div className="w-16 h-16 rounded-2xl bg-gradient-cta mx-auto flex items-center justify-center shadow-glow">
@@ -89,8 +92,16 @@ function CertificadosPage() {
                     Emitido em {new Date(c.issuedAt).toLocaleDateString("pt-BR")} · Código {c.code}
                   </p>
                 </div>
-                <Button onClick={() => void download(c)} disabled={downloading === c.code} className="gap-2">
-                  {downloading === c.code ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+                <Button
+                  onClick={() => void download(c)}
+                  disabled={downloading === c.code}
+                  className="gap-2"
+                >
+                  {downloading === c.code ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Download className="h-4 w-4" />
+                  )}
                   Baixar PDF
                 </Button>
               </Card>

@@ -1,0 +1,454 @@
+{
+  "plataforma": "Provas Pro",
+  "versao": 1,
+  "gerado_em": "2026-12-04",
+  "descricao": "Manifesto de cadastro dos cursos em PDF por matéria do ENEM. Cada curso é uma matéria; cada aula é um PDF de estudo com teoria, exemplos e questões de fixação com gabarito comentado.",
+  "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+  "moeda": "BRL",
+  "cursos": [
+    {
+      "id": "biologia",
+      "materia": "Biologia",
+      "titulo": "Biologia para o ENEM",
+      "descricao": "Citologia, genética, ecologia, evolução e fisiologia humana para o ENEM.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Citologia",
+          "arquivo_pdf": "content/pdfs-enem/biologia/01-citologia.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Genética",
+          "arquivo_pdf": "content/pdfs-enem/biologia/02-genetica.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Ecologia",
+          "arquivo_pdf": "content/pdfs-enem/biologia/03-ecologia.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Evolução",
+          "arquivo_pdf": "content/pdfs-enem/biologia/04-evolucao.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Fisiologia humana",
+          "arquivo_pdf": "content/pdfs-enem/biologia/05-fisiologia-humana.pdf"
+        }
+      ]
+    },
+    {
+      "id": "espanhol",
+      "materia": "Espanhol",
+      "titulo": "Espanhol para o ENEM",
+      "descricao": "Interpretação de texto, falsos cognatos, gramática e cultura hispânica para o ENEM.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Interpretação de texto em espanhol",
+          "arquivo_pdf": "content/pdfs-enem/espanhol/01-interpretacao-de-texto.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Falsos cognatos em espanhol",
+          "arquivo_pdf": "content/pdfs-enem/espanhol/02-falsos-cognatos.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Tempos verbais em espanhol",
+          "arquivo_pdf": "content/pdfs-enem/espanhol/03-tempos-verbais.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Gramática essencial em espanhol",
+          "arquivo_pdf": "content/pdfs-enem/espanhol/04-gramatica-essencial.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Cultura e variação em espanhol",
+          "arquivo_pdf": "content/pdfs-enem/espanhol/05-cultura-e-variacao.pdf"
+        }
+      ]
+    },
+    {
+      "id": "filosofia",
+      "materia": "Filosofia",
+      "titulo": "Filosofia para o ENEM",
+      "descricao": "Ética, epistemologia, filosofia antiga, moderna e política para o ENEM.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Ética",
+          "arquivo_pdf": "content/pdfs-enem/filosofia/01-etica.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Epistemologia",
+          "arquivo_pdf": "content/pdfs-enem/filosofia/02-epistemologia.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Filosofia antiga",
+          "arquivo_pdf": "content/pdfs-enem/filosofia/03-filosofia-antiga.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Filosofia moderna",
+          "arquivo_pdf": "content/pdfs-enem/filosofia/04-filosofia-moderna.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Filosofia política",
+          "arquivo_pdf": "content/pdfs-enem/filosofia/05-filosofia-politica.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fisica",
+      "materia": "Física",
+      "titulo": "Física para o ENEM",
+      "descricao": "Cinemática, dinâmica, energia, ondas e eletricidade para o ENEM.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Cinemática",
+          "arquivo_pdf": "content/pdfs-enem/fisica/01-cinematica.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Dinâmica: as leis de Newton",
+          "arquivo_pdf": "content/pdfs-enem/fisica/02-dinamica-leis-de-newton.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Energia e trabalho",
+          "arquivo_pdf": "content/pdfs-enem/fisica/03-energia-e-trabalho.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Ondas e acústica",
+          "arquivo_pdf": "content/pdfs-enem/fisica/04-ondas-e-acustica.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Eletricidade",
+          "arquivo_pdf": "content/pdfs-enem/fisica/05-eletricidade.pdf"
+        }
+      ]
+    },
+    {
+      "id": "geografia",
+      "materia": "Geografia",
+      "titulo": "Geografia para o ENEM",
+      "descricao": "Clima, biomas, geopolítica, urbanização e demografia para o ENEM.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Clima e biomas",
+          "arquivo_pdf": "content/pdfs-enem/geografia/01-clima-e-biomas.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Geopolítica",
+          "arquivo_pdf": "content/pdfs-enem/geografia/02-geopolitica.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Urbanização",
+          "arquivo_pdf": "content/pdfs-enem/geografia/03-urbanizacao.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Agropecuária e indústria",
+          "arquivo_pdf": "content/pdfs-enem/geografia/04-agropecuaria-e-industria.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Demografia e migrações",
+          "arquivo_pdf": "content/pdfs-enem/geografia/05-demografia-e-migracoes.pdf"
+        }
+      ]
+    },
+    {
+      "id": "historia",
+      "materia": "História",
+      "titulo": "História para o ENEM",
+      "descricao": "Brasil Colônia, Império e República, guerras mundiais e história contemporânea para o ENEM.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Brasil Colônia",
+          "arquivo_pdf": "content/pdfs-enem/historia/01-brasil-colonia.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Brasil Império",
+          "arquivo_pdf": "content/pdfs-enem/historia/02-brasil-imperio.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Brasil República",
+          "arquivo_pdf": "content/pdfs-enem/historia/03-brasil-republica.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Guerras Mundiais",
+          "arquivo_pdf": "content/pdfs-enem/historia/04-guerras-mundiais.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "História contemporânea e ditaduras",
+          "arquivo_pdf": "content/pdfs-enem/historia/05-historia-contemporanea-e-ditaduras.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ingles",
+      "materia": "Inglês",
+      "titulo": "Inglês para o ENEM",
+      "descricao": "Interpretação de texto, tempos verbais, vocabulário e leitura estratégica para o ENEM.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Interpretação de texto em inglês",
+          "arquivo_pdf": "content/pdfs-enem/ingles/01-interpretacao-de-texto.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Tempos verbais em inglês",
+          "arquivo_pdf": "content/pdfs-enem/ingles/02-tempos-verbais.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Vocabulário e falsos cognatos em inglês",
+          "arquivo_pdf": "content/pdfs-enem/ingles/03-vocabulario-e-falsos-cognatos.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Voz passiva e discurso indireto em inglês",
+          "arquivo_pdf": "content/pdfs-enem/ingles/04-voz-passiva-e-discurso-indireto.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Conectivos e leitura estratégica em inglês",
+          "arquivo_pdf": "content/pdfs-enem/ingles/05-conectivos-e-leitura-estrategica.pdf"
+        }
+      ]
+    },
+    {
+      "id": "matematica",
+      "materia": "Matemática",
+      "titulo": "Matemática para o ENEM",
+      "descricao": "Funções, geometria, probabilidade, estatística e matemática financeira para o ENEM.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Funções",
+          "arquivo_pdf": "content/pdfs-enem/matematica/01-funcoes.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Geometria plana e espacial",
+          "arquivo_pdf": "content/pdfs-enem/matematica/02-geometria-plana-e-espacial.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Probabilidade",
+          "arquivo_pdf": "content/pdfs-enem/matematica/03-probabilidade.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Estatística",
+          "arquivo_pdf": "content/pdfs-enem/matematica/04-estatistica.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Matemática financeira e razão e proporção",
+          "arquivo_pdf": "content/pdfs-enem/matematica/05-matematica-financeira-e-razao-proporcao.pdf"
+        }
+      ]
+    },
+    {
+      "id": "portugues",
+      "materia": "Língua Portuguesa",
+      "titulo": "Língua Portuguesa para o ENEM",
+      "descricao": "Interpretação, gramática, literatura e produção de texto para o ENEM.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Interpretação de texto",
+          "arquivo_pdf": "content/pdfs-enem/portugues/01-interpretacao-de-texto.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Gramática: morfossintaxe",
+          "arquivo_pdf": "content/pdfs-enem/portugues/02-gramatica-morfossintaxe.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Literatura brasileira",
+          "arquivo_pdf": "content/pdfs-enem/portugues/03-literatura-brasileira.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Variação linguística e funções da linguagem",
+          "arquivo_pdf": "content/pdfs-enem/portugues/04-variacao-linguistica-e-funcoes-da-linguagem.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Gêneros textuais e coesão",
+          "arquivo_pdf": "content/pdfs-enem/portugues/05-generos-textuais-e-coesao.pdf"
+        }
+      ]
+    },
+    {
+      "id": "quimica",
+      "materia": "Química",
+      "titulo": "Química para o ENEM",
+      "descricao": "Estequiometria, equilíbrio, orgânica, eletroquímica e termoquímica para o ENEM.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Estequiometria",
+          "arquivo_pdf": "content/pdfs-enem/quimica/01-estequiometria.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Equilíbrio químico",
+          "arquivo_pdf": "content/pdfs-enem/quimica/02-equilibrio-quimico.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Química orgânica",
+          "arquivo_pdf": "content/pdfs-enem/quimica/03-quimica-organica.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Eletroquímica",
+          "arquivo_pdf": "content/pdfs-enem/quimica/04-eletroquimica.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Termoquímica",
+          "arquivo_pdf": "content/pdfs-enem/quimica/05-termoquimica.pdf"
+        }
+      ]
+    },
+    {
+      "id": "redacao",
+      "materia": "Redação",
+      "titulo": "Redação para o ENEM",
+      "descricao": "Estrutura dissertativa, repertório, competências do ENEM e prática de redação.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Estrutura dissertativa",
+          "arquivo_pdf": "content/pdfs-enem/redacao/01-estrutura-dissertativa.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Repertório sociocultural",
+          "arquivo_pdf": "content/pdfs-enem/redacao/02-repertorio-sociocultural.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Competências do ENEM",
+          "arquivo_pdf": "content/pdfs-enem/redacao/03-competencias-do-enem.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Argumentação e proposta de intervenção",
+          "arquivo_pdf": "content/pdfs-enem/redacao/04-argumentacao-e-proposta-de-intervencao.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Temas atuais e prática",
+          "arquivo_pdf": "content/pdfs-enem/redacao/05-temas-atuais-e-pratica.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sociologia",
+      "materia": "Sociologia",
+      "titulo": "Sociologia para o ENEM",
+      "descricao": "Durkheim, Weber, Marx, cultura e desigualdade social para o ENEM.",
+      "preco_provisorio_brl": 19.9,
+      "preco_provisorio": true,
+      "observacao_preco": "PREÇO PROVISÓRIO: R$ 19,90 por curso. O preço é provisório e o Calebe confirma o preço final antes da venda. Não considerar este valor como definitivo.",
+      "total_aulas": 5,
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Durkheim",
+          "arquivo_pdf": "content/pdfs-enem/sociologia/01-durkheim.pdf"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Weber",
+          "arquivo_pdf": "content/pdfs-enem/sociologia/02-weber.pdf"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Marx",
+          "arquivo_pdf": "content/pdfs-enem/sociologia/03-marx.pdf"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Cultura e identidade",
+          "arquivo_pdf": "content/pdfs-enem/sociologia/04-cultura-e-identidade.pdf"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Desigualdade e movimentos sociais",
+          "arquivo_pdf": "content/pdfs-enem/sociologia/05-desigualdade-e-movimentos-sociais.pdf"
+        }
+      ]
+    }
+  ]
+}

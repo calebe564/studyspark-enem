@@ -61,6 +61,21 @@ export type TeacherApplication = {
   bank_info: Record<string, any>;
 };
 
+/**
+ * Quem pode editar/enviar arquivos na candidatura.
+ * BUG CORRIGIDO (2026-12-04): o e-mail de reprovação diz "Você poderá se
+ * candidatar novamente no futuro", mas o servidor bloqueava qualquer
+ * edição quando status != 'em_analise' — o reprovado ficava travado para
+ * sempre (409). Agora 'rejeitado' pode se candidatar de novo (a nova
+ * submissão volta para 'em_analise' e limpa a revisão anterior).
+ * 'aprovado' e 'suspenso' continuam bloqueados.
+ */
+export function canEditApplication(
+  status: "em_analise" | "aprovado" | "rejeitado" | "suspenso" | null | undefined,
+): boolean {
+  return !status || status === "em_analise" || status === "rejeitado";
+}
+
 export const getMyApplication = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -69,7 +84,10 @@ export const getMyApplication = createServerFn({ method: "GET" })
       .select("*")
       .eq("user_id", context.userId)
       .maybeSingle();
-    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
+    if (error) {
+      console.error("[server-fn] db error", error);
+      throw new Response("Operação falhou. Tente novamente.", { status: 500 });
+    }
     return { application: (data as TeacherApplication | null) ?? null };
   });
 
@@ -77,18 +95,23 @@ export const upsertMyApplication = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => applicationInput.parse(d))
   .handler(async ({ context, data }) => {
-    // Bloqueia alterações se já estiver aprovado / rejeitado / suspenso
+    // Bloqueia alterações se já estiver aprovado / suspenso. Rejeitado pode
+    // se candidatar novamente (ver canEditApplication).
     const { data: existing } = await supabaseAdmin
       .from("teacher_applications")
       .select("status")
       .eq("user_id", context.userId)
       .maybeSingle();
-    if (existing && existing.status !== "em_analise") {
-      throw new Response(
-        "Sua candidatura já foi avaliada e não pode ser editada.",
-        { status: 409 },
-      );
+    if (
+      existing &&
+      !canEditApplication(existing.status as "em_analise" | "aprovado" | "rejeitado" | "suspenso")
+    ) {
+      throw new Response("Sua candidatura já foi avaliada e não pode ser editada.", {
+        status: 409,
+      });
     }
+    const isNew = !existing;
+    const isReapply = existing?.status === "rejeitado";
     const payload = {
       user_id: context.userId,
       full_name: data.full_name,
@@ -104,14 +127,20 @@ export const upsertMyApplication = createServerFn({ method: "POST" })
       phone: data.phone,
       bank_info: data.bank_info,
       status: "em_analise" as const,
+      // Nova candidatura após reprovação: limpa a revisão anterior para a
+      // equipe analisar do zero (antes, o motivo da reprovação antiga
+      // ficava grudado na nova candidatura).
+      ...(isReapply ? { review_notes: null, reviewed_by: null, reviewed_at: null } : {}),
     };
-    const isNew = !existing;
     const { data: row, error } = await supabaseAdmin
       .from("teacher_applications")
       .upsert(payload, { onConflict: "user_id" })
       .select("*")
       .single();
-    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
+    if (error) {
+      console.error("[server-fn] db error", error);
+      throw new Response("Operação falhou. Tente novamente.", { status: 500 });
+    }
 
     // Notificar super_admins e admins sobre nova solicitação (ou atualização)
     try {
@@ -159,7 +188,11 @@ export const createUploadUrl = createServerFn({ method: "POST" })
     z
       .object({
         kind: FILE_KIND,
-        filename: z.string().min(1).max(160).regex(/^[\w.\-]+$/),
+        filename: z
+          .string()
+          .min(1)
+          .max(160)
+          .regex(/^[\w.\-]+$/),
       })
       .parse(d),
   )
@@ -168,7 +201,10 @@ export const createUploadUrl = createServerFn({ method: "POST" })
     const { data: signed, error } = await supabaseAdmin.storage
       .from("teacher-applications")
       .createSignedUploadUrl(path);
-    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
+    if (error) {
+      console.error("[server-fn] db error", error);
+      throw new Response("Operação falhou. Tente novamente.", { status: 500 });
+    }
     return { path, token: signed.token, signedUrl: signed.signedUrl };
   });
 
@@ -202,21 +238,25 @@ export const recordApplicationFile = createServerFn({ method: "POST" })
       .select("id, status")
       .eq("user_id", context.userId)
       .maybeSingle();
-    if (appErr) { console.error("[server-fn] db error", appErr); throw new Response("Operação falhou.", { status: 500 }); }
+    if (appErr) {
+      console.error("[server-fn] db error", appErr);
+      throw new Response("Operação falhou.", { status: 500 });
+    }
     if (!app) throw new Response("Candidatura não encontrada.", { status: 404 });
-    if (app.status !== "em_analise") {
+    if (!canEditApplication(app.status as "em_analise" | "aprovado" | "rejeitado" | "suspenso")) {
       throw new Response("Candidatura não pode receber novos arquivos.", { status: 409 });
     }
-    const { error } = await supabaseAdmin
-      .from("teacher_application_files")
-      .insert({
-        application_id: app.id,
-        user_id: context.userId,
-        kind: data.kind,
-        path: data.path,
-        filename: data.filename,
-      });
-    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou.", { status: 500 }); }
+    const { error } = await supabaseAdmin.from("teacher_application_files").insert({
+      application_id: app.id,
+      user_id: context.userId,
+      kind: data.kind,
+      path: data.path,
+      filename: data.filename,
+    });
+    if (error) {
+      console.error("[server-fn] db error", error);
+      throw new Response("Operação falhou.", { status: 500 });
+    }
     return { ok: true };
   });
 
@@ -229,15 +269,16 @@ export const listMyApplicationFiles = createServerFn({ method: "GET" })
       .eq("user_id", context.userId)
       .order("created_at", { ascending: false })
       .limit(100);
-    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou.", { status: 500 }); }
+    if (error) {
+      console.error("[server-fn] db error", error);
+      throw new Response("Operação falhou.", { status: 500 });
+    }
     return { files: (data ?? []) as TeacherApplicationFile[] };
   });
 
 export const listApplicationFilesForSuperAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
-    z.object({ application_id: z.string().uuid() }).parse(d),
-  )
+  .inputValidator((d: unknown) => z.object({ application_id: z.string().uuid() }).parse(d))
   .handler(async ({ context, data }) => {
     await ensureSuperAdmin(context.userId, {
       resource: "teacher:files:list",
@@ -249,18 +290,16 @@ export const listApplicationFilesForSuperAdmin = createServerFn({ method: "POST"
       .eq("application_id", data.application_id)
       .order("created_at", { ascending: false })
       .limit(100);
-    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou.", { status: 500 }); }
+    if (error) {
+      console.error("[server-fn] db error", error);
+      throw new Response("Operação falhou.", { status: 500 });
+    }
     return { files: (rows ?? []) as TeacherApplicationFile[] };
   });
 
-
-
-
 export const getSignedFileUrl = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
-    z.object({ path: z.string().min(1).max(500) }).parse(d),
-  )
+  .inputValidator((d: unknown) => z.object({ path: z.string().min(1).max(500) }).parse(d))
   .handler(async ({ context, data }) => {
     // Documentos sensíveis: somente o dono ou o Super Admin podem acessar.
     const isOwner = data.path.startsWith(`${context.userId}/`);
@@ -273,7 +312,10 @@ export const getSignedFileUrl = createServerFn({ method: "POST" })
     const { data: signed, error } = await supabaseAdmin.storage
       .from("teacher-applications")
       .createSignedUrl(data.path, 60 * 10);
-    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
+    if (error) {
+      console.error("[server-fn] db error", error);
+      throw new Response("Operação falhou. Tente novamente.", { status: 500 });
+    }
     return { url: signed.signedUrl };
   });
 
@@ -300,7 +342,10 @@ export const listTeacherApplications = createServerFn({ method: "POST" })
     if (data.status) query = query.eq("status", data.status);
     if (data.search) query = query.ilike("full_name", `%${data.search}%`);
     const { data: rows, error } = await query;
-    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
+    if (error) {
+      console.error("[server-fn] db error", error);
+      throw new Response("Operação falhou. Tente novamente.", { status: 500 });
+    }
 
     // Anexar e-mail
     const ids = (rows ?? []).map((r) => r.user_id);
@@ -355,7 +400,10 @@ export const reviewTeacherApplication = createServerFn({ method: "POST" })
       .eq("id", data.application_id)
       .select("*")
       .single();
-    if (error) { console.error("[server-fn] db error", error); throw new Response("Operação falhou. Tente novamente.", { status: 500 }); }
+    if (error) {
+      console.error("[server-fn] db error", error);
+      throw new Response("Operação falhou. Tente novamente.", { status: 500 });
+    }
 
     // Side-effects: notificação in-app + e-mail ao candidato.
     // O DB trigger `sync_teacher_role` cuida de conceder/remover a role `teacher`.
@@ -525,5 +573,3 @@ export const requestApplicationCorrection = createServerFn({ method: "POST" })
 
     return { application: row as TeacherApplication };
   });
-
-

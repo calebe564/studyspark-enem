@@ -784,6 +784,7 @@ export type Database = {
       }
       course_lessons: {
         Row: {
+          content_type: string
           course_id: string
           created_at: string
           description: string | null
@@ -793,11 +794,14 @@ export type Database = {
           is_published: boolean
           module_id: string
           order_index: number
+          pdf_page_count: number | null
+          pdf_path: string | null
           title: string
           updated_at: string
           video_url: string | null
         }
         Insert: {
+          content_type?: string
           course_id: string
           created_at?: string
           description?: string | null
@@ -807,11 +811,14 @@ export type Database = {
           is_published?: boolean
           module_id: string
           order_index?: number
+          pdf_page_count?: number | null
+          pdf_path?: string | null
           title: string
           updated_at?: string
           video_url?: string | null
         }
         Update: {
+          content_type?: string
           course_id?: string
           created_at?: string
           description?: string | null
@@ -821,6 +828,8 @@ export type Database = {
           is_published?: boolean
           module_id?: string
           order_index?: number
+          pdf_page_count?: number | null
+          pdf_path?: string | null
           title?: string
           updated_at?: string
           video_url?: string | null
@@ -846,22 +855,28 @@ export type Database = {
         Row: {
           certificate_code: string
           course_id: string
+          final_attempt_id: string | null
           id: string
           issued_at: string
+          score_percent: number | null
           user_id: string
         }
         Insert: {
           certificate_code: string
           course_id: string
+          final_attempt_id?: string | null
           id?: string
           issued_at?: string
+          score_percent?: number | null
           user_id: string
         }
         Update: {
           certificate_code?: string
           course_id?: string
+          final_attempt_id?: string | null
           id?: string
           issued_at?: string
+          score_percent?: number | null
           user_id?: string
         }
         Relationships: [
@@ -870,6 +885,76 @@ export type Database = {
             columns: ["course_id"]
             isOneToOne: false
             referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_certificates_final_attempt_id_fkey"
+            columns: ["final_attempt_id"]
+            isOneToOne: false
+            referencedRelation: "course_final_attempts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_final_attempts: {
+        Row: {
+          ai_feedback: Json | null
+          ai_status: string
+          answers: Json
+          course_id: string
+          created_at: string
+          earned_points: number
+          exam_id: string
+          id: string
+          passed: boolean
+          passing_score: number
+          score_percent: number
+          total_points: number
+          user_id: string
+        }
+        Insert: {
+          ai_feedback?: Json | null
+          ai_status?: string
+          answers?: Json
+          course_id: string
+          created_at?: string
+          earned_points?: number
+          exam_id: string
+          id?: string
+          passed?: boolean
+          passing_score?: number
+          score_percent?: number
+          total_points?: number
+          user_id: string
+        }
+        Update: {
+          ai_feedback?: Json | null
+          ai_status?: string
+          answers?: Json
+          course_id?: string
+          created_at?: string
+          earned_points?: number
+          exam_id?: string
+          id?: string
+          passed?: boolean
+          passing_score?: number
+          score_percent?: number
+          total_points?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_final_attempts_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_final_attempts_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "teacher_exams"
             referencedColumns: ["id"]
           },
         ]
@@ -3884,6 +3969,7 @@ export type Database = {
           duration_minutes: number
           id: string
           instructions: string | null
+          is_final_exam: boolean
           lesson_id: string | null
           opens_at: string | null
           passing_score: number | null
@@ -3903,6 +3989,7 @@ export type Database = {
           duration_minutes?: number
           id?: string
           instructions?: string | null
+          is_final_exam?: boolean
           lesson_id?: string | null
           opens_at?: string | null
           passing_score?: number | null
@@ -3922,6 +4009,7 @@ export type Database = {
           duration_minutes?: number
           id?: string
           instructions?: string | null
+          is_final_exam?: boolean
           lesson_id?: string | null
           opens_at?: string | null
           passing_score?: number | null

@@ -11,6 +11,7 @@ import { ThemeProvider } from "@/hooks/useTheme";
 import { initErrorLogging } from "@/lib/error-logging";
 import { AppErrorBoundary } from "@/components/AppErrorBoundary";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+import { getServerPublicSupabaseEnv } from "@/integrations/supabase/public-env";
 
 function ErrorLoggingBoot() {
   useEffect(() => {
@@ -163,10 +164,22 @@ export const Route = createRootRoute({
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('norta-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;var d=(t==='dark')||((t==='system'||!t)&&m);var r=document.documentElement;if(d){r.classList.add('dark');r.style.colorScheme='dark';}else{r.classList.remove('dark');r.style.colorScheme='light';}}catch(e){}})();`;
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  // CORREÇÃO 2026-12-04 (site fora do ar): o deploy b7325fa1 foi construído
+  // sem as variáveis VITE_SUPABASE_* e o cliente quebrava em todas as rotas.
+  // O servidor tem essas variáveis (process.env) — injeta os dois valores
+  // PÚBLICOS (URL + chave publicável) no HTML para o cliente usar como
+  // fallback quando o build não os tiver. O shell só é renderizado no
+  // servidor, então não há hydration mismatch. Sem variáveis no servidor,
+  // nada é injetado e o comportamento anterior é mantido.
+  const serverEnv = getServerPublicSupabaseEnv();
+  const envScript = serverEnv
+    ? `window.__PROVAZ_ENV__=${JSON.stringify(serverEnv).replace(/</g, "\\u003c")};`
+    : null;
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {envScript ? <script dangerouslySetInnerHTML={{ __html: envScript }} /> : null}
         <HeadContent />
       </head>
       <body>
