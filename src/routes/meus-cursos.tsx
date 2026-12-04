@@ -49,14 +49,14 @@ function MeusCursos() {
               <Link key={c.id} to="/meus-cursos/$slug" params={{ slug: c.slug }}
                 className="group overflow-hidden rounded-xl border border-border bg-card transition hover:border-primary">
                 <div className="aspect-video bg-muted">
-                  {c.cover_url ? <img src={c.cover_url} alt={c.title} className="h-full w-full object-cover" />
+                  {c.cover_url ? <img src={c.cover_url} alt={c.title} loading="lazy" className="h-full w-full object-cover" />
                     : <div className="flex h-full items-center justify-center"><PlayCircle className="h-10 w-10 text-muted-foreground" /></div>}
                 </div>
                 <div className="p-4">
                   <h2 className="font-semibold group-hover:text-primary">{c.title}</h2>
                   {c.subtitle && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{c.subtitle}</p>}
                   <p className="mt-2 text-xs text-muted-foreground">
-                    {c.completedLessons} de {c.total_lessons} aulas concluídas
+                    {c.completedLessons} de {c.totalLessons} aulas concluídas
                   </p>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted" aria-label={`Progresso: ${c.progressPercent}%`}>
                     <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${c.progressPercent}%` }} />

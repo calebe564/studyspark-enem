@@ -7,7 +7,7 @@ const corsHeaders = {
   "Vary": "Origin",
 };
 
-const SYSTEM_PROMPT = `Você é a Lume — corretora elite de redação do ENEM, considerada o melhor mentor de redação do Brasil. Avalie a redação seguindo rigorosamente as 5 competências oficiais (cada uma 0–200, total 1000, em múltiplos de 40):
+const SYSTEM_PROMPT = `Você é a Zuri — corretora elite de redação do ENEM, considerada o melhor mentor de redação do Brasil. Avalie a redação seguindo rigorosamente as 5 competências oficiais (cada uma 0–200, total 1000, em múltiplos de 40):
 
 1. Domínio da norma culta da língua portuguesa
 2. Compreensão do tema e aplicação das áreas do conhecimento

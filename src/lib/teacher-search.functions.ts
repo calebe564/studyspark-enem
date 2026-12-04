@@ -21,6 +21,17 @@ export const searchTeacherContent = createServerFn({ method: "POST" })
     const teacherId = context.userId;
     const q = `%${data.query.replace(/[%_]/g, "")}%`;
 
+    // Primeiro os cursos do professor: a busca de aulas filtra POR eles no
+    // banco. Antes, o limit(5) era aplicado antes do filtro (as 5 primeiras
+    // aulas de qualquer professor), e o professor podia receber 0 resultados
+    // mesmo tendo aulas com aquele título.
+    const { data: ownCourses } = await supabaseAdmin
+      .from("courses")
+      .select("id, title")
+      .eq("teacher_id", teacherId);
+    const allOwnIds = new Set((ownCourses ?? []).map((c) => c.id as string));
+    const courseTitles = new Map((ownCourses ?? []).map((c) => [c.id as string, c.title as string]));
+
     const [{ data: courses }, { data: lessons }, { data: sales }] = await Promise.all([
       supabaseAdmin
         .from("courses")
@@ -28,11 +39,14 @@ export const searchTeacherContent = createServerFn({ method: "POST" })
         .eq("teacher_id", teacherId)
         .ilike("title", q)
         .limit(5),
-      supabaseAdmin
-        .from("course_lessons")
-        .select("id, title, course_id")
-        .ilike("title", q)
-        .limit(5),
+      allOwnIds.size
+        ? supabaseAdmin
+            .from("course_lessons")
+            .select("id, title, course_id")
+            .in("course_id", [...allOwnIds])
+            .ilike("title", q)
+            .limit(5)
+        : Promise.resolve({ data: [] as { id: string; title: string; course_id: string }[] }),
       supabaseAdmin
         .from("teacher_sales")
         .select("student_id, course_id")
@@ -52,16 +66,9 @@ export const searchTeacherContent = createServerFn({ method: "POST" })
       });
     }
 
-    // Aulas: só as dos cursos do professor.
-    const { data: ownCourses } = await supabaseAdmin
-      .from("courses")
-      .select("id, title")
-      .eq("teacher_id", teacherId);
-    const allOwnIds = new Set((ownCourses ?? []).map((c) => c.id as string));
-    const courseTitles = new Map((ownCourses ?? []).map((c) => [c.id as string, c.title as string]));
+    // Aulas: só as dos cursos do professor (já filtradas na consulta).
     for (const l of lessons ?? []) {
       const courseId = l.course_id as string;
-      if (!allOwnIds.has(courseId)) continue;
       results.push({
         kind: "lesson",
         id: l.id as string,

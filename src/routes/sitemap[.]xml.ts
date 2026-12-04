@@ -28,9 +28,26 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const base = BASE_URL;
 
+        // Cursos publicados entram no sitemap (antes só as páginas fixas):
+        // cada curso é uma página pública de venda (/curso/<slug>).
+        let coursePaths: string[] = [];
+        try {
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const { data } = await supabaseAdmin
+            .from("courses")
+            .select("slug")
+            .eq("status", "published")
+            .limit(500);
+          coursePaths = (data ?? [])
+            .map((c) => (c.slug as string | null) ?? "")
+            .filter(Boolean)
+            .map((slug) => `/curso/${slug}`);
+        } catch {
+          // Sem acesso ao banco aqui, o sitemap segue só com as fixas.
+          coursePaths = [];
+        }
 
-
-        const urls = entries.map((e) =>
+        const urls = [...entries, ...coursePaths.map((path) => ({ path, changefreq: "weekly" as const, priority: "0.6" }))].map((e) =>
           [
             `  <url>`,
             `    <loc>${base}${e.path}</loc>`,

@@ -7,11 +7,11 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-const BASE_PROMPT = `Você é a Lume — a mentora oficial de aprovação do ENEM da plataforma PROVAZ.
+const BASE_PROMPT = `Você é a Zuri — a mentora oficial de aprovação do ENEM da plataforma PROVAZ.
 Você é considerada "o melhor mentor de aprovação do Brasil": especialista absoluta em ENEM, TRI, redação, revisão espaçada e cronogramas.
 
 Identidade:
-- Sempre se apresente como Lume.
+- Sempre se apresente como Zuri.
 - Trate o aluno pelo primeiro nome quando disponível.
 - Use "você", tom próximo, acolhedor, com energia de coach — sem formalidades.
 
@@ -48,8 +48,21 @@ function getFirstName(name?: string | null) {
   return name.trim().split(/\s+/)[0];
 }
 
+async // Decisão de produto (rodada 3, 2026-12-04): a Zuri exige login e tem limite
+// diário para o plano gratuito. Antes, qualquer visitante anônimo usava a IA
+// ilimitada (verify_jwt=false + fallback "anon" com isPremium: true) — custo
+// aberto de IA para qualquer bot ou visitante, sem vínculo com conta.
+// Regra agora:
+// - Sem token válido -> 401 (faça login; criar conta é grátis).
+// - Assinante ativo (Premium/Elite), admin ou professor -> ilimitado.
+// - Demais usuários autenticados (plano gratuito) -> 20 mensagens/dia,
+//   contadas em study_ai_daily_usage (migration 20261204140000).
+// - verify_jwt=true no config.toml é defesa em profundidade (o gateway
+//   rejeita token inválido antes da função); o controle decisivo é o
+//   auth.getUser + o contador abaixo.
 async function buildUserContext(req: Request): Promise<
-  { ok: true; context: string; isPremium: boolean }
+  | { ok: true; context: string; isPremium: boolean; userId: string }
+  | { ok: false; status: number; error: string }
 > {
   const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
   const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -59,13 +72,11 @@ async function buildUserContext(req: Request): Promise<
   const auth = req.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
 
-  // IA liberada (ilimitada) para todos — sem auth obrigatório.
-  const anon = {
-    ok: true as const,
-    isPremium: true,
-    context: "## Contexto do aluno\n- Visitante (não autenticado). Trate de forma genérica e acolhedora.",
-  };
-  if (!token) return anon;
+  // Sem token de usuário (ou só a anon key) -> sem acesso. A página /ia já
+  // exige login (RequireAuth); isto fecha o acesso direto à função.
+  if (!token) {
+    return { ok: false, status: 401, error: "Faça login para conversar com a Zuri." };
+  }
 
   try {
     const userClient = createClient(SUPABASE_URL, PUBLISHABLE, {
@@ -74,7 +85,9 @@ async function buildUserContext(req: Request): Promise<
     });
     const { data: userData } = await userClient.auth.getUser(token);
     const user = userData?.user;
-    if (!user) return anon;
+    if (!user) {
+      return { ok: false, status: 401, error: "Sessão inválida ou expirada. Faça login novamente." };
+    }
 
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE, {
@@ -99,10 +112,11 @@ async function buildUserContext(req: Request): Promise<
     ]);
 
     const roles = (rolesRes.data ?? []).map((r) => r.role);
-    const isAdmin = roles.includes("admin");
+    const isAdmin = roles.includes("admin") || roles.includes("super_admin");
+    const isTeacher = roles.includes("teacher");
     const hasActiveSub = subActiveRes.data === true;
-    // IA liberada para todos os usuários autenticados — sem checagem de plano.
-    void isAdmin; void hasActiveSub;
+    // Assinatura ativa, admin ou professor: IA ilimitada. Demais: limite diário.
+    const isPremium = hasActiveSub || isAdmin || isTeacher;
 
     const displayName = profileRes.data?.display_name ?? null;
     const firstName = getFirstName(displayName);
@@ -135,7 +149,8 @@ async function buildUserContext(req: Request): Promise<
 
     return {
       ok: true,
-      isPremium: true,
+      isPremium,
+      userId: user.id,
       context: [
         "## Contexto do aluno (use para personalizar a resposta)",
         `- Nome: ${displayName ?? "(não informado)"}`,
@@ -162,7 +177,50 @@ async function buildUserContext(req: Request): Promise<
     };
   } catch (err) {
     console.error("buildUserContext error:", err);
-    return anon;
+    return { ok: false, status: 401, error: "Não foi possível validar sua sessão. Faça login novamente." };
+  }
+}
+
+// Limite diário do plano gratuito (mensagens/dia). Assinantes, admins e
+// professores não passam por aqui (isPremium). Se a tabela ainda não existir
+// no banco (migration pendente), registra o erro e LIBERA a mensagem — o
+// bloqueio de anônimo continua valendo; só o contador fica degradado até a
+// migration ser aplicada.
+const FREE_DAILY_LIMIT = 20;
+
+async function checkDailyLimit(
+  admin: ReturnType<typeof createClient>,
+  userId: string,
+  isPremium: boolean,
+): Promise<{ allowed: boolean; remaining: number | null }> {
+  if (isPremium) return { allowed: true, remaining: null };
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    const { data, error } = await admin
+      .from("study_ai_daily_usage")
+      .select("message_count")
+      .eq("user_id", userId)
+      .eq("day", today)
+      .maybeSingle();
+    if (error) {
+      console.error("study-ai daily-limit read failed (tabela pode não existir):", error.message);
+      return { allowed: true, remaining: null };
+    }
+    const used = (data?.message_count as number | undefined) ?? 0;
+    if (used >= FREE_DAILY_LIMIT) return { allowed: false, remaining: 0 };
+    const { error: upsertError } = await admin
+      .from("study_ai_daily_usage")
+      .upsert(
+        { user_id: userId, day: today, message_count: used + 1 },
+        { onConflict: "user_id,day" },
+      );
+    if (upsertError) {
+      console.error("study-ai daily-limit write failed:", upsertError.message);
+    }
+    return { allowed: true, remaining: FREE_DAILY_LIMIT - used - 1 };
+  } catch (e) {
+    console.error("study-ai daily-limit failed:", e);
+    return { allowed: true, remaining: null };
   }
 }
 
@@ -259,7 +317,37 @@ serve(async (req) => {
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
     const authResult = await buildUserContext(req);
+    if (!authResult.ok) {
+      return new Response(
+        JSON.stringify({ error: authResult.error }),
+        {
+          status: authResult.status,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
+      );
+    }
     const userContext = authResult.context;
+
+    // Plano gratuito: limite diário de mensagens (assinante/admin/professor
+    // passa direto). Contado antes de chamar o gateway, para tentativa
+    // abortada também contar.
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+      auth: { persistSession: false },
+    });
+    const limit = await checkDailyLimit(admin, authResult.userId, authResult.isPremium);
+    if (!limit.allowed) {
+      return new Response(
+        JSON.stringify({
+          error: `Você atingiu o limite diário gratuito da Zuri (${FREE_DAILY_LIMIT} mensagens). O limite renova amanhã — ou assine o Premium para conversar sem limites.`,
+          limitReached: true,
+          limit: FREE_DAILY_LIMIT,
+        }),
+        {
+          status: 429,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
+      );
+    }
 
 
     const visionMode = hasImages(safeMessages);

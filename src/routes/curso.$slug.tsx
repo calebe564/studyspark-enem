@@ -160,7 +160,7 @@ function CoursePage() {
             <Card className="overflow-hidden self-start lg:sticky lg:top-20 border-primary/30 shadow-2xl">
               <div className="aspect-video relative bg-gradient-to-br from-primary/30 to-accent/20">
                 {course.cover_url ? (
-                  <img src={course.cover_url} alt={course.title} className="h-full w-full object-cover" />
+                  <img src={course.cover_url} alt={course.title} loading="lazy" className="h-full w-full object-cover" />
                 ) : (
                   <div className="h-full w-full flex items-center justify-center">
                     <PlayCircle className="h-16 w-16 text-primary/50" />

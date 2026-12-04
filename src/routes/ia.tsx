@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Navbar } from "@/components/Navbar";
@@ -59,10 +59,13 @@ function fileToDataUrl(file: File): Promise<string> {
 }
 
 function IAPage() {
+  const navigate = useNavigate();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [images, setImages] = useState<string[]>([]); // data URLs
   const [isLoading, setIsLoading] = useState(false);
+  // Limite diário gratuito atingido (20 msgs/dia; Premium é ilimitado).
+  const [limitReached, setLimitReached] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -92,6 +95,10 @@ function IAPage() {
   const send = async (text: string, attachedImages: string[] = images) => {
     const trimmed = text.trim();
     if ((!trimmed && attachedImages.length === 0) || isLoading) return;
+    if (limitReached) {
+      toast.error("Limite diário gratuito atingido. Assine o Premium para continuar conversando.");
+      return;
+    }
 
     const userMsg: Msg = attachedImages.length > 0
       ? {
@@ -124,8 +131,15 @@ function IAPage() {
 
     try {
       const { data: sessionData } = await supabase.auth.getSession();
-      const accessToken = sessionData.session?.access_token
-        ?? import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+      // A Zuri exige login: sem sessão não há token de usuário para enviar.
+      // (Antes caía para a publishable key, o que permitia uso anônimo.)
+      const accessToken = sessionData.session?.access_token;
+      if (!accessToken) {
+        toast.error("Faça login para conversar com a Zuri.");
+        navigate({ to: "/auth", search: { redirect: "/ia" } as Record<string, string> });
+        setIsLoading(false);
+        return;
+      }
 
       const resp = await fetch(CHAT_URL, {
         method: "POST",
@@ -138,8 +152,15 @@ function IAPage() {
       });
 
       if (!resp.ok) {
-        if (resp.status === 429) toast.error("Muitas requisições - aguarde um momento.");
-        else toast.error("Erro ao conectar com a IA.");
+        const errJson = await resp.json().catch(() => null) as { error?: string; limitReached?: boolean } | null;
+        if (resp.status === 401) {
+          toast.error(errJson?.error ?? "Sua sessão expirou. Faça login novamente.");
+          navigate({ to: "/auth", search: { redirect: "/ia" } as Record<string, string> });
+        } else if (errJson?.limitReached) {
+          setLimitReached(true);
+          toast.error(errJson.error ?? "Limite diário gratuito atingido.");
+        } else if (resp.status === 429) toast.error("Muitas requisições - aguarde um momento.");
+        else toast.error(errJson?.error ?? "Erro ao conectar com a IA.");
         setIsLoading(false);
         return;
       }
@@ -323,6 +344,21 @@ function IAPage() {
       {/* Composer */}
       <div className="border-t border-border/50 bg-background/80 backdrop-blur sticky bottom-0">
         <div className="max-w-4xl mx-auto px-4 py-3">
+          {limitReached && (
+            <div className="mb-3 flex flex-wrap items-center gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
+              <Sparkles className="w-5 h-5 shrink-0 text-amber-500" />
+              <p className="flex-1 min-w-40 text-sm">
+                <span className="font-semibold">Limite diário gratuito atingido (20 mensagens).</span>{" "}
+                O limite renova amanhã — ou assine o Premium e converse com a Zuri sem limites.
+              </p>
+              <Button asChild size="sm">
+                <Link to="/pricing">Ver planos Premium</Link>
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => setLimitReached(false)}>
+                Tentar novamente
+              </Button>
+            </div>
+          )}
           {images.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-2 p-2 rounded-xl border border-dashed border-primary/30 bg-primary/5">
               {images.map((u, i) => (
@@ -408,7 +444,7 @@ function IAPage() {
             </div>
             <Button
               type="submit"
-              disabled={(!input.trim() && images.length === 0) || isLoading}
+              disabled={(!input.trim() && images.length === 0) || isLoading || limitReached}
               size="lg"
               className="rounded-2xl shrink-0 h-[50px] w-[50px] p-0 bg-gradient-to-br from-primary to-fuchsia-500 hover:opacity-90 shadow-md shadow-primary/20"
             >

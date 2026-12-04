@@ -576,19 +576,24 @@ function EditorPanel({
                   {draft.subject
                     .replace("{{nome}}", "Maria")
                     .replace("{{streak}}", "12")
-                    .replace("{{cards}}", "18")
+                    .replace("{{cards}}", "novos")
                     .replace("{{dias}}", "9")
-                    .replace("{{horas}}", "3")}
+                    .replace("{{horas}}", "3")
+                    .replace("{{questoes_pendentes}}", "novas")
+                    .replace("{{meta_semanal}}", "sua meta")}
                 </div>
                 <p className="text-sm text-muted-foreground whitespace-pre-line">
                   {draft.body
                     .replace(/\{\{nome\}\}/g, "Maria")
                     .replace(/\{\{streak\}\}/g, "12")
-                    .replace(/\{\{cards\}\}/g, "18")
+                    // {{cards}} {{questoes_pendentes}} {{meta_semanal}} não têm
+                    // dado real no banco: o envio usa texto neutro, e o
+                    // preview mostra o mesmo (antes inventava 18/24/200).
+                    .replace(/\{\{cards\}\}/g, "novos")
                     .replace(/\{\{dias\}\}/g, "9")
                     .replace(/\{\{horas\}\}/g, "3")
-                    .replace(/\{\{questoes_pendentes\}\}/g, "24")
-                    .replace(/\{\{meta_semanal\}\}/g, "200")}
+                    .replace(/\{\{questoes_pendentes\}\}/g, "novas")
+                    .replace(/\{\{meta_semanal\}\}/g, "sua meta")}
                 </p>
               </div>
             </div>

@@ -30,6 +30,23 @@ function isValidCNPJ(raw: string): boolean {
   return d2 === Number(cnpj[13]);
 }
 
+// CPF com dígito verificador (o CNPJ já tinha; o CPF era só tamanho — M-8).
+export function isValidCPF(raw: string): boolean {
+  const cpf = onlyDigits(raw);
+  if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+  const calc = (len: number) => {
+    const nums = cpf.substring(0, len).split("").map(Number);
+    let sum = 0;
+    for (let i = 0; i < len; i++) sum += nums[i] * (len + 1 - i);
+    const result = sum % 11;
+    return result < 2 ? 0 : 11 - result;
+  };
+  const d1 = calc(9);
+  if (d1 !== Number(cpf[9])) return false;
+  const d2 = calc(10);
+  return d2 === Number(cpf[10]);
+}
+
 const schoolDataSchema = z.object({
   cnpj: z.string().refine(isValidCNPJ, "CNPJ inválido"),
   legalName: z.string().trim().min(2).max(200),
@@ -48,7 +65,7 @@ const schoolDataSchema = z.object({
 
 const directorDataSchema = z.object({
   fullName: z.string().trim().min(2).max(200),
-  cpf: z.string().trim().min(11).max(14),
+  cpf: z.string().trim().refine(isValidCPF, "CPF inválido"),
   email: z.string().trim().email(),
   phone: z.string().trim().min(8).max(20),
   roleTitle: z.string().trim().max(100).optional(),

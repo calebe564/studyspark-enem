@@ -42,7 +42,7 @@ function CertificadosPage() {
         date: new Date(cert.issuedAt).toLocaleDateString("pt-BR"),
         tier: "ouro",
         typeLabel: "Curso",
-        verifyUrl: "studyspark-enem.lovable.app/certificados",
+        verifyUrl: `https://studyspark-enem.lovable.app/certificados/verificar?codigo=${encodeURIComponent(cert.code)}`,
       });
     } catch {
       toast.error("Não foi possível gerar o certificado em PDF.");

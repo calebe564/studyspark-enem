@@ -90,6 +90,7 @@ import { Route as AdminSegurancaRouteImport } from './routes/admin.seguranca'
 import { Route as AdminSimuladosRouteImport } from './routes/admin.simulados'
 import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
+import { Route as CertificadosVerificarRouteImport } from './routes/certificados.verificar'
 import { Route as CheckoutCaktoReturnRouteImport } from './routes/checkout.cakto-return'
 import { Route as CursoSlugRouteImport } from './routes/curso.$slug'
 import { Route as DashboardProfessorIndexRouteImport } from './routes/dashboard-professor.index'
@@ -563,6 +564,11 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CertificadosVerificarRoute = CertificadosVerificarRouteImport.update({
+  id: '/verificar',
+  path: '/verificar',
+  getParentRoute: () => CertificadosRoute,
+} as any)
 const CheckoutCaktoReturnRoute = CheckoutCaktoReturnRouteImport.update({
   id: '/cakto-return',
   path: '/cakto-return',
@@ -939,7 +945,7 @@ export interface FileRoutesByFullPath {
   '/avatares': typeof AvataresRoute
   '/busca': typeof BuscaRoute
   '/cadastro-professor': typeof CadastroProfessorRoute
-  '/certificados': typeof CertificadosRoute
+  '/certificados': typeof CertificadosRouteWithChildren
   '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRouteWithChildren
   '/conquistas': typeof ConquistasRoute
@@ -1008,6 +1014,7 @@ export interface FileRoutesByFullPath {
   '/admin/simulados': typeof AdminSimuladosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
+  '/certificados/verificar': typeof CertificadosVerificarRoute
   '/checkout/cakto-return': typeof CheckoutCaktoReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRouteWithChildren
@@ -1087,7 +1094,7 @@ export interface FileRoutesByTo {
   '/avatares': typeof AvataresRoute
   '/busca': typeof BuscaRoute
   '/cadastro-professor': typeof CadastroProfessorRoute
-  '/certificados': typeof CertificadosRoute
+  '/certificados': typeof CertificadosRouteWithChildren
   '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRouteWithChildren
   '/conquistas': typeof ConquistasRoute
@@ -1152,6 +1159,7 @@ export interface FileRoutesByTo {
   '/admin/simulados': typeof AdminSimuladosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin/login': typeof AdminLoginRoute
+  '/certificados/verificar': typeof CertificadosVerificarRoute
   '/checkout/cakto-return': typeof CheckoutCaktoReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRouteWithChildren
@@ -1233,7 +1241,7 @@ export interface FileRoutesById {
   '/avatares': typeof AvataresRoute
   '/busca': typeof BuscaRoute
   '/cadastro-professor': typeof CadastroProfessorRoute
-  '/certificados': typeof CertificadosRoute
+  '/certificados': typeof CertificadosRouteWithChildren
   '/checkout': typeof CheckoutRouteWithChildren
   '/comunidade': typeof ComunidadeRouteWithChildren
   '/conquistas': typeof ConquistasRoute
@@ -1302,6 +1310,7 @@ export interface FileRoutesById {
   '/admin/simulados': typeof AdminSimuladosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/admin_/login': typeof AdminLoginRoute
+  '/certificados/verificar': typeof CertificadosVerificarRoute
   '/checkout/cakto-return': typeof CheckoutCaktoReturnRoute
   '/curso/$slug': typeof CursoSlugRoute
   '/dashboard-professor/alunos': typeof DashboardProfessorAlunosRouteWithChildren
@@ -1453,6 +1462,7 @@ export interface FileRouteTypes {
     | '/admin/simulados'
     | '/admin/usuarios'
     | '/admin/login'
+    | '/certificados/verificar'
     | '/checkout/cakto-return'
     | '/curso/$slug'
     | '/dashboard-professor/alunos'
@@ -1597,6 +1607,7 @@ export interface FileRouteTypes {
     | '/admin/simulados'
     | '/admin/usuarios'
     | '/admin/login'
+    | '/certificados/verificar'
     | '/checkout/cakto-return'
     | '/curso/$slug'
     | '/dashboard-professor/alunos'
@@ -1746,6 +1757,7 @@ export interface FileRouteTypes {
     | '/admin/simulados'
     | '/admin/usuarios'
     | '/admin_/login'
+    | '/certificados/verificar'
     | '/checkout/cakto-return'
     | '/curso/$slug'
     | '/dashboard-professor/alunos'
@@ -1827,7 +1839,7 @@ export interface RootRouteChildren {
   AvataresRoute: typeof AvataresRoute
   BuscaRoute: typeof BuscaRoute
   CadastroProfessorRoute: typeof CadastroProfessorRoute
-  CertificadosRoute: typeof CertificadosRoute
+  CertificadosRoute: typeof CertificadosRouteWithChildren
   CheckoutRoute: typeof CheckoutRouteWithChildren
   ComunidadeRoute: typeof ComunidadeRouteWithChildren
   ConquistasRoute: typeof ConquistasRoute
@@ -2457,6 +2469,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/certificados/verificar': {
+      id: '/certificados/verificar'
+      path: '/verificar'
+      fullPath: '/certificados/verificar'
+      preLoaderRoute: typeof CertificadosVerificarRouteImport
+      parentRoute: typeof CertificadosRoute
+    }
     '/checkout/cakto-return': {
       id: '/checkout/cakto-return'
       path: '/cakto-return'
@@ -2984,6 +3003,18 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface CertificadosRouteChildren {
+  CertificadosVerificarRoute: typeof CertificadosVerificarRoute
+}
+
+const CertificadosRouteChildren: CertificadosRouteChildren = {
+  CertificadosVerificarRoute: CertificadosVerificarRoute,
+}
+
+const CertificadosRouteWithChildren = CertificadosRoute._addFileChildren(
+  CertificadosRouteChildren,
+)
+
 interface CheckoutRouteChildren {
   CheckoutCaktoReturnRoute: typeof CheckoutCaktoReturnRoute
 }
@@ -3244,7 +3275,7 @@ const rootRouteChildren: RootRouteChildren = {
   AvataresRoute: AvataresRoute,
   BuscaRoute: BuscaRoute,
   CadastroProfessorRoute: CadastroProfessorRoute,
-  CertificadosRoute: CertificadosRoute,
+  CertificadosRoute: CertificadosRouteWithChildren,
   CheckoutRoute: CheckoutRouteWithChildren,
   ComunidadeRoute: ComunidadeRouteWithChildren,
   ConquistasRoute: ConquistasRoute,

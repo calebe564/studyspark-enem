@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft, Award, CheckCircle2, Download, FileText, Link2, Loader2, Lock,
   PlayCircle,
@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { Navbar } from "@/components/Navbar";
 import { RequireAuth } from "@/components/RequireAuth";
 import { Button } from "@/components/ui/button";
-import { getCoursePlayer } from "@/lib/my-courses.functions";
+import { getCoursePlayer, getCourseMaterialUrl } from "@/lib/my-courses.functions";
 import {
   getCourseProgress,
   listMyCertificates,
@@ -64,10 +64,12 @@ function Player() {
   const progressFn = useServerFn(getCourseProgress);
   const toggleFn = useServerFn(toggleLessonComplete);
   const certsFn = useServerFn(listMyCertificates);
+  const materialUrlFn = useServerFn(getCourseMaterialUrl);
   const q = useQuery({ queryKey: ["course-player", slug], queryFn: () => playerFn({ data: { slug } }) });
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [downloadingCert, setDownloadingCert] = useState(false);
+  const [downloadingMaterialId, setDownloadingMaterialId] = useState<string | null>(null);
 
   const courseId = q.data && !("error" in q.data) ? q.data.course.id : null;
   const pq = useQuery({
@@ -78,12 +80,18 @@ function Player() {
   const progress = pq.data && !("error" in pq.data) ? pq.data : null;
 
   // Retomada: abre na primeira aula não concluída (ou na primeira aula).
+  // Espera o progresso carregar antes de escolher: antes, o efeito rodava
+  // assim que o player chegava (progresso ainda carregando) e fixava a aula 1,
+  // então a retomada falhava na maioria das vezes (condição de corrida). O
+  // ref impede que um clique manual do aluno seja sobrescrito depois.
+  const resumedRef = useRef(false);
   useEffect(() => {
     if (!q.data || "error" in q.data) return;
-    if (currentId) return;
-    const next = progress?.nextLessonId ?? q.data.lessons[0]?.id ?? null;
-    setCurrentId(next);
-  }, [q.data, progress, currentId]);
+    if (resumedRef.current || currentId) return;
+    if (pq.isLoading) return;
+    resumedRef.current = true;
+    setCurrentId(progress?.nextLessonId ?? q.data.lessons[0]?.id ?? null);
+  }, [q.data, progress, pq.isLoading, currentId]);
 
   if (q.isLoading) return <Shell><div className="flex justify-center py-20"><Loader2 className="h-6 w-6 animate-spin" /></div></Shell>;
   const d = q.data;
@@ -130,6 +138,22 @@ function Player() {
     }
   };
 
+  const handleDownloadMaterial = async (materialId: string) => {
+    setDownloadingMaterialId(materialId);
+    try {
+      const r = await materialUrlFn({ data: { materialId } });
+      if ("error" in r) {
+        toast.error(r.error);
+        return;
+      }
+      window.open(r.url, "_blank", "noopener,noreferrer");
+    } catch {
+      toast.error("Não foi possível gerar o link de download.");
+    } finally {
+      setDownloadingMaterialId(null);
+    }
+  };
+
   const handleDownloadCert = async () => {
     if (!progress?.certificate) return;
     setDownloadingCert(true);
@@ -148,7 +172,7 @@ function Player() {
         date: new Date(cert.issuedAt).toLocaleDateString("pt-BR"),
         tier: "ouro",
         typeLabel: "Curso",
-        verifyUrl: `studyspark-enem.lovable.app/certificados`,
+        verifyUrl: `https://studyspark-enem.lovable.app/certificados/verificar?codigo=${encodeURIComponent(cert.code)}`,
       });
     } catch {
       toast.error("Não foi possível gerar o certificado em PDF.");
@@ -210,10 +234,10 @@ function Player() {
             </div>
 
             {currentMaterials.length > 0 && (
-              <MaterialsBlock title="Materiais desta aula" items={currentMaterials} />
+              <MaterialsBlock title="Materiais desta aula" items={currentMaterials} onDownload={handleDownloadMaterial} downloadingId={downloadingMaterialId} />
             )}
             {courseMaterials.length > 0 && (
-              <MaterialsBlock title="Materiais do curso" items={courseMaterials} />
+              <MaterialsBlock title="Materiais do curso" items={courseMaterials} onDownload={handleDownloadMaterial} downloadingId={downloadingMaterialId} />
             )}
           </div>
           <ol className="space-y-1 rounded-xl border border-border p-2">
@@ -238,9 +262,11 @@ function Player() {
   );
 }
 
-function MaterialsBlock({ title, items }: {
+function MaterialsBlock({ title, items, onDownload, downloadingId }: {
   title: string;
   items: { id: string; title: string; description: string | null; kind: string; file_url: string | null; external_url: string | null; file_size_bytes: number | null }[];
+  onDownload: (materialId: string) => void;
+  downloadingId: string | null;
 }) {
   return (
     <section className="mt-6 rounded-xl border border-border p-4">
@@ -249,7 +275,9 @@ function MaterialsBlock({ title, items }: {
       </h3>
       <ul className="mt-3 space-y-2">
         {items.map((m) => {
-          const href = m.file_url ?? m.external_url;
+          // O download passa pelo servidor (URL assinada de 1h): file_url é um
+          // caminho do bucket, não uma URL — ligar direto caía em 404.
+          const hasFile = !!(m.file_url ?? m.external_url);
           return (
             <li key={m.id} className="flex items-center gap-3 rounded-lg bg-muted/50 px-3 py-2 text-sm">
               {m.kind === "link" ? <Link2 className="h-4 w-4 shrink-0 text-muted-foreground" /> : <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />}
@@ -260,10 +288,15 @@ function MaterialsBlock({ title, items }: {
                   {m.description ? ` · ${m.description}` : ""}
                 </p>
               </div>
-              {href ? (
-                <a href={href} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 font-medium text-primary hover:underline">
-                  <Download className="h-3.5 w-3.5" /> Baixar
-                </a>
+              {hasFile ? (
+                <button
+                  type="button"
+                  onClick={() => onDownload(m.id)}
+                  disabled={downloadingId === m.id}
+                  className="inline-flex shrink-0 items-center gap-1 font-medium text-primary hover:underline disabled:opacity-50"
+                >
+                  {downloadingId === m.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />} Baixar
+                </button>
               ) : (
                 <span className="text-xs text-muted-foreground">sem arquivo</span>
               )}

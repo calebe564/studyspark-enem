@@ -286,7 +286,7 @@ function CourseCard({ course }: { course: Course }) {
       <Card className="overflow-hidden hover:border-primary/60 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group h-full flex flex-col">
         <div className="aspect-video relative overflow-hidden bg-gradient-to-br from-primary/20 via-accent/10 to-primary/5">
           {course.cover_url ? (
-            <img src={course.cover_url} alt={course.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <img src={course.cover_url} alt={course.title} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
           ) : (
             <div className="h-full w-full flex items-center justify-center">
               <BookOpen className="h-12 w-12 text-primary/40" />
@@ -335,7 +335,7 @@ function FeaturedCard({ course }: { course: Course }) {
       <Card className="overflow-hidden relative group h-full border-primary/30 hover:border-primary hover:shadow-2xl transition-all">
         <div className="aspect-[16/10] relative overflow-hidden bg-gradient-to-br from-primary/30 to-accent/20">
           {course.cover_url ? (
-            <img src={course.cover_url} alt={course.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img src={course.cover_url} alt={course.title} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" />
           ) : (
             <div className="h-full w-full flex items-center justify-center">
               <Sparkles className="h-16 w-16 text-primary/40" />
