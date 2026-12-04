@@ -21,9 +21,15 @@ process.env.SUPABASE_PUBLISHABLE_KEY ||=
 const SUPABASE_URL = process.env.SUPABASE_URL!;
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
-const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
-  auth: { persistSession: false, autoRefreshToken: false },
-});
+// Teste de integração: exige Supabase ao vivo. Sem as credenciais no env,
+// a suíte é pulada em vez de falhar na criação do client.
+const hasLiveDb = Boolean(SUPABASE_URL && SERVICE_ROLE_KEY);
+
+const admin = hasLiveDb
+  ? createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    })
+  : (null as unknown as ReturnType<typeof createClient>);
 
 const TEST_EMAIL = `premium-guard-${Date.now()}@test.norta.local`;
 const TEST_PASSWORD = "TempPass!2026#guard";
@@ -38,7 +44,7 @@ async function readLogs(userId: string, resource: string) {
     .order("created_at", { ascending: false });
 }
 
-describe("premium-guard.server :: ensurePremium", () => {
+describe.skipIf(!hasLiveDb)("premium-guard.server :: ensurePremium", () => {
   beforeAll(async () => {
     if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
       throw new Error("Faltam SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY no env.");

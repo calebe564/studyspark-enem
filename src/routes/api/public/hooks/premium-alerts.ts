@@ -13,6 +13,7 @@
 // pg_cron-invoked endpoints in this stack.
 
 import { createFileRoute } from "@tanstack/react-router";
+import { timingSafeEqual } from "node:crypto";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { loadPremiumAlertSettings } from "@/lib/premium-alert-settings.functions";
 
@@ -249,7 +250,9 @@ export const Route = createFileRoute("/api/public/hooks/premium-alerts")({
           ? auth.slice(7).trim()
           : null;
         const provided = bearer ?? request.headers.get("x-hook-secret");
-        if (!provided || provided !== expected) {
+        const a = Buffer.from(provided ?? "");
+        const b = Buffer.from(expected);
+        if (!provided || a.length !== b.length || !timingSafeEqual(a, b)) {
           return new Response("Unauthorized", { status: 401 });
         }
         try {

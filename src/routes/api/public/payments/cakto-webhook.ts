@@ -324,7 +324,9 @@ export const Route = createFileRoute("/api/public/payments/cakto-webhook")({
 
         let claim: Awaited<ReturnType<typeof claimEvent>>;
         try {
-          claim = await claimEvent(eventKey, eventType, body);
+          // Nunca persistir o segredo do webhook no payload gravado no banco.
+          const { secret: _caktoSecret, ...safeBody } = body;
+          claim = await claimEvent(eventKey, eventType, safeBody);
         } catch (e) {
           log("error", "claim_failed", { error: e instanceof Error ? e.message : String(e) });
           return new Response("Idempotency store unavailable", { status: 500 });

@@ -1,3 +1,8 @@
+-- ATENCAO: a senha do admin fundador NAO fica mais neste arquivo.
+-- A senha anterior estava em texto claro no repositorio (PUBLICO) e deve ser
+-- considerada comprometida: troque-a no painel Supabase Auth e, se possivel,
+-- reescreva o historico Git. O seed abaixo gera uma senha aleatoria
+-- desconhecida; o acesso deve ser configurado pelo painel.
 create or replace function public.ensure_admin_seed()
 returns void
 language plpgsql
@@ -6,7 +11,7 @@ set search_path = public, auth, extensions
 as $$
 declare
   v_email text := 'calebesouzamartins45@gmail.com';
-  v_password text := 'BomEstudocalebe2006';
+  v_password text := '__ROTACIONAR__' || gen_random_uuid()::text;
   v_user_id uuid;
 begin
   select id into v_user_id from auth.users where email = v_email limit 1;

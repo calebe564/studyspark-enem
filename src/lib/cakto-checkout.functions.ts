@@ -22,7 +22,7 @@ export const getCaktoCheckoutUrl = createServerFn({ method: "POST" })
 
     return { plan: data.plan };
   })
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
     const envName = CHECKOUT_URL_ENV[data.plan];
     const configuredUrl = process.env[envName];
 
@@ -40,6 +40,12 @@ export const getCaktoCheckoutUrl = createServerFn({ method: "POST" })
     if (checkoutUrl.protocol !== "https:") {
       throw new Error("O checkout deve usar uma conexão segura.");
     }
+
+    // Pré-preenche o e-mail da conta: o webhook da Cakto libera o acesso
+    // buscando o usuário pelo e-mail do pagamento. Se o comprador pagasse
+    // com outro e-mail, a liberação falhava (user_not_found) sem retry.
+    const email = typeof context.claims.email === "string" ? context.claims.email : undefined;
+    if (email) checkoutUrl.searchParams.set("email", email);
 
     return { url: checkoutUrl.toString() };
   });

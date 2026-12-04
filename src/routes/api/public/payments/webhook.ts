@@ -3,6 +3,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import {
   type StripeEnv,
   type VerifiedStripeEvent,
+  createStripeClient,
   verifyWebhook,
   WebhookConfigurationError,
   WebhookSignatureError,
@@ -237,11 +238,60 @@ async function handleCoursePurchase(session: any) {
   return { ok: true as const };
 }
 
+/**
+ * Revoga o acesso a um curso comprado quando o pagamento é reembolsado
+ * (`charge.refunded`) ou contestado (`charge.dispute.created`). Antes, o
+ * status `refunded` existia no schema mas nenhum caminho o escrevia — o
+ * aluno reembolsado mantinha o acesso vitalício.
+ *
+ * O charge não carrega o id da sessão de checkout (gravado como
+ * `external_ref` em `teacher_sales`), então a sessão é localizada pelo
+ * `payment_intent` do charge.
+ */
+async function handleCourseRefund(charge: any, env: StripeEnv) {
+  const paymentIntent = typeof charge?.payment_intent === "string"
+    ? charge.payment_intent
+    : charge?.payment_intent?.id;
+  if (!paymentIntent) {
+    log("warn", "course_refund_no_payment_intent", { charge_id: charge?.id });
+    return { skipped: "no_payment_intent" as const };
+  }
+  const stripe = createStripeClient(env);
+  const sessions = await stripe.checkout.sessions.list({ payment_intent: paymentIntent, limit: 1 });
+  const session = sessions.data[0];
+  if (!session || (session.metadata as Record<string, string> | null)?.kind !== "course") {
+    return { skipped: "not_course" as const };
+  }
+  const supabase = getSupabase();
+  const { data: sale } = await supabase.from("teacher_sales")
+    .select("id, course_id, status").eq("external_ref", session.id).maybeSingle();
+  if (!sale) {
+    log("warn", "course_refund_sale_not_found", { session_id: session.id });
+    return { skipped: "sale_not_found" as const };
+  }
+  if ((sale as { status?: string }).status === "refunded") return { ok: true as const };
+  const { error } = await supabase.from("teacher_sales")
+    .update({ status: "refunded" } as never)
+    .eq("id", (sale as { id: string }).id);
+  if (error) throw new Error(`course refund update failed: ${error.message}`);
+  const { data: c } = await supabase.from("courses")
+    .select("total_students").eq("id", (sale as { course_id: string }).course_id).maybeSingle();
+  const total = (c as { total_students?: number } | null)?.total_students ?? 0;
+  await supabase.from("courses")
+    .update({ total_students: Math.max(0, total - 1) } as never)
+    .eq("id", (sale as { course_id: string }).course_id);
+  log("info", "course_access_revoked", { session_id: session.id });
+  return { ok: true as const };
+}
+
 async function dispatch(event: VerifiedStripeEvent, env: StripeEnv) {
   switch (event.type) {
     case "checkout.session.completed":
     case "checkout.session.async_payment_succeeded":
       return handleCoursePurchase(event.data.object);
+    case "charge.refunded":
+    case "charge.dispute.created":
+      return handleCourseRefund(event.data.object, env);
     case "customer.subscription.created":
       return handleSubscriptionCreated(event.data.object, env);
     case "customer.subscription.updated":
@@ -302,6 +352,14 @@ export const Route = createFileRoute("/api/public/payments/webhook")({
           type: event.type,
           livemode: event.livemode,
         };
+
+        // O `env` vem da query string e o evento é autenticado pelo segredo
+        // daquele ambiente — mas nada garantia que o `livemode` do evento
+        // batia com o `env`: um evento de teste podia ativar assinatura real.
+        if (event.livemode !== (env === "live")) {
+          log("warn", "livemode_mismatch", { env, livemode: event.livemode });
+          return new Response("livemode does not match env", { status: 400 });
+        }
 
         // 2) Idempotência via tabela stripe_webhook_events.
         let claim: IdempotencyResult;

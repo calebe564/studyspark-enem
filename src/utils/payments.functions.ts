@@ -98,11 +98,18 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
     if (data.environment !== "sandbox" && data.environment !== "live") {
       throw new Error("Invalid environment");
     }
+    // O ambiente é escolhido pelo cliente: em produção, sandbox (cartão de
+    // teste do Stripe) concedia assinatura real, porque o webhook e
+    // `has_active_subscription` não distinguiam o ambiente. Só DEV/preview
+    // pode usar sandbox.
+    if (data.environment === "sandbox" && process.env.NODE_ENV === "production") {
+      throw new Error("Sandbox indisponível em produção.");
+    }
     if (typeof data.returnUrl !== "string" || data.returnUrl.length > 2048) {
       throw new Error("Invalid returnUrl");
     }
     assertSameOriginReturnUrl(data.returnUrl);
-    if (data.quantity !== undefined && (!Number.isInteger(data.quantity) || data.quantity < 1 || data.quantity > 100)) {
+    if (data.quantity !== undefined && data.quantity !== 1) {
       throw new Error("Invalid quantity");
     }
     return data;
@@ -126,7 +133,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
     });
 
     const session = await stripe.checkout.sessions.create({
-      line_items: [{ price: stripePrice.id, quantity: data.quantity || 1 }],
+      line_items: [{ price: stripePrice.id, quantity: 1 }],
       mode: isRecurring ? "subscription" : "payment",
       ui_mode: "embedded_page" as any,
       return_url: data.returnUrl,

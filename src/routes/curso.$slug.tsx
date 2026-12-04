@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -14,6 +16,9 @@ import { getCourseBySlug } from "@/lib/marketplace.functions";
 import { CourseBuyButton } from "@/components/marketplace/CourseBuyButton";
 
 export const Route = createFileRoute("/curso/$slug")({
+  validateSearch: (search: Record<string, unknown>): { compra?: string } => ({
+    compra: typeof search.compra === "string" ? search.compra : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Curso de professor especialista — PROVAZ Marketplace" },
@@ -51,11 +56,25 @@ function formatPrice(cents: number, free: boolean) {
 
 function CoursePage() {
   const { slug } = Route.useParams();
+  const search = Route.useSearch();
+  const queryClient = useQueryClient();
   const fn = useServerFn(getCourseBySlug);
   const q = useQuery({
     queryKey: ["course", slug],
     queryFn: () => fn({ data: { slug } }),
   });
+
+  // Retorno do checkout Stripe: confirma a compra, atualiza o acesso e
+  // remove o parâmetro da URL (antes ninguém lia `?compra=ok`, então o
+  // aluno voltava para a mesma página sem saber se a compra deu certo).
+  useEffect(() => {
+    if (search.compra !== "ok") return;
+    toast.success("Compra confirmada! Bem-vindo(a) ao curso.");
+    void queryClient.invalidateQueries({ queryKey: ["course-access"] });
+    const url = new URL(window.location.href);
+    url.searchParams.delete("compra");
+    window.history.replaceState({}, "", url);
+  }, [search.compra, queryClient]);
 
   if (q.isLoading) {
     return (
